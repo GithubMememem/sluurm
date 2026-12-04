@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Cloudflare Pages serves this app from the project root.
-  base: '/',
+  // GitHub Pages project sites are served from /<repository-name>/.
+  base: '/sluurm/',
 });
