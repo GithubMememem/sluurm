@@ -9,18 +9,13 @@ npm install
 npm run dev
 ```
 
-## Deploy to Cloudflare Pages
+## Publish with GitHub Pages
 
-1. Open [Cloudflare Pages](https://pages.cloudflare.com/) and create a project connected to this GitHub repository.
-2. Select the `main` branch.
-3. Use these build settings:
-   - **Framework preset:** Vite
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `/` (repository root)
-4. Deploy. Future pushes to `main` will trigger new deployments.
+This repository includes a GitHub Actions workflow that builds the Vite app and publishes the `dist` folder to GitHub Pages whenever changes are pushed to `main`.
 
-The Vite base path is `/` for a Pages project served from its own domain (for example, `sluurm.pages.dev`). No API key or environment variable is required for the current public catalogue integration.
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then open the **Actions** tab and check the **Deploy to GitHub Pages** workflow. Once it completes, the site will be available at:
+
+https://githubmememem.github.io/sluurm/
 
 ## Credits
 
