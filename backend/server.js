@@ -12,8 +12,11 @@ import { createServer } from 'node:http';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+// Railway sits behind one trusted reverse proxy; this keeps client IP handling valid.
+app.set('trust proxy', 1);
 const server = createServer(app);
 const PORT = Number(process.env.PORT || 3000);
+const FRONTEND_URL = process.env.FRONTEND_URL || 'https://githubmememem.github.io/sluurm/';
 const JWT_SECRET = process.env.JWT_SECRET;
 
 if (!JWT_SECRET || JWT_SECRET.length < 32) {
@@ -85,9 +88,9 @@ const makeToken = user => jwt.sign(
   { expiresIn: '14d', issuer: 'sluurm' }
 );
 const validUsername = name =>
-  typeof name === 'string' && /^[a-zA-Z0-9_ -]{3,32}$/.test(name.trim());
+  typeof name === 'string' && /^[a-zA-Z0-9_ -]{1,32}$/.test(name.trim());
 const validPassword = password =>
-  typeof password === 'string' && password.length >= 10 && password.length <= 200;
+  typeof password === 'string' && password.length >= 1 && password.length <= 200;
 
 app.get('/', (_req, res) => {
   res.type('html').send(`<!doctype html>
@@ -95,6 +98,12 @@ app.get('/', (_req, res) => {
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sluurm API</title>
 <style>body{font:16px system-ui;background:#111;color:#eee;max-width:680px;margin:12vh auto;padding:24px}h1{font-size:2rem}a{color:#a8c7ff}code{background:#222;padding:3px 6px;border-radius:5px}</style></head>
 <body><h1>Sluurm API</h1><p>The Sluurm backend is online.</p><p>Health: <a href="/health">/health</a></p><p>Authentication: <code>POST /api/auth/signup</code> and <code>POST /api/auth/login</code></p><p>Account: <code>GET /api/me</code> (Bearer token required)</p><p>Catalog: <a href="/api/catalog-source">/api/catalog-source</a></p></body></html>`);
+});
+
+// Legacy Apps & Services URL: send old /mall/ links to the current launcher route.
+app.get(['/mall', '/mall/', '/mall/*'], (_req, res) => {
+  const target = FRONTEND_URL.replace(/\\/+$/, '') + '/#/apps';
+  return res.redirect(302, target);
 });
 
 app.get('/health', (_req, res) => {
@@ -109,12 +118,12 @@ app.post('/api/auth/signup', async (req, res) => {
 
   if (!validUsername(username)) {
     return res.status(400).json({
-      error: 'Username must be 3–32 characters and use letters, numbers, spaces, _ or -.'
+      error: 'Username must be 1–32 characters and use letters, numbers, spaces, _ or -.'
     });
   }
   if (!validPassword(password)) {
     return res.status(400).json({
-      error: 'Password must be between 10 and 200 characters.'
+      error: 'Password must be between 1 and 200 characters.'
     });
   }
 
