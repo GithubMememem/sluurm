@@ -167,7 +167,7 @@ app.get('/cinemeta/*', async (req, res) => {
     const upstreamPath = req.originalUrl.replace(/^\/cinemeta/, '');
     const upstream = await fetch('https://v3-cinemeta.strem.io' + upstreamPath, {
       headers: { accept: 'application/json' },
-      redirect: 'error',
+      redirect: 'follow',
       signal: AbortSignal.timeout(12000)
     });
     if (!upstream.ok) return res.status(502).json({ error: 'The catalogue is temporarily unavailable.' });
