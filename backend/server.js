@@ -102,7 +102,7 @@ app.get('/', (_req, res) => {
 
 // Legacy Apps & Services URL: send old /mall/ links to the current launcher route.
 app.get(['/mall', '/mall/', '/mall/*'], (_req, res) => {
-  const target = FRONTEND_URL.replace(/\\/+$/, '') + '/#/apps';
+  const target = FRONTEND_URL.replace(/\/+$/, '') + '/#/apps';
   return res.redirect(302, target);
 });
 
