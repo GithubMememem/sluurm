@@ -1,24 +1,14 @@
-# Sluurm
+# Sluurm Launcher
 
-A movie and series discovery interface built with React and Vite.
+Sluurm is a standalone HTML launcher deployed to GitHub Pages.
 
-## Run locally
+- The launcher UI, styles, logo, catalog views, search, library and account screens live in the root `index.html`.
+- Games and apps are loaded from the Unblocked-Games catalog through the Sluurm backend.
+- Sign-up and login use the Railway backend.
+- Launches open through the backend's allowlisted reverse proxy. There are no iframe-based game embeds.
 
-```bash
-npm install
-npm run dev
-```
+## Deployment
 
-## Publish with GitHub Pages
+GitHub Actions copies the root `index.html` to the Pages artifact and deploys it.
 
-This repository includes a GitHub Actions workflow that builds the Vite app and publishes the `dist` folder to GitHub Pages whenever changes are pushed to `main`.
-
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then open the **Actions** tab and check the **Deploy to GitHub Pages** workflow. Once it completes, the site will be available at:
-
-https://githubmememem.github.io/sluurm/
-
-## Credits
-
-The poster card and Swiper carousel components are adapted from [Cinejoy](https://github.com/Omarhussien072/Cinejoy), used under its MIT License. The original copyright and license notice are retained in this repository's `CINEJOY-LICENSE.txt`.
-
-Catalogue metadata is provided by Cinemeta. Sluurm does not host or provide movie files.
+The Node backend lives in `backend/` and runs on Railway. It needs a persistent volume for SQLite, a private `JWT_SECRET`, the `FRONTEND_ORIGIN` setting, and a `PROXY_ALLOWED_HOSTS` list containing only approved catalog hosts.
