@@ -30,6 +30,27 @@ const allowedHosts = new Set(
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
 
+const allowedOrigins = new Set(
+  (process.env.FRONTEND_ORIGIN || 'https://githubmememem.github.io,http://localhost:5173')
+    .split(',')
+    .map(value => value.trim())
+    .filter(Boolean)
+);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  }
+  if (req.method === 'OPTIONS') {
+    return origin && allowedOrigins.has(origin) ? res.sendStatus(204) : res.sendStatus(403);
+  }
+  next();
+});
+
 app.disable('x-powered-by');
 app.use(helmet({
   contentSecurityPolicy: false,
