@@ -43,7 +43,7 @@ app.use('/api/auth', rateLimit({
   legacyHeaders: false
 }));
 
-const db = new Database(path.join(__dirname, 'sluurm.sqlite'));
+const db = new Database(process.env.SQLITE_PATH || path.join(__dirname, 'sluurm.sqlite'));
 db.pragma('journal_mode = WAL');
 db.exec(`CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
