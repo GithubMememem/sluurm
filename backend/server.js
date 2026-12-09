@@ -200,6 +200,23 @@ const proxy = httpProxy.createProxyServer({
   proxyTimeout: 20000
 });
 
+// Raw GitHub serves source files as text/plain. Give browser-launched app assets
+// their real MIME types so HTML, scripts, styles, and modules execute correctly.
+proxy.on('proxyRes', (proxyRes, req) => {
+  const extension = path.extname(String(req.url || '').split('?')[0]).toLowerCase();
+  const contentTypes = {
+    '.html': 'text/html; charset=utf-8',
+    '.htm': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.wasm': 'application/wasm'
+  };
+  if (contentTypes[extension]) proxyRes.headers['content-type'] = contentTypes[extension];
+});
+
 proxy.on('error', (error, req, res) => {
   console.error('proxy error:', error.message);
   if (res && !res.headersSent) {
