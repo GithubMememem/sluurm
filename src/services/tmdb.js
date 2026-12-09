@@ -1,4 +1,4 @@
-const BASE='https://v3-cinemeta.strem.io';
+const BASE='https://sluurm-backend-production.up.railway.app/cinemeta';
 async function request(path){
  const res=await fetch(BASE+path,{headers:{accept:'application/json'}});
  if(!res.ok) throw new Error('The catalogue is temporarily unavailable. Try again in a moment.');
