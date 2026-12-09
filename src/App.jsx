@@ -1,6 +1,8 @@
 import {useEffect,useState} from 'react';
 import {Search,House,Clapperboard,Tv,Bookmark,ChevronRight,Play,Plus,Check,Star,X,ArrowUpRight,Info,Menu} from 'lucide-react';
 import {getCatalog,getDetails,searchTitles} from './services/tmdb';
+import {getCurrentUser} from './services/api';
+import AccountModal from './components/Account/AccountModal';
 import CarouselComponent from './components/CarouselComponent/CarouselComponent';
 import CinejoyNavbar from './components/Navbar/CinejoyNavbar';
 const KEY='sluurm-watchlist-v3';
@@ -13,6 +15,8 @@ export default function App(){
  const [page,setPage]=useState('home'),[movies,setMovies]=useState([]),[shows,setShows]=useState([]),[saved,setSaved]=useState(readSaved);
  const [query,setQuery]=useState(''),[results,setResults]=useState([]),[active,setActive]=useState(null),[details,setDetails]=useState(null);
  const [loading,setLoading]=useState(true),[searching,setSearching]=useState(false),[error,setError]=useState(''),[mobile,setMobile]=useState(false);
+ const [user,setUser]=useState(null),[accountOpen,setAccountOpen]=useState(false);
+ useEffect(()=>{let live=true;getCurrentUser().then(account=>live&&setUser(account)).catch(()=>{});return()=>{live=false}},[]);
  const [mp,setMp]=useState(1),[sp,setSp]=useState(1),[rp,setRp]=useState(1),[hasMore,setHasMore]=useState(false),[moreBusy,setMoreBusy]=useState(false);
  useEffect(()=>{let live=true;Promise.all([getCatalog('movie'),getCatalog('tv')]).then(([m,s])=>{if(live){setMovies(m.results);setShows(s.results)}}).catch(e=>live&&setError(e.message)).finally(()=>live&&setLoading(false));return()=>{live=false}},[]);
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(saved))},[saved]);
@@ -27,7 +31,8 @@ export default function App(){
  const isSaved=x=>saved.some(v=>v.id===x.id&&v.media_type===x.media_type);
  const close=()=>{setActive(null);setDetails(null)},detail=details||active;
  return <div className="app-shell">
-  <CinejoyNavbar page={page} onNavigate={nav} />
+  <CinejoyNavbar page={page} onNavigate={nav} user={user} onAccount={()=>setAccountOpen(true)} />
+  {accountOpen&&<AccountModal user={user} onClose={()=>setAccountOpen(false)} onAuthenticated={setUser} onSignOut={()=>setUser(null)} />}
   {page==='home'&&<main className="home-page">
    {hero&&<section className="hero" style={{backgroundImage:'linear-gradient(90deg,rgba(15,10,24,.97),rgba(15,10,24,.68) 43%,rgba(15,10,24,.05)),linear-gradient(0deg,#0d0914,transparent 45%),url("'+bg+'")'}}><div className="hero-copy"><span className="hero-kicker"><i/> SLUURM SELECTS</span><h1>{title(hero)}</h1><div className="hero-stats"><span>{year(hero)}</span><span>{hero.genres?.slice(0,2).join(' · ')}</span>{hero.imdbRating&&<span>IMDb {hero.imdbRating}</span>}</div><p>{hero.overview||'Find something worth watching tonight.'}</p><div className="hero-buttons"><button className="primary-button" onClick={()=>open(hero,'movie')}><Play size={16} fill="currentColor"/> Explore film</button><button className="soft-button" onClick={()=>toggle(hero)}>{isSaved(hero)?<Check size={16}/>:<Plus size={16}/>} My List</button></div></div><div className="hero-mark">01 <i/> FEATURED</div></section>}
    <div className="home-intro"><div><span className="eyebrow">A LITTLE LESS SCROLLING, A LOT MORE CINEMA</span><h2>Stay for the <em>story.</em></h2></div><span>No account. No key. No ads.</span></div>
