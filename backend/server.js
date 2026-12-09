@@ -214,13 +214,12 @@ app.use('/proxy/:host', (req, res) => {
   }
 
   const upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
+  req.url = upstreamPath;
   proxy.web(req, res, {
     target: `https://${host}`,
-    ignorePath: true,
-    prependPath: false,
-    selfHandleResponse: false,
-    headers: { host },
-    path: upstreamPath
+    changeOrigin: true,
+    secure: true,
+    headers: { host }
   });
 });
 
@@ -231,12 +230,12 @@ server.on('upgrade', (req, socket, head) => {
   }
 
   const host = match[1].toLowerCase();
+  req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
     target: `wss://${host}`,
-    ignorePath: true,
-    prependPath: false,
-    headers: { host },
-    path: match[2] || '/'
+    changeOrigin: true,
+    secure: true,
+    headers: { host }
   });
 });
 
