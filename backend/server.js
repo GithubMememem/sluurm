@@ -162,6 +162,23 @@ app.get('/api/me', (req, res) => {
   }
 });
 
+app.get('/cinemeta/*', async (req, res) => {
+  try {
+    const upstreamPath = req.originalUrl.replace(/^\/cinemeta/, '');
+    const upstream = await fetch('https://v3-cinemeta.strem.io' + upstreamPath, {
+      headers: { accept: 'application/json' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!upstream.ok) return res.status(502).json({ error: 'The catalogue is temporarily unavailable.' });
+    res.type('application/json').set('Cache-Control', 'public, max-age=120');
+    return res.send(await upstream.text());
+  } catch (error) {
+    console.error('Cinemeta request:', error.message);
+    return res.status(502).json({ error: 'Could not load the catalogue.' });
+  }
+});
+
 app.get('/api/catalog-source', async (_req, res) => {
   try {
     const upstream = await fetch(CATALOG_SOURCE, {
