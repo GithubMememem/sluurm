@@ -325,7 +325,7 @@ body.app #atmos{opacity:.7}
 @media (prefers-reduced-motion:reduce){#header,.nav a,.hactions>*,#view>*,#lights i{animation:none}}
 
 /* snowy tops, like the reference cards */
-.card::before{content:none!important;display:none!important}
+.card::before{content:"";position:absolute;left:-3px;right:-3px;top:-9px;height:20px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V9h12V5h24V8h30V3h54V7h28V4h46V8h24V2h40V6h30V9h12V20z' fill='%23eef5fa'/%3E%3Cpath d='M0 20V14h40v-2h60v2h80v-3h70v3h50v6z' fill='%23c9dbe8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .card-art .art-img{transition:transform .35s}
 .card:hover .art-img{transform:scale(1.04)}
 .detail-bg .art-img{filter:blur(2px) saturate(1.1);transform:scale(1.06)}
@@ -339,7 +339,7 @@ body.app #atmos{opacity:.7}
 .pl-btn{height:34px;padding:0 14px;border-radius:999px;background:hsl(0 0% 100%/.1);font-size:13px;font-weight:600;white-space:nowrap}
 .pl-btn:hover{background:hsl(0 0% 100%/.18)}
 .pl-body{flex:1;position:relative;min-height:0}
-
+.pl-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .pl-load{position:absolute;inset:0;display:grid;place-items:center;color:hsl(var(--muted));padding:20px;text-align:center}
 
 /* Apps directory: landscape artwork, clear titles, and a visible launch action. */
@@ -366,6 +366,150 @@ body.app #atmos{opacity:.7}
 .app-open .ic{width:13px;height:13px}
 @media(max-width:700px){.app-tile{flex-basis:230px}}
 @media(max-width:520px){.app-tile-foot{align-items:flex-start}.app-open{padding:7px 9px}}
+
+
+/* ===== refreshed item detail layout ===== */
+.detail-page{padding:104px 40px 56px;min-height:70vh}
+.detail-wrap{max-width:1440px;margin:0 auto}
+.detail-back{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.62);font-size:13px;font-weight:600;margin:0 0 22px;transition:color .18s}
+.detail-back:hover{color:#fff}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr);gap:clamp(28px,4vw,64px);align-items:center}
+.detail-visual{min-width:0}
+.detail-art{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border-radius:17px;background:hsl(var(--card));border:1px solid rgba(255,255,255,.1);box-shadow:0 28px 90px rgba(0,0,0,.34)}
+.detail-art .art{position:absolute;inset:0}
+.detail-art .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transform:none}
+.detail-art .mono{font-size:clamp(70px,13vw,190px);-webkit-text-stroke:2px rgba(255,255,255,.24)}
+.detail-art-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.48),transparent 58%),linear-gradient(90deg,rgba(0,0,0,.12),transparent 70%);pointer-events:none}
+.detail-type{position:absolute;left:18px;top:18px;padding:7px 11px;border-radius:5px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);font-size:10px;letter-spacing:.16em;font-weight:800}
+.detail-media{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 0;color:rgba(255,255,255,.7);font-size:13px;font-weight:600}
+.detail-media:hover{color:#fff}
+.detail-copy{min-width:0;padding:12px 0}
+.detail-kicker{display:block;color:rgba(255,255,255,.42);font-size:10px;letter-spacing:.19em;font-weight:800;margin-bottom:15px}
+.detail-copy .d-title{font-size:clamp(36px,4.4vw,68px);line-height:.98;letter-spacing:-.055em;text-transform:none;overflow-wrap:anywhere;text-shadow:none;color:hsl(var(--title-hue,150) 65% 76%)!important;margin:0 0 17px}
+.detail-copy .meta-line{gap:8px 13px;color:rgba(255,255,255,.62);font-size:12px;text-shadow:none}
+.detail-copy .desc{max-width:620px;margin:22px 0 24px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.75}
+.detail-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.detail-actions .btn{height:46px;padding:0 24px;font-size:14px}
+.detail-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:50%;background:rgba(255,255,255,.055);transition:background .18s,border-color .18s}
+.detail-icon:hover,.detail-icon.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.detail-facts{display:flex;gap:22px 30px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.11)}
+.detail-facts>div{display:grid;gap:6px;min-width:70px}
+.detail-facts span{font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.38);font-weight:800}
+.detail-facts b{font-size:12px;font-weight:600;color:rgba(255,255,255,.82)}
+.detail-section{margin-top:58px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+.detail-section .ver-head{justify-content:space-between;align-items:end}
+.detail-section .ver-head h2{font-size:26px;letter-spacing:-.035em}
+.detail-section .detail-kicker{margin-bottom:7px}
+.detail-section .ver-tools{margin:18px 0 22px}
+.detail-related{max-width:1440px;margin:0 auto;padding:22px 40px 64px}
+.detail-related .sec-title{font-size:23px}
+@media(max-width:900px){.detail-layout{grid-template-columns:1fr;gap:24px}.detail-copy{padding:0}.detail-copy .d-title{font-size:clamp(38px,8vw,64px)}.detail-facts{margin-top:22px}}
+@media(max-width:600px){.detail-page{padding:90px 16px 40px}.detail-back{margin-bottom:16px}.detail-art{border-radius:12px}.detail-copy .desc{font-size:14px;margin:16px 0 20px}.detail-facts{gap:18px 22px}.detail-section{margin-top:40px}.detail-section .ver-head h2{font-size:23px}.detail-related{padding:18px 16px 48px}}
+
+
+
+/* ===== MoanaTV-inspired layout refinement for Sluurm =====
+/* Keep the existing Sluurm typeface, page background, palette and branding. */
+#header {
+  height: 70px;
+  padding-inline: 36px;
+}
+.nav {
+  align-items: center;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid hsl(0 0% 100%/.09);
+  border-radius: 999px;
+  background: hsl(0 0% 0%/.28);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.nav a {
+  padding: 9px 15px;
+  border-radius: 999px;
+  color: hsl(0 0% 100%/.72);
+  text-shadow: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+.nav a:hover { background: hsl(0 0% 100%/.07); color: #fff; }
+.nav a.active { background: hsl(0 0% 100%/.12); color: #fff; }
+.nav-ind { display: none; }
+.search-box, .icon-btn, .hbtn { transition: background-color .18s ease, border-color .18s ease, width .2s ease; }
+
+/* Cleaner content shelves and consistent card presentation. */
+.home-shelves { padding-top: 96px; }
+.home-shelves .rows { gap: 42px; }
+.sec-head { margin-bottom: 14px; }
+.row-scroll {
+  gap: 15px;
+  padding: 8px 3px 12px;
+  scroll-padding-inline: 3px;
+  overscroll-behavior-x: contain;
+}
+.card { isolation: isolate; }
+.card-art {
+  border-radius: 13px;
+  border: 1px solid hsl(0 0% 100%/.075);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color .2s ease;
+}
+.card:hover .card-art,
+.card:focus-visible .card-art {
+  border-color: hsl(0 0% 100%/.22);
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+.card:hover .card-art::after,
+.card:focus-visible .card-art::after {
+  border-color: hsl(0 0% 100%/.12);
+}
+.card .art-img { transition: transform .3s ease, opacity .2s ease; }
+.card:hover .art-img,
+.card:focus-visible .art-img { transform: scale(1.035); }
+.card-hover { padding: 38px 12px 12px; }
+.wide-title { margin-top: 10px; }
+
+/* Keep the mobile navigation fixed, but give it a compact floating-app feel. */
+@media (max-width: 760px) {
+  #header { height: 64px; padding-inline: 16px; }
+  #tabs {
+    left: 12px;
+    right: 12px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    border: 1px solid hsl(0 0% 100%/.1);
+    border-radius: 17px;
+    padding: 7px 8px;
+    box-shadow: 0 12px 36px rgba(0,0,0,.35);
+  }
+  body.app { padding-bottom: 92px; }
+  body.app #toast { bottom: 108px; }
+  .home-shelves { padding-top: 90px; }
+  .home-shelves .rows { gap: 34px; }
+  .row-scroll { gap: 13px; }
+  .poster { flex-basis: 145px; }
+  .home-shelves .wide { flex-basis: 230px; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: 20px; }
+  .brand img { height: 31px; }
+  .search-box { width: 42px; padding-inline: 11px; }
+  .search-box .s-in { width: 0; min-width: 0; opacity: 0; }
+  .search-box:focus-within { width: min(190px, 48vw); }
+  .search-box:focus-within .s-in { width: auto; opacity: 1; }
+  .hactions { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .card, .card-art, .card .art-img { transition: none !important; }
+}
+
 </style>
 
 <style id="sluurm-watch-skin">
@@ -506,87 +650,7 @@ body{font-family:Geist,Inter,system-ui,sans-serif;font-feature-settings:"ss01" 1
 @media(max-width:640px){#header .nav.Watch-module__4kHh8W__pills{display:none}.apps-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.app-tile{width:100%;min-width:0}.card.wide{flex-basis:236px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
 @media(prefers-reduced-motion:reduce){.card,.card-art,.app-open,.Watch-module__4kHh8W__pill,.Player-module__xXxKtq__epStill{transition:none!important;animation:none!important}}
 </style>
-<style id="vivarium-redesign">
-:root{--sv-bg:#070707;--sv-panel:rgba(17,22,27,.78);--sv-line:rgba(255,255,255,.10);--sv-accent:#1ce783}
-html,body{background:#070707!important;color:#f5f7f7}
-body.app{background:radial-gradient(ellipse at 50% -22%,rgba(16,57,48,.22),transparent 48%),#070707!important}
-#atmos{opacity:.22}#grain{opacity:.09}#lights{opacity:.52}
-#header{position:fixed!important;z-index:100;top:14px;left:2.2%;right:2.2%;height:62px;padding:0 22px!important;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(5,7,8,.50)!important;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 12px 50px #0005}
-#header.solid{background:rgba(5,7,8,.88)!important}
-.brand{display:flex;align-items:center;gap:10px;min-width:150px;font-size:16px;font-weight:750;letter-spacing:-.035em}
-.brand img{width:42px;height:44px;object-fit:contain;opacity:1!important;display:block;filter:drop-shadow(0 2px 9px #0008)}
-.nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.055)}
-.nav .Watch-module__4kHh8W__pill{padding:9px 16px!important;border-radius:999px!important;color:#b7c0c4!important;font-size:13px!important;font-weight:600;white-space:nowrap}
-.nav .Watch-module__4kHh8W__pill:hover,.nav .Watch-module__4kHh8W__pill.active{background:rgba(255,255,255,.13)!important;color:#fff!important}
-.hactions{display:flex;align-items:center;gap:9px;margin-left:auto}
-.search-box{height:38px!important;border-radius:999px!important;background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.08)!important;padding:0 13px!important}
-.search-box input{width:118px!important;font-size:13px!important}
-.icon-btn,.hbtn{border-radius:50px!important;background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.08)!important}
-.hbtn{padding:9px 14px!important;font-size:12px!important}
-#tabs{display:none!important}
-#view{padding-top:0!important}
-.sv-home{padding:0 3.2% 80px;max-width:1800px;margin:0 auto}
-.sv-hero{height:min(72vh,720px);min-height:510px;position:relative;overflow:hidden;margin:0 -3.5% 18px;background:#090d10}
-.sv-hero-art,.sv-hero-art>.art,.sv-hero-art>.art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.sv-hero-art>.art{border-radius:0!important;transform:scale(1.02)}
-.sv-hero-art>.art-img{object-fit:cover;object-position:center 34%;opacity:.96}
-.sv-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,8,.94) 0%,rgba(3,6,8,.70) 31%,rgba(3,6,8,.18) 70%,rgba(3,6,8,.08) 100%),linear-gradient(0deg,#070707 0%,transparent 38%,rgba(0,0,0,.28) 100%)}
-.sv-hero-copy{position:absolute;left:5.2%;bottom:15%;width:min(600px,54%);z-index:2}
-.sv-kicker,.sv-rail-label{font-size:10px;letter-spacing:.18em;font-weight:800;color:#d6e1e4;opacity:.82}
-.sv-hero-copy h1{font-size:clamp(38px,5.3vw,76px);line-height:.98;letter-spacing:-.06em;margin:14px 0;font-weight:800;text-shadow:0 3px 24px #000a}
-.sv-meta .meta-line{display:flex;align-items:center;gap:12px;color:#d2d9dd;font-size:13px}
-.sv-hero-copy>p{font-size:14px;line-height:1.65;color:#d0d8dc;max-width:500px;margin:16px 0 20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.sv-actions{display:flex;align-items:center;gap:10px}
-.sv-actions .btn{height:46px!important;padding:0 22px!important;border-radius:999px!important;font-size:14px!important;font-weight:700}
-.sv-actions .btn-light{background:#f5f7f7!important;color:#080b0c!important}
-.sv-save{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff45;background:#0a0d0f88;display:grid;place-items:center}
-.sv-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start}
-.sv-main{min-width:0}
-.sv-welcome{display:none}
-.sv-home .rows{display:flex;flex-direction:column;gap:30px}
-.sv-home .row{min-width:0}
-.sv-home .sec-head{margin-bottom:13px}
-.sv-home .sec-title{font-size:21px!important;font-weight:750;letter-spacing:-.035em}
-.sv-home .row-scroll{gap:16px!important;padding:5px 3px 14px!important;scrollbar-width:none}
-.sv-home .row-scroll::-webkit-scrollbar{display:none}
-.sv-home .card.wide{width:280px!important;min-width:280px!important;flex:0 0 280px!important;gap:0!important}
-.sv-home .card-art{height:auto!important;aspect-ratio:16/9!important;border-radius:13px!important;overflow:hidden!important;background:#151b20!important}
-.sv-home .card-art .art,.sv-home .card-art .art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.sv-home .card-art .art{border-radius:13px!important}
-.sv-home .wide-title{font-size:14px!important;font-weight:650!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:10px}
-.sv-home .Player-module__xXxKtq__epMeta{font-size:12px!important;color:#8f9ba3!important}
-.sv-home .Player-module__xXxKtq__epPlay{opacity:0;transition:opacity .2s}
-.sv-home .card:hover .Player-module__xXxKtq__epPlay{opacity:1}
-.sv-rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
-.sv-rail-panel{padding:18px;border:1px solid var(--sv-line);border-radius:16px;background:var(--sv-panel);backdrop-filter:blur(18px)}
-.sv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.sv-rail-label{grid-column:1/-1;font-size:9px}
-.sv-stats>div{display:flex;flex-direction:column;gap:3px}
-.sv-stats b{font-size:23px;letter-spacing:-.05em}
-.sv-stats small,.sv-top-copy small,.sv-recent small{font-size:11px;color:#96a1a8}
-.sv-rail-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sv-rail-heading h3{font-size:15px;margin:0;font-weight:750}
-.sv-rail-heading>a{font-size:12px;color:#b9c4ca}
-.sv-top-item{display:grid;grid-template-columns:20px 48px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.055)}
-.sv-top-num{font-size:13px;color:#87949c;font-weight:700}
-.sv-top-art{height:58px;overflow:hidden;border-radius:7px;position:relative}
-.sv-top-art .art,.sv-top-art .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sv-top-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
-.sv-top-copy b,.sv-recent b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sv-recent{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid rgba(255,255,255,.055)}
-.page{max-width:1700px!important;padding:110px 3.2% 70px!important}
-.page .page-head h1{font-size:34px;letter-spacing:-.05em}
-.page .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:22px 16px!important}
-.page .card.wide{width:auto!important;min-width:0!important}
-.page .card-art{height:auto!important;aspect-ratio:16/9!important;border-radius:13px!important;overflow:hidden!important}
-.page .card-art .art,.page .card-art .art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.detail{padding-top:90px!important}
-.detail-bg{height:65vh!important;min-height:400px}
-.detail-head{padding-left:5%!important;padding-right:5%!important}
-@media(max-width:1050px){.sv-layout{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.sv-home .card.wide{width:245px!important;min-width:245px!important;flex-basis:245px!important}}
-@media(max-width:760px){#header{left:10px;right:10px;top:9px;height:56px;padding:0 11px!important;gap:6px}.brand{min-width:auto}.brand img{width:35px;height:37px}.brand span{font-size:14px}.nav{gap:0;padding:3px}.nav .Watch-module__4kHh8W__pill{padding:8px 10px!important;font-size:11px!important}.hactions{gap:5px}.search-box{padding:0 8px!important}.search-box input{width:0!important;max-width:0!important;padding:0!important}.search-box:focus-within input{width:90px!important;max-width:90px!important}.hactions .has-pop{display:none}.hbtn{padding:8px 10px!important;font-size:10px!important}.sv-home{padding:0 16px 60px}.sv-hero{height:68vh;min-height:440px;margin:0 -16px 18px}.sv-hero-copy{left:6%;bottom:12%;width:88%}.sv-hero-copy h1{font-size:42px}.sv-hero-copy>p{font-size:12px;max-width:95%}.sv-hero-shade{background:linear-gradient(0deg,#070707 0%,rgba(3,7,10,.72) 42%,rgba(3,7,10,.08) 100%)}.sv-layout{display:block}.sv-rail{position:static;margin-top:28px}.sv-home .card.wide{width:230px!important;min-width:230px!important;flex-basis:230px!important}.page{padding:90px 16px 55px!important}.page .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important}.detail{padding-top:65px!important}}
-@media(prefers-reduced-motion:reduce){.sv-hero-copy,.sv-home .card{animation:none!important;transition:none!important}}
-</style>
+
 </head>
 <body>
 <canvas id="atmos" aria-hidden="true"></canvas>
@@ -928,37 +992,49 @@ function sidebar() {
 function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
-  const recent = ITEMS.slice().sort(byUpdated).slice(0, 24);
-  const featured = games.find((it) => it.featured) || games[0] || recent[0];
-  const popular = games.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 8);
-  const side = popular.slice(0, 5).map((it, i) =>
-    '<a class="sv-top-item" href="#/item/' + it.id + '"><span class="sv-top-num">' + (i + 1) +
-    '</span><span class="sv-top-art">' + art(it, "poster") + '</span><span class="sv-top-copy"><b>' +
-    esc(it.title) + '</b><small>' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') +
-    '</small></span></a>').join("");
-  let rows = rowSection(secHead("Popular on Sluurm", "#/games"), popular.map(wideCard).join(""), "Nothing here yet.");
-  rows += rowSection(secHead("Recently added", null), recent.map(wideCard).join(""), "Nothing here yet.");
+  const recent = ITEMS.slice().sort(byUpdated).slice(0, 30);
+
+  // The source catalogue does not provide popularity scores, so the first
+  // shelf uses the catalogue's available ordering instead of inventing ratings.
+  let rows = rowSection(
+    secHead("Popular on Sluurm " + dd("home.popular", [
+      { v: "all", label: "All time" },
+      { v: "recent", label: "Recently added" }
+    ], state.dd["home.popular"] || "all"), null),
+    (state.dd["home.popular"] === "recent" ? recent : games.slice(0, 30))
+      .map(wideCard).join(""),
+    "Nothing here yet."
+  );
+
+  rows += rowSection(
+    secHead("Recently added", null),
+    recent.map(wideCard).join(""),
+    "Nothing here yet."
+  );
+
   const genreCounts = {};
-  games.forEach((it) => (it.genres || []).forEach((g) => { genreCounts[g] = (genreCounts[g] || 0) + 1; }));
-  Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).slice(0, 8).forEach((g) => {
-    const list = games.filter((it) => (it.genres || []).includes(g));
-    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), list.map(wideCard).join(""), "");
-  });
-  rows += rowSection(secHead("Apps & Services", "#/apps"), apps.map(wideCard).join(""), "No apps available.");
-  const hero = featured ? '<section class="sv-hero"><div class="sv-hero-art">' + art(featured, "wide") +
-    '</div><div class="sv-hero-shade"></div><div class="sv-hero-copy"><span class="sv-kicker">FEATURED ON SLUURM</span><h1>' +
-    esc(featured.title) + '</h1><div class="sv-meta">' + metaLine(featured, false) + '</div><p>' +
-    esc(featured.desc || "Discover this title on Sluurm.") + '</p><div class="sv-actions"><button class="btn btn-light" data-act="play" data-id="' +
-    featured.id + '">' + ic("play") + '<span>' + esc(verb(featured)) + '</span></button><a class="btn btn-glass" href="#/item/' +
-    featured.id + '">' + ic("info") + '<span>Details</span></a><button class="sv-save" data-act="lib" data-id="' + featured.id +
-    '" aria-label="Add to library">' + ic(Lib.has(featured.id) ? "check" : "plus") + '</button></div></div></section>' : "";
-  return '<section class="sv-home">' + hero + '<div class="sv-layout"><div class="sv-main"><div class="sv-welcome"><span>YOUR NEXT FAVORITE</span><h2>Find something to play.</h2></div><div class="rows">' +
-    rows + '</div></div><aside class="sv-rail"><section class="sv-rail-panel sv-stats"><span class="sv-rail-label">SLUURM LIBRARY</span><div><b>' +
-    games.length + '</b><small>Games</small></div><div><b>' + apps.length + '</b><small>Apps</small></div><div><b>' +
-    Lib.get().length + '</b><small>Saved</small></div></section><section class="sv-rail-panel"><div class="sv-rail-heading"><h3>Top on Sluurm</h3><a href="#/games">All</a></div>' +
-    (side || '<p class="muted">Your catalogue will appear here.</p>') + '</section><section class="sv-rail-panel"><div class="sv-rail-heading"><h3>Recently updated</h3></div>' +
-    recent.slice(0, 4).map((it) => '<a class="sv-recent" href="#/item/' + it.id + '"><b>' + esc(it.title) + '</b><small>' +
-    esc(fmtDate(it.updated)) + ' · v' + esc(it.version) + '</small></a>').join("") + '</section></aside></div></section>';
+  games.forEach((it) => (it.genres || []).forEach((genre) => {
+    genreCounts[genre] = (genreCounts[genre] || 0) + 1;
+  }));
+
+  Object.keys(genreCounts)
+    .sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b))
+    .forEach((genre) => {
+      const list = games.filter((it) => (it.genres || []).includes(genre));
+      rows += rowSection(
+        secHead(esc(genre), "#/games/" + encodeURIComponent(genre)),
+        list.map(wideCard).join(""),
+        "Nothing here yet."
+      );
+    });
+
+  rows += rowSection(
+    secHead("Apps & Services", "#/apps"),
+    apps.map(wideCard).join(""),
+    "No apps available."
+  );
+
+  return '<section class="home-shelves"><div class="rows">' + rows + "</div></section>";
 }
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
 function inRange(it, k) { if (k === "all") return true; const d = new Date((it.updated || "2000-01-01") + "T00:00:00"); return (Date.now() - d.getTime()) / 864e5 <= (k === "week" ? 7 : 31); }
@@ -1018,13 +1094,21 @@ function viewItem(id) {
   if (!it) return state.loading ? skeleton("") : '<section class="page"><div class="empty">That title isn\'t here.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   const vers = it.versions || [], following = Follow.has(it.id);
   const chOpts = [{ v: "all", label: "All channels" }, { v: "stable", label: "Stable" }, { v: "beta", label: "Beta" }];
-  const versions = vers.length ? '<div class="versions"><div class="ver-head"><h2>Versions</h2><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' + dd("ver.channel", chOpts, state.dd["ver.channel"], true) +
-    '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + "</div></div>" : "";
-  return '<section class="detail"><div class="detail-bg">' + art(it, "wide") + '</div><div class="detail-head"><h1 class="d-title" style="color:hsl(' + hueOf(it) + ' 85% 66%)">' + esc(it.title) + "</h1>" + metaLine(it, true) + '<p class="desc">' + esc(it.desc || "") + "</p>" +
-    '<div class="btn-row"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + "<span>" + verb(it) + "</span></button>" +
-    (it.media ? '<button class="btn btn-glass" data-act="media" data-id="' + it.id + '">' + (it.type === "game" ? "Trailer" : "Screenshots") + "</button>" : "") +
-    '<div class="group">' + libBtn(it) + '<span class="sep"></span><button data-act="follow" data-id="' + it.id + '" class="' + (following ? "on" : "") + '" aria-label="Follow updates">' + ic("bell") + '</button><span class="sep"></span><button data-act="share" aria-label="Share">' + ic("share") + "</button></div></div></div>" + versions + "</section>" +
-    '<div class="more">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps") + " like this", null), related(it).map(posterCard).join(""), "Nothing similar yet.") + "</div>";
+  const versions = vers.length ? '<section class="versions detail-section"><div class="ver-head"><div><span class="detail-kicker">RELEASES</span><h2>Versions</h2></div><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' + dd("ver.channel", chOpts, state.dd["ver.channel"], true) +
+    '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + "</div></section>" : "";
+  const typeLabel = it.type === "game" ? "GAME" : "APP";
+  return '<section class="detail detail-page"><div class="detail-wrap"><a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
+    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
+    (it.media ? '<button class="detail-media" data-act="media" data-id="' + it.id + '">' + ic("image", "sm") + (it.type === "game" ? "Watch trailer" : "View screenshots") + '</button>' : '') +
+    '</div><div class="detail-copy"><div class="detail-kicker">SLUURM / ' + typeLabel + '</div><h1 class="d-title" style="--title-hue:' + hueOf(it) + '">' + esc(it.title) + '</h1>' + metaLine(it, true) +
+    '<p class="desc">' + esc(it.desc || "") + '</p><div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
+    '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
+    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
+    '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
+    (it.year ? '<div><span>YEAR</span><b>' + esc(it.year) + '</b></div>' : '') +
+    (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
+    (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
+    '<div class="more detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps") + " like this", null), related(it).map(posterCard).join(""), "Nothing similar yet.") + '</div>';
 }
 
 /* ---------- header ---------- */
