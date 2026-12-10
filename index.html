@@ -506,6 +506,62 @@ body{font-family:Geist,Inter,system-ui,sans-serif;font-feature-settings:"ss01" 1
 @media(max-width:640px){#header .nav.Watch-module__4kHh8W__pills{display:none}.apps-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.app-tile{width:100%;min-width:0}.card.wide{flex-basis:236px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
 @media(prefers-reduced-motion:reduce){.card,.card-art,.app-open,.Watch-module__4kHh8W__pill,.Player-module__xXxKtq__epStill{transition:none!important;animation:none!important}}
 </style>
+<style id="vivarium-redesign">
+:root{--sv-bg:#070a0d;--sv-panel:rgba(17,22,27,.76);--sv-line:rgba(255,255,255,.09)}
+html,body{background:var(--sv-bg)!important}
+body.app{background:radial-gradient(ellipse at 52% -12%,rgba(49,91,100,.34),transparent 48%),#070a0d!important}
+#atmos{opacity:.22}#grain{opacity:.12}#lights{opacity:.55}
+#header{position:fixed!important;z-index:100;top:13px;left:2.2%;right:2.2%;height:58px;padding:0 17px!important;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(5,8,11,.62)!important;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 12px 50px #0005;transition:background .25s}
+#header.solid{background:rgba(5,8,11,.88)!important}
+.brand{display:flex;align-items:center;gap:10px;min-width:155px;font-size:16px;font-weight:750;letter-spacing:-.04em}
+.brand img{width:31px;height:31px;object-fit:contain;opacity:1!important;display:block}
+.nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.055)}
+.nav .Watch-module__4kHh8W__pill{padding:9px 16px!important;border-radius:999px!important;color:#aeb7bd!important;font-size:12px!important;font-weight:600;white-space:nowrap}
+.nav .Watch-module__4kHh8W__pill:hover,.nav .Watch-module__4kHh8W__pill.active{background:rgba(255,255,255,.13)!important;color:#fff!important}
+.hactions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.search-box{height:36px!important;border-radius:999px!important;background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.08)!important;padding:0 12px!important}
+.search-box input{width:118px!important;font-size:12px!important}
+.icon-btn,.hbtn{border-radius:50px!important;background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.08)!important}
+.hbtn{padding:9px 14px!important;font-size:12px!important}
+#tabs{display:none!important}#view{padding-top:0!important}
+.sv-home{padding:0 3.2% 80px;max-width:1800px;margin:0 auto}
+.sv-hero{height:min(68vh,690px);min-height:480px;position:relative;overflow:hidden;margin:0 -3.5% 26px}
+.sv-hero-art,.sv-hero-art>.art,.sv-hero-art>.art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.sv-hero-art>.art{border-radius:0!important;transform:scale(1.02)}
+.sv-hero-art>.art-img{object-fit:cover;object-position:center 34%;opacity:.92}
+.sv-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,7,10,.96) 0%,rgba(3,7,10,.76) 29%,rgba(3,7,10,.18) 72%,rgba(3,7,10,.16) 100%),linear-gradient(0deg,#070a0d 0%,transparent 43%,rgba(0,0,0,.16) 100%)}
+.sv-hero-copy{position:absolute;left:6.5%;bottom:14%;width:min(590px,52%);z-index:2}
+.sv-kicker,.sv-rail-label,.sv-welcome>span{font-size:10px;letter-spacing:.18em;font-weight:800;color:#d6e1e4;opacity:.78}
+.sv-hero-copy h1{font-size:clamp(38px,5.3vw,76px);line-height:.98;letter-spacing:-.065em;margin:14px 0;font-weight:800;text-shadow:0 3px 24px #0008}
+.sv-meta .meta-line{display:flex;align-items:center;gap:12px;color:#d2d9dd;font-size:12px}.sv-meta .meta-line>span{display:flex;align-items:center;gap:5px}
+.sv-hero-copy>p{font-size:14px;line-height:1.65;color:#d0d8dc;max-width:500px;margin:16px 0 20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sv-actions{display:flex;align-items:center;gap:10px}.sv-actions .btn{height:42px!important;padding:0 19px!important;border-radius:999px!important;font-size:13px!important;font-weight:700}.sv-actions .btn-light{background:#f5f7f7!important;color:#0a0d0f!important}
+.sv-save{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff45;background:#0a0d0f88;display:grid;place-items:center}
+.sv-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}.sv-main{min-width:0}
+.sv-welcome{margin:6px 0 26px}.sv-welcome h2{font-size:24px;letter-spacing:-.045em;margin:7px 0 0}
+.sv-home .rows{display:flex;flex-direction:column;gap:28px}.sv-home .row{min-width:0}.sv-home .sec-head{margin-bottom:12px}.sv-home .sec-title{font-size:18px!important;font-weight:750;letter-spacing:-.035em}
+.sv-home .row-scroll{gap:13px!important;padding:2px 2px 12px!important;scrollbar-width:none}.sv-home .row-scroll::-webkit-scrollbar{display:none}
+.sv-home .card.wide{width:158px!important;min-width:158px!important;flex:0 0 158px!important;gap:8px!important}
+.sv-home .card-art{height:224px!important;aspect-ratio:2/3!important;border-radius:12px!important;overflow:hidden!important;background:#151b20!important}
+.sv-home .card-art .art,.sv-home .card-art .art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.sv-home .card-art .art{border-radius:12px!important}
+.sv-home .wide-title{font-size:12px!important;font-weight:650!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-home .Player-module__xXxKtq__epMeta{font-size:10px!important;color:#8f9ba3!important}
+.sv-home .Player-module__xXxKtq__epPlay{opacity:0;transition:opacity .2s}.sv-home .card:hover .Player-module__xXxKtq__epPlay{opacity:1}
+.sv-rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:88px}
+.sv-rail-panel{padding:17px;border:1px solid var(--sv-line);border-radius:16px;background:var(--sv-panel);backdrop-filter:blur(18px)}
+.sv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sv-rail-label{grid-column:1/-1;font-size:9px}.sv-stats>div{display:flex;flex-direction:column;gap:3px}.sv-stats b{font-size:22px;letter-spacing:-.05em}
+.sv-stats small,.sv-top-copy small,.sv-recent small{font-size:10px;color:#96a1a8}
+.sv-rail-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sv-rail-heading h3{font-size:14px;margin:0;font-weight:750}.sv-rail-heading>a{font-size:11px;color:#b9c4ca}
+.sv-top-item{display:grid;grid-template-columns:18px 42px minmax(0,1fr);gap:9px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.055)}
+.sv-top-num{font-size:12px;color:#87949c;font-weight:700}.sv-top-art{height:52px;overflow:hidden;border-radius:7px;position:relative}
+.sv-top-art .art,.sv-top-art .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sv-top-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sv-top-copy b,.sv-recent b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv-recent{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-top:1px solid rgba(255,255,255,.055)}
+.page{max-width:1700px!important;padding:110px 3.2% 70px!important}.page .page-head h1{font-size:34px;letter-spacing:-.05em}
+.page .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:20px 14px!important}.page .card.wide{width:auto!important;min-width:0!important}
+.page .card-art{height:auto!important;aspect-ratio:2/3!important;border-radius:12px!important;overflow:hidden!important}.page .card-art .art,.page .card-art .art-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.page .card-art .art{border-radius:12px!important}
+.detail{padding-top:90px!important}.detail-bg{height:65vh!important;min-height:400px}.detail-head{padding-left:5%!important;padding-right:5%!important}
+@media(max-width:900px){#header{left:12px;right:12px;top:9px;height:54px;padding:0 11px!important}.brand{min-width:auto}.nav{gap:0}.nav .Watch-module__4kHh8W__pill{padding:8px 11px!important;font-size:11px!important}.search-box input{width:68px!important}.sv-layout{grid-template-columns:minmax(0,1fr) 245px;gap:18px}.sv-home .card.wide{width:140px!important;min-width:140px!important;flex-basis:140px!important}.sv-home .card-art{height:200px!important}}
+@media(max-width:650px){#header{gap:6px}.brand img{width:28px;height:28px}.brand span{display:none}.nav{position:static!important;transform:none;left:auto;top:auto;gap:0;padding:3px}.nav .Watch-module__4kHh8W__pill{padding:8px 9px!important;font-size:10px!important}.hactions{gap:5px}.search-box{padding:0 8px!important}.search-box input{width:0!important;max-width:0!important;padding:0!important}.search-box:focus-within input{width:92px!important;max-width:92px!important}.hactions .has-pop{display:none}.hbtn{padding:8px 10px!important;font-size:10px!important}.sv-home{padding:0 16px 60px}.sv-hero{height:68vh;min-height:430px;margin:0 -16px 20px}.sv-hero-copy{left:6%;bottom:12%;width:88%}.sv-hero-copy h1{font-size:42px}.sv-hero-copy>p{font-size:12px;max-width:95%}.sv-hero-shade{background:linear-gradient(0deg,#070a0d 0%,rgba(3,7,10,.7) 40%,rgba(3,7,10,.08) 100%)}.sv-layout{display:block}.sv-rail{position:static;margin-top:28px}.sv-home .card.wide{width:126px!important;min-width:126px!important;flex-basis:126px!important}.sv-home .card-art{height:180px!important}.page{padding:90px 16px 55px!important}.page .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px 12px!important}.page .card-art{height:auto!important}.page .card.wide{width:auto!important}.detail{padding-top:65px!important}}
+</style>
 </head>
 <body>
 <canvas id="atmos" aria-hidden="true"></canvas>
@@ -847,49 +903,37 @@ function sidebar() {
 function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
-  const recent = ITEMS.slice().sort(byUpdated).slice(0, 30);
-
-  // The source catalogue does not provide popularity scores, so the first
-  // shelf uses the catalogue's available ordering instead of inventing ratings.
-  let rows = rowSection(
-    secHead("Popular on Sluurm " + dd("home.popular", [
-      { v: "all", label: "All time" },
-      { v: "recent", label: "Recently added" }
-    ], state.dd["home.popular"] || "all"), null),
-    (state.dd["home.popular"] === "recent" ? recent : games.slice(0, 30))
-      .map(wideCard).join(""),
-    "Nothing here yet."
-  );
-
-  rows += rowSection(
-    secHead("Recently added", null),
-    recent.map(wideCard).join(""),
-    "Nothing here yet."
-  );
-
+  const recent = ITEMS.slice().sort(byUpdated).slice(0, 24);
+  const featured = games.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0))[0] || recent[0];
+  const popular = games.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 8);
+  const side = popular.slice(0, 5).map((it, i) =>
+    '<a class="sv-top-item" href="#/item/' + it.id + '"><span class="sv-top-num">' + (i + 1) +
+    '</span><span class="sv-top-art">' + art(it, "poster") + '</span><span class="sv-top-copy"><b>' +
+    esc(it.title) + '</b><small>' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') +
+    '</small></span></a>').join("");
+  let rows = rowSection(secHead("Popular on Sluurm", "#/games"), popular.map(wideCard).join(""), "Nothing here yet.");
+  rows += rowSection(secHead("Recently added", null), recent.map(wideCard).join(""), "Nothing here yet.");
   const genreCounts = {};
-  games.forEach((it) => (it.genres || []).forEach((genre) => {
-    genreCounts[genre] = (genreCounts[genre] || 0) + 1;
-  }));
-
-  Object.keys(genreCounts)
-    .sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b))
-    .forEach((genre) => {
-      const list = games.filter((it) => (it.genres || []).includes(genre));
-      rows += rowSection(
-        secHead(esc(genre), "#/games/" + encodeURIComponent(genre)),
-        list.map(wideCard).join(""),
-        "Nothing here yet."
-      );
-    });
-
-  rows += rowSection(
-    secHead("Apps & Services", "#/apps"),
-    apps.map(wideCard).join(""),
-    "No apps available."
-  );
-
-  return '<section class="home-shelves"><div class="rows">' + rows + "</div></section>";
+  games.forEach((it) => (it.genres || []).forEach((g) => { genreCounts[g] = (genreCounts[g] || 0) + 1; }));
+  Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).slice(0, 8).forEach((g) => {
+    const list = games.filter((it) => (it.genres || []).includes(g));
+    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), list.map(wideCard).join(""), "");
+  });
+  rows += rowSection(secHead("Apps & Services", "#/apps"), apps.map(wideCard).join(""), "No apps available.");
+  const hero = featured ? '<section class="sv-hero"><div class="sv-hero-art">' + art(featured, "wide") +
+    '</div><div class="sv-hero-shade"></div><div class="sv-hero-copy"><span class="sv-kicker">FEATURED ON SLUURM</span><h1>' +
+    esc(featured.title) + '</h1><div class="sv-meta">' + metaLine(featured, false) + '</div><p>' +
+    esc(featured.desc || "Discover this title on Sluurm.") + '</p><div class="sv-actions"><button class="btn btn-light" data-act="play" data-id="' +
+    featured.id + '">' + ic("play") + '<span>' + esc(verb(featured)) + '</span></button><a class="btn btn-glass" href="#/item/' +
+    featured.id + '">' + ic("info") + '<span>Details</span></a><button class="sv-save" data-act="lib" data-id="' + featured.id +
+    '" aria-label="Add to library">' + ic(Lib.has(featured.id) ? "check" : "plus") + '</button></div></div></section>' : "";
+  return '<section class="sv-home">' + hero + '<div class="sv-layout"><div class="sv-main"><div class="sv-welcome"><span>YOUR NEXT FAVORITE</span><h2>Find something to play.</h2></div><div class="rows">' +
+    rows + '</div></div><aside class="sv-rail"><section class="sv-rail-panel sv-stats"><span class="sv-rail-label">SLUURM LIBRARY</span><div><b>' +
+    games.length + '</b><small>Games</small></div><div><b>' + apps.length + '</b><small>Apps</small></div><div><b>' +
+    Lib.get().length + '</b><small>Saved</small></div></section><section class="sv-rail-panel"><div class="sv-rail-heading"><h3>Top on Sluurm</h3><a href="#/games">All</a></div>' +
+    (side || '<p class="muted">Your catalogue will appear here.</p>') + '</section><section class="sv-rail-panel"><div class="sv-rail-heading"><h3>Recently updated</h3></div>' +
+    recent.slice(0, 4).map((it) => '<a class="sv-recent" href="#/item/' + it.id + '"><b>' + esc(it.title) + '</b><small>' +
+    esc(fmtDate(it.updated)) + ' · v' + esc(it.version) + '</small></a>').join("") + '</section></aside></div></section>';
 }
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
 function inRange(it, k) { if (k === "all") return true; const d = new Date((it.updated || "2000-01-01") + "T00:00:00"); return (Date.now() - d.getTime()) / 864e5 <= (k === "week" ? 7 : 31); }
@@ -959,7 +1003,7 @@ function viewItem(id) {
 }
 
 /* ---------- header ---------- */
-const NAV = [["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["music", "Music", "#/music", "music"]];
+const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
   return '<a class="brand" href="#/"><img src="' + assets().logo + '" alt=""><span>Sluurm</span></a><nav class="nav Watch-module__4kHh8W__pills" aria-label="Main">' + NAV.map((n) => '<a class="Watch-module__4kHh8W__pill" href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>").join("") + '</nav>' +
