@@ -685,7 +685,7 @@ window.SLUURM_DATA = (() => {
       name: "Sluurm",
       // games and apps are loaded live from this list, so new additions show up on their own
       backendUrl: "https://sluurm-backend-production.up.railway.app",
-      proxyHosts: ["raw.githubusercontent.com"],
+      proxyHosts: ["raw.githubusercontent.com", "gist.githubusercontent.com"],
       catalogUrl: "https://sluurm-backend-production.up.railway.app/api/catalog-source",
       // config.js only contains the optional shared view-count endpoint; it is not needed to load games.
       statsUrl: "https://script.google.com/macros/s/AKfycbyfjJL235nyNSpCwbNDju6FYGl06ElwghFS2I6PW69K7tuVIGh6olNtXRb5r9DMqNna/exec",
@@ -1350,7 +1350,19 @@ function hashHue(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 
 function mapSite(g) {
   const app = g.row === "Other Apps & Services", genre = GENRE_NAMES[g.row] || g.row || (app ? "Apps & Services" : "Games"), added = String(g.addedAt || "");
   const raw = rawFix(g.rawUrl);
-  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url: g.webUrl || raw, hue: hashHue(String(g.title)), desc: (app ? "App" : genre + " game") + " added " + (fmtDate(added) || "recently") + "." };
+  const officialApps = {
+    "YouTube": "https://www.youtube.com/",
+    "Instagram": "https://www.instagram.com/",
+    "GeForce NOW": "https://play.geforcenow.com/",
+    "TikTok": "https://www.tiktok.com/",
+    "Snapchat": "https://web.snapchat.com/",
+    "Whatsapp": "https://web.whatsapp.com/",
+    "Twitch": "https://www.twitch.tv/",
+    "Reddit": "https://www.reddit.com/",
+    "Youtube Music": "https://music.youtube.com/"
+  };
+  const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
+  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, hue: hashHue(String(g.title)), desc: (app ? "App" : genre + " game") + " added " + (fmtDate(added) || "recently") + "." };
 }
 function parseList(text) {
   const source = String(text || "").trim();
