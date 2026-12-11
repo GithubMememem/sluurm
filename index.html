@@ -445,7 +445,7 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  return hero + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section>';
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' + hero + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
