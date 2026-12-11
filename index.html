@@ -538,7 +538,7 @@ function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).so
 function headerHTML(user) {
   return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="' + esc(assets().logo || "") + '" alt=""><span>Sluurm</span></a>' +
     '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">' +
-    NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '"><span class="ccb9e-module__45KE7q__word">' + n[1] + '</span></a>').join("") +
+    NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '"><span class="ccb9e-module__45KE7q__linkIcon">' + ic(n[3]) + '</span><span class="ccb9e-module__45KE7q__word">' + n[1] + '</span></a>').join("") +
     '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>' +
     '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><label class="sluurm-search" role="search" aria-label="Search">' + ic("search") +
     '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>' +
@@ -599,10 +599,10 @@ function updateArrows(sc) {
   if (b) b.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
 }
 function chrome(user, r) {
-  const priv = !!user && PUBLIC.indexOf(r.name) < 0, header = $("#header"), tabs = $("#tabs");
-  document.body.classList.toggle("app", priv);
-  header.hidden = !priv; tabs.hidden = !priv;
-  if (!priv) return;
+  const showChrome = PUBLIC.indexOf(r.name) < 0, header = $("#header"), tabs = $("#tabs");
+  document.body.classList.toggle("app", showChrome);
+  header.hidden = !showChrome; tabs.hidden = !showChrome;
+  if (!showChrome) return;
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
   $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
@@ -626,9 +626,10 @@ function paint(reset) {
   }
 }
 function route() {
-  const r = parse(), user = Auth.user(), pub = PUBLIC.indexOf(r.name) > -1;
-  if (!user && !pub) { go("#/welcome", true); return; }
-  if (user && pub) { go("#/", true); return; }
+  const r = parse(), user = Auth.user(), authPage = PUBLIC.indexOf(r.name) > -1;
+  // Match Vivarium's public-first browsing: the catalog and home page work without an account.
+  // Sluurm accounts remain available for library sync, follows and saved preferences.
+  if (user && authPage) { go("#/", true); return; }
   if (r.name === "item") { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
   paint(true);
 }
