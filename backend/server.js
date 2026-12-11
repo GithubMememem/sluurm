@@ -189,80 +189,146 @@ app.get('/api/catalog-source', async (_req, res) => {
   }
 });
 
-const proxy = httpProxy.createProxyServer({
-  changeOrigin: true,
-  secure: true,
-  xfwd: true,
-  ws: true,
-  cookieDomainRewrite: '',
-  autoRewrite: true,
-  followRedirects: false,
-  timeout: 20000,
-  proxyTimeout: 20000
-});
+// The HTTP proxy rewrites upstream navigation and asset paths so a proxied
+// document continues requesting its own scripts, styles, images and API paths
+// through Sluurm instead of escaping back to the upstream root.
+const proxyPrefix = host => `/proxy/${host}`;
+const hopHeaders = new Set([
+  'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
+  'te', 'trailers', 'transfer-encoding', 'upgrade', 'host', 'content-length',
+  'content-encoding'
+]);
+const textTypes = /^(text\\/|application\\/(javascript|x-javascript|json|manifest\\+json|xml|xhtml\\+xml))/i;
 
-// Raw GitHub serves source files as text/plain. Give browser-launched app assets
-// their real MIME types so HTML, scripts, styles, and modules execute correctly.
-proxy.on('proxyRes', (proxyRes, req) => {
-  const extension = path.extname(String(req.url || '').split('?')[0]).toLowerCase();
-  const contentTypes = {
-    '.html': 'text/html; charset=utf-8',
-    '.htm': 'text/html; charset=utf-8',
-    '.js': 'application/javascript; charset=utf-8',
-    '.mjs': 'application/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8',
-    '.json': 'application/json; charset=utf-8',
-    '.svg': 'image/svg+xml',
-    '.wasm': 'application/wasm'
-  };
-  if (contentTypes[extension]) proxyRes.headers['content-type'] = contentTypes[extension];
-});
+function proxiedPath(host, value, currentPath = '/') {
+  if (!value) return value;
+  try {
+    const resolved = new URL(value, `https://${host}${currentPath}`);
+    if (resolved.hostname.toLowerCase() !== host || !['http:', 'https:'].includes(resolved.protocol)) return value;
+    return proxyPrefix(host) + resolved.pathname + resolved.search + resolved.hash;
+  } catch { return value; }
+}
 
-proxy.on('error', (error, req, res) => {
-  console.error('proxy error:', error.message);
-  if (res && !res.headersSent) {
-    res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+function rewriteUpstreamText(source, host, currentPath, contentType) {
+  let output = source;
+  const prefix = proxyPrefix(host);
+  // Rewrite absolute references to the same upstream origin.
+  output = output.replace(new RegExp('https?:\\\\/\\\\/' + host.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?=[:/\\\\s"\\\\\'<>)]|$)', 'gi'), prefix);
+  if (/html|xhtml/i.test(contentType)) {
+    // Root-relative document resources and navigation must stay on the proxy.
+    output = output.replace(/(\\b(?:src|href|action|poster|data|formaction)\\s*=\\s*)(["'])\\/(?!\\/)/gi, '$1$2' + prefix + '/');
+    output = output.replace(/(\\bsrcset\\s*=\\s*["'])([^"']+)/gi, (all, head, value) =>
+      head + value.replace(/(^|,\\s*)\\/(?!\\/)/g, '$1' + prefix + '/'));
+    output = output.replace(/url\\(\\s*(["']?)\\/(?!\\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/(@import\\s+)(["'])\\/(?!\\/)/gi, '$1$2' + prefix + '/');
+    output = output.replace(/<head(\\b[^>]*)>/i, '<head$1><base href="' + prefix + currentPath.replace(/[^/]*$/, '') + '">');
+  } else if (/css/i.test(contentType)) {
+    output = output.replace(/url\\(\\s*(["']?)\\/(?!\\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/(@import\\s+)(["'])\\/(?!\\/)/gi, '$1$2' + prefix + '/');
+  } else if (/javascript|ecmascript/i.test(contentType)) {
+    // Game bundles commonly keep root-relative asset paths in string literals.
+    output = output.replace(/(["'`])\\/(?!\\/)([^"'`\\s]*)\\1/g, (all, quote, path) =>
+      quote + prefix + '/' + path + quote);
   }
-  if (res && !res.writableEnded) {
-    res.end('The configured app host could not be reached.');
-  }
-});
+  return output;
+}
 
-app.use('/proxy/:host', (req, res) => {
+async function proxyHttp(req, res) {
   const host = String(req.params.host || '').toLowerCase();
-
   if (!allowedHosts.has(host)) {
-    return res.status(403).type('text').send(
-      'This host is not in Sluurm’s proxy allowlist.'
-    );
+    return res.status(403).type('text').send('This host is not in Sluurm’s proxy allowlist.');
   }
   if (host.includes(':') || host.includes('@') || host.includes('..')) {
     return res.status(400).send('Invalid host.');
   }
 
-  const upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
-  req.url = upstreamPath;
-  proxy.web(req, res, {
-    target: `https://${host}`,
-    changeOrigin: true,
-    secure: true,
-    headers: { host }
-  });
+  const upstreamPath = req.originalUrl.replace(/^\\/proxy\\/[^/]+/, '') || '/';
+  const target = new URL(upstreamPath, `https://${host}`);
+  const headers = { ...req.headers };
+  for (const key of ['host', 'connection', 'content-length', 'accept-encoding']) delete headers[key];
+  headers['accept-encoding'] = 'identity';
+
+  try {
+    const upstream = await fetch(target, {
+      method: req.method,
+      headers,
+      body: ['GET', 'HEAD'].includes(req.method) ? undefined : await new Promise((resolve, reject) => {
+        const chunks = [];
+        req.on('data', chunk => chunks.push(chunk));
+        req.on('end', () => resolve(Buffer.concat(chunks)));
+        req.on('error', reject);
+      }),
+      redirect: 'manual',
+      signal: AbortSignal.timeout(60000)
+    });
+
+    // Keep redirects inside the proxy when the upstream points back to itself.
+    const location = upstream.headers.get('location');
+    if (location) {
+      res.statusCode = upstream.status;
+      res.setHeader('Location', proxiedPath(host, location, target.pathname));
+      return res.end();
+    }
+
+    res.statusCode = upstream.status;
+    const contentType = upstream.headers.get('content-type') || '';
+    for (const [key, value] of upstream.headers) {
+      const lower = key.toLowerCase();
+      if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-security-policy' || lower === 'content-security-policy-report-only') continue;
+      res.setHeader(key, value);
+    }
+    const cookies = upstream.headers.getSetCookie?.() || [];
+    if (cookies.length) {
+      res.setHeader('Set-Cookie', cookies.map(cookie =>
+        cookie.replace(/;\\s*Domain=[^;]*/ig, '').replace(/;\\s*Path=\\//ig, `; Path=${proxyPrefix(host)}/`)
+      ));
+    }
+    res.setHeader('X-Sluurm-Proxy', '1');
+
+    if (req.method === 'HEAD' || upstream.status === 204 || upstream.status === 304 || !upstream.body) return res.end();
+
+    if (textTypes.test(contentType)) {
+      const body = await upstream.text();
+      const rewritten = rewriteUpstreamText(body, host, target.pathname, contentType);
+      res.removeHeader('content-length');
+      res.end(rewritten);
+    } else {
+      const reader = upstream.body.getReader();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!res.write(Buffer.from(value))) await new Promise(resolve => res.once('drain', resolve));
+      }
+      res.end();
+    }
+  } catch (error) {
+    console.error('proxy request failed:', error.message);
+    if (!res.headersSent) res.status(502).type('text').send('The configured app host could not be reached.');
+    else res.end();
+  }
+}
+
+// WebSocket support remains available for browser games that use it.
+const proxy = httpProxy.createProxyServer({
+  changeOrigin: true, secure: true, xfwd: true, ws: true,
+  cookieDomainRewrite: '', autoRewrite: true, followRedirects: false,
+  timeout: 60000, proxyTimeout: 60000
+});
+proxy.on('error', (error, req, res) => {
+  console.error('proxy websocket error:', error.message);
+  if (res && !res.headersSent) res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+  if (res && !res.writableEnded) res.end('The configured app host could not be reached.');
 });
 
-server.on('upgrade', (req, socket, head) => {
-  const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
-  if (!match || !allowedHosts.has(match[1].toLowerCase())) {
-    return socket.destroy();
-  }
+app.use('/proxy/:host', proxyHttp);
 
+server.on('upgrade', (req, socket, head) => {
+  const match = req.url.match(/^\\/proxy\\/([^/]+)(\\/.*)?$/);
+  if (!match || !allowedHosts.has(match[1].toLowerCase())) return socket.destroy();
   const host = match[1].toLowerCase();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
-    target: `wss://${host}`,
-    changeOrigin: true,
-    secure: true,
-    headers: { host }
+    target: `wss://${host}`, changeOrigin: true, secure: true, headers: { host }
   });
 });
 
