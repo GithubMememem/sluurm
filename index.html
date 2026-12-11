@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-nav="frame">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -487,16 +487,18 @@ html,body{background:#080808!important;color:var(--sv-text);font-family:Geist,In
 @media(max-width:480px){#header .brand span{display:none}#header .nav a{padding:8px 7px;font-size:10px}#header .nav a[data-nav="library"]{display:none}#header .hbtn:not(.hbtn-light){display:none}.sluurm-home-inner{padding-left:12px;padding-right:12px}.sluurm-home .hero{height:450px;min-height:400px}.sluurm-home .hero .desc{font-size:12px}.sluurm-home .sec-title{font-size:18px}.sluurm-home .viewall{min-height:29px;padding:0 8px;font-size:11px}.sluurm-home .arrow{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){#header,.sluurm-home .card.wide,.sluurm-home .hero .slide{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="assets/vivarium/vivarium-global.css">
 <link rel="stylesheet" href="assets/vivarium/cfbbe214935d5.css">
-<link rel="stylesheet" href="assets/vivarium.css">
 <link rel="stylesheet" href="assets/vivarium/c0b7950214004.css">
+<link rel="stylesheet" href="assets/vivarium/vivarium-components.css">
+<link rel="stylesheet" href="assets/vivarium.css">
 
 </head>
 <body>
 <canvas id="atmos" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
 <div id="lights" aria-hidden="true"></div>
-<header id="header" hidden></header>
+<header id="header" class="ccb9e-module__45KE7q__bar" hidden></header>
 <main id="view"></main>
 <nav id="tabs" hidden aria-label="Main"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -770,14 +772,14 @@ function dd(id, opts, val, pill) {
   return '<span class="dd' + (pill ? " pill" : "") + '"><button class="dd-btn" data-act="dd" aria-haspopup="listbox">' + esc(cur.label) + ic("down", "sm") + '</button><div class="dd-menu" role="listbox">' +
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
-const wideCard = (it) => '<a class="card wide c34d6c3b09-module__54AxOG__play Player-module__xXxKtq__epItem Player-module__xXxKtq__epCard" href="#/item/' + it.id + '"><div class="card-art c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epStill">' + art(it, "wide") + '<span class="Player-module__xXxKtq__epPlay">' + ic("play") + '</span></div><div class="Player-module__xXxKtq__epInfo"><div class="wide-title c34d6c3b09-module__54AxOG__playTitle Player-module__xXxKtq__epTitle">' + esc(it.title) + '</div><div class="Player-module__xXxKtq__epMeta c34d6c3b09-module__54AxOG__playMeta">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</div></div></a>';
+const wideCard = (it) => '<a class="card wide zb101-module__ c34d6c3b09-module__54AxOG__play Player-module__xXxKtq__epItem Player-module__xXxKtq__epCard" href="#/item/' + it.id + '"><div class="card-art z39c7-module__ c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epStill">' + art(it, "wide") + '<span class="Player-module__xXxKtq__epPlay">' + ic("play") + '</span></div><div class="Player-module__xXxKtq__epInfo"><div class="wide-title zb19c-module__ c34d6c3b09-module__54AxOG__playTitle Player-module__xXxKtq__epTitle">' + esc(it.title) + '</div><div class="Player-module__xXxKtq__epMeta z96c0-module__ c34d6c3b09-module__54AxOG__playMeta">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</div></div></a>';
 const posterCard = (it) => wideCard(it);
 const appCard = (it) => '<article class="card wide app-tile c34d6c3b09-module__54AxOG__play Player-module__xXxKtq__epItem"><button class="app-cover c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epCard" data-act="play" data-id="' + it.id + '" aria-label="Open ' + esc(it.title) + '"><div class="card-art c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epStill">' + art(it, "wide") + '<span class="app-cover-action">' + ic("play") + ' Open</span></div></button><div class="app-tile-foot"><div class="app-tile-info Player-module__xXxKtq__epInfo"><a class="wide-title c34d6c3b09-module__54AxOG__playTitle Player-module__xXxKtq__epTitle" href="#/item/' + it.id + '">' + esc(it.title) + '</a><div class="app-tile-type Player-module__xXxKtq__epMeta c34d6c3b09-module__54AxOG__playMeta">App &amp; service</div></div><button class="app-open" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>Open</span></button></div></article>';
 function secHead(title, viewAll) {
   return '<div class="sec-head c34d6c3b09-module__54AxOG__shelfHead"><h2 class="sec-title">' + title + '</h2><div class="sec-tools c34d6c3b09-module__54AxOG__shelfEnd">' + (viewAll ? '<a class="viewall c34d6c3b09-module__54AxOG__shelfAll" href="' + viewAll + '">View More ' + ic("right", "sm") + "</a>" : "") +
     '<button class="arrow c34d6c3b09-module__54AxOG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="arrow c34d6c3b09-module__54AxOG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + "</button></div></div>";
 }
-const rowSection = (head, cards, none) => '<section class="row c34d6c3b09-module__54AxOG__shelf c4cb3-module__C8OvDa__rowWrap" data-row>' + head + '<div class="row-scroll c4cb3-module__C8OvDa__row">' + (cards || '<p class="muted">' + none + "</p>") + "</div></section>";
+const rowSection = (head, cards, none) => '<section class="row c34d6c3b09-module__54AxOG__shelf c4cb3-module__C8OvDa__rowWrap" data-row>' + head + '<div class="row-scroll z6059-module__ c4cb3-module__C8OvDa__row">' + (cards || '<p class="muted">' + none + "</p>") + "</div></section>";
 const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + "</div>" : '<div class="empty">' + none + "</div>");
 function metaLine(it, full) {
   const b = [];
@@ -925,8 +927,8 @@ function viewItem(id) {
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
-  return '<a class="brand" href="#/"><img src="' + assets().logo + '" alt=""><span>Sluurm</span></a><nav class="nav c3531-module__jbLzUW__navPod Watch-module__4kHh8W__pills" aria-label="Main">' + NAV.map((n) => '<a class="c3531-module__jbLzUW__navText Watch-module__4kHh8W__pill" href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>").join("") + '</nav>' +
-    '<div class="hactions"><div class="search"><label class="search-box">' + ic("search") + '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div></div>' +
+  return '<a class="brand ccb9e-module__45KE7q__brand" href="#/"><img src="' + assets().logo + '" alt=""><span>Sluurm</span></a><nav class="nav ccb9e-module__45KE7q__links c3531-module__jbLzUW__navPod Watch-module__4kHh8W__pills" aria-label="Main">' + NAV.map((n) => '<a class="ccb9e-module__45KE7q__link c3531-module__jbLzUW__navText Watch-module__4kHh8W__pill" href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>").join("") + '<span class="ccb9e-module__45KE7q__ink nav-ind" aria-hidden="true"></span></nav>' +
+    '<div class="hactions ccb9e-module__45KE7q__tools"><div class="search"><label class="search-box">' + ic("search") + '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div></div>' +
     '<div class="has-pop"><button class="icon-btn" data-act="bell" aria-label="Notifications">' + ic("bell") + '<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>' +
     (user ? '<div class="has-pop"><button class="icon-btn light" data-act="usermenu" aria-label="Account">' + ic("user") + '</button><div class="pop"><div class="pop-title">@' + esc(user) + '</div><a href="#/library">' + ic("mark") + 'Library</a><button data-act="logout">' + ic("logout") + "Log out</button></div></div>"
       : '<a class="hbtn" href="#/login">Log in</a><a class="hbtn hbtn-light" href="#/signup">Sign up</a>') + "</div>";
@@ -990,11 +992,12 @@ function chrome(user, r) {
   if (!priv) return;
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
-  $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === cur));
+  $("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("active", active); a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
   const ind = $(".nav-ind"), on = $(".nav a.active");
   if (ind) { if (on) { ind.style.left = on.offsetLeft + "px"; ind.style.width = on.offsetWidth + "px"; ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
   header.classList.toggle("solid", window.scrollY > 24);
+  header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
 }
 function paint(reset) {
   const r = parse(), user = Auth.user();
