@@ -214,6 +214,7 @@ html,body{font-family:Geist,Arial,sans-serif}
   #header .sluurm-tools{gap:0!important}
 }
 </style>
+<style id="sluurm-selector-collection-fix">/* Keep collection layout helpers consistent with the NodeList selector. */</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -714,7 +715,7 @@ function html(r) {
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
-  const slides = $(".sluurm-feature-slide"), dots = $(".sluurm-hero-dot");
+  const slides = $$(".sluurm-feature-slide"), dots = $$(".sluurm-hero-dot");
   if (!slides.length) return;
   i = (i + slides.length) % slides.length; state.hero = i;
   slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
@@ -750,7 +751,7 @@ function paint(reset) {
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
     if (r.name === "home") setHero(0);
-    $(".cc60c-module__3gaoCG__track").forEach(updateArrows);
+    $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   }
@@ -766,7 +767,7 @@ function route() {
 /* ---------- interactions ---------- */
 let toastT;
 function toast(m) { const t = $("#toast"); if (!t) return; t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
-const closeDD = () => $$(".dd.open").forEach((d) => d.classList.remove("open"));
+const closeDD = () => $$$(".dd.open").forEach((d) => d.classList.remove("open"));
 const closePops = () => $$(".has-pop.open").forEach((d) => d.classList.remove("open"));
 function hideSearch() { const s = $(".s-res"); if (s) s.hidden = true; }
 function syncLib(id, on) { $$('[data-act="lib"][data-id="' + id + '"]').forEach((b) => { b.innerHTML = ic(on ? "check" : "plus"); }); const s = $(".side .stat:last-child b"); if (s) s.textContent = Lib.get().length; }
@@ -1027,7 +1028,7 @@ function init() {
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("row-scroll")) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
-  window.addEventListener("resize", () => { $(".cc60c-module__3gaoCG__track").forEach(updateArrows); lights(); });
+  window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); lights(); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
