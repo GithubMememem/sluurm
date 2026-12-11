@@ -32,12 +32,6 @@ button,input,select,textarea{font-family:var(--font-body)}
 .sluurm-home .c34d6c3b09-module__54AxOG__playMeta{color:var(--yt-text-2);font-size:var(--fs-xs);gap:6px;line-height:18px;display:flex}
 .sluurm-home .c34d6c3b09-module__54AxOG__morePill{border:1px solid var(--yt-line);border-radius:var(--yt-r-pill);width:min(320px,100%);height:40px;color:var(--yt-text);font-family:var(--font-body);font-size:var(--fs-md);cursor:pointer;transition:background var(--yt-t) var(--yt-curve);background:0 0;justify-content:center;align-items:center;gap:6px;padding:0 12px 0 16px;font-weight:500;display:inline-flex;position:relative}
 .sluurm-home .c34d6c3b09-module__54AxOG__morePill:hover{background:var(--yt-hover);border-color:transparent}
-/* Exact horizontal row mechanics from c0b7950214004.css. */
-.sluurm-home .c4cb3-module__C8OvDa__rowWrap{position:relative}
-.sluurm-home .c4cb3-module__C8OvDa__row{-ms-overflow-style:none;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);transition:--fl var(--t-slow) var(--ease-out),--fr var(--t-slow) var(--ease-out);gap:16px;margin:10px 0 0;padding:16px 0;display:flex;overflow-x:auto}
-.sluurm-home .c4cb3-module__C8OvDa__row::-webkit-scrollbar{display:none}
-.sluurm-home .c4cb3-module__C8OvDa__fadeL{--fl:48px}
-.sluurm-home .c4cb3-module__C8OvDa__fadeR{--fr:48px}
 /* Sluurm selector mapping: the markup carries the original Vivarium component classes above. */
 .sluurm-home .rows{gap:34px}
 .sluurm-home .row{position:relative;min-width:0;overflow:visible}
