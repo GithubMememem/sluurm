@@ -220,7 +220,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
   if (/html|xhtml/i.test(contentType)) {
     // Keep game/app links inside the current proxied tab rather than spawning a new tab.
-    output = output.replace(/\\btarget\\s*=\\s*(["'])_blank\\1/gi, 'target="_self"');
+    output = output.replace(/\btarget\s*=\s*(["'])_blank\1/gi, 'target="_self"');
     output = output.replace(/(\b(?:src|href|action|poster|data|formaction)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     output = output.replace(/(\bsrcset\s*=\s*["'])([^"']+)/gi, (all, head, value) =>
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
