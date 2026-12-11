@@ -1229,7 +1229,7 @@ function applyCatalog(list) {
   Object.keys(BY_ID).forEach((k) => { delete BY_ID[k]; }); ITEMS.forEach((i) => { BY_ID[i.id] = i; });
 }
 const repaintable = () => PUBLIC.indexOf(parse().name) < 0;
-async async function bootCatalog() {
+async function bootCatalog() {
   const cached = ls.get("sluurm_catalog_v1", null);
   if (cached && cached.length && !ITEMS.length) { applyCatalog(cached); state.loading = false; if (repaintable()) paint(false); }
   try {
