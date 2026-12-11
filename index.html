@@ -31,7 +31,7 @@ body.app #atmos{opacity:.7}
 
 /* header */
 #header{position:fixed;inset:0 0 auto 0;height:76px;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;transition:background .25s}
-#header.solid{background:rgba(3,5,4,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .brand img{height:36px;width:auto}
 .nav{position:relative;display:flex;gap:34px;font-weight:600;font-size:14.5px}
@@ -996,7 +996,6 @@ function chrome(user, r) {
   const ind = $(".nav-ind"), on = $(".nav a.active");
   if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
-  header.classList.toggle("solid", window.scrollY > 24);
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
 }
 function paint(reset) {
