@@ -25,6 +25,26 @@ jobs:
           mkdir -p dist
           cp index.html dist/index.html
           if [ -d assets ]; then cp -R assets dist/assets; fi
+          mkdir -p dist/assets/vivarium/fonts
+          curl -fsSL https://vivarium.st/fonts/Geist-Variable.woff2 -o dist/assets/vivarium/fonts/Geist-Variable.woff2
+          curl -fsSL https://vivarium.st/fonts/Creato-Regular.woff2 -o dist/assets/vivarium/fonts/Creato-Regular.woff2
+          curl -fsSL https://vivarium.st/fonts/NS-Sans-Light.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Light.woff2
+          curl -fsSL https://vivarium.st/fonts/NS-Sans-Medium.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Medium.woff2
+          curl -fsSL https://vivarium.st/fonts/NS-Sans-Bold.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Bold.woff2
+          curl -fsSL https://vivarium.st/fonts/Roboto-400.woff2 -o dist/assets/vivarium/fonts/Roboto-400.woff2
+          curl -fsSL https://vivarium.st/fonts/Roboto-500.woff2 -o dist/assets/vivarium/fonts/Roboto-500.woff2
+          curl -fsSL https://vivarium.st/fonts/Roboto-700.woff2 -o dist/assets/vivarium/fonts/Roboto-700.woff2
+          curl -fsSL https://vivarium.st/dither.png -o dist/assets/vivarium/dither.png
+          printf '%s  %s\n' \
+            '3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e' 'dist/assets/vivarium/fonts/Geist-Variable.woff2' \
+            'fc34f514a15daa413e937e4198af7428be13055c691fa536e8c953509ae6245b' 'dist/assets/vivarium/fonts/Creato-Regular.woff2' \
+            '72b119a3529767f1c77253ed03c0a885075a0897792171b89bffd0c4316b01ac' 'dist/assets/vivarium/fonts/NS-Sans-Light.woff2' \
+            'aad50502c97e9a668373f54d8f19e79119260de9785d3819a44a20e578e3de5c' 'dist/assets/vivarium/fonts/NS-Sans-Medium.woff2' \
+            '7d9741e062a3c668f5f41d868683944b968e59f5f7599c9240025ff5478223ff' 'dist/assets/vivarium/fonts/NS-Sans-Bold.woff2' \
+            '89978e658e840b927dddb5cb3a835c7d8526ece79933bd9f3096b301fe1a8571' 'dist/assets/vivarium/fonts/Roboto-400.woff2' \
+            'ae0e442895406e9922237108496c2cd60f4947649a826463e2da9860b5c25dd6' 'dist/assets/vivarium/fonts/Roboto-500.woff2' \
+            'd9bada3a44bb2ffa66dec5cc781cafc9ef17ed876cd9b0c5f7ef18228b63cebb' 'dist/assets/vivarium/fonts/Roboto-700.woff2' \
+            'f97db38f3c17a7e688f29febe383fd8f939a688b03389b48f3ecab121c8491b2' 'dist/assets/vivarium/dither.png' | sha256sum -c -
           if [ -d mall ]; then cp -R mall dist/mall; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
