@@ -432,7 +432,7 @@ body.app #atmos{opacity:.7}
 html,body{background:#080808!important;color:var(--sv-text);font-family:Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #view{min-height:100vh;background:radial-gradient(ellipse 78% 52% at 50% -14%,rgba(92,106,119,.16),transparent 72%),#080808}
 #header{position:fixed;z-index:80;top:16px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);height:58px;min-height:58px;padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(15,15,16,.82);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);box-shadow:0 12px 42px rgba(0,0,0,.36);transition:background .25s,border-color .25s,box-shadow .25s}
-#header.solid{background:rgba(8,8,8,.96);border-color:rgba(255,255,255,.16);box-shadow:0 14px 44px rgba(0,0,0,.48)}
+
 #header .brand{display:flex;align-items:center;gap:9px;padding:0 10px;font-size:14px;font-weight:750;letter-spacing:-.045em;white-space:nowrap}
 #header .brand img{display:block!important;width:30px!important;height:30px!important;min-width:30px;object-fit:contain}
 #header .nav{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.035)}
@@ -1283,7 +1283,7 @@ function init() {
   document.addEventListener("click", onClick); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("row-scroll")) updateArrows(e.target); }, true);
-  window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("solid", window.scrollY > 24); }, { passive: true });
+  window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
   window.addEventListener("resize", () => { $$(".row-scroll").forEach(updateArrows); lights(); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
