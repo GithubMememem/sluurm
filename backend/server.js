@@ -221,13 +221,15 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   if (/html|xhtml/i.test(contentType)) {
     // Keep game/app links inside the current proxied tab rather than spawning a new tab.
     output = output.replace(/\btarget\s*=\s*(?:"_blank"|'_blank'|_blank)/gi, 'target="_self"');
+    output = output.replace(/@import\s+url\(\s*(?:"|')?fonts\/clear-sans\.css(?:"|')?\s*\)\s*;?/gi, '');
     output = output.replace(/(\b(?:src|href|action|poster|data|formaction)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     output = output.replace(/(\bsrcset\s*=\s*["'])([^"']+)/gi, (all, head, value) =>
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     const openShim = '<script>(function(){const allow=' + JSON.stringify([...allowedHosts]) + ';window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);return window;}}catch(e){}return null;};})();</script>';
-    const headMarkup = '<head$1><base href="' + prefix + currentPath.replace(/[^/]*$/, '') + '">' + openShim;
+    const faviconTag = /<link\b[^>]*rel=["'](?:shortcut\s+)?icon["']/i.test(output) ? '' : '<link rel="icon" href="data:,">';
+    const headMarkup = '<head$1><base href="' + prefix + currentPath.replace(/[^/]*$/, '') + '">' + faviconTag + openShim;
     if (/<head\b/i.test(output)) output = output.replace(/<head(\b[^>]*)>/i, headMarkup);
     else output = openShim + output;
   } else if (/css/i.test(contentType)) {
