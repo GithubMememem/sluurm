@@ -363,7 +363,7 @@ function dd(id, opts, val, pill) {
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
 
-const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__sub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></a>';
+const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></a>';
 const posterCard = wideCard;
 const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile app-tile"><button class="app-cover" data-act="play" data-id="' + it.id + '" aria-label="Open ' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__cardActs"><span class="cc60c-module__3gaoCG__mini">' + ic("play") + '</span></span></span></button><a class="cc60c-module__3gaoCG__tileName" href="#/item/' + it.id + '">' + esc(it.title) + '</a><span class="cc60c-module__3gaoCG__sub">App &amp; service</span><button class="app-open" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>Open</span></button></article>';
 
@@ -377,7 +377,7 @@ const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(po
 
 function metaLine(it, full) {
   const b = [];
-  if (it.rating) b.push('<span class="rate">' + ic("star", "sm") + rate(it) + "</span>");
+  if (it.rating) b.push('<span class="rate cc60c-module__3gaoCG__gold">' + ic("star", "sm") + rate(it) + "</span>");
   b.push("<span>" + ic("cal", "sm") + (full && it.updated ? esc(fmtDate(it.updated)) : it.year) + "</span>");
   if (full && it.version) b.push("<span>" + ic("layers", "sm") + "v" + esc(it.version) + "</span>");
   if (full && it.age) b.push('<span class="age' + (+it.age >= 16 ? "" : " g") + '">' + esc(it.age) + "</span>");
@@ -410,7 +410,7 @@ function heroHTML(feat) {
   if (!feat.length) return "";
   const slides = feat.slice(0, 5).map((it, i) => '<article class="slide' + (i === 0 ? ' on' : '') + '"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__stay cc60c-module__3gaoCG__still cc60c-module__3gaoCG__wide">' +
     (it.backdrop || it.cover ? '<img class="cc60c-module__3gaoCG__art" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<div class="cc60c-module__3gaoCG__art" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></div>') +
-    '<div class="cc60c-module__3gaoCG__featureCopy"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span>' + esc(it.title) + '</span></a>' + metaLine(it, false) +
+    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' + metaLine(it, false) +
     '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section></article>').join("");
   return '<div class="cc60c-module__3gaoCG__root"><div class="hero">' + slides + '<div class="dots">' + feat.slice(0, 5).map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + '</div></div></div>';
 }
@@ -573,7 +573,7 @@ function setHero(i) {
   const slides = $$(".slide"), dots = $$(".dot");
   if (!slides.length) return;
   i = (i + slides.length) % slides.length; state.hero = i;
-  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  slides.forEach((s, k) => { s.classList.toggle("on", k === i); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
   dots.forEach((d, k) => { d.classList.remove("on"); if (k === i) { void d.offsetWidth; d.classList.add("on"); } });
   clearTimeout(state.heroTimer);
   if (slides.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
