@@ -618,13 +618,9 @@ function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
-  const popular = games.slice().sort((a, b) => a.title.localeCompare(b.title)).slice(0, 36);
-  const featured = games.filter((i) => i.featured || i.backdrop || i.cover).slice(0, 5);
-  const hero = featured.length ? heroHTML(featured) : '<div class="cc60c-module__3gaoCG__root"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide"><div class="cc60c-module__3gaoCG__featureCopy"><div class="cc60c-module__3gaoCG__featureHead"><span>Sluurm</span></div><p class="cc60c-module__3gaoCG__text">Games, apps and services in one place.</p><div class="cc60c-module__3gaoCG__acts"><a class="cc60c-module__3gaoCG__play" href="#/games">' + ic("pad") + ' Explore games</a><a class="cc60c-module__3gaoCG__play" href="#/apps">Browse apps</a></div></div></section></div>';
-  let rows = '';
-  rows += rowSection(secHead("Games", "#/games"), popular.map(wideCard).join(""), "Games will appear here when the catalog is available.");
-  rows += rowSection(secHead("Recently added", "#/games"), recent.map(wideCard).join(""), "New additions will show up here.");
-  rows += rowSection(secHead("Apps & services", "#/apps"), apps.slice().sort(byUpdated).map(appCard).join(""), "Apps and services will appear here.");
+  let rows = trendingRow("r1");
+  rows += rowSection(secHead("Recently updated", "#/games"), recent.map(wideCard).join(""), "Updated games and apps will appear here.");
+  rows += trendingRow("r2");
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
   Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
