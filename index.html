@@ -618,6 +618,8 @@ function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
+  const featured = games.filter((i) => i.featured || i.backdrop || i.cover).slice(0, 5);
+  const hero = featured.length ? heroHTML(featured) : '<div class="cc60c-module__3gaoCG__root"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide"><div class="cc60c-module__3gaoCG__featureCopy"><div class="cc60c-module__3gaoCG__featureHead"><span>Sluurm</span></div><p class="cc60c-module__3gaoCG__text">Games, apps and services in one place.</p><div class="cc60c-module__3gaoCG__acts"><a class="cc60c-module__3gaoCG__play" href="#/games">' + ic("pad") + ' Explore games</a><a class="cc60c-module__3gaoCG__play" href="#/apps">Browse apps</a></div></div></section></div>';
   let rows = trendingRow("r1");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(wideCard).join(""), "Updated games and apps will appear here.");
   rows += trendingRow("r2");
