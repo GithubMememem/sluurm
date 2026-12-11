@@ -651,6 +651,49 @@ body{font-family:Geist,Inter,system-ui,sans-serif;font-feature-settings:"ss01" 1
 @media(prefers-reduced-motion:reduce){.card,.card-art,.app-open,.Watch-module__4kHh8W__pill,.Player-module__xXxKtq__epStill{transition:none!important;animation:none!important}}
 </style>
 
+<style id="sluurm-vivarium-layout">
+:root{--page-pad:clamp(18px,4vw,64px);--page-max:1600px}
+html{scroll-behavior:smooth}body{background:#09090a}
+#header{position:fixed;z-index:80;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(12,12,13,.76);backdrop-filter:blur(24px);box-shadow:0 12px 48px rgba(0,0,0,.28)}
+#header.solid{background:rgba(12,12,13,.9)}
+#header .header-inner{min-height:54px;padding:0 12px}
+#header .logo{width:30px;height:30px}
+#header nav{gap:4px}#header nav a{border-radius:999px;padding:9px 14px;font-size:13px}
+.home-shelves,.page{max-width:var(--page-max);margin:0 auto;padding:112px var(--page-pad) 60px}
+.home-shelves .rows,.page .rows{gap:42px}.row{min-width:0}.sec-head{margin-bottom:14px}
+.sec-title{font-size:clamp(19px,2vw,24px);letter-spacing:-.035em;font-weight:650}
+.row-scroll{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 12px}
+.row-scroll::-webkit-scrollbar{display:none}
+.card.wide{flex:0 0 clamp(220px,24vw,320px);width:clamp(220px,24vw,320px);min-width:0;border:0;background:transparent;box-shadow:none}
+.card.wide .card-art{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#171719}
+.card.wide .art-img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card.wide:hover .art-img{transform:scale(1.045)}
+.card.wide .wide-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:9px}
+.card.wide .Player-module__xXxKtq__epMeta{font-size:11px;color:rgba(255,255,255,.5)}
+.detail-vivarium{padding:104px var(--page-pad) 0;min-height:0}
+.detail-vivarium .detail-wrap{max-width:var(--page-max);margin:0 auto}
+.detail-hero{position:relative;isolation:isolate;min-height:clamp(430px,58vw,680px);display:flex;align-items:flex-end;overflow:hidden;border-radius:12px;background:#111}
+.detail-hero-art{position:absolute;inset:0;z-index:-2}
+.detail-hero-art .art,.detail-hero-art .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detail-hero-art .art{background-size:cover!important}.detail-hero-art .mono{font-size:clamp(120px,28vw,360px);opacity:.2}
+.detail-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.22) 78%),linear-gradient(0deg,rgba(0,0,0,.86),transparent 75%);pointer-events:none}
+.detail-hero-top{position:absolute;top:22px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between}
+.detail-vivarium .detail-back{margin:0;color:rgba(255,255,255,.8);padding:9px 13px;border-radius:999px;background:rgba(0,0,0,.38);backdrop-filter:blur(14px)}
+.detail-vivarium .detail-type{position:static;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);font-size:10px;letter-spacing:.14em}
+.detail-hero-content{width:min(780px,100%);padding:48px clamp(22px,4vw,58px) 42px}
+.detail-hero-content .detail-kicker{margin-bottom:12px;color:rgba(255,255,255,.62)}
+.detail-hero-content .d-title{font-size:clamp(42px,7vw,88px);line-height:.94;letter-spacing:-.06em;text-transform:none;text-shadow:0 3px 28px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.detail-hero-content .meta-line{display:flex;flex-wrap:wrap;gap:9px 15px;margin:16px 0 22px;color:rgba(255,255,255,.72);font-size:12px}
+.detail-hero-content .detail-actions{gap:9px}.detail-hero-content .detail-actions .btn{height:44px;border-radius:999px;padding:0 22px}
+.detail-hero-content .detail-icon{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.32);backdrop-filter:blur(12px)}
+.detail-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);gap:clamp(30px,6vw,90px);padding:34px 4px 8px;align-items:start}
+.detail-description .detail-kicker{margin-bottom:10px}
+.detail-description .desc{display:block;max-width:850px;overflow:visible;-webkit-line-clamp:unset;color:rgba(255,255,255,.72);font-size:14px;line-height:1.8}
+.detail-facts{display:flex;gap:20px 26px;flex-wrap:wrap;margin:0;padding:4px 0 22px;border:0;border-bottom:1px solid rgba(255,255,255,.1)}
+.detail-facts>div{min-width:70px}.detail-section{margin-top:42px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+.detail-related{max-width:var(--page-max);margin:0 auto;padding:42px var(--page-pad) 70px}
+@media(max-width:760px){#header{top:9px}#header .header-inner{padding:0 7px;min-height:48px}#header nav a{padding:8px 10px;font-size:12px}.home-shelves,.page{padding-top:88px}.detail-vivarium{padding-top:84px}.detail-hero{min-height:520px;border-radius:8px}.detail-hero-content{padding:34px 20px 26px}.detail-hero-top{top:14px;left:14px;right:14px}.detail-body{grid-template-columns:1fr;gap:22px;padding-top:24px}.detail-related{padding-inline:var(--page-pad)}}
+</style>
 </head>
 <body>
 <canvas id="atmos" aria-hidden="true"></canvas>
@@ -1092,25 +1135,27 @@ function related(it) {
 function viewItem(id) {
   const it = BY_ID[id];
   if (!it) return state.loading ? skeleton("") : '<section class="page"><div class="empty">That title isn\'t here.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
-  const vers = it.versions || [], following = Follow.has(it.id);
-  const chOpts = [{ v: "all", label: "All channels" }, { v: "stable", label: "Stable" }, { v: "beta", label: "Beta" }];
-  const versions = vers.length ? '<section class="versions detail-section"><div class="ver-head"><div><span class="detail-kicker">RELEASES</span><h2>Versions</h2></div><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' + dd("ver.channel", chOpts, state.dd["ver.channel"], true) +
-    '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + "</div></section>" : "";
+  const following = Follow.has(it.id), vers = it.versions || [];
   const typeLabel = it.type === "game" ? "GAME" : "APP";
-  return '<section class="detail detail-page"><div class="detail-wrap"><a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
-    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
-    (it.media ? '<button class="detail-media" data-act="media" data-id="' + it.id + '">' + ic("image", "sm") + (it.type === "game" ? "Watch trailer" : "View screenshots") + '</button>' : '') +
-    '</div><div class="detail-copy"><div class="detail-kicker">SLUURM / ' + typeLabel + '</div><h1 class="d-title" style="--title-hue:' + hueOf(it) + '">' + esc(it.title) + '</h1>' + metaLine(it, true) +
-    '<p class="desc">' + esc(it.desc || "") + '</p><div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
+  const versions = vers.length ? '<section class="versions detail-section"><div class="ver-head"><div><span class="detail-kicker">RELEASES</span><h2>Versions</h2></div><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' +
+    dd("ver.channel", [{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}], state.dd["ver.channel"], true) +
+    '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + '</div></section>' : "";
+  const relatedItems = related(it).slice(0, 12);
+  return '<section class="detail detail-page detail-vivarium"><div class="detail-wrap">' +
+    '<div class="detail-hero"><div class="detail-hero-art">' + art(it, "wide") + '<div class="detail-hero-shade"></div></div>' +
+    '<div class="detail-hero-top"><a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a><span class="detail-type">' + typeLabel + '</span></div>' +
+    '<div class="detail-hero-content"><div class="detail-kicker">SLUURM / ' + typeLabel + '</div><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
+    '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
     '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
-    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
+    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div></div></div>' +
+    '<div class="detail-body"><div class="detail-description"><span class="detail-kicker">ABOUT THIS ' + typeLabel + '</span><p class="desc">' + esc(it.desc || "No description has been added yet.") + '</p></div>' +
     '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
     (it.year ? '<div><span>YEAR</span><b>' + esc(it.year) + '</b></div>' : '') +
     (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
-    (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
-    '<div class="more detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps") + " like this", null), related(it).map(posterCard).join(""), "Nothing similar yet.") + '</div>';
+    (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
+    (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div>' + versions + '</div></section>' +
+    (relatedItems.length ? '<section class="detail-related"><div class="sec-head"><h2 class="sec-title">More ' + (it.type === "game" ? "games" : "apps") + '</h2></div><div class="row-scroll">' + relatedItems.map(wideCard).join("") + '</div></section>' : '');
 }
-
 /* ---------- header ---------- */
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
