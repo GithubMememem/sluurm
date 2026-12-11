@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-nav="frame">
+<html lang="en" data-theme="mood" data-look="default" data-nav="frame">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -83,6 +83,19 @@
 <link rel="stylesheet" href="assets/vivarium/cb4efd773ccc4.css">
 <link rel="stylesheet" href="assets/vivarium/cf1231c911efc.css">
 <link rel="stylesheet" href="assets/vivarium/source-compat.css">
+
+<!-- Original Vivarium stylesheet modules from the supplied authorized archive -->
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c36efc89d5a0b.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cf6fe59b733cd.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/ce469de35ffe6.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cd86b7dd86126.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cc94ee96ac66b.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cbd892e760f07.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c9550a1cef8f8.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cbd3ad981afac.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cfbbe214935d5.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c0b7950214004.css" data-vivarium-source="true">
+<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c528c63b4ed4c.css" data-vivarium-source="true">
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -415,7 +428,7 @@ function heroHTML(feat) {
     (it.backdrop || it.cover ? '<img class="cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide cc60c-module__3gaoCG__ready" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
     '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' + metaLine(it, false) +
     '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section></article>').join("");
-  return '<div class="cc60c-module__3gaoCG__root"><div class="hero" style="height:clamp(420px,58svh,600px)">' + slides + '<div class="dots">' + feat.slice(0, 5).map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + '</div></div></div>';
+  return '<div class="cc60c-module__3gaoCG__root"><div class="hero" style="height:clamp(520px,78svh,780px)">' + slides + '<div class="dots">' + feat.slice(0, 5).map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + '</div></div></div>';
 }
 
 function trendItems(p) {
