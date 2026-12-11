@@ -69,43 +69,22 @@ img{max-width:100%}
 <!-- Original Vivarium stylesheet modules from the supplied authorized archive -->
 <style id="sluurm-vivarium-integration">
 
-/* Minimal Sluurm adaptations; layout and components come from the archived Vivarium CSS. */
-@font-face{font-family:Geist;src:url("https://vivarium.st/fonts/Geist-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:Creato;src:url("https://vivarium.st/fonts/Creato-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-html,body{font-family:Geist,Arial,sans-serif}
-#header .sluurm-brand{gap:10px;color:var(--text,#fff);font:600 15px Geist,Arial,sans-serif}
-#header .sluurm-brand-image{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain;border-radius:9px}
-#header .sluurm-brand-mark{display:none}
-#header .sluurm-search{display:flex;align-items:center;gap:9px;width:200px;height:40px;padding:0 13px;border-radius:20px;background:var(--v-over,rgba(255,255,255,.08));color:var(--text,#fff)}
-#header .sluurm-search .s-in{width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:500 13px Geist,Arial,sans-serif}
-#header .sluurm-search .s-in::placeholder{color:var(--text-dim,rgba(255,255,255,.6))}
-#header .sluurm-bar-button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--v-over,rgba(255,255,255,.08));color:var(--text,#fff)}
-#header .sluurm-auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:20px;color:var(--text,#fff);font-size:13px;font-weight:600}
-#header .sluurm-auth-primary{background:var(--v-over,rgba(255,255,255,.12))}
-@media(max-width:760px){
-  #header .sluurm-search{width:40px;justify-content:center;padding:0}
-  #header .sluurm-search .s-in{width:0;min-width:0}
-  #header .sluurm-brand-image{width:32px;height:32px;flex-basis:32px}
-}
+/* Small adapters for Sluurm controls that are not part of Vivarium's original header markup. */
+html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
+#header .sluurm-brand-image{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain}
+#header .sluurm-search{display:flex;align-items:center;gap:9px;width:190px;height:40px;padding:0 13px;border-radius:22px;background:rgba(255,255,255,.075);color:var(--text,#fff)}
+#header .sluurm-search .s-in{width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:500 13px var(--font-body,Geist,Arial,sans-serif)}
+#header .sluurm-search .s-in::placeholder{color:var(--text-muted,rgba(255,255,255,.56))}
+#header .sluurm-bar-button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.075);color:var(--text,#fff)}
+#header .sluurm-auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:22px;color:var(--text,#fff);font-size:12px;font-weight:650}
+#header .sluurm-auth-primary{background:rgba(255,255,255,.12)}
+@media(max-width:760px){#header .sluurm-search{width:40px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0}#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
 
 </style>
 
-<style id="sluurm-vivarium-layout-fix">
 
-/* No replacement layout rules here: the original Vivarium component CSS owns the layout. */
 
-</style>
 
-<style id="sluurm-visual-consistency-fix">
-
-/* Keep the native Vivarium tile sizing; retain a visible shelf scrollbar for Sluurm. */
-.cc60c-module__3gaoCG__track{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.34) rgba(255,255,255,.07)}
-.cc60c-module__3gaoCG__track::-webkit-scrollbar{display:block;height:6px}
-.cc60c-module__3gaoCG__track::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:99px}
-.cc60c-module__3gaoCG__track::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:99px}
-.cc60c-module__3gaoCG__track::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.5)}
-
-</style>
 
 </head>
 <body>
