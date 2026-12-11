@@ -274,7 +274,7 @@ async function proxyHttp(req, res) {
     if (contentType) res.setHeader('Content-Type', contentType);
     for (const [key, value] of upstream.headers) {
       const lower = key.toLowerCase();
-      if (hopHeaders.has(lower) || lower === 'set-cookie' ||
+      if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
           lower === 'content-security-policy' || lower === 'content-security-policy-report-only') continue;
       res.setHeader(key, value);
     }
