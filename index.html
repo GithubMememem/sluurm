@@ -426,8 +426,69 @@ body.app #atmos{opacity:.7}
 
 
 
+<style id="sluurm-vivarium-home">
 
+:root{--sv-bg:#080808;--sv-text:#f5f5f5;--sv-ease:cubic-bezier(.22,1,.36,1)}
+html,body{background:#080808!important;color:var(--sv-text);font-family:Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#view{min-height:100vh;background:radial-gradient(ellipse 78% 52% at 50% -14%,rgba(92,106,119,.16),transparent 72%),#080808}
+#header{position:fixed;z-index:80;top:16px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);height:58px;min-height:58px;padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(15,15,16,.82);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);box-shadow:0 12px 42px rgba(0,0,0,.36);transition:background .25s,border-color .25s,box-shadow .25s}
+#header.solid{background:rgba(8,8,8,.96);border-color:rgba(255,255,255,.16);box-shadow:0 14px 44px rgba(0,0,0,.48)}
+#header .brand{display:flex;align-items:center;gap:9px;padding:0 10px;font-size:14px;font-weight:750;letter-spacing:-.045em;white-space:nowrap}
+#header .brand img{display:block!important;width:30px!important;height:30px!important;min-width:30px;object-fit:contain}
+#header .nav{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.035)}
+#header .nav a{padding:9px 14px;border-radius:999px;color:rgba(255,255,255,.64);font-size:12px;font-weight:550;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+#header .nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-1px)}
+#header .nav a.active{background:#f2f2f2;color:#090909}
+#header .hactions{display:flex;align-items:center;gap:7px}
+#header .search-box{height:37px;width:158px;padding:0 12px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.075);border-radius:999px;background:rgba(255,255,255,.055);transition:width .25s,border-color .25s,background .25s}
+#header .search-box:focus-within{width:205px;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.09)}
+#header .s-in{font-size:12px;color:#fff}#header .s-in::placeholder{color:rgba(255,255,255,.43)}
+#header .icon-btn{width:37px;height:37px;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.055);transition:background .2s,transform .2s}
+#header .icon-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+#header .hbtn{height:37px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.055);font-size:12px;font-weight:600;white-space:nowrap}
+#header .hbtn-light{background:#f2f2f2;color:#090909;border-color:#f2f2f2}
+#header .hbtn:hover{background:rgba(255,255,255,.13)}#header .hbtn-light:hover{background:#fff}
+.nav-ind{display:none!important}.s-res,.pop{background:rgba(15,15,16,.97);border:1px solid rgba(255,255,255,.1);border-radius:15px;box-shadow:0 22px 60px rgba(0,0,0,.55);backdrop-filter:blur(22px)}#tabs{display:none!important}
+.sluurm-home{width:100%;min-height:100vh;padding:0 0 70px}
+.sluurm-home-inner{width:min(1600px,100%);margin:0 auto;padding:104px clamp(18px,4.4vw,72px) 0}
+.sluurm-home-content{display:grid;gap:38px;min-width:0}.sluurm-home .rows{display:grid;gap:36px;min-width:0}.sluurm-home .row{min-width:0}
+.sluurm-home .sec-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 15px}
+.sluurm-home .sec-title{font-size:clamp(19px,1.65vw,25px);font-weight:650;letter-spacing:-.045em;line-height:1.15}
+.sluurm-home .sec-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sluurm-home .viewall{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.76);font-size:12px;font-weight:600;white-space:nowrap;transition:all .2s}
+.sluurm-home .viewall:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
+.sluurm-home .arrow{width:33px;height:33px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(255,255,255,.055);transition:background .2s,transform .2s}
+.sluurm-home .arrow:hover:not(:disabled){background:rgba(255,255,255,.15);transform:translateY(-1px)}.sluurm-home .arrow:disabled{opacity:.25;cursor:default}
+.sluurm-home .row-scroll{display:flex!important;flex-wrap:nowrap!important;gap:15px;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:thin!important;scrollbar-color:rgba(255,255,255,.35) rgba(255,255,255,.055)!important;scrollbar-gutter:stable;scroll-snap-type:x proximity;padding:5px 2px 13px!important;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.sluurm-home .row-scroll::-webkit-scrollbar{display:block!important;height:7px!important}.sluurm-home .row-scroll::-webkit-scrollbar-track{display:block!important;background:rgba(255,255,255,.055);border-radius:99px}.sluurm-home .row-scroll::-webkit-scrollbar-thumb{display:block!important;background:rgba(255,255,255,.34);border-radius:99px}.sluurm-home .row-scroll::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.62)}
+.sluurm-home .card.wide{flex:0 0 clamp(210px,20vw,278px);min-width:0;scroll-snap-align:start;background:transparent;border:0;box-shadow:none;transition:transform .28s var(--sv-ease)}
+.sluurm-home .card.wide:hover{transform:translateY(-3px)}.sluurm-home .card.wide .card-art{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(255,255,255,.095);border-radius:11px;background:#141414;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:border-color .25s,box-shadow .25s}
+.sluurm-home .card.wide:hover .card-art{border-color:rgba(255,255,255,.22);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.sluurm-home .card .wide-title{display:block;margin:9px 0 0;color:#f1f1f1;font-size:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sluurm-home .card .Player-module__xXxKtq__epMeta{display:block;margin-top:4px;color:rgba(255,255,255,.45);font-size:11px}
+.sluurm-home .hero{position:relative;height:clamp(440px,54vw,690px);min-height:440px;margin:0 0 39px;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:#101112;box-shadow:0 24px 75px rgba(0,0,0,.3)}
+.sluurm-home .hero .slide{position:absolute;inset:0;transition:opacity .65s var(--sv-ease)}
+.sluurm-home .hero .slide-bg,.sluurm-home .hero .slide-bg .art,.sluurm-home .hero .slide-bg .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sluurm-home .hero .slide-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.3) 56%,rgba(0,0,0,.05)),linear-gradient(0deg,rgba(0,0,0,.78),transparent 67%)}
+.sluurm-home .hero .slide-body{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(34px,5vw,68px);z-index:2;width:min(650px,78%);gap:12px}
+.sluurm-home .hero .hero-h{max-width:680px;margin:0 0 13px;color:#fff;font-size:clamp(38px,5.6vw,76px);font-weight:750;line-height:.96;letter-spacing:-.065em;text-shadow:0 5px 28px rgba(0,0,0,.45)}
+.sluurm-home .hero .meta-line{display:flex;gap:8px 14px;margin-bottom:12px;color:rgba(255,255,255,.72);font-size:12px}
+.sluurm-home .hero .desc{display:block;max-width:550px;margin:0 0 17px;color:rgba(255,255,255,.74);font-size:13px;line-height:1.7}
+.sluurm-home .hero .btn-row{display:flex;align-items:center;gap:10px}.sluurm-home .hero .btn{height:43px;padding:0 19px;border-radius:999px;font-size:13px;font-weight:650}
+.sluurm-home .hero .btn-light{background:#f2f2f2;color:#090909}.sluurm-home .hero .btn-glass,.sluurm-home .hero .group{background:rgba(10,10,10,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px)}.sluurm-home .hero .group{height:43px;border-radius:999px}.sluurm-home .hero .group>*{height:41px;min-width:41px}
+.sluurm-empty-hero{display:flex;align-items:center;isolation:isolate}.sluurm-empty-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 42%,rgba(160,177,195,.19),transparent 32%),radial-gradient(ellipse at 90% 15%,rgba(112,133,154,.13),transparent 34%),linear-gradient(115deg,#141719,#0d0e10 48%,#090a0b)}
+.sluurm-hero-orb{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}.sluurm-hero-orb-a{width:clamp(280px,38vw,560px);aspect-ratio:1;right:7%;top:8%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.12),rgba(255,255,255,.015) 42%,transparent 68%);box-shadow:inset 0 0 90px rgba(255,255,255,.035),0 0 100px rgba(255,255,255,.035)}.sluurm-hero-orb-b{width:clamp(180px,24vw,360px);aspect-ratio:1;right:20%;top:28%;border-color:rgba(255,255,255,.055);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.08),transparent 70%)}
+.sluurm-empty-copy{position:relative;z-index:2;padding:clamp(26px,5vw,74px);max-width:760px}.sluurm-eyebrow{display:block;margin-bottom:20px;color:rgba(255,255,255,.55);font-size:10px;font-weight:750;letter-spacing:.24em}
+.sluurm-empty-copy h1{margin:0 0 17px;color:#fff;font-size:clamp(43px,6vw,82px);font-weight:760;line-height:.96;letter-spacing:-.07em}.sluurm-empty-copy h1 em{color:rgba(255,255,255,.55);font-style:normal}
+.sluurm-empty-copy p{margin:0 0 24px;color:rgba(255,255,255,.62);font-size:14px}.sluurm-empty-copy .btn-row{display:flex;gap:10px;flex-wrap:wrap}.sluurm-empty-copy .btn{height:43px;padding:0 18px;border-radius:999px;font-size:13px}
+.sluurm-hero-mark{position:absolute;right:clamp(22px,4vw,60px);bottom:30px;color:rgba(255,255,255,.23);font-size:11px;font-weight:800;letter-spacing:.25em}.sluurm-hero-mark span{font-size:8px;vertical-align:top}
+@media(max-width:1050px){#header{gap:7px}#header .search-box{width:125px}#header .search-box:focus-within{width:155px}#header .nav a{padding:9px 10px}}
+@media(max-width:760px){#header{top:10px;width:calc(100% - 20px);max-width:none;height:54px;min-height:54px;justify-content:space-between;gap:4px;padding:5px 7px}#header .brand{gap:6px;padding:0 5px;font-size:13px}#header .brand img{width:27px!important;height:27px!important;min-width:27px}#header .nav{gap:1px;padding:3px}#header .nav a{padding:8px 9px;font-size:11px}#header .search-box{width:36px;padding:0 10px}#header .search-box .s-in{width:0;min-width:0;opacity:0}#header .search-box:focus-within{width:135px}#header .search-box:focus-within .s-in{width:auto;opacity:1}#header .hactions{gap:4px}#header .hbtn{height:34px;padding:0 10px;font-size:11px}#header .icon-btn{width:34px;height:34px}.sluurm-home-inner{padding:82px 15px 0}.sluurm-home .hero{height:490px;min-height:420px;margin-bottom:31px;border-radius:12px}.sluurm-home .hero .slide-body{left:22px;bottom:34px;width:calc(100% - 44px)}.sluurm-home .hero .hero-h{font-size:clamp(38px,9vw,58px)}.sluurm-empty-copy{padding:26px}.sluurm-empty-copy h1{font-size:clamp(42px,10vw,64px)}.sluurm-home .rows{gap:29px}.sluurm-home .card.wide{flex-basis:220px}}
+@media(max-width:480px){#header .brand span{display:none}#header .nav a{padding:8px 7px;font-size:10px}#header .nav a[data-nav="library"]{display:none}#header .hbtn:not(.hbtn-light){display:none}.sluurm-home-inner{padding-left:12px;padding-right:12px}.sluurm-home .hero{height:450px;min-height:400px}.sluurm-home .hero .desc{font-size:12px}.sluurm-home .sec-title{font-size:18px}.sluurm-home .viewall{min-height:29px;padding:0 8px;font-size:11px}.sluurm-home .arrow{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){#header,.sluurm-home .card.wide,.sluurm-home .hero .slide{transition:none!important;animation:none!important}}
+</style>
 <link rel="stylesheet" href="assets/vivarium.css">
+
 </head>
 <body>
 <canvas id="atmos" aria-hidden="true"></canvas>
