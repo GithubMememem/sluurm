@@ -1,0 +1,4 @@
+/* Original Vivarium CSS is loaded directly. External fonts and image assets are intentionally not bundled. */
+:root{--font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-label:var(--font-body)}
+html,body{font-family:var(--font-body)}
+button,input,select,textarea{font-family:var(--font-body)}
