@@ -359,7 +359,7 @@ const YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a
 const typeOpts = [{ v: "game", label: "Games" }, { v: "app", label: "Apps" }];
 const yearOpts = [{ v: "all", label: "All time" }].concat(YEARS.map((y) => ({ v: String(y), label: String(y) })));
 Object.assign(state.dd, { "r1.type": "game", "r1.year": String(YEARS[0]), "r2.type": "app", "r2.year": String(YEARS[0]), "ver.channel": "all", "home.popular": "all" });
-const HERO_MS = 7000;
+const HERO_MS = 8000;
 
 /* ---------- small components ---------- */
 function dd(id, opts, val, pill) {
@@ -421,8 +421,8 @@ function heroHTML(feat) {
     '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section>'
   ).join("");
   return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero"><h1 class="srOnly">Sluurm</h1>' + slides +
-    '<div class="sluurm-hero-dots" aria-label="Featured games">' +
-    feat.slice(0, 5).map((_, i) => '<button class="sluurm-hero-dot' + (i === 0 ? ' on' : '') + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") +
+    '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' +
+    feat.slice(0, 5).map((_, i) => '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i class="' + (i === 0 ? 'cc60c-module__3gaoCG__segNow' : '') + '"></i></button>').join("") +
     '</div></div>';
 }
 function trendItems(p) {
@@ -584,11 +584,11 @@ function html(r) {
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
-  const slides = $$(".sluurm-feature-slide"), dots = $$(".sluurm-hero-dot");
+  const slides = $(".sluurm-feature-slide"), segments = $(".cc60c-module__3gaoCG__seg");
   if (!slides.length) return;
   i = (i + slides.length) % slides.length; state.hero = i;
   slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
-  dots.forEach((d, k) => { d.classList.remove("on"); if (k === i) { void d.offsetWidth; d.classList.add("on"); } });
+  segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
   clearTimeout(state.heroTimer);
   if (slides.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
 }
