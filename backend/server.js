@@ -260,7 +260,18 @@ async function proxyHttp(req, res) {
     }
 
     res.statusCode = upstream.status;
-    const contentType = upstream.headers.get('content-type') || '';
+    const upstreamType = upstream.headers.get('content-type') || '';
+    const ext = target.pathname.toLowerCase().match(/\\.([a-z0-9]+)$/)?.[1] || '';
+    const inferredTypes = {
+      html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8',
+      js: 'application/javascript; charset=utf-8', mjs: 'application/javascript; charset=utf-8',
+      css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
+      svg: 'image/svg+xml', xml: 'application/xml; charset=utf-8',
+      wasm: 'application/wasm'
+    };
+    const contentType = /text\\/plain/i.test(upstreamType) && inferredTypes[ext]
+      ? inferredTypes[ext] : upstreamType;
+    if (contentType) res.setHeader('Content-Type', contentType);
     for (const [key, value] of upstream.headers) {
       const lower = key.toLowerCase();
       if (hopHeaders.has(lower) || lower === 'set-cookie' ||
