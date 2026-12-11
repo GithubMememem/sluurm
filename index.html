@@ -214,6 +214,57 @@ html,body{font-family:Geist,Arial,sans-serif}
   #header .sluurm-tools{gap:0!important}
 }
 </style>
+
+<style id="sluurm-visual-consistency-fix">
+/* Restore the original Sluurm mark and keep every home shelf visually consistent. */
+#header .sluurm-brand-image{display:block!important;width:34px!important;height:34px!important;flex:0 0 34px!important;object-fit:contain!important;border-radius:9px!important}
+#header .sluurm-brand-mark{display:none!important}
+.cc60c-module__3gaoCG__track{
+  display:flex!important;align-items:flex-start!important;gap:18px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;
+  scrollbar-color:rgba(255,255,255,.34) rgba(255,255,255,.07)!important;
+  padding:8px 2px 14px!important;scroll-snap-type:x proximity!important;
+}
+.cc60c-module__3gaoCG__track::-webkit-scrollbar{display:block!important;height:7px!important}
+.cc60c-module__3gaoCG__track::-webkit-scrollbar-track{background:rgba(255,255,255,.07)!important;border-radius:99px!important}
+.cc60c-module__3gaoCG__track::-webkit-scrollbar-thumb{background:rgba(255,255,255,.34)!important;border-radius:99px!important}
+.cc60c-module__3gaoCG__track::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.55)!important}
+.cc60c-module__3gaoCG__track>.cc60c-module__3gaoCG__tile{
+  display:block!important;position:relative!important;flex:0 0 264px!important;
+  width:264px!important;min-width:264px!important;max-width:264px!important;
+  box-sizing:border-box!important;scroll-snap-align:start!important;
+}
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__frame{display:block!important;width:100%!important}
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{
+  display:block!important;position:relative!important;width:100%!important;
+  aspect-ratio:16/9!important;height:auto!important;overflow:hidden!important;
+  border-radius:15px!important;background:#171918!important;
+}
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip img,
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__fill{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;
+}
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__tileName{
+  display:block!important;margin-top:10px!important;overflow:hidden!important;
+  white-space:nowrap!important;text-overflow:ellipsis!important;font-size:14px!important;
+}
+.cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__tileSub{
+  display:block!important;margin-top:3px!important;font-size:12px!important;
+}
+.cc60c-module__3gaoCG__head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+.cc60c-module__3gaoCG__see{display:inline-flex!important;align-items:center!important;gap:5px!important;
+  min-height:34px!important;padding:0 13px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.09)!important;color:rgba(255,255,255,.88)!important;
+  font-size:12px!important;font-weight:600!important;text-decoration:none!important}
+.cc60c-module__3gaoCG__see:hover{background:rgba(255,255,255,.15)!important}
+@media(max-width:760px){
+  .cc60c-module__3gaoCG__track>.cc60c-module__3gaoCG__tile{
+    flex-basis:224px!important;width:224px!important;min-width:224px!important;max-width:224px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -498,7 +549,7 @@ function dd(id, opts, val, pill) {
 
 const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + (it.backdrop || it.cover ? '<img class="z6f7c-module__ z64bb-module__" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></a>';
 const posterCard = wideCard;
-const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile app-tile"><button class="app-cover" data-act="play" data-id="' + it.id + '" aria-label="Open ' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img class="z6f7c-module__ z64bb-module__" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__cardActs"><span class="cc60c-module__3gaoCG__mini">' + ic("play") + '</span></span></span></button><a class="cc60c-module__3gaoCG__tileName" href="#/item/' + it.id + '">' + esc(it.title) + '</a><span class="cc60c-module__3gaoCG__tileSub">App &amp; service</span><button class="app-open" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>Open</span></button></article>';
+const appCard = wideCard;
 
 function secHead(title, viewAll) {
   return '<div class="cc60c-module__3gaoCG__head"><h2>' + title + '</h2><span class="cc60c-module__3gaoCG__headEnd">' +
@@ -666,7 +717,7 @@ function viewItem(id) {
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
-  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><span class="sluurm-brand-mark">S</span><span>Sluurm</span></a>' +
+  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="' + esc(assets().logo || "") + '" alt=""><span>Sluurm</span></a>' +
     '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">' +
     NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '"><span class="ccb9e-module__45KE7q__word">' + n[1] + '</span></a>').join("") +
     '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>' +
