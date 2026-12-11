@@ -355,10 +355,18 @@ function art(it, k, shift) {
 
 /* ---------- state ---------- */
 const state = { dd: {}, q: { ver: "" }, hero: 0, heroTimer: null, headerFor: null, loading: true, loadError: false };
-const YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
+let YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
 const typeOpts = [{ v: "game", label: "Games" }, { v: "app", label: "Apps" }];
-const yearOpts = [{ v: "all", label: "All time" }].concat(YEARS.map((y) => ({ v: String(y), label: String(y) })));
-Object.assign(state.dd, { "r1.type": "game", "r1.year": String(YEARS[0]), "r2.type": "app", "r2.year": String(YEARS[0]), "ver.channel": "all", "home.popular": "all" });
+const yearOpts = [{ v: "all", label: "All time" }];
+function refreshYearOptions() {
+  YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
+  yearOpts.splice(1, yearOpts.length - 1, ...YEARS.map((y) => ({ v: String(y), label: String(y) })));
+  ["r1.year", "r2.year"].forEach((key) => {
+    if (!yearOpts.some((o) => String(o.v) === String(state.dd[key]))) state.dd[key] = "all";
+  });
+}
+Object.assign(state.dd, { "r1.type": "game", "r1.year": "all", "r2.type": "app", "r2.year": "all", "ver.channel": "all", "home.popular": "all" });
+refreshYearOptions();
 const HERO_MS = 8000;
 
 /* ---------- small components ---------- */
@@ -669,7 +677,7 @@ function onClick(e) {
     case "share": copy(window.location.href.split("#")[0] + cur).then(() => toast("Link copied"), () => toast("Couldn't copy the link")); break;
     case "bell": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) { $("#bell-pop").innerHTML = bellHTML(); w.classList.add("open"); } break; }
     case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) w.classList.add("open"); break; }
-    case "logout": Auth.logout(); state.headerFor = null; closePops(); go("#/welcome"); toast("Logged out"); break;
+    case "logout": Auth.logout(); state.headerFor = null; closePops(); go("#/"); toast("Logged out"); break;
     case "submit": doSubmit(t.closest("[data-auth]")); break;
     case "pw": { const i = $("#" + id), show = i.type === "password"; i.type = show ? "text" : "password"; t.innerHTML = ic(show ? "eyeoff" : "eye"); t.setAttribute("aria-label", show ? "Hide password" : "Show password"); break; }
   }
@@ -845,6 +853,7 @@ function parseList(text) {
 function applyCatalog(list) {
   ITEMS.length = 0; list.forEach((i) => ITEMS.push(i));
   Object.keys(BY_ID).forEach((k) => { delete BY_ID[k]; }); ITEMS.forEach((i) => { BY_ID[i.id] = i; });
+  refreshYearOptions();
 }
 const repaintable = () => PUBLIC.indexOf(parse().name) < 0;
 async function bootCatalog() {
