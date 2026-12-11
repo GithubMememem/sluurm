@@ -1,1 +1,8 @@
-/* Original Vivarium CSS and its original hosted fonts/images are loaded directly above. */
+/* Font paths are mapped to the official Vivarium-hosted files because Sluurm serves these styles from /assets/vivarium/. */
+@font-face{font-family:Geist;src:url("https://vivarium.st/fonts/Geist-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"NS Sans";src:url("https://vivarium.st/fonts/NS-Sans-Light.woff2") format("woff2");font-style:normal;font-weight:100 399;font-display:swap}
+@font-face{font-family:"NS Sans";src:url("https://vivarium.st/fonts/NS-Sans-Medium.woff2") format("woff2");font-style:normal;font-weight:400 599;font-display:swap}
+@font-face{font-family:"NS Sans";src:url("https://vivarium.st/fonts/NS-Sans-Bold.woff2") format("woff2");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Creato Display";src:url("https://vivarium.st/fonts/Creato-Regular.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root{--font-body:"Geist","NS Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-label:"Creato Display",var(--font-body)}
+html,body{font-family:var(--font-body)}
