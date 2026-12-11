@@ -115,6 +115,105 @@ html,body{font-family:Geist,Arial,sans-serif}
 .cc60c-module__3gaoCG__track::-webkit-scrollbar{display:none}
 @media(max-width:760px){#header.ccb9e-module__45KE7q__bar{grid-template-columns:auto 1fr auto;padding-inline:12px;gap:8px}#header .ccb9e-module__45KE7q__links{gap:0;padding-inline:0}#header .ccb9e-module__45KE7q__link{padding-inline:8px;font-size:12px}#header .sluurm-search{width:38px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0;padding:0}#header .sluurm-tools{gap:4px}.sluurm-home-hero{min-height:400px;height:62svh;padding-top:64px}.sluurm-home-hero .sluurm-feature-slide{top:64px;height:calc(62svh - 64px);min-height:336px}.sluurm-home-hero .sluurm-feature-slide.cc60c-module__3gaoCG__wide .cc60c-module__3gaoCG__featureCopy{width:auto;left:20px;right:20px;bottom:24px}.sluurm-hero-dots{bottom:18px;right:20px}}
 </style>
+
+<style id="sluurm-vivarium-layout-fix">
+/* Sluurm-specific layout layer: keep the original launcher markup and interactions. */
+#header.ccb9e-module__45KE7q__bar{
+  position:absolute!important;inset:12px 0 auto!important;width:100%!important;max-width:none!important;
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;justify-content:initial!important;
+  gap:16px!important;padding:0 clamp(20px,3.8vw,56px)!important;height:52px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;z-index:40!important;
+}
+#header .sluurm-brand{
+  display:flex!important;align-items:center!important;justify-self:start!important;
+  gap:10px!important;margin:0!important;padding:0!important;height:42px!important;
+  color:#fff!important;font:600 15px/1 Geist,Arial,sans-serif!important;
+  white-space:nowrap!important;text-decoration:none!important;background:transparent!important;
+}
+#header .sluurm-brand-mark{
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  flex:0 0 34px!important;border-radius:11px!important;
+  background:rgba(255,255,255,.11)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.12)!important;font-weight:750!important;
+}
+#header .ccb9e-module__45KE7q__links{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-self:center!important;gap:3px!important;width:max-content!important;max-width:100%!important;
+  height:48px!important;padding:4px!important;overflow:visible!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;
+  background:rgba(24,26,27,.72)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+#header .ccb9e-module__45KE7q__link{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:38px!important;padding:0 15px!important;border:0!important;border-radius:999px!important;
+  color:rgba(255,255,255,.72)!important;font:500 13px/1 Geist,Arial,sans-serif!important;
+  white-space:nowrap!important;text-decoration:none!important;transition:background .18s ease,color .18s ease!important;
+}
+#header .ccb9e-module__45KE7q__link:hover,
+#header .ccb9e-module__45KE7q__linkOn{
+  color:#fff!important;background:rgba(255,255,255,.14)!important;
+}
+#header .sluurm-nav-ind{display:none!important}
+#header .sluurm-tools{
+  display:flex!important;align-items:center!important;justify-self:end!important;
+  gap:5px!important;min-width:0!important;height:48px!important;padding:4px 7px!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;
+  background:rgba(24,26,27,.72)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+#header .sluurm-search{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:auto!important;height:38px!important;padding:0 9px!important;
+  border:0!important;border-radius:999px!important;background:transparent!important;
+  color:#fff!important;box-shadow:none!important;
+}
+#header .sluurm-search .s-in{
+  width:clamp(64px,7vw,96px)!important;min-width:0!important;padding:0!important;
+  border:0!important;outline:0!important;background:transparent!important;
+  color:#fff!important;font:500 13px Geist,Arial,sans-serif!important;
+}
+#header .sluurm-search .s-in::placeholder{color:rgba(255,255,255,.68)!important}
+#header .sluurm-bar-button{
+  display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+  flex:0 0 38px!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#fff!important;box-shadow:none!important;
+}
+#header .sluurm-bar-button:hover{background:rgba(255,255,255,.12)!important}
+#header .sluurm-auth-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:36px!important;padding:0 12px!important;border-radius:999px!important;
+  color:#fff!important;font:600 12px Geist,Arial,sans-serif!important;
+}
+#header .sluurm-auth-primary{background:rgba(255,255,255,.14)!important}
+.cc60c-module__3gaoCG__flow{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-inline:clamp(20px,3.8vw,56px)!important}
+.cc60c-module__3gaoCG__main{min-width:0!important;width:100%!important}
+.cc60c-module__3gaoCG__row{min-width:0!important;margin-block:0 34px!important}
+.cc60c-module__3gaoCG__head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin-bottom:14px!important}
+.cc60c-module__3gaoCG__see{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+.cc60c-module__3gaoCG__track{min-width:0!important;max-width:100%!important;overscroll-behavior-x:contain!important;scroll-behavior:smooth!important}
+@media(max-width:760px){
+  #header.ccb9e-module__45KE7q__bar{inset:10px 0 auto!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px!important;padding-inline:12px!important;height:48px!important}
+  #header .sluurm-brand{gap:6px!important;font-size:13px!important}
+  #header .sluurm-brand-mark{width:30px!important;height:30px!important;flex-basis:30px!important}
+  #header .ccb9e-module__45KE7q__links{height:42px!important;gap:0!important;padding:3px!important}
+  #header .ccb9e-module__45KE7q__link{min-height:34px!important;padding-inline:9px!important;font-size:11px!important}
+  #header .sluurm-tools{height:42px!important;gap:1px!important;padding:3px!important}
+  #header .sluurm-search{width:34px!important;padding:0!important;justify-content:center!important}
+  #header .sluurm-search .s-in{display:none!important}
+  #header .sluurm-bar-button{width:32px!important;height:32px!important;flex-basis:32px!important}
+  #header .sluurm-auth-link{padding-inline:8px!important;font-size:11px!important}
+  .cc60c-module__3gaoCG__flow{padding-inline:16px!important}
+}
+@media(max-width:420px){
+  #header .sluurm-brand>span:last-child{display:none!important}
+  #header .ccb9e-module__45KE7q__link{padding-inline:7px!important;font-size:10px!important}
+  #header .sluurm-tools{gap:0!important}
+}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
