@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html dist/index.html
+          if [ -d assets ]; then cp -R assets dist/assets; fi
           if [ -d mall ]; then cp -R mall dist/mall; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
