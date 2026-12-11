@@ -1424,13 +1424,39 @@ function parseList(text) {
     else if (parsed && Array.isArray(parsed.items)) arr = parsed.items;
   } catch (_) {}
   if (!arr) {
-    const match = source.match(/(?:const|let|var)\\s+gamesList\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*;/);
-    if (match) {
-      try { arr = JSON.parse(match[1].replace(/,\\s*([}\\]])/g, "$1")); } catch (_) {}
+    // The source is a JS declaration, not JSON. Find the opening array and
+    // scan balanced brackets; a non-greedy regex stops at the first nested
+    // array (for example an item's tags or screenshots) and rejects the feed.
+    const declaration = source.match(/(?:const|let|var)\s+gamesList\s*=\s*/);
+    if (declaration) {
+      const open = declaration.index + declaration[0].length;
+      if (source[open] === "[") {
+        let depth = 0, quote = "", escaped = false, lineComment = false, blockComment = false, close = -1;
+        for (let i = open; i < source.length; i++) {
+          const c = source[i], n = source[i + 1];
+          if (lineComment) { if (c === "\n") lineComment = false; continue; }
+          if (blockComment) { if (c === "*" && n === "/") { blockComment = false; i++; } continue; }
+          if (quote) {
+            if (escaped) { escaped = false; continue; }
+            if (c === "\\") { escaped = true; continue; }
+            if (c === quote) quote = "";
+            continue;
+          }
+          if (c === "/" && n === "/") { lineComment = true; i++; continue; }
+          if (c === "/" && n === "*") { blockComment = true; i++; continue; }
+          if (c === '"' || c === "'" || c === "\`") { quote = c; continue; }
+          if (c === "[") depth++;
+          else if (c === "]" && --depth === 0) { close = i; break; }
+        }
+        if (close > open) {
+          try { arr = JSON.parse(source.slice(open, close + 1).replace(/,\s*([}\]])/g, "$1")); }
+          catch (_) { arr = null; }
+        }
+      }
     }
   }
   if (!Array.isArray(arr)) throw new Error("Catalog response format was not recognized");
-  const seen = {}, out = [];
+  const seen = Object.create(null), out = [];
   arr.forEach((g) => {
     if (!g || !g.title) return;
     const it = mapSite(g);
