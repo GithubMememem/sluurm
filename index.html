@@ -214,7 +214,6 @@ html,body{font-family:Geist,Arial,sans-serif}
   #header .sluurm-tools{gap:0!important}
 }
 </style>
-<style id="sluurm-selector-collection-fix">/* Keep collection layout helpers consistent with the NodeList selector. */</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -736,7 +735,7 @@ function chrome(user, r) {
   if (!priv) return;
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
-  $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
+  $$$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
   const ind = $(".sluurm-nav-ind"), on = $(".ccb9e-module__45KE7q__linkOn");
   if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
@@ -767,7 +766,7 @@ function route() {
 /* ---------- interactions ---------- */
 let toastT;
 function toast(m) { const t = $("#toast"); if (!t) return; t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
-const closeDD = () => $$$(".dd.open").forEach((d) => d.classList.remove("open"));
+const closeDD = () => $$(".dd.open").forEach((d) => d.classList.remove("open"));
 const closePops = () => $$(".has-pop.open").forEach((d) => d.classList.remove("open"));
 function hideSearch() { const s = $(".s-res"); if (s) s.hidden = true; }
 function syncLib(id, on) { $$('[data-act="lib"][data-id="' + id + '"]').forEach((b) => { b.innerHTML = ic(on ? "check" : "plus"); }); const s = $(".side .stat:last-child b"); if (s) s.textContent = Lib.get().length; }
