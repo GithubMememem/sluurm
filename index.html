@@ -427,6 +427,7 @@ body.app #atmos{opacity:.7}
 
 
 <style id="sluurm-vivarium-home">
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
 :root{--sv-bg:#080808;--sv-text:#f5f5f5;--sv-ease:cubic-bezier(.22,1,.36,1)}
 html,body{background:#080808!important;color:var(--sv-text);font-family:Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #view{min-height:100vh;background:radial-gradient(ellipse 78% 52% at 50% -14%,rgba(92,106,119,.16),transparent 72%),#080808}
@@ -520,7 +521,7 @@ window.SLUURM_DATA = (() => {
       name: "Sluurm",
       // games and apps are loaded live from this list, so new additions show up on their own
       backendUrl: "https://sluurm-backend-production.up.railway.app",
-      proxyHosts: ["raw.githubusercontent.com", "gist.githubusercontent.com"],
+      proxyHosts: ["raw.githubusercontent.com", "gist.githubusercontent.com", "github.com", "www.youtube.com", "www.instagram.com", "play.geforcenow.com", "www.tiktok.com", "www.snapchat.com", "web.whatsapp.com", "www.twitch.tv", "www.reddit.com", "music.youtube.com", "cityrt.com", "tesla-roadster-drive-and-fly.mindblown.ai", "librecorsa.org"],
       catalogUrl: "https://sluurm-backend-production.up.railway.app/api/catalog-source",
       // config.js only contains the optional shared view-count endpoint; it is not needed to load games.
       statsUrl: "https://script.google.com/macros/s/AKfycbyfjJL235nyNSpCwbNDju6FYGl06ElwghFS2I6PW69K7tuVIGh6olNtXRb5r9DMqNna/exec",
@@ -1247,9 +1248,20 @@ function play(it) {
   try {
     const destination = new URL(it.url, window.location.href);
     if (destination.protocol !== "https:" && destination.protocol !== "http:") throw new Error("Unsupported URL scheme");
-    // Open the published destination in this tab; do not proxy third-party traffic.
-    window.location.assign(destination.href);
-  } catch (e) { toast("This app has an invalid web address."); }
+    const host = destination.hostname.toLowerCase();
+    const proxyHosts = Array.isArray(CFG.proxyHosts) ? CFG.proxyHosts : [];
+    if (proxyHosts.indexOf(host) < 0) {
+      toast("This destination is not configured for the Sluurm proxy yet.");
+      return;
+    }
+    const backend = String(CFG.backendUrl || "").replace(/[/]+$/, "");
+    if (!backend) throw new Error("Sluurm proxy backend is not configured");
+    const proxiedUrl = backend + "/proxy/" + host + destination.pathname + destination.search + destination.hash;
+    window.location.assign(proxiedUrl);
+  } catch (e) {
+    console.error("Sluurm launch failed:", e);
+    toast("This app has an invalid address or the proxy is unavailable.");
+  }
 }
 
 function lights() {
