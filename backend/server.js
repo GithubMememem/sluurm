@@ -189,6 +189,11 @@ app.get('/api/catalog-source', async (_req, res) => {
   }
 });
 
+app.get('/api/proxy-hosts', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  return res.json({ hosts: [...allowedHosts] });
+});
+
 // The HTTP proxy rewrites upstream navigation and asset paths so a proxied
 // document continues requesting its own scripts, styles, images and API paths
 // through Sluurm instead of escaping back to the upstream root.
@@ -214,6 +219,8 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   const prefix = proxyPrefix(host);
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
   if (/html|xhtml/i.test(contentType)) {
+    // Keep game/app links inside the current proxied tab rather than spawning a new tab.
+    output = output.replace(/\\btarget\\s*=\\s*(["'])_blank\\1/gi, 'target="_self"');
     output = output.replace(/(\b(?:src|href|action|poster|data|formaction)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     output = output.replace(/(\bsrcset\s*=\s*["'])([^"']+)/gi, (all, head, value) =>
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
