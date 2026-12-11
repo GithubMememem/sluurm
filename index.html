@@ -85,17 +85,36 @@
 <link rel="stylesheet" href="assets/vivarium/source-compat.css">
 
 <!-- Original Vivarium stylesheet modules from the supplied authorized archive -->
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c36efc89d5a0b.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cf6fe59b733cd.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/ce469de35ffe6.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cd86b7dd86126.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cc94ee96ac66b.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cbd892e760f07.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c9550a1cef8f8.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cbd3ad981afac.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cfbbe214935d5.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c0b7950214004.css" data-vivarium-source="true">
-<link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/c528c63b4ed4c.css" data-vivarium-source="true">
+<style id="sluurm-vivarium-integration">
+@font-face{font-family:Geist;src:url("https://vivarium.st/fonts/Geist-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Creato;src:url("https://vivarium.st/fonts/Creato-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+html,body{font-family:Geist,Arial,sans-serif}
+#header.ccb9e-module__45KE7q__bar{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding-inline:clamp(18px,4vw,56px);height:72px}
+#header .sluurm-brand{gap:10px;color:var(--text,#fff);font:600 16px Geist,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+#header .sluurm-brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--v-surface,#202421);color:var(--leaf,#9fd05e);font-weight:800}
+#header .ccb9e-module__45KE7q__links{justify-self:center;gap:4px}
+#header .ccb9e-module__45KE7q__link{font-family:Geist,Arial,sans-serif;text-decoration:none}
+#header .sluurm-tools{gap:8px;justify-self:end;min-width:0}
+#header .sluurm-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:22px;background:var(--v-surface,rgba(255,255,255,.08));color:var(--text,#fff)}
+#header .sluurm-search .s-in{width:clamp(70px,10vw,150px);border:0;outline:0;background:transparent;color:inherit;font:500 13px Geist,Arial,sans-serif}
+#header .sluurm-search .s-in::placeholder{color:var(--text-dim,rgba(255,255,255,.6))}
+#header .sluurm-pop-wrap{position:relative}
+#header .sluurm-bar-button{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--v-surface,rgba(255,255,255,.08));color:var(--text,#fff);cursor:pointer}
+#header .sluurm-auth-link{padding:10px 12px;border-radius:20px;color:var(--text,#fff);text-decoration:none;font-size:13px;font-weight:600}
+#header .sluurm-auth-primary{background:var(--v-surface,rgba(255,255,255,.12))}
+.sluurm-home-hero{height:min(70svh,650px);min-height:440px;padding-top:68px;box-sizing:border-box;position:relative;overflow:hidden}
+.sluurm-home-hero .sluurm-feature-slide{position:absolute;top:68px;left:0;right:0;height:calc(min(70svh,650px) - 68px);min-height:372px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.sluurm-home-hero .sluurm-feature-slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.sluurm-home-hero .sluurm-feature-slide.cc60c-module__3gaoCG__feature{aspect-ratio:auto}
+.sluurm-home-hero .sluurm-feature-slide.cc60c-module__3gaoCG__wide .cc60c-module__3gaoCG__featureCopy{width:min(620px,52%);left:clamp(28px,4vw,56px);bottom:36px;text-align:left;align-items:flex-start}
+.sluurm-home-hero .sluurm-feature-slide .cc60c-module__3gaoCG__featureHead{font-size:clamp(28px,3vw,42px);text-decoration:none}
+.sluurm-hero-dots{position:absolute;z-index:5;right:clamp(24px,4vw,56px);bottom:28px;display:flex;gap:7px}
+.sluurm-hero-dot{width:24px;height:4px;padding:0;border:0;border-radius:9px;background:rgba(255,255,255,.35);cursor:pointer}
+.sluurm-hero-dot.on{width:38px;background:#fff}
+.cc60c-module__3gaoCG__track{scrollbar-width:none}
+.cc60c-module__3gaoCG__track::-webkit-scrollbar{display:none}
+@media(max-width:760px){#header.ccb9e-module__45KE7q__bar{grid-template-columns:auto 1fr auto;padding-inline:12px;gap:8px}#header .ccb9e-module__45KE7q__links{gap:0;padding-inline:0}#header .ccb9e-module__45KE7q__link{padding-inline:8px;font-size:12px}#header .sluurm-search{width:38px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0;padding:0}#header .sluurm-tools{gap:4px}.sluurm-home-hero{min-height:400px;height:62svh;padding-top:64px}.sluurm-home-hero .sluurm-feature-slide{top:64px;height:calc(62svh - 64px);min-height:336px}.sluurm-home-hero .sluurm-feature-slide.cc60c-module__3gaoCG__wide .cc60c-module__3gaoCG__featureCopy{width:auto;left:20px;right:20px;bottom:24px}.sluurm-hero-dots{bottom:18px;right:20px}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -387,7 +406,7 @@ function secHead(title, viewAll) {
     (viewAll ? '<a class="cc60c-module__3gaoCG__see" href="' + viewAll + '">View More ' + ic("right", "sm") + '</a>' : '') +
     '<button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + '</button></span></div>';
 }
-const rowSection = (head, cards, none) => '<section class="cc60c-module__3gaoCG__row" data-row>' + head + '<div class="cc60c-module__3gaoCG__track cc60c-module__3gaoCG__fadeR row-scroll">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
+const rowSection = (head, cards, none) => '<section class="cc60c-module__3gaoCG__row" data-row>' + head + '<div class="cc60c-module__3gaoCG__track cc60c-module__3gaoCG__fadeR">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
 const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + '</div>' : '<div class="empty">' + none + '</div>');
 
 function metaLine(it, full) {
@@ -424,13 +443,17 @@ function viewAuth(mode) {
 
 function heroHTML(feat) {
   if (!feat.length) return "";
-  const slides = feat.slice(0, 5).map((it, i) => '<article class="slide' + (i === 0 ? ' on' : '') + '"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot" style="' + artBg(it, "wide") + '">' +
+  const slides = feat.slice(0, 5).map((it, i) =>
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-slide' + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '" aria-hidden="' + (i !== 0) + '" style="' + artBg(it, "wide") + '">' +
     (it.backdrop || it.cover ? '<img class="cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide cc60c-module__3gaoCG__ready" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
     '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' + metaLine(it, false) +
-    '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section></article>').join("");
-  return '<div class="cc60c-module__3gaoCG__root"><div class="hero" style="height:clamp(520px,78svh,780px)">' + slides + '<div class="dots">' + feat.slice(0, 5).map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + '</div></div></div>';
+    '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section>'
+  ).join("");
+  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero"><h1 class="srOnly">Sluurm</h1>' + slides +
+    '<div class="sluurm-hero-dots" aria-label="Featured games">' +
+    feat.slice(0, 5).map((_, i) => '<button class="sluurm-hero-dot' + (i === 0 ? ' on' : '') + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") +
+    '</div></div>';
 }
-
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
   return ITEMS.filter((i) => i.type === t && (y === "all" || String(i.year) === y)).sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -544,11 +567,15 @@ function viewItem(id) {
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
-  return '<a class="brand ccb9e-module__45KE7q__brand" href="#/"><img src="' + assets().logo + '" alt=""><span>Sluurm</span></a><nav class="nav ccb9e-module__45KE7q__links" aria-label="Main">' + NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '">' + n[1] + "</a>").join("") + '<span class="ccb9e-module__45KE7q__ink nav-ind" aria-hidden="true"></span></nav>' +
-    '<div class="hactions ccb9e-module__45KE7q__tools"><div class="search"><label class="search-box">' + ic("search") + '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div></div>' +
-    '<div class="has-pop"><button class="icon-btn" data-act="bell" aria-label="Notifications">' + ic("bell") + '<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>' +
-    (user ? '<div class="has-pop"><button class="icon-btn light" data-act="usermenu" aria-label="Account">' + ic("user") + '</button><div class="pop"><div class="pop-title">@' + esc(user) + '</div><a href="#/library">' + ic("mark") + 'Library</a><button data-act="logout">' + ic("logout") + "Log out</button></div></div>"
-      : '<a class="hbtn" href="#/login">Log in</a><a class="hbtn hbtn-light" href="#/signup">Sign up</a>') + "</div>";
+  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><span class="sluurm-brand-mark">S</span><span>Sluurm</span></a>' +
+    '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">' +
+    NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '"><span class="ccb9e-module__45KE7q__word">' + n[1] + '</span></a>').join("") +
+    '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>' +
+    '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><label class="sluurm-search" aria-label="Search">' + ic("search") +
+    '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>' +
+    '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">' + ic("bell") + '<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>' +
+    (user ? '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account">' + ic("user") + '</button><div class="pop"><div class="pop-title">@' + esc(user) + '</div><a href="#/library">' + ic("mark") + 'Library</a><button data-act="logout">' + ic("logout") + 'Log out</button></div></div>'
+      : '<a class="sluurm-auth-link" href="#/login">Log in</a><a class="sluurm-auth-link sluurm-auth-primary" href="#/signup">Sign up</a>') + '</div>';
 }
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
@@ -588,10 +615,10 @@ function html(r) {
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
-  const slides = $$(".slide"), dots = $$(".dot");
+  const slides = $(".sluurm-feature-slide"), dots = $(".sluurm-hero-dot");
   if (!slides.length) return;
   i = (i + slides.length) % slides.length; state.hero = i;
-  slides.forEach((s, k) => { s.classList.toggle("on", k === i); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
+  slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
   dots.forEach((d, k) => { d.classList.remove("on"); if (k === i) { void d.offsetWidth; d.classList.add("on"); } });
   clearTimeout(state.heroTimer);
   if (slides.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
@@ -609,8 +636,8 @@ function chrome(user, r) {
   if (!priv) return;
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
-  $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("active", active); a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
-  const ind = $(".nav-ind"), on = $(".nav a.active");
+  $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
+  const ind = $(".sluurm-nav-ind"), on = $(".ccb9e-module__45KE7q__linkOn");
   if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
@@ -624,7 +651,7 @@ function paint(reset) {
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
     if (r.name === "home") setHero(0);
-    $$(".row-scroll").forEach(updateArrows);
+    $(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   }
@@ -901,7 +928,7 @@ function init() {
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("row-scroll")) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
-  window.addEventListener("resize", () => { $$(".row-scroll").forEach(updateArrows); lights(); });
+  window.addEventListener("resize", () => { $(".cc60c-module__3gaoCG__track").forEach(updateArrows); lights(); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
