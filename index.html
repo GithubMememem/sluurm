@@ -362,15 +362,19 @@ function dd(id, opts, val, pill) {
   return '<span class="dd' + (pill ? " pill" : "") + '"><button class="dd-btn" data-act="dd" aria-haspopup="listbox">' + esc(cur.label) + ic("down", "sm") + '</button><div class="dd-menu" role="listbox">' +
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
-const wideCard = (it) => '<a class="card wide zb101-module__ c34d6c3b09-module__54AxOG__play Player-module__xXxKtq__epItem Player-module__xXxKtq__epCard" href="#/item/' + it.id + '"><div class="card-art z39c7-module__ c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epStill">' + art(it, "wide") + '<span class="Player-module__xXxKtq__epPlay">' + ic("play") + '</span></div><div class="Player-module__xXxKtq__epInfo"><div class="wide-title zb19c-module__ c34d6c3b09-module__54AxOG__playTitle Player-module__xXxKtq__epTitle">' + esc(it.title) + '</div><div class="Player-module__xXxKtq__epMeta z96c0-module__ c34d6c3b09-module__54AxOG__playMeta">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</div></div></a>';
-const posterCard = (it) => wideCard(it);
-const appCard = (it) => '<article class="card wide app-tile c34d6c3b09-module__54AxOG__play Player-module__xXxKtq__epItem"><button class="app-cover c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epCard" data-act="play" data-id="' + it.id + '" aria-label="Open ' + esc(it.title) + '"><div class="card-art c34d6c3b09-module__54AxOG__playArt Player-module__xXxKtq__epStill">' + art(it, "wide") + '<span class="app-cover-action">' + ic("play") + ' Open</span></div></button><div class="app-tile-foot"><div class="app-tile-info Player-module__xXxKtq__epInfo"><a class="wide-title c34d6c3b09-module__54AxOG__playTitle Player-module__xXxKtq__epTitle" href="#/item/' + it.id + '">' + esc(it.title) + '</a><div class="app-tile-type Player-module__xXxKtq__epMeta c34d6c3b09-module__54AxOG__playMeta">App &amp; service</div></div><button class="app-open" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>Open</span></button></div></article>';
+
+const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__sub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></a>';
+const posterCard = wideCard;
+const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile app-tile"><button class="app-cover" data-act="play" data-id="' + it.id + '" aria-label="Open ' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + (it.cover || it.backdrop ? '<img src="' + esc(it.backdrop || it.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>') + '</span><span class="cc60c-module__3gaoCG__cardActs"><span class="cc60c-module__3gaoCG__mini">' + ic("play") + '</span></span></span></button><a class="cc60c-module__3gaoCG__tileName" href="#/item/' + it.id + '">' + esc(it.title) + '</a><span class="cc60c-module__3gaoCG__sub">App &amp; service</span><button class="app-open" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>Open</span></button></article>';
+
 function secHead(title, viewAll) {
-  return '<div class="sec-head c34d6c3b09-module__54AxOG__shelfHead"><h2 class="sec-title">' + title + '</h2><div class="sec-tools c34d6c3b09-module__54AxOG__shelfEnd">' + (viewAll ? '<a class="viewall c34d6c3b09-module__54AxOG__shelfAll" href="' + viewAll + '">View More ' + ic("right", "sm") + "</a>" : "") +
-    '<button class="arrow c34d6c3b09-module__54AxOG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="arrow c34d6c3b09-module__54AxOG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + "</button></div></div>";
+  return '<div class="cc60c-module__3gaoCG__head"><h2>' + title + '</h2><span class="cc60c-module__3gaoCG__headEnd">' +
+    (viewAll ? '<a class="cc60c-module__3gaoCG__see" href="' + viewAll + '">View More ' + ic("right", "sm") + '</a>' : '') +
+    '<button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + '</button></span></div>';
 }
-const rowSection = (head, cards, none) => '<section class="row c34d6c3b09-module__54AxOG__shelf c4cb3-module__C8OvDa__rowWrap" data-row>' + head + '<div class="row-scroll z6059-module__ c4cb3-module__C8OvDa__row">' + (cards || '<p class="muted">' + none + "</p>") + "</div></section>";
-const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + "</div>" : '<div class="empty">' + none + "</div>");
+const rowSection = (head, cards, none) => '<section class="cc60c-module__3gaoCG__row" data-row>' + head + '<div class="cc60c-module__3gaoCG__track cc60c-module__3gaoCG__fadeR row-scroll">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
+const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + '</div>' : '<div class="empty">' + none + '</div>');
+
 function metaLine(it, full) {
   const b = [];
   if (it.rating) b.push('<span class="rate">' + ic("star", "sm") + rate(it) + "</span>");
@@ -401,11 +405,16 @@ function viewAuth(mode) {
     '<button class="btn btn-light submit" type="button" data-act="submit"><span class="label">' + (login ? "Log in" : "Create account") + "</span></button></div><p class=\"foot\">" +
     (login ? 'New here? <a class="link" href="#/signup">Sign up</a>' : 'Already have an account? <a class="link" href="#/login">Log in</a>') + '</p></div></section>';
 }
+
 function heroHTML(feat) {
-  const slides = feat.map((it, i) => '<article class="slide' + (i === 0 ? " on" : "") + '"><div class="slide-bg">' + art(it, "wide") + '</div><div class="slide-body"><h1 class="hero-h">' + esc(it.title) + "</h1>" + metaLine(it, false) +
-    '<p class="desc">' + esc(it.desc) + '</p><div class="btn-row"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + "<span>" + verb(it) + '</span></button><div class="group">' + libBtn(it) + '<span class="sep"></span><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + "</a></div></div></div></article>").join("");
-  return '<section class="hero">' + slides + '<div class="dots">' + feat.map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + "</div></section>";
+  if (!feat.length) return "";
+  const slides = feat.slice(0, 5).map((it, i) => '<article class="slide' + (i === 0 ? ' on' : '') + '"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__stay cc60c-module__3gaoCG__still cc60c-module__3gaoCG__wide">' +
+    (it.backdrop || it.cover ? '<img class="cc60c-module__3gaoCG__art" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '<div class="cc60c-module__3gaoCG__art" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></div>') +
+    '<div class="cc60c-module__3gaoCG__featureCopy"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span>' + esc(it.title) + '</span></a>' + metaLine(it, false) +
+    '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section></article>').join("");
+  return '<div class="cc60c-module__3gaoCG__root"><div class="hero">' + slides + '<div class="dots">' + feat.slice(0, 5).map((_, i) => '<button class="dot' + (i === 0 ? " on" : "") + '" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i></i></button>').join("") + '</div></div></div>';
 }
+
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
   return ITEMS.filter((i) => i.type === t && (y === "all" || String(i.year) === y)).sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -415,27 +424,27 @@ function trendingRow(p) {
   return rowSection(secHead("Trending " + dd(p + ".type", typeOpts, t) + dd(p + ".year", yearOpts, state.dd[p + ".year"]), t === "game" ? "#/games" : "#/apps"), trendItems(p).map(posterCard).join(""), "Nothing here yet.");
 }
 function sidebar() { return ""; }
+
 function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const popular = games.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 36);
   const featured = games.filter((i) => i.featured || i.backdrop || i.cover).slice(0, 5);
-  const hero = featured.length
-    ? heroHTML(featured)
-    : '<section class="hero sluurm-empty-hero"><div class="sluurm-hero-orb sluurm-hero-orb-a"></div><div class="sluurm-hero-orb sluurm-hero-orb-b"></div><div class="sluurm-empty-copy"><span class="sluurm-eyebrow">YOUR SPACE TO PLAY</span><h1>Find your next<br><em>favourite thing.</em></h1><p>Games, apps and services — all in one place.</p><div class="btn-row"><a class="btn btn-light" href="#/games">' + ic("pad") + '<span>Explore games</span></a><a class="btn btn-glass" href="#/apps">Browse apps</a></div></div><div class="sluurm-hero-mark">SLUURM<span>®</span></div></section>';
+  const hero = featured.length ? heroHTML(featured) : '<div class="cc60c-module__3gaoCG__root"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide"><div class="cc60c-module__3gaoCG__featureCopy"><div class="cc60c-module__3gaoCG__featureHead"><span>Sluurm</span></div><p class="cc60c-module__3gaoCG__text">Games, apps and services in one place.</p><div class="cc60c-module__3gaoCG__acts"><a class="cc60c-module__3gaoCG__play" href="#/games">' + ic("pad") + ' Explore games</a><a class="cc60c-module__3gaoCG__play" href="#/apps">Browse apps</a></div></div></section></div>';
   let rows = '';
   rows += rowSection(secHead("Popular games", "#/games"), popular.map(wideCard).join(""), "Games will appear here when the catalog is available.");
   rows += rowSection(secHead("Recently added", "#/games"), recent.map(wideCard).join(""), "New additions will show up here.");
-  rows += rowSection(secHead("Apps & services", "#/apps"), apps.slice().sort(byUpdated).map(wideCard).join(""), "Apps and services will appear here.");
+  rows += rowSection(secHead("Apps & services", "#/apps"), apps.slice().sort(byUpdated).map(appCard).join(""), "Apps and services will appear here.");
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
   Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  return '<section class="sluurm-home c34d6c3b09-module__54AxOG__home"><div class="sluurm-home-inner">' + hero + '<div class="sluurm-home-content"><div class="rows">' + rows + '</div></div></div></section>';
+  return '<section class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__main">' + hero + rows + '</div></section>';
 }
+
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
 function inRange(it, k) { if (k === "all") return true; const d = new Date((it.updated || "2000-01-01") + "T00:00:00"); return (Date.now() - d.getTime()) / 864e5 <= (k === "week" ? 7 : 31); }
 function skeleton(title) {
