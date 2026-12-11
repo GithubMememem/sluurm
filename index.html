@@ -487,6 +487,7 @@ html,body{background:#080808!important;color:var(--sv-text);font-family:Geist,In
 @media(max-width:480px){#header .brand span{display:none}#header .nav a{padding:8px 7px;font-size:10px}#header .nav a[data-nav="library"]{display:none}#header .hbtn:not(.hbtn-light){display:none}.sluurm-home-inner{padding-left:12px;padding-right:12px}.sluurm-home .hero{height:450px;min-height:400px}.sluurm-home .hero .desc{font-size:12px}.sluurm-home .sec-title{font-size:18px}.sluurm-home .viewall{min-height:29px;padding:0 8px;font-size:11px}.sluurm-home .arrow{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){#header,.sluurm-home .card.wide,.sluurm-home .hero .slide{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="assets/vivarium/cfbbe214935d5.css">
 <link rel="stylesheet" href="assets/vivarium.css">
 <link rel="stylesheet" href="assets/vivarium/c0b7950214004.css">
 
@@ -841,7 +842,7 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  return '<main class="sluurm-home c34d6c3b09-module__54AxOG__home"><div class="sluurm-home-inner">' + hero + '<div class="sluurm-home-content"><div class="rows">' + rows + '</div></div></div></main>';
+  return '<section class="sluurm-home c34d6c3b09-module__54AxOG__home"><div class="sluurm-home-inner">' + hero + '<div class="sluurm-home-content"><div class="rows">' + rows + '</div></div></div></main>';
 }
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
 function inRange(it, k) { if (k === "all") return true; const d = new Date((it.updated || "2000-01-01") + "T00:00:00"); return (Date.now() - d.getTime()) / 864e5 <= (k === "week" ? 7 : 31); }

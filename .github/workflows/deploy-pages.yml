@@ -26,6 +26,7 @@ jobs:
           cp index.html dist/index.html
           if [ -d assets ]; then cp -R assets dist/assets; fi
           mkdir -p dist/assets/vivarium/fonts
+          curl -fsSL https://vivarium.st/_next/static/chunks/cfbbe214935d5.css -o dist/assets/vivarium/cfbbe214935d5.css
           curl -fsSL https://vivarium.st/fonts/Geist-Variable.woff2 -o dist/assets/vivarium/fonts/Geist-Variable.woff2
           curl -fsSL https://vivarium.st/fonts/Creato-Regular.woff2 -o dist/assets/vivarium/fonts/Creato-Regular.woff2
           curl -fsSL https://vivarium.st/fonts/NS-Sans-Light.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Light.woff2
@@ -44,6 +45,7 @@ jobs:
             '89978e658e840b927dddb5cb3a835c7d8526ece79933bd9f3096b301fe1a8571' 'dist/assets/vivarium/fonts/Roboto-400.woff2' \
             'ae0e442895406e9922237108496c2cd60f4947649a826463e2da9860b5c25dd6' 'dist/assets/vivarium/fonts/Roboto-500.woff2' \
             'd9bada3a44bb2ffa66dec5cc781cafc9ef17ed876cd9b0c5f7ef18228b63cebb' 'dist/assets/vivarium/fonts/Roboto-700.woff2' \
+            'c4eff1fbd15623a3fb9f5bfe25b08634fe5f0ea0ab50412e17fd0bb5d5aec60d' 'dist/assets/vivarium/cfbbe214935d5.css' \
             'f97db38f3c17a7e688f29febe383fd8f939a688b03389b48f3ecab121c8491b2' 'dist/assets/vivarium/dither.png' | sha256sum -c -
           if [ -d mall ]; then cp -R mall dist/mall; fi
       - name: Upload Pages artifact
