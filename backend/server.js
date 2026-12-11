@@ -261,7 +261,7 @@ async function proxyHttp(req, res) {
 
     res.statusCode = upstream.status;
     const upstreamType = upstream.headers.get('content-type') || '';
-    const ext = target.pathname.toLowerCase().match(/\\.([a-z0-9]+)$/)?.[1] || '';
+    const ext = target.pathname.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1] || '';
     const inferredTypes = {
       html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8',
       js: 'application/javascript; charset=utf-8', mjs: 'application/javascript; charset=utf-8',
@@ -269,7 +269,7 @@ async function proxyHttp(req, res) {
       svg: 'image/svg+xml', xml: 'application/xml; charset=utf-8',
       wasm: 'application/wasm'
     };
-    const contentType = /text\\/plain/i.test(upstreamType) && inferredTypes[ext]
+    const contentType = /text\/plain/i.test(upstreamType) && inferredTypes[ext]
       ? inferredTypes[ext] : upstreamType;
     if (contentType) res.setHeader('Content-Type', contentType);
     for (const [key, value] of upstream.headers) {
