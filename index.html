@@ -500,6 +500,7 @@ function related(it) {
   const g = it.genres || [], score = (x) => (x.genres || []).filter((y) => g.indexOf(y) > -1).length;
   return ITEMS.filter((x) => x.id !== it.id && x.type === it.type).sort((a, b) => score(b) - score(a) || (b.rating || 0) - (a.rating || 0)).slice(0, 10);
 }
+
 function viewItem(id) {
   const it = BY_ID[id];
   if (!it) return state.loading ? skeleton("") : '<section class="page"><div class="empty">That title isn\'t here.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -509,21 +510,22 @@ function viewItem(id) {
     dd("ver.channel", [{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}], state.dd["ver.channel"], true) +
     '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + '</div></section>' : "";
   const relatedItems = related(it).slice(0, 12);
-  return '<section class="detail detail-page detail-vivarium"><div class="detail-wrap">' +
-    '<div class="detail-hero"><div class="detail-hero-art">' + art(it, "wide") + '<div class="detail-hero-shade"></div></div>' +
-    '<div class="detail-hero-top"><a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a><span class="detail-type">' + typeLabel + '</span></div>' +
-    '<div class="detail-hero-content"><div class="detail-kicker">SLUURM / ' + typeLabel + '</div><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
-    '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
+  return '<section class="detail-page"><div class="detail-wrap">' +
+    '<a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
+    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
+    (it.media ? '<a class="detail-media" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("image", "sm") + ' View media</a>' : '') +
+    '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
+    '<p class="desc">' + esc(it.desc || "No description has been added yet.") + '</p><div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
     '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
-    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div></div></div>' +
-    '<div class="detail-body"><div class="detail-description"><span class="detail-kicker">ABOUT THIS ' + typeLabel + '</span><p class="desc">' + esc(it.desc || "No description has been added yet.") + '</p></div>' +
+    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
     '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
     (it.year ? '<div><span>YEAR</span><b>' + esc(it.year) + '</b></div>' : '') +
     (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
     (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
-    (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div>' + versions + '</div></section>' +
+    (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
     (relatedItems.length ? '<section class="detail-related"><div class="sec-head"><h2 class="sec-title">More ' + (it.type === "game" ? "games" : "apps") + '</h2></div><div class="row-scroll">' + relatedItems.map(wideCard).join("") + '</div></section>' : '');
 }
+
 /* ---------- header ---------- */
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
