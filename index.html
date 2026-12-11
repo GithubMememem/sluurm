@@ -994,7 +994,7 @@ function chrome(user, r) {
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
   $("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("active", active); a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
   const ind = $(".nav-ind"), on = $(".nav a.active");
-  if (ind) { if (on) { ind.style.left = on.offsetLeft + "px"; ind.style.width = on.offsetWidth + "px"; ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
+  if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
   header.classList.toggle("solid", window.scrollY > 24);
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);

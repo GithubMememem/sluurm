@@ -13,10 +13,9 @@
 html,body{font-family:var(--font-body)}
 button,input,select,textarea{font-family:var(--font-body)}
 #grain{background-image:url(./vivarium/dither.png);background-repeat:repeat;background-size:64px 64px;opacity:.045}
-#header .nav.c3531-module__jbLzUW__navPod{border-radius:999px;background:rgba(15,15,15,.78);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);align-items:center;margin:0;padding:5px 6px;display:flex;box-shadow:0 10px 34px #00000080,inset 0 0 0 1px rgba(255,255,255,.12);gap:3px}
-#header .nav a.c3531-module__jbLzUW__navText{width:auto;min-width:0;height:36px;border-radius:999px;color:rgba(255,255,255,.68);font-size:12px;letter-spacing:.005em;transition:color .3s cubic-bezier(.22,1,.36,1),background .3s cubic-bezier(.22,1,.36,1);padding:0 13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
-#header .nav a.c3531-module__jbLzUW__navText:hover{color:#fff;background:rgba(255,255,255,.1)}
-#header .nav a.c3531-module__jbLzUW__navText.active{color:#080808;background:#e6e6e6}
+/* The navigation is styled by the original Vivarium component CSS. */
+#header .nav.ccb9e-module__45KE7q__links{gap:0}
+#header .nav a.ccb9e-module__45KE7q__link{padding:0 16px;height:36px;display:inline-flex;align-items:center;justify-content:center;text-shadow:none}
 #header .brand{font-family:var(--font-label);letter-spacing:-.035em}
 .sluurm-home.c34d6c3b09-module__54AxOG__home{padding-top:var(--yt-bar-h);font-family:var(--font-body)}
 .sluurm-home .c34d6c3b09-module__54AxOG__shelf{grid-column:1/-1}
