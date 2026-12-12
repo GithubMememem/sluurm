@@ -610,6 +610,7 @@ function viewList(type, genre) {
 const PROXY_TABS_KEY = "sluurm.proxy.tabs.v1";
 let proxyHosts = [];
 let proxyHostsLoaded = false;
+let proxyHostsLoading = false;
 function readProxyTabs() { try { const v = JSON.parse(localStorage.getItem(PROXY_TABS_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.url === "string").slice(0,12) : []; } catch { return []; } }
 function writeProxyTabs(v) { try { localStorage.setItem(PROXY_TABS_KEY, JSON.stringify(v.slice(0,12))); } catch {} }
 function proxyAddress(raw) {
@@ -651,21 +652,32 @@ function proxyTabsHTML() {
   if (!tabs.length) return '<div class="proxy-empty">Your proxy tabs will appear here after you open an allowed website.</div>';
   return tabs.map((tab, i) => '<div class="proxy-tab"><span class="proxy-tab-favicon">◉</span><button class="proxy-tab-main" data-act="proxy-tab" data-index="' + i + '"><b>' + esc(tab.title || tab.host) + '</b><small>' + esc(tab.url) + '</small></button><button class="proxy-tab-x" data-act="proxy-remove" data-index="' + i + '" aria-label="Remove saved tab">×</button></div>').join("");
 }
+function renderProxyHosts() {
+  const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
+  if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
+  if (count) count.textContent = proxyHosts.length + " enabled";
+  if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
+}
 function loadProxyHosts() {
-  if (proxyHostsLoaded) return;
-  proxyHostsLoaded = true;
+  if (proxyHostsLoaded) { renderProxyHosts(); return; }
+  if (proxyHostsLoading) return;
+  proxyHostsLoading = true;
   const backend = window.SLUURM_DATA?.config?.backendUrl;
-  if (!backend) return;
+  if (!backend) { proxyHostsLoading = false; return; }
   fetch(backend.replace(/\/$/, "") + "/api/proxy-hosts", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("Proxy host list unavailable"); return r.json(); })
     .then(data => {
       proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^[a-z0-9.-]+$/.test(x)) : [];
-      const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
-      if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
-      if (count) count.textContent = proxyHosts.length + " enabled";
-      if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
+      proxyHostsLoaded = true;
+      proxyHostsLoading = false;
+      renderProxyHosts();
     })
-    .catch(() => { const el = $("#proxy-host-list"); if (el) el.innerHTML = '<span class="muted">Could not load the allowed-host list.</span>'; const st = $("#proxy-service-state"); if (st) st.textContent = "Service unavailable"; });
+    .catch(() => {
+      proxyHostsLoading = false;
+      const el = $("#proxy-host-list"), st = $("#proxy-service-state");
+      if (el) el.innerHTML = '<span class="muted">Could not load the allowed-host list.</span>';
+      if (st) st.textContent = "Service unavailable";
+    });
 }
 function viewProxy() {
   const configured = proxyHosts.length;
