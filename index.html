@@ -93,7 +93,7 @@ img{max-width:100%}
 .userscript-row button{border:0;background:transparent;color:#ff8b77;font-size:10px}
 .userscript-empty{color:#aaa;font-size:11px}
 @media(max-width:650px){.proxy-newtab{min-height:calc(100vh - 130px);padding:20px 16px 70px}.proxy-search-mark{width:60px;height:60px;font-size:30px}.proxy-extension-button{right:16px;top:14px}}
-</style>
+.proxy-browser{width:100%;height:min(78vh,900px);min-height:420px;margin-top:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#101010}.proxy-browser-toolbar{display:flex;align-items:center;gap:8px;padding:10px;background:#171717;border-bottom:1px solid #ffffff12}.proxy-browser-toolbar>button{width:36px;height:36px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;color:#ddd}.proxy-browser-toolbar .proxy-url{height:38px;min-width:0;padding:0 12px;border-radius:10px;background:#0d0d0d;font-size:12px}.proxy-browser-toolbar .proxy-launch{height:38px;padding:0 15px;background:#f03000;color:#fff}.proxy-browser iframe{display:block;width:100%;height:calc(100% - 59px);min-height:360px;border:0;background:#080808}.userscript-row small{display:block;max-width:205px;margin-top:4px;color:#888;font-size:9px;overflow-wrap:anywhere}.userscript-row>span:last-child{display:flex;gap:8px;flex:0 0 auto}</style>
 
 
 
@@ -688,29 +688,14 @@ function proxyAddress(raw) {
   if (!proxyHosts.includes(host)) throw new Error("That host is not enabled on Sluurm's proxy yet.");
   return { url: u, host };
 }
-function searchGoogle(raw) {
-  const query = String(raw || "").trim();
-  if (!query) { toast("Type something to search Google."); return; }
-  window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank", "noopener");
-}
-function launchProxy(raw, save = true) {
-  try {
-    const parsed = proxyAddress(raw), backend = window.SLUURM_DATA?.config?.backendUrl;
-    if (!backend) throw new Error("Proxy service is not configured.");
-    const path = parsed.url.pathname + parsed.url.search + parsed.url.hash;
-    const target = backend.replace(/\/$/, "") + "/proxy/" + parsed.host + path;
-    if (save) {
-      const tabs = readProxyTabs().filter(x => x.url !== parsed.url.href);
-      tabs.unshift({ url: parsed.url.href, host: parsed.host, title: parsed.host, added: Date.now() });
-      writeProxyTabs(tabs);
-    }
-    toast("Opening " + parsed.host);
-    window.location.assign(target);
-    const input = $("#proxy-address"); if (input) input.value = parsed.url.href;
-    const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML();
-    const count = $("#proxy-tab-count"); if (count) count.textContent = readProxyTabs().length + " saved";
-  } catch (error) { toast(error.message || "Could not open that address."); }
-}
+function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
+function searchGoogle(raw){const q=String(raw||"").trim();if(!q){toast("Type something to search.");return;}const u="https://www.google.com/search?q="+encodeURIComponent(q);if(proxyHosts.includes("www.google.com")||proxyHosts.includes("google.com"))launchProxy(u);else toast("Google Search is not enabled in the proxy host list yet.");}
+function launchProxy(raw){try{const p=proxyAddress(raw),b=proxyBackendUrl();if(!b)throw Error("Proxy service is not configured.");const f=$("#proxy-frame"),w=$("#proxy-browser"),n=$("#proxy-newtab");if(!f||!w||!n)throw Error("Proxy workspace is not ready. Reopen the Proxy page.");const i=$("#proxy-browser-address");if(i)i.value=p.url.href;n.hidden=true;w.hidden=false;f.src=b+"/proxy/"+p.host+p.url.pathname+p.url.search+p.url.hash;toast("Opening "+p.host+" inside Sluurm");}catch(e){toast(e.message||"Could not open that address.");}}
+function proxyFrameTarget(raw){try{const u=new URL(raw),b=new URL(proxyBackendUrl());if(u.origin!==b.origin)return null;const m=/^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);return m?new URL("https://"+m[1]+(m[2]||"/")+u.search+u.hash):null;}catch{return null;}}
+function userScriptMatches(x,target){return(Array.isArray(x.matches)?x.matches:[]).some(p=>{if(typeof p!=="string")return false;let e=p.trim().replaceAll(".","\\.").replaceAll("/","\\/").replaceAll("*",".*");try{return new RegExp("^"+e+"$","i").test(target.href);}catch{return false;}});}
+function sendMatchingUserScripts(raw){const f=$("#proxy-frame"),b=proxyBackendUrl(),t=proxyFrameTarget(raw);if(!f?.contentWindow||!b||!t)return;const scripts=readUserScripts().filter(x=>x.enabled===true&&userScriptMatches(x,t)).map(x=>({name:x.name,code:x.code}));try{f.contentWindow.postMessage({type:"sluurm:run-userscripts",scripts},new URL(b).origin);}catch{}}
+function handleProxyMessage(e){const f=$("#proxy-frame"),b=proxyBackendUrl();if(!f?.contentWindow||e.source!==f.contentWindow||!b)return;try{if(e.origin!==new URL(b).origin)return;}catch{return;}if(e.data?.type!=="sluurm:proxy-ready"||typeof e.data.url!=="string")return;const t=proxyFrameTarget(e.data.url);if(!t)return;const i=$("#proxy-browser-address");if(i)i.value=t.href;sendMatchingUserScripts(e.data.url);}
+function proxyNewTab(){const f=$("#proxy-frame"),w=$("#proxy-browser"),n=$("#proxy-newtab");if(f)f.src="about:blank";if(w)w.hidden=true;if(n)n.hidden=false;const i=$("#proxy-address");if(i){i.value="";i.focus();}}
 function proxyTabsHTML() {
   const tabs = readProxyTabs();
   if (!tabs.length) return '<div class="proxy-empty">Your proxy tabs will appear here after you open an allowed website.</div>';
@@ -757,16 +742,7 @@ function importUserScript(file){
  const list=readUserScripts();list.push({name:file.name,code,added:Date.now()});try{localStorage.setItem("sluurm.userscripts.v1",JSON.stringify(list));renderUserScripts();toast("Userscript imported to this device.");}catch{toast("Could not save this userscript.");}};
  reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);
 }
-function viewProxy() {
-  return '<section class="proxy-page proxy-newtab">' +
-    '<div class="proxy-newtab-center"><div class="proxy-search-mark">S</div>' +
-    '<form class="proxy-form proxy-search-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website" aria-label="Search Google or enter a website"><button class="proxy-launch" type="submit" data-act="proxy-open" aria-label="Go">↗</button></form>' +
-    '<div class="proxy-shortcuts"><button type="button" data-act="proxy-google">Google Search</button><button type="button" data-act="proxy-newtab">＋</button></div></div>' +
-    '<input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
-    '<button class="proxy-extension-button" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("puzzle") + '</button>' +
-    '<section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close" aria-label="Close">×</button></div><p>Import .user.js files to keep them in your local script library.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts are stored on this device. They are not automatically run on websites.</small></section>' +
-    '</section>';
-}
+function viewProxy(){return '<section class="proxy-page proxy-newtab"><div class="proxy-newtab" id="proxy-newtab"><div class="proxy-newtab-center"><div class="proxy-search-mark">S</div><form class="proxy-form proxy-search-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website" aria-label="Search Google or enter a website"><button class="proxy-launch" type="button" data-act="proxy-open" aria-label="Go">↗</button></form><div class="proxy-shortcuts"><button type="button" data-act="proxy-google">Google Search</button><button type="button" data-act="proxy-newtab">＋ New tab</button></div></div></div><section class="proxy-browser" id="proxy-browser" hidden><div class="proxy-browser-toolbar"><button type="button" data-act="proxy-back">‹</button><button type="button" data-act="proxy-forward">›</button><button type="button" data-act="proxy-reload">↻</button><input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" aria-label="Website address"><button type="button" class="proxy-launch" data-act="proxy-browser-go">Go</button><button type="button" data-act="proxy-newtab">＋</button></div><iframe id="proxy-frame" title="Proxied website" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></section><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden><button class="proxy-extension-button" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("puzzle") + '</button><section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Scripts run only after you enable them and only on matching @match URLs. Only enable code you trust; it can read and change that page.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Runs after page load. @grant APIs and document-start execution are not supported.</small></section></section>';}
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
   return '<section class="page"><div class="page-head"><div><h1>Library</h1><p class="muted">' + list.length + " saved</p></div></div>" +
