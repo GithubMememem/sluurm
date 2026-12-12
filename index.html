@@ -160,6 +160,36 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
   }
 }
 </style>
+
+<style id="sluurm-browser-refresh">
+.proxy-page{width:min(1180px,100%);padding-top:116px}
+.proxy-head h1,.apps-page .page-head h1{font-family:var(--font-body,"Geist",Arial,sans-serif)!important;font-weight:750!important;letter-spacing:-.055em!important}
+.proxy-kicker{display:block;margin-bottom:9px;color:#aaa;font-size:9px;font-weight:800;letter-spacing:.22em}
+.proxy-head p{font-size:13px}
+.chrome-shell{overflow:hidden;border:1px solid #ffffff20;border-radius:18px;background:#111;box-shadow:0 24px 70px #0006}
+.chrome-top{height:48px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#181818;border-bottom:1px solid #ffffff0d}
+.chrome-dots{display:flex;gap:6px}.chrome-dots i{width:9px;height:9px;border-radius:50%;background:#ff6058}.chrome-dots i:nth-child(2){background:#ffbd2e}.chrome-dots i:nth-child(3){background:#28c840}
+.chrome-brand{display:flex;align-items:center;gap:8px;color:#e9e9e9;font-size:11px;font-weight:650}.chrome-mark{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#f03000;color:#fff;font-size:12px;font-weight:850}
+.chrome-private{margin-left:auto;color:#777;font-size:9px;font-weight:750;letter-spacing:.12em}
+.chrome-toolbar{display:flex;align-items:center;gap:10px;padding:13px 15px;background:#202020}
+.chrome-lock{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ffffff0b;color:#aaa;font-size:17px}
+.chrome-toolbar .proxy-form{flex:1;min-width:0;gap:8px}.chrome-toolbar .proxy-url{height:42px;border:1px solid #ffffff0d;border-radius:999px;background:#101010;font-size:13px;padding:0 17px}.chrome-toolbar .proxy-url:focus{border-color:#f03000aa;box-shadow:0 0 0 3px #f030001c}
+.chrome-toolbar .proxy-launch{height:42px;padding:0 20px;border-radius:999px;background:#f03000;color:#fff}.chrome-toolbar .proxy-launch:hover{background:#ff4520}
+.chrome-icon{width:38px;height:38px;border:1px solid #ffffff12;border-radius:50%;background:#ffffff08;color:#8ab4f8;font-size:17px;font-weight:800}
+.chrome-bookmarks{display:flex;align-items:center;gap:14px;min-height:43px;padding:0 17px;border-top:1px solid #ffffff0c;background:#171717}
+.chrome-bookmarks button{padding:5px 8px;border:0;border-radius:7px;background:transparent;color:#c9c9c9;font-size:10px}.chrome-bookmarks button:hover{background:#ffffff12;color:#fff}
+.bookmark-label{color:#777;font-size:8px;font-weight:800;letter-spacing:.14em}.bookmark-spacer{flex:1}.bookmark-safe{color:#777;font-size:9px}
+.proxy-section{margin-top:27px}.proxy-section-head h2{font-family:var(--font-body,"Geist",Arial,sans-serif);font-size:14px;font-weight:750;letter-spacing:-.025em}
+.proxy-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+.proxy-tab{min-width:0;max-width:none;min-height:62px;padding:9px 10px;border-radius:12px;background:#111}
+.proxy-tab-favicon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 auto;border-radius:9px;background:#f030001c;color:#ff6247;font-size:14px}
+.proxy-tab-main{padding:0;border:0;background:transparent;color:#fff;text-align:left;cursor:pointer}
+.proxy-tab-main b{font-size:11px}.proxy-tab-main small{font-size:9px;color:#888}
+.proxy-tab-x{flex:0 0 auto}
+.proxy-hosts{gap:8px}.proxy-host{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;cursor:pointer;transition:.16s}.proxy-host:hover{border-color:#f03000aa;background:#f0300018;color:#fff}.proxy-host span{color:#888}
+.proxy-foot{gap:10px 18px}
+@media(max-width:700px){.proxy-page{padding:94px 15px 40px}.chrome-top{height:43px}.chrome-toolbar{gap:7px;padding:10px}.chrome-lock{display:none}.chrome-toolbar .proxy-launch{padding:0 14px}.chrome-private{font-size:8px}.chrome-bookmarks{gap:5px;padding:0 9px}.bookmark-safe{display:none}.proxy-tabs{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -423,8 +453,10 @@ const mono = (it) => esc(it.title.split(/\s+/).slice(0, 2).map((w) => w[0] || ""
 function art(it, k, shift) {
   const x = shift ? Object.assign({}, it, { hue: (hueOf(it) + shift) % 360 }) : it;
   const src = k === "poster" ? it.cover : it.backdrop || it.cover;
+  const imageSrc = src ? String(src).replace(/\/mqdefault\.(jpg|webp)(\?.*)?$/i, "/maxresdefault.$1$2").replace(/\/400x246\//i, "/800x492/").replace(/\/280px-/i, "/640px-").replace(/\/thumbnail\/width\/360\/height\/360/i, "/thumbnail/width/900/height/900") : "";
+  const fallbackSrc = src && /ytimg\.com/i.test(src) ? String(src).replace(/\/(?:maxresdefault|mqdefault)\.(jpg|webp)(\?.*)?$/i, "/hqdefault.jpg") : "";
   return '<div class="art art-' + k + '" style="' + artBg(x, k) + '"><span class="mono">' + mono(it) + "</span></div>" +
-    (src ? '<img class="art-img" src="' + esc(src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onerror="this.remove()">' : "");
+    (imageSrc ? '<img class="art-img" src="' + esc(imageSrc) + '" data-fallback="' + esc(fallbackSrc) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.remove();}">' : "");
 }
 
 /* ---------- state ---------- */
@@ -590,6 +622,11 @@ function proxyAddress(raw) {
   if (!proxyHosts.includes(host)) throw new Error("That host is not enabled on Sluurm's proxy yet.");
   return { url: u, host };
 }
+function searchGoogle(raw) {
+  const query = String(raw || "").trim();
+  if (!query) { toast("Type something to search Google."); return; }
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank", "noopener");
+}
 function launchProxy(raw, save = true) {
   try {
     const parsed = proxyAddress(raw), backend = window.SLUURM_DATA?.config?.backendUrl;
@@ -611,7 +648,7 @@ function launchProxy(raw, save = true) {
 function proxyTabsHTML() {
   const tabs = readProxyTabs();
   if (!tabs.length) return '<div class="proxy-empty">Your proxy tabs will appear here after you open an allowed website.</div>';
-  return tabs.map((tab, i) => '<div class="proxy-tab"><button class="proxy-tab-main" data-act="proxy-tab" data-index="' + i + '"><b>' + esc(tab.title || tab.host) + '</b><small>' + esc(tab.url) + '</small></button><button class="proxy-tab-x" data-act="proxy-remove" data-index="' + i + '" aria-label="Remove tab">×</button></div>').join("");
+  return tabs.map((tab, i) => '<div class="proxy-tab"><span class="proxy-tab-favicon">◉</span><button class="proxy-tab-main" data-act="proxy-tab" data-index="' + i + '"><b>' + esc(tab.title || tab.host) + '</b><small>' + esc(tab.url) + '</small></button><button class="proxy-tab-x" data-act="proxy-remove" data-index="' + i + '" aria-label="Remove saved tab">×</button></div>').join("");
 }
 function loadProxyHosts() {
   if (proxyHostsLoaded) return;
@@ -623,7 +660,7 @@ function loadProxyHosts() {
     .then(data => {
       proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^[a-z0-9.-]+$/.test(x)) : [];
       const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
-      if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<span class="proxy-host">' + esc(h) + '</span>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
+      if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
       if (count) count.textContent = proxyHosts.length + " enabled";
       if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
     })
@@ -631,11 +668,13 @@ function loadProxyHosts() {
 }
 function viewProxy() {
   const configured = proxyHosts.length;
-  return '<section class="proxy-page"><div class="proxy-head"><div><h1>Proxy</h1><p>Open supported websites through Sluurm’s configured proxy.</p></div><span class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</span></div>' +
-    '<div class="proxy-box"><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="Website address"><button class="proxy-launch" type="submit" data-act="proxy-open">Open in new tab ↗</button></form><p class="proxy-hint">Only HTTPS sites explicitly enabled by the Sluurm server can be opened. Each site opens in its own browser tab; Sluurm stays open here.</p></div>' +
-    '<div class="proxy-section"><div class="proxy-section-head"><h2>Your tabs</h2><span class="proxy-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></div>' +
-    '<div class="proxy-section"><div class="proxy-section-head"><h2>Enabled websites</h2><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></div>' +
-    '<div class="proxy-foot"><span>↗ Separate browser tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span></div></section>';
+  return '<section class="proxy-page"><div class="proxy-head"><div><span class="proxy-kicker">SLUURM BROWSER</span><h1>Proxy</h1><p>A lightweight browser workspace for your supported sites.</p></div><span class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</span></div>' +
+    '<div class="chrome-shell"><div class="chrome-top"><div class="chrome-dots"><i></i><i></i><i></i></div><div class="chrome-brand"><span class="chrome-mark">S</span><span>Sluurm Browser</span></div><span class="chrome-private">HTTPS · ALLOWLISTED</span></div>' +
+    '<div class="chrome-toolbar"><span class="chrome-lock">⌑</span><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website address" aria-label="Search Google or enter a website address"><button class="proxy-launch" type="submit" data-act="proxy-open">Go <span>↗</span></button></form><button class="chrome-icon" type="button" data-act="proxy-google" title="Search Google" aria-label="Search Google">G</button></div>' +
+    '<div class="chrome-bookmarks"><span class="bookmark-label">QUICK ACCESS</span><button data-act="proxy-google">Google Search</button><button data-act="proxy-newtab">＋ New tab</button><span class="bookmark-spacer"></span><span class="bookmark-safe">Only approved hosts open through Sluurm</span></div></div>' +
+    '<div class="proxy-section"><div class="proxy-section-head"><h2>Open tabs</h2><span class="proxy-count" id="proxy-tab-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></div>' +
+    '<div class="proxy-section"><div class="proxy-section-head"><h2>Quick launch</h2><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></div>' +
+    '<div class="proxy-foot"><span>↗ Opens in real Chrome tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span><span>⌘ Enter to open</span></div></section>';
 }
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
@@ -829,7 +868,10 @@ function onClick(e) {
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
-    case "proxy-open": { launchProxy($("#proxy-address")?.value); break; }
+    case "proxy-open": { const value = $("#proxy-address")?.value || ""; if (/^https?:\/\//i.test(value.trim()) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value.trim())) launchProxy(value); else searchGoogle(value); break; }
+    case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
+    case "proxy-newtab": { const input = $("#proxy-address"); if (input) { input.value = ""; input.focus(); } break; }
+    case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
     case "proxy-tab": { const tab = readProxyTabs()[+t.dataset.index]; if (tab) launchProxy(tab.url, false); break; }
     case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $(".proxy-count"); if (count) count.textContent = tabs.length + " saved"; break; }
     case "reload": state.loading = true; state.loadError = false; paint(false); bootCatalog(); break;
