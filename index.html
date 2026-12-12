@@ -608,10 +608,7 @@ function updateArrows(sc) {
   const w = sc.closest("[data-row]"); if (!w) return;
   const a = $('[data-dir="-1"]', w), b = $('[data-dir="1"]', w);
   if (a) a.disabled = sc.scrollLeft <= 2;
-  if (b) {
-    const hasMoreCards = sc.children.length > 4;
-    b.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2 && !hasMoreCards;
-  }
+  if (b) b.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
 }
 function chrome(user, r) {
   const showChrome = PUBLIC.indexOf(r.name) < 0, header = $("#header"), tabs = $("#tabs");
@@ -912,7 +909,7 @@ function init() {
   grain(); lights(); Atmos.start();
   document.addEventListener("click", onClick); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
-  document.addEventListener("scroll", (e) => { if (e.target.classList && e.target.classList.contains("row-scroll")) updateArrows(e.target); }, true);
+  document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
   window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); lights(); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
