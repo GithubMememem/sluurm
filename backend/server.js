@@ -270,7 +270,7 @@ async function proxyHttp(req, res) {
   // Let fetch negotiate compressed responses; Node transparently decompresses them.
   headers['accept-encoding'] = 'gzip, deflate, br';
   if (headers.origin) headers.origin = target.origin;
-  if (headers.referer && headers.referer.startsWith(FRONTEND_URL.replace(/\\/+$/, ''))) delete headers.referer;
+  if (headers.referer && headers.referer.startsWith(FRONTEND_URL.replace(/\/+$/, ''))) delete headers.referer;
 
   try {
     let body;
