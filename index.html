@@ -72,6 +72,27 @@ img{max-width:100%}
 .proxy-hosts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .proxy-host{padding:6px 9px;border:1px solid #ffffff14;border-radius:7px;background:#ffffff06;color:#ddd;font:10px ui-monospace,monospace}
 @media(max-width:700px){.proxy-page{padding:92px 18px 44px}.proxy-head{align-items:start;flex-direction:column}.proxy-box{padding:16px}.proxy-form{flex-direction:column}.proxy-launch{width:100%}}
+/* Minimal browser new-tab proxy surface */
+.proxy-newtab{position:relative;min-height:calc(100vh - 150px);display:grid;place-items:center;padding:30px 22px 90px}
+.proxy-newtab-center{width:min(680px,100%);display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:-5vh}
+.proxy-search-mark{width:72px;height:72px;display:grid;place-items:center;border-radius:23px;background:#f03000;color:white;font-size:36px;font-weight:850;letter-spacing:-.08em;box-shadow:0 15px 50px #f030002e}
+.proxy-search-form{width:100%;height:58px;padding:5px 6px 5px 18px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.055);box-shadow:0 15px 55px rgba(0,0,0,.22);backdrop-filter:blur(18px)}
+.proxy-search-form .proxy-url{height:44px;padding:0 5px;border:0;background:transparent;outline:0;box-shadow:none;font-size:14px}
+.proxy-search-form .proxy-launch{width:44px;height:44px;padding:0;border-radius:13px;background:#f03000;color:#fff;font-size:18px}
+.proxy-shortcuts{display:flex;align-items:center;gap:9px}
+.proxy-shortcuts button{height:37px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.045);color:var(--text-muted);font-size:11px}
+.proxy-shortcuts button:hover{background:rgba(255,255,255,.1);color:#fff}
+.proxy-extension-button{position:absolute;right:26px;top:24px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(255,255,255,.055);color:#eee}
+.proxy-extension-button svg{width:19px;height:19px}
+.userscript-panel{position:absolute;z-index:30;right:24px;top:75px;width:min(340px,calc(100vw - 32px));padding:17px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:#171717;box-shadow:0 20px 70px #0009}
+.userscript-panel-head{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.userscript-panel-head button{border:0;background:transparent;color:#aaa;font-size:22px}
+.userscript-panel p,.userscript-panel small{display:block;color:rgba(255,255,255,.58);font-size:11px;line-height:1.6}
+.userscript-import{width:100%;height:38px;margin:8px 0;border:0;border-radius:10px;background:#f03000;color:white;font-size:12px;font-weight:650}
+.userscript-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff14;font-size:11px}
+.userscript-row button{border:0;background:transparent;color:#ff8b77;font-size:10px}
+.userscript-empty{color:#aaa;font-size:11px}
+@media(max-width:650px){.proxy-newtab{min-height:calc(100vh - 130px);padding:20px 16px 70px}.proxy-search-mark{width:60px;height:60px;font-size:30px}.proxy-extension-button{right:16px;top:14px}}
 </style>
 
 
@@ -680,9 +701,8 @@ function launchProxy(raw, save = true) {
       tabs.unshift({ url: parsed.url.href, host: parsed.host, title: parsed.host, added: Date.now() });
       writeProxyTabs(tabs);
     }
-    const opened = window.open(target, "_blank", "noopener");
-    if (!opened) toast("Allow pop-ups to open the proxied tab.");
-    else toast("Opened " + parsed.host);
+    toast("Opening " + parsed.host);
+    window.location.assign(target);
     const input = $("#proxy-address"); if (input) input.value = parsed.url.href;
     const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML();
     const count = $("#proxy-tab-count"); if (count) count.textContent = readProxyTabs().length + " saved";
@@ -720,20 +740,29 @@ function loadProxyHosts() {
       if (st) st.textContent = "Service unavailable";
     });
 }
+function readUserScripts(){try{const x=JSON.parse(localStorage.getItem("sluurm.userscripts.v1")||"[]");return Array.isArray(x)?x:[];}catch{return [];}}
+function renderUserScripts(){
+ const el=$("#userscript-list");if(!el)return;const list=readUserScripts();
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="userscript-row"><span>'+esc(x.name)+'</span><button type="button" data-act="userscript-remove" data-index="'+i+'">Remove</button></div>').join(""):'<p class="userscript-empty">No userscripts imported.</p>';
+}
+function importUserScript(file){
+ if(!file)return;
+ if(!/\.user\.js$|\.js$/i.test(file.name)){toast("Choose a JavaScript userscript.");return;}
+ if(file.size>1024*1024){toast("Userscript must be smaller than 1 MB.");return;}
+ const reader=new FileReader();
+ reader.onload=()=>{const code=String(reader.result||"");if(!code.trim()){toast("That userscript is empty.");return;}
+ const list=readUserScripts();list.push({name:file.name,code,added:Date.now()});try{localStorage.setItem("sluurm.userscripts.v1",JSON.stringify(list));renderUserScripts();toast("Userscript imported to this device.");}catch{toast("Could not save this userscript.");}};
+ reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);
+}
 function viewProxy() {
-  const configured = proxyHosts.length;
-  return '<section class="proxy-page classroom-proxy"><div class="proxy-layout">' +
-    '<aside class="proxy-rail" aria-label="Proxy navigation"><a class="proxy-rail-item is-current" href="#/proxy" aria-label="Proxy home">' + ic("home") + '<span>Home</span></a><a class="proxy-rail-item" href="#/games" aria-label="Games">' + ic("pad") + '<span>Games</span></a><a class="proxy-rail-item" href="#/apps" aria-label="Apps">' + ic("grid") + '<span>Apps</span></a><a class="proxy-rail-item" href="#/library" aria-label="Library">' + ic("mark") + '<span>Library</span></a></aside>' +
-    '<div class="proxy-main"><header class="proxy-course-head"><div class="proxy-crumb"><span class="proxy-logo">S</span><span>Sluurm</span><b>›</b><strong>Proxy Workspace</strong></div><div class="proxy-course-sub">Supported websites and saved sessions</div></header>' +
-    '<nav class="proxy-course-tabs" aria-label="Proxy sections"><a class="active" href="#proxy-stream">Stream</a><a href="#proxy-tabs">Open tabs</a><a href="#proxy-sites">Allowed sites</a></nav>' +
-    '<div class="proxy-content" id="proxy-stream"><aside class="proxy-side-card"><h3>Proxy status</h3><p class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</p><div class="proxy-side-divider"></div><p class="proxy-side-note">Only approved HTTPS hosts can be opened through the Sluurm proxy.</p><a href="#proxy-sites" class="proxy-view-all">View allowed sites</a></aside>' +
-    '<div class="proxy-feed"><div class="proxy-compose"><div class="proxy-compose-icon">' + ic("search") + '</div><div><strong>Open a website</strong><p>Search Google or enter a supported address.</p></div></div>' +
-    '<div class="chrome-shell"><div class="chrome-top"><div class="chrome-dots"><i></i><i></i><i></i></div><div class="chrome-brand"><span class="chrome-mark">S</span><span>Sluurm Browser</span></div><span class="chrome-private">HTTPS · ALLOWLISTED</span></div>' +
-    '<div class="chrome-toolbar"><span class="chrome-lock">⌑</span><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website address" aria-label="Search Google or enter a website address"><button class="proxy-launch" type="submit" data-act="proxy-open">Go <span>↗</span></button></form><button class="chrome-icon" type="button" data-act="proxy-google" title="Search Google" aria-label="Search Google">G</button></div>' +
-    '<div class="chrome-bookmarks"><span class="bookmark-label">QUICK ACCESS</span><button data-act="proxy-google">Google Search</button><button data-act="proxy-newtab">＋ New tab</button><span class="bookmark-spacer"></span><span class="bookmark-safe">Approved sites only</span></div></div>' +
-    '<section class="proxy-feed-card" id="proxy-tabs"><div class="proxy-feed-head"><div><h2>Open tabs</h2><p>Your recently opened proxy sessions.</p></div><span class="proxy-count" id="proxy-tab-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></section>' +
-    '<section class="proxy-feed-card" id="proxy-sites"><div class="proxy-feed-head"><div><h2>Quick launch</h2><p>Choose a host enabled by the proxy service.</p></div><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></section>' +
-    '<div class="proxy-foot"><span>↗ Opens in real Chrome tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span><span>⌘ Enter to open</span></div></div></div></div></section>';
+  return '<section class="proxy-page proxy-newtab">' +
+    '<div class="proxy-newtab-center"><div class="proxy-search-mark">S</div>' +
+    '<form class="proxy-form proxy-search-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website" aria-label="Search Google or enter a website"><button class="proxy-launch" type="submit" data-act="proxy-open" aria-label="Go">↗</button></form>' +
+    '<div class="proxy-shortcuts"><button type="button" data-act="proxy-google">Google Search</button><button type="button" data-act="proxy-newtab">＋</button></div></div>' +
+    '<input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
+    '<button class="proxy-extension-button" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("puzzle") + '</button>' +
+    '<section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close" aria-label="Close">×</button></div><p>Import .user.js files to keep them in your local script library.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts are stored on this device. They are not automatically run on websites.</small></section>' +
+    '</section>';
 }
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
@@ -927,7 +956,11 @@ function onClick(e) {
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
-    case "proxy-open": { const value = $("#proxy-address")?.value || ""; if (/^https?:\/\//i.test(value.trim()) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value.trim())) launchProxy(value); else searchGoogle(value); break; }
+    case "userscript-remove": { const list=readUserScripts();list.splice(+t.dataset.index,1);localStorage.setItem("sluurm.userscripts.v1",JSON.stringify(list));renderUserScripts();break; }
+    case "userscript-open": { const panel=$("#userscript-panel"); if(panel){panel.hidden=!panel.hidden;renderUserScripts();} break; }
+    case "userscript-close": { const panel=$("#userscript-panel"); if(panel)panel.hidden=true; break; }
+    case "userscript-import": { $("#userscript-file")?.click(); break; }
+case "proxy-open": { const value = $("#proxy-address")?.value || ""; if (/^https?:\/\//i.test(value.trim()) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value.trim())) launchProxy(value); else searchGoogle(value); break; }
     case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
     case "proxy-newtab": { const input = $("#proxy-address"); if (input) { input.value = ""; input.focus(); } break; }
     case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
@@ -1167,7 +1200,8 @@ function lights() {
 function init() {
   const l = document.createElement("link"); l.rel = "icon"; l.href = assets().logo || ""; document.head.appendChild(l);
   grain(); lights(); Atmos.start();
-  document.addEventListener("click", onClick); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
+  document.addEventListener("click", onClick);
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-file"){importUserScript(e.target.files&&e.target.files[0]);e.target.value="";}}); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
