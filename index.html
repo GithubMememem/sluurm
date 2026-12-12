@@ -80,6 +80,43 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 #header .sluurm-auth-primary{background:rgba(255,255,255,.12)}
 @media(max-width:760px){#header .sluurm-search{width:40px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0}#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
 
+
+/* Sluurm hero carousel: source feature styles expect one panel.
+   Keep the five featured panels layered inside a single hero viewport. */
+.sluurm-home-hero{
+  position:relative;
+  height:82svh;
+  min-height:560px;
+  max-height:900px;
+  padding-top:0!important;
+  overflow:hidden;
+  isolation:isolate;
+}
+.sluurm-home-hero>.sluurm-feature-slide{
+  position:absolute!important;
+  inset:0!important;
+  width:100%;
+  height:100%!important;
+  min-height:0;
+  max-height:none;
+  margin:0!important;
+  aspect-ratio:auto!important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:1;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+.sluurm-home-hero>.sluurm-feature-slide.is-active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:2;
+}
+.sluurm-home-hero>.cc60c-module__3gaoCG__segs{z-index:5}
+@media(max-width:768px){
+  .sluurm-home-hero{height:72svh;min-height:480px;max-height:760px;padding-top:0!important}
+}
 </style>
 
 
