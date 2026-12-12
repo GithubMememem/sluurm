@@ -946,7 +946,7 @@ function onClick(e) {
 case "proxy-open": { const value = $("#proxy-address")?.value || ""; if (/^https?:\/\//i.test(value.trim()) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value.trim())) launchProxy(value); else searchGoogle(value); break; }
     case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
     case "proxy-newtab": { proxyNewTab(); break; }
-    case "proxy-browser-go": { launchProxy($("#proxy-browser-address")?.value || ""); break; }
+    case "proxy-browser-go": { const v=($("#proxy-browser-address")?.value || "").trim();if(/^https?:\/\//i.test(v)||/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(v))launchProxy(v);else searchGoogle(v);break; }
     case "proxy-reload": { proxyFrameCommand("reload"); break; }
     case "proxy-back": { proxyFrameCommand("history-back"); break; }
     case "proxy-forward": { proxyFrameCommand("history-forward"); break; }
