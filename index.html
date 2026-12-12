@@ -38,6 +38,40 @@ img{max-width:100%}
 @media(max-width:900px){.page{padding:100px 22px 48px}.detail-page{padding:100px 22px 48px}.detail-layout{grid-template-columns:1fr;gap:24px}.detail-copy{padding:0}.detail-facts{margin-top:20px}}
 @media(max-width:600px){.page{padding:88px 16px 40px}.page-head{align-items:start;flex-direction:column;gap:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.detail-page{padding:88px 16px 40px}.detail-art{border-radius:11px}.detail-copy .desc{font-size:12px}.detail-facts{gap:16px 20px}.detail-section{margin-top:38px}.detail-related{padding:18px 16px 44px}.ver{grid-template-columns:120px minmax(0,1fr);gap:12px}.panel{padding:22px}.apps-scroll>*{flex-basis:78vw}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Sluurm proxy workspace */
+.proxy-page{width:min(1180px,100%);min-height:70vh;margin:0 auto;padding:112px 40px 64px}
+.proxy-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.proxy-head h1{margin:0;font-family:var(--font-label,var(--font-body));font-size:clamp(32px,4vw,46px);letter-spacing:-.05em}
+.proxy-head p{margin:8px 0 0;color:var(--text-muted);font-size:13px}
+.proxy-status{display:inline-flex;align-items:center;gap:7px;color:var(--text-muted);font-size:11px}
+.proxy-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#66d99a;box-shadow:0 0 12px #66d99a66}
+.proxy-box{padding:22px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);box-shadow:0 20px 60px #0003}
+.proxy-form{display:flex;gap:10px}
+.proxy-url{flex:1;min-width:0;height:50px;padding:0 16px;border:1px solid #ffffff20;border-radius:12px;background:#050706;color:#fff;outline:0;font-size:14px}
+.proxy-url:focus{border-color:#ffffff65}
+.proxy-launch{height:50px;padding:0 22px;border:0;border-radius:12px;background:#f1f1f1;color:#111;font-size:13px;font-weight:750}
+.proxy-launch:hover{background:#fff}
+.proxy-hint{margin:12px 2px 0;color:var(--text-muted);font-size:11px;line-height:1.6}
+.proxy-section{margin-top:30px}
+.proxy-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.proxy-section-head h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.02em}
+.proxy-count{color:var(--text-muted);font-size:11px}
+.proxy-tabs{display:flex;gap:9px;overflow:auto;padding:2px 1px 9px;scrollbar-width:thin}
+.proxy-tab{display:flex;align-items:center;gap:10px;min-width:170px;max-width:230px;padding:11px 12px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08;text-align:left}
+.proxy-tab:hover{border-color:#ffffff38;background:#ffffff0d}
+.proxy-tab-main{min-width:0;flex:1}
+.proxy-tab-main b,.proxy-tab-main small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proxy-tab-main b{font-size:12px;font-weight:650}
+.proxy-tab-main small{margin-top:4px;color:var(--text-muted);font-size:10px}
+.proxy-tab-x{display:grid;place-items:center;width:25px;height:25px;border:0;border-radius:7px;background:#ffffff0b;color:#aaa}
+.proxy-tab-x:hover{background:#ffffff20;color:#fff}
+.proxy-empty{padding:24px;border:1px dashed #ffffff20;border-radius:13px;color:var(--text-muted);font-size:12px;line-height:1.7}
+.proxy-foot{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:24px;color:var(--text-muted);font-size:11px}
+.proxy-foot span{display:inline-flex;align-items:center;gap:7px}
+.proxy-hosts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.proxy-host{padding:6px 9px;border:1px solid #ffffff14;border-radius:7px;background:#ffffff06;color:#ddd;font:10px ui-monospace,monospace}
+@media(max-width:700px){.proxy-page{padding:92px 18px 44px}.proxy-head{align-items:start;flex-direction:column}.proxy-box{padding:16px}.proxy-form{flex-direction:column}.proxy-launch{width:100%}}
 </style>
 
 
@@ -540,6 +574,69 @@ function viewList(type, genre) {
   });
   return '<section class="page"><div class="rows">' + rows + "</div></section>";
 }
+
+const PROXY_TABS_KEY = "sluurm.proxy.tabs.v1";
+let proxyHosts = [];
+let proxyHostsLoaded = false;
+function readProxyTabs() { try { const v = JSON.parse(localStorage.getItem(PROXY_TABS_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.url === "string").slice(0,12) : []; } catch { return []; } }
+function writeProxyTabs(v) { try { localStorage.setItem(PROXY_TABS_KEY, JSON.stringify(v.slice(0,12))); } catch {} }
+function proxyAddress(raw) {
+  let value = String(raw || "").trim();
+  if (!value) throw new Error("Enter a website address.");
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
+  let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
+  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
+  const host = u.hostname.toLowerCase();
+  if (!proxyHosts.includes(host)) throw new Error("That host is not enabled on Sluurm's proxy yet.");
+  return { url: u, host };
+}
+function launchProxy(raw, save = true) {
+  try {
+    const parsed = proxyAddress(raw), backend = window.SLUURM_DATA?.config?.backendUrl;
+    if (!backend) throw new Error("Proxy service is not configured.");
+    const path = parsed.url.pathname + parsed.url.search + parsed.url.hash;
+    const target = backend.replace(/\/$/, "") + "/proxy/" + parsed.host + path;
+    if (save) {
+      const tabs = readProxyTabs().filter(x => x.url !== parsed.url.href);
+      tabs.unshift({ url: parsed.url.href, host: parsed.host, title: parsed.host, added: Date.now() });
+      writeProxyTabs(tabs);
+    }
+    const opened = window.open(target, "_blank", "noopener");
+    if (!opened) toast("Allow pop-ups to open the proxied tab.");
+    else toast("Opened " + parsed.host);
+    const input = $("#proxy-address"); if (input) input.value = parsed.url.href;
+    const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML();
+  } catch (error) { toast(error.message || "Could not open that address."); }
+}
+function proxyTabsHTML() {
+  const tabs = readProxyTabs();
+  if (!tabs.length) return '<div class="proxy-empty">Your proxy tabs will appear here after you open an allowed website.</div>';
+  return tabs.map((tab, i) => '<div class="proxy-tab"><button class="proxy-tab-main" data-act="proxy-tab" data-index="' + i + '"><b>' + esc(tab.title || tab.host) + '</b><small>' + esc(tab.url) + '</small></button><button class="proxy-tab-x" data-act="proxy-remove" data-index="' + i + '" aria-label="Remove tab">×</button></div>').join("");
+}
+function loadProxyHosts() {
+  if (proxyHostsLoaded) return;
+  proxyHostsLoaded = true;
+  const backend = window.SLUURM_DATA?.config?.backendUrl;
+  if (!backend) return;
+  fetch(backend.replace(/\/$/, "") + "/api/proxy-hosts", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("Proxy host list unavailable"); return r.json(); })
+    .then(data => {
+      proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^[a-z0-9.-]+$/.test(x)) : [];
+      const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
+      if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<span class="proxy-host">' + esc(h) + '</span>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
+      if (count) count.textContent = proxyHosts.length + " enabled";
+      if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
+    })
+    .catch(() => { const el = $("#proxy-host-list"); if (el) el.innerHTML = '<span class="muted">Could not load the allowed-host list.</span>'; const st = $("#proxy-service-state"); if (st) st.textContent = "Service unavailable"; });
+}
+function viewProxy() {
+  const configured = proxyHosts.length;
+  return '<section class="proxy-page"><div class="proxy-head"><div><h1>Proxy</h1><p>Open supported websites through Sluurm’s configured proxy.</p></div><span class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</span></div>' +
+    '<div class="proxy-box"><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="Website address"><button class="proxy-launch" type="submit">Open in new tab ↗</button></form><p class="proxy-hint">Only HTTPS sites explicitly enabled by the Sluurm server can be opened. Each site opens in its own browser tab; Sluurm stays open here.</p></div>' +
+    '<div class="proxy-section"><div class="proxy-section-head"><h2>Your tabs</h2><span class="proxy-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></div>' +
+    '<div class="proxy-section"><div class="proxy-section-head"><h2>Enabled websites</h2><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></div>' +
+    '<div class="proxy-foot"><span>↗ Separate browser tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span></div></section>';
+}
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
   return '<section class="page"><div class="page-head"><div><h1>Library</h1><p class="muted">' + list.length + " saved</p></div></div>" +
@@ -595,7 +692,7 @@ function viewItem(id) {
 }
 
 /* ---------- header ---------- */
-const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
+const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["proxy", "Proxy", "#/proxy", "globe"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
   return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="' + esc(assets().logo || "") + '" alt=""><span>Sluurm</span></a>' +
@@ -638,7 +735,7 @@ function html(r) {
     case "home": return viewHome();
     case "music": return viewBlank();
     case "games": return viewList("game", r.arg);
-    case "apps": return viewList("app");
+    case "apps": return viewList("app");\n    case "proxy": return viewProxy();
     case "library": return viewLibrary();    case "search": return viewSearch(r.arg);
     case "item": return viewItem(r.arg);
     default: return '<section class="page"><div class="empty">Page not found.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -687,7 +784,7 @@ function paint(reset) {
     chrome(user, r);
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
-    if (r.name === "home") setHero(0);
+    if (r.name === "home") setHero(0);\n    if (r.name === "proxy") loadProxyHosts();
     $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -730,6 +827,8 @@ function onClick(e) {
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
+    case "proxy-tab": { const tab = readProxyTabs()[+t.dataset.index]; if (tab) launchProxy(tab.url, false); break; }
+    case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $(".proxy-count"); if (count) count.textContent = tabs.length + " saved"; break; }
     case "reload": state.loading = true; state.loadError = false; paint(false); bootCatalog(); break;
     case "media": openLink(it.media, it.title, it.type === "game" ? "the trailer" : "screenshots"); break;
     case "lib": { const on = Lib.toggle(id); syncLib(id, on); toast(on ? "Added to your library" : "Removed from your library"); if (parse().name === "library") paint(false); break; }
@@ -978,7 +1077,7 @@ function boot() {
   window.addEventListener("error", (e) => { const v = $("#view"); if (v && !v.innerHTML.trim()) fail(e.message); });
   try { init(); } catch (e) { fail(e && e.message || e); }
 }
-if (TEST) window.__sluurm = { parseList, mapSite, rawFix, applyCatalog, viewList, SHA, Auth, Lib, Follow, state, ITEMS, parse, html, viewHome, viewList, viewItem, viewLibrary, viewSearch, viewAuth, viewWelcome, trendItems, versionsFor, headerHTML, bellHTML, tabsHTML };
+if (TEST) window.__sluurm = { parseList, mapSite, rawFix, applyCatalog, viewList, SHA, Auth, Lib, Follow, state, ITEMS, parse, html, viewHome, viewList, viewItem, viewLibrary, viewProxy, viewSearch, viewAuth, viewWelcome, trendItems, versionsFor, headerHTML, bellHTML, tabsHTML };
 else window.addEventListener("load", boot);
 })();
 </script>
