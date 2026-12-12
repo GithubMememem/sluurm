@@ -618,7 +618,7 @@ function html(r) {
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
-  const art = $("[data-slide-art]"), copies = $("[data-slide-copy]"), segments = $(".cc60c-module__3gaoCG__seg");
+  const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
   if (!copies.length) return;
   i = (i + copies.length) % copies.length; state.hero = i;
   art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
