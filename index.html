@@ -88,6 +88,10 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 .detail-art .detail-art-shade{z-index:2}
 .detail-art .detail-type{z-index:3}
 .detail-art.is-app .art-img{object-fit:contain;padding:18%;background:#111}
+
+/* Keep empty popovers hidden until their controls are opened. */
+#header .has-pop:not(.open)>.pop{display:none!important}
+#header .has-pop.open>.pop{display:block!important}
 </style>
 
 
