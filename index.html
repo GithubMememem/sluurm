@@ -632,7 +632,7 @@ function loadProxyHosts() {
 function viewProxy() {
   const configured = proxyHosts.length;
   return '<section class="proxy-page"><div class="proxy-head"><div><h1>Proxy</h1><p>Open supported websites through Sluurm’s configured proxy.</p></div><span class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</span></div>' +
-    '<div class="proxy-box"><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="Website address"><button class="proxy-launch" type="submit">Open in new tab ↗</button></form><p class="proxy-hint">Only HTTPS sites explicitly enabled by the Sluurm server can be opened. Each site opens in its own browser tab; Sluurm stays open here.</p></div>' +
+    '<div class="proxy-box"><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="Website address"><button class="proxy-launch" type="submit" data-act="proxy-open">Open in new tab ↗</button></form><p class="proxy-hint">Only HTTPS sites explicitly enabled by the Sluurm server can be opened. Each site opens in its own browser tab; Sluurm stays open here.</p></div>' +
     '<div class="proxy-section"><div class="proxy-section-head"><h2>Your tabs</h2><span class="proxy-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></div>' +
     '<div class="proxy-section"><div class="proxy-section-head"><h2>Enabled websites</h2><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></div>' +
     '<div class="proxy-foot"><span>↗ Separate browser tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span></div></section>';
@@ -735,7 +735,8 @@ function html(r) {
     case "home": return viewHome();
     case "music": return viewBlank();
     case "games": return viewList("game", r.arg);
-    case "apps": return viewList("app");\n    case "proxy": return viewProxy();
+    case "apps": return viewList("app");
+    case "proxy": return viewProxy();
     case "library": return viewLibrary();    case "search": return viewSearch(r.arg);
     case "item": return viewItem(r.arg);
     default: return '<section class="page"><div class="empty">Page not found.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -784,7 +785,8 @@ function paint(reset) {
     chrome(user, r);
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
-    if (r.name === "home") setHero(0);\n    if (r.name === "proxy") loadProxyHosts();
+    if (r.name === "home") setHero(0);
+    if (r.name === "proxy") loadProxyHosts();
     $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -827,6 +829,7 @@ function onClick(e) {
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
+    case "proxy-open": { launchProxy($("#proxy-address")?.value); break; }
     case "proxy-tab": { const tab = readProxyTabs()[+t.dataset.index]; if (tab) launchProxy(tab.url, false); break; }
     case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $(".proxy-count"); if (count) count.textContent = tabs.length + " saved"; break; }
     case "reload": state.loading = true; state.loadError = false; paint(false); bootCatalog(); break;
@@ -854,6 +857,7 @@ function onInput(e) {
 }
 function onKey(e) {
   const t = e.target;
+  if (e.key === "Enter" && t && t.id === "proxy-address") { e.preventDefault(); launchProxy(t.value); return; }
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
