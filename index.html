@@ -81,6 +81,13 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 @media(max-width:760px){#header .sluurm-search{width:40px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0}#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
 
 
+
+/* Detail artwork layers: show source art above its gradient placeholder. */
+.detail-art .art{z-index:0}
+.detail-art .art-img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.detail-art .detail-art-shade{z-index:2}
+.detail-art .detail-type{z-index:3}
+.detail-art.is-app .art-img{object-fit:contain;padding:18%;background:#111}
 </style>
 
 
@@ -541,7 +548,7 @@ function viewItem(id) {
   const relatedItems = related(it).slice(0, 12);
   return '<section class="detail-page"><div class="detail-wrap">' +
     '<a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
-    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
+    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art' + (it.type === "app" ? " is-app" : "") + '">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
     (it.media ? '<a class="detail-media" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("info", "sm") + ' View media</a>' : '') +
     '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
     '<p class="desc">' + esc(it.desc || "No description has been added yet.") + '</p><div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
@@ -552,7 +559,7 @@ function viewItem(id) {
     (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
     (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
     (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
-    (relatedItems.length ? '<section class="detail-related"><div class="sec-head"><h2 class="sec-title">More ' + (it.type === "game" ? "games" : "apps") + '</h2></div><div class="row-scroll">' + relatedItems.map(wideCard).join("") + '</div></section>' : '');
+    (relatedItems.length ? '<section class="detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps"), null), relatedItems.map((item) => item.type === "app" ? appCard(item) : wideCard(item)).join(""), "No related items yet.") + '</section>' : '');
 }
 
 /* ---------- header ---------- */
@@ -615,8 +622,7 @@ function setHero(i) {
     const active = k === i;
     copy.classList.toggle("cc60c-module__3gaoCG__copyOn", active);
     copy.setAttribute("aria-hidden", active ? "false" : "true");
-    const link = $(".cc60c-module__3gaoCG__featureHead", copy);
-    if (link) link.tabIndex = active ? 0 : -1;
+    copy.querySelectorAll("a,button").forEach((el) => { el.tabIndex = active ? 0 : -1; });
   });
   segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
   clearTimeout(state.heroTimer);
