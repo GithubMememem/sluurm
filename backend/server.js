@@ -9,12 +9,22 @@ import httpProxy from 'http-proxy';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
+import { Agent } from 'undici';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 // Railway sits behind one trusted reverse proxy; this keeps client IP handling valid.
 app.set('trust proxy', 1);
 const server = createServer(app);
+// Reuse TLS connections to each upstream host instead of reconnecting for every asset.
+const upstreamAgent = new Agent({
+  connections: 32,
+  pipelining: 1,
+  keepAliveTimeout: 10_000,
+  keepAliveMaxTimeout: 60_000,
+  headersTimeout: 30_000,
+  bodyTimeout: 60_000
+});
 const PORT = Number(process.env.PORT || 3000);
 const FRONTEND_URL = process.env.FRONTEND_URL || 'https://githubmememem.github.io/sluurm/';
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -250,19 +260,33 @@ async function proxyHttp(req, res) {
   const upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
   const target = new URL(upstreamPath, 'https://' + host);
   const headers = { ...req.headers };
-  for (const key of ['host', 'connection', 'content-length', 'accept-encoding']) delete headers[key];
-  headers['accept-encoding'] = 'identity';
+  // Never forward client-supplied IP/forwarding headers to an upstream site.
+  // The upstream connection naturally uses this backend's public egress IP.
+  for (const key of Object.keys(headers)) {
+    const lower = key.toLowerCase();
+    if (['host', 'connection', 'content-length', 'accept-encoding', 'forwarded', 'x-real-ip', 'true-client-ip', 'cf-connecting-ip', 'x-client-ip'].includes(lower) || lower.startsWith('x-forwarded-')) delete headers[key];
+    if (lower.startsWith('sec-fetch-')) delete headers[key];
+  }
+  // Let fetch negotiate compressed responses; Node transparently decompresses them.
+  headers['accept-encoding'] = 'gzip, deflate, br';
+  if (headers.origin) headers.origin = target.origin;
+  if (headers.referer && headers.referer.startsWith(FRONTEND_URL.replace(/\\/+$/, ''))) delete headers.referer;
 
   try {
     let body;
     if (!['GET', 'HEAD'].includes(req.method)) {
-      const chunks = [];
-      for await (const chunk of req) chunks.push(chunk);
-      body = Buffer.concat(chunks);
+      if (req.body !== undefined) {
+        body = Buffer.from(JSON.stringify(req.body));
+      } else {
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        body = Buffer.concat(chunks);
+      }
     }
     const upstream = await fetch(target, {
       method: req.method, headers, body, redirect: 'manual',
-      signal: AbortSignal.timeout(60000)
+      dispatcher: upstreamAgent,
+      signal: AbortSignal.timeout(65000)
     });
     const location = upstream.headers.get('location');
     if (location) {
@@ -340,6 +364,8 @@ server.on('upgrade', (req, socket, head) => {
     target: 'wss://' + host, changeOrigin: true, secure: true, headers: { host }
   });
 });
+
+server.on('close', () => { upstreamAgent.close().catch(error => console.error('upstream pool close:', error.message)); });
 
 server.listen(PORT, () => {
   console.log(`Sluurm backend listening on port ${PORT}`);
