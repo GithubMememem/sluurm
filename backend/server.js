@@ -263,6 +263,9 @@ async function proxyHttp(req, res) {
   const host = String(req.params.host || '').toLowerCase();
   if (!allowedHosts.has(host)) return res.status(403).type('text').send('This host is not in Sluurm’s proxy allowlist.');
   if (host.includes(':') || host.includes('@') || host.includes('..')) return res.status(400).send('Invalid host.');
+  // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
+  res.removeHeader('X-Frame-Options');
+  res.removeHeader('Cross-Origin-Resource-Policy');
 
   const upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
   const target = new URL(upstreamPath, 'https://' + host);
@@ -318,7 +321,8 @@ async function proxyHttp(req, res) {
     for (const [key, value] of upstream.headers) {
       const lower = key.toLowerCase();
       if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
-          lower === 'content-security-policy' || lower === 'content-security-policy-report-only') continue;
+          lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||
+          lower === 'x-frame-options' || lower === 'cross-origin-resource-policy') continue;
       res.setHeader(key, value);
     }
     const cookies = upstream.headers.getSetCookie?.() || [];
