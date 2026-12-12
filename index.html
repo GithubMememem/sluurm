@@ -939,7 +939,7 @@ function onClick(e) {
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
     case "userscript-remove": { const list=readUserScripts();list.splice(+t.dataset.index,1);saveUserScripts(list);renderUserScripts();break; }
-    case "userscript-toggle": { const list=readUserScripts(),x=list[+t.dataset.index];if(!x)return;if(!x.matches?.length){toast("This script needs @match metadata.");break;}x.enabled=!x.enabled;saveUserScripts(list);renderUserScripts();toast(x.enabled?"Userscript enabled.":"Userscript disabled.");break; }
+    case "userscript-toggle": { const list=readUserScripts(),x=list[+t.dataset.index];if(!x)return;if(!x.matches?.length){toast("This script needs @match metadata.");break;}x.enabled=!x.enabled;saveUserScripts(list);renderUserScripts();if(x.enabled){const raw=$("#proxy-browser-address")?.value;if(raw){try{const p=proxyAddress(raw),b=proxyBackendUrl();sendMatchingUserScripts(b+"/proxy/"+p.host+p.url.pathname+p.url.search+p.url.hash);}catch{}}}toast(x.enabled?"Userscript enabled.":"Userscript disabled.");break; }
     case "userscript-open": { const panel=$("#userscript-panel"); if(panel){panel.hidden=!panel.hidden;renderUserScripts();} break; }
     case "userscript-close": { const panel=$("#userscript-panel"); if(panel)panel.hidden=true; break; }
     case "userscript-import": { $("#userscript-file")?.click(); break; }
