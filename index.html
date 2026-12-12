@@ -98,6 +98,25 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 
 
 
+<style id="sluurm-card-sizing">
+/* Sluurm has no right-hand rail, so don't reserve Vivarium's side-rail width. */
+@media (min-width: 1201px) {
+  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track {
+    --cols: 2.8 !important;
+    --gap: 18px !important;
+    --room: 40px !important;
+  }
+  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track > * {
+    width: calc((100cqw - 80px - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 1200px) {
+  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track {
+    --cols: 1.7 !important;
+    --gap: 14px !important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
