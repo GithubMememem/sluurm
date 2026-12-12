@@ -222,8 +222,9 @@ function proxiedPath(host, value, currentPath = '/') {
   if (!value) return value;
   try {
     const resolved = new URL(value, 'https://' + host + currentPath);
-    if (resolved.hostname.toLowerCase() !== host || !['http:', 'https:'].includes(resolved.protocol)) return value;
-    return proxyPrefix(host) + resolved.pathname + resolved.search + resolved.hash;
+    const resolvedHost = resolved.hostname.toLowerCase();
+    if (!['http:', 'https:'].includes(resolved.protocol) || !allowedHosts.has(resolvedHost)) return value;
+    return proxyPrefix(resolvedHost) + resolved.pathname + resolved.search + resolved.hash;
   } catch { return value; }
 }
 
@@ -231,6 +232,8 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   let output = source;
   const prefix = proxyPrefix(host);
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
+  output = output.replace(/(\\b(?:href|src|action|poster|data|formaction)\\s*=\\s*)(["'])(https?:\\/\\/[^"']+)\\2/gi,
+    (all, attr, quote, url) => attr + quote + proxiedPath(host, url, currentPath) + quote);
   if (/html|xhtml/i.test(contentType)) {
     // Keep game/app links inside the current proxied tab rather than spawning a new tab.
     output = output.replace(/\btarget\s*=\s*(?:"_blank"|'_blank'|_blank)/gi, 'target="_self"');
@@ -240,7 +243,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
-    const openShim = '<script>(function(){const allow=' + JSON.stringify([...allowedHosts]) + ';const parentOrigin=' + JSON.stringify(new URL(FRONTEND_URL).origin) + ';window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);return window;}}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data||e.data.type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});const push=history.pushState;history.pushState=function(){const result=push.apply(this,arguments);report();return result;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>'
+    const openShim = '<script>(function(){const allow=' + JSON.stringify([...allowedHosts]) + ';const parentOrigin=' + JSON.stringify(new URL(FRONTEND_URL).origin) + ';window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);return window;}}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;e.preventDefault();const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);}else{try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>';
     const faviconTag = /<link\b[^>]*rel=["'](?:shortcut\s+)?icon["']/i.test(output) ? '' : '<link rel="icon" href="data:,">';
     const headMarkup = '<head$1><base href="' + prefix + currentPath.replace(/[^/]*$/, '') + '">' + faviconTag + openShim;
     if (/<head\b/i.test(output)) output = output.replace(/<head(\b[^>]*)>/i, headMarkup);
