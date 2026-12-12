@@ -232,7 +232,8 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   let output = source;
   const prefix = proxyPrefix(host);
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
-  output = output.replace(/(\\b(?:href|src|action|poster|data|formaction)\\s*=\\s*)(["'])(https?:\\/\\/[^"']+)\\2/gi,
+  const absoluteUrlAttribute = new RegExp("(\\\\b(?:href|src|action|poster|data|formaction)\\\\s*=\\\\s*)([\"'])(https?://[^\"']+)\\\\2", "gi");
+  output = output.replace(absoluteUrlAttribute,
     (all, attr, quote, url) => attr + quote + proxiedPath(host, url, currentPath) + quote);
   if (/html|xhtml/i.test(contentType)) {
     // Keep game/app links inside the current proxied tab rather than spawning a new tab.
