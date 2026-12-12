@@ -945,7 +945,11 @@ function onClick(e) {
     case "userscript-import": { $("#userscript-file")?.click(); break; }
 case "proxy-open": { const value = $("#proxy-address")?.value || ""; if (/^https?:\/\//i.test(value.trim()) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value.trim())) launchProxy(value); else searchGoogle(value); break; }
     case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
-    case "proxy-newtab": { const input = $("#proxy-address"); if (input) { input.value = ""; input.focus(); } break; }
+    case "proxy-newtab": { proxyNewTab(); break; }
+    case "proxy-browser-go": { launchProxy($("#proxy-browser-address")?.value || ""); break; }
+    case "proxy-reload": { proxyFrameCommand("reload"); break; }
+    case "proxy-back": { proxyFrameCommand("history-back"); break; }
+    case "proxy-forward": { proxyFrameCommand("history-forward"); break; }
     case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
     case "proxy-tab": { const tab = readProxyTabs()[+t.dataset.index]; if (tab) launchProxy(tab.url, false); break; }
     case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $("#proxy-tab-count"); if (count) count.textContent = tabs.length + " saved"; break; }
