@@ -189,6 +189,47 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 .proxy-hosts{gap:8px}.proxy-host{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;cursor:pointer;transition:.16s}.proxy-host:hover{border-color:#f03000aa;background:#f0300018;color:#fff}.proxy-host span{color:#888}
 .proxy-foot{gap:10px 18px}
 @media(max-width:700px){.proxy-page{padding:94px 15px 40px}.chrome-top{height:43px}.chrome-toolbar{gap:7px;padding:10px}.chrome-lock{display:none}.chrome-toolbar .proxy-launch{padding:0 14px}.chrome-private{font-size:8px}.chrome-bookmarks{gap:5px;padding:0 9px}.bookmark-safe{display:none}.proxy-tabs{grid-template-columns:1fr}}
+
+/* Proxy workspace: Classroom-inspired rail, course header, tabs and feed cards.
+   Typography, color variables and base surfaces are inherited from the live
+   Vivarium production stylesheets linked above. */
+.classroom-proxy{width:100%;max-width:none;min-height:calc(100vh - 76px);padding:84px 0 54px}
+.proxy-layout{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;max-width:1320px;margin:0 auto;padding:0 28px}
+.proxy-rail{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.proxy-rail-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:54px;min-height:58px;border-radius:13px;color:var(--text-muted,rgba(255,255,255,.58));font-size:9px;transition:background .18s,color .18s}
+.proxy-rail-item .ic{width:19px;height:19px}.proxy-rail-item:hover,.proxy-rail-item.is-current{background:rgba(255,255,255,.09);color:var(--text,#fff)}
+.proxy-main{min-width:0}.proxy-course-head{min-height:72px;padding:0 0 17px;border-bottom:1px solid rgba(255,255,255,.12)}
+.proxy-crumb{display:flex;align-items:center;gap:11px;font-size:15px;color:var(--text-muted,rgba(255,255,255,.62))}
+.proxy-crumb b{font-size:22px;font-weight:400;color:var(--text-muted,rgba(255,255,255,.4))}
+.proxy-crumb strong{color:var(--text,#fff);font-weight:650}
+.proxy-logo{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#f03000;color:white;font-weight:850}
+.proxy-course-sub{margin:5px 0 0 43px;color:var(--text-muted,rgba(255,255,255,.55));font-size:11px}
+.proxy-course-tabs{display:flex;gap:0;height:54px;border-bottom:1px solid rgba(255,255,255,.12)}
+.proxy-course-tabs a{display:flex;align-items:center;justify-content:center;min-width:102px;padding:0 16px;color:var(--text-muted,rgba(255,255,255,.62));font-size:12px;font-weight:600;border-bottom:3px solid transparent}
+.proxy-course-tabs a.active{color:var(--text,#fff);border-bottom-color:#f03000}
+.proxy-content{display:grid;grid-template-columns:196px minmax(0,1fr);gap:22px;padding-top:24px;align-items:start}
+.proxy-side-card{padding:17px 16px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:var(--v-surface,rgba(255,255,255,.045))}
+.proxy-side-card h3{margin:0 0 15px;font-size:14px;font-weight:650}
+.proxy-side-card .proxy-status{font-size:10px;line-height:1.5}
+.proxy-side-divider{height:1px;margin:16px 0;background:rgba(255,255,255,.1)}
+.proxy-side-note{margin:0;color:var(--text-muted,rgba(255,255,255,.58));font-size:10px;line-height:1.65}
+.proxy-view-all{display:block;margin-top:17px;text-align:right;color:#f0806b;font-size:11px;font-weight:600}
+.proxy-feed{min-width:0;display:flex;flex-direction:column;gap:15px}
+.proxy-compose,.proxy-feed-card{border:1px solid rgba(255,255,255,.13);border-radius:15px;background:var(--v-surface,rgba(255,255,255,.045))}
+.proxy-compose{display:flex;align-items:center;gap:13px;padding:15px 18px}
+.proxy-compose-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:rgba(240,48,0,.15);color:#ff8068}
+.proxy-compose-icon .ic{width:18px;height:18px}
+.proxy-compose strong{font-size:13px;font-weight:650}.proxy-compose p{margin:4px 0 0;color:var(--text-muted,rgba(255,255,255,.58));font-size:11px}
+.classroom-proxy .chrome-shell{border-radius:14px;box-shadow:none}
+.proxy-feed-card{padding:17px 18px;scroll-margin-top:100px}
+.proxy-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.proxy-feed-head h2{margin:0;font-size:14px;font-weight:700}
+.proxy-feed-head p{margin:4px 0 0;color:var(--text-muted,rgba(255,255,255,.56));font-size:10px}
+.classroom-proxy .proxy-tabs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.classroom-proxy .proxy-empty{padding:17px;border:0;background:rgba(255,255,255,.035)}
+.classroom-proxy .proxy-hosts{margin-top:0}
+.classroom-proxy .proxy-foot{padding:0 3px}
+@media(max-width:760px){.classroom-proxy{padding:78px 0 38px}.proxy-layout{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:0 12px}.proxy-rail-item{width:40px;min-height:48px}.proxy-rail-item span{font-size:8px}.proxy-content{grid-template-columns:1fr;gap:13px}.proxy-side-card{display:none}.proxy-course-tabs a{min-width:0;flex:1;padding:0 8px}.proxy-feed-card{padding:14px}.proxy-feed-head{align-items:flex-start}.classroom-proxy .proxy-tabs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -681,13 +722,18 @@ function loadProxyHosts() {
 }
 function viewProxy() {
   const configured = proxyHosts.length;
-  return '<section class="proxy-page"><div class="proxy-head"><div><span class="proxy-kicker">SLUURM BROWSER</span><h1>Proxy</h1><p>A lightweight browser workspace for your supported sites.</p></div><span class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</span></div>' +
+  return '<section class="proxy-page classroom-proxy"><div class="proxy-layout">' +
+    '<aside class="proxy-rail" aria-label="Proxy navigation"><a class="proxy-rail-item is-current" href="#/proxy" aria-label="Proxy home">' + ic("home") + '<span>Home</span></a><a class="proxy-rail-item" href="#/games" aria-label="Games">' + ic("pad") + '<span>Games</span></a><a class="proxy-rail-item" href="#/apps" aria-label="Apps">' + ic("grid") + '<span>Apps</span></a><a class="proxy-rail-item" href="#/library" aria-label="Library">' + ic("mark") + '<span>Library</span></a></aside>' +
+    '<div class="proxy-main"><header class="proxy-course-head"><div class="proxy-crumb"><span class="proxy-logo">S</span><span>Sluurm</span><b>›</b><strong>Proxy Workspace</strong></div><div class="proxy-course-sub">Supported websites and saved sessions</div></header>' +
+    '<nav class="proxy-course-tabs" aria-label="Proxy sections"><a class="active" href="#proxy-stream">Stream</a><a href="#proxy-tabs">Open tabs</a><a href="#proxy-sites">Allowed sites</a></nav>' +
+    '<div class="proxy-content" id="proxy-stream"><aside class="proxy-side-card"><h3>Proxy status</h3><p class="proxy-status" id="proxy-service-state">' + (configured ? "Proxy service ready" : "Checking proxy service…") + '</p><div class="proxy-side-divider"></div><p class="proxy-side-note">Only approved HTTPS hosts can be opened through the Sluurm proxy.</p><a href="#proxy-sites" class="proxy-view-all">View allowed sites</a></aside>' +
+    '<div class="proxy-feed"><div class="proxy-compose"><div class="proxy-compose-icon">' + ic("search") + '</div><div><strong>Open a website</strong><p>Search Google or enter a supported address.</p></div></div>' +
     '<div class="chrome-shell"><div class="chrome-top"><div class="chrome-dots"><i></i><i></i><i></i></div><div class="chrome-brand"><span class="chrome-mark">S</span><span>Sluurm Browser</span></div><span class="chrome-private">HTTPS · ALLOWLISTED</span></div>' +
     '<div class="chrome-toolbar"><span class="chrome-lock">⌑</span><form class="proxy-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website address" aria-label="Search Google or enter a website address"><button class="proxy-launch" type="submit" data-act="proxy-open">Go <span>↗</span></button></form><button class="chrome-icon" type="button" data-act="proxy-google" title="Search Google" aria-label="Search Google">G</button></div>' +
-    '<div class="chrome-bookmarks"><span class="bookmark-label">QUICK ACCESS</span><button data-act="proxy-google">Google Search</button><button data-act="proxy-newtab">＋ New tab</button><span class="bookmark-spacer"></span><span class="bookmark-safe">Only approved hosts open through Sluurm</span></div></div>' +
-    '<div class="proxy-section"><div class="proxy-section-head"><h2>Open tabs</h2><span class="proxy-count" id="proxy-tab-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></div>' +
-    '<div class="proxy-section"><div class="proxy-section-head"><h2>Quick launch</h2><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></div>' +
-    '<div class="proxy-foot"><span>↗ Opens in real Chrome tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span><span>⌘ Enter to open</span></div></section>';
+    '<div class="chrome-bookmarks"><span class="bookmark-label">QUICK ACCESS</span><button data-act="proxy-google">Google Search</button><button data-act="proxy-newtab">＋ New tab</button><span class="bookmark-spacer"></span><span class="bookmark-safe">Approved sites only</span></div></div>' +
+    '<section class="proxy-feed-card" id="proxy-tabs"><div class="proxy-feed-head"><div><h2>Open tabs</h2><p>Your recently opened proxy sessions.</p></div><span class="proxy-count" id="proxy-tab-count">' + readProxyTabs().length + ' saved</span></div><div class="proxy-tabs" id="proxy-tab-list">' + proxyTabsHTML() + '</div></section>' +
+    '<section class="proxy-feed-card" id="proxy-sites"><div class="proxy-feed-head"><div><h2>Quick launch</h2><p>Choose a host enabled by the proxy service.</p></div><span class="proxy-count" id="proxy-host-count">Loading…</span></div><div class="proxy-hosts" id="proxy-host-list"><span class="muted">Checking server allowlist…</span></div></section>' +
+    '<div class="proxy-foot"><span>↗ Opens in real Chrome tabs</span><span>⚡ Reused upstream connections</span><span>🔒 HTTPS-only allowlist</span><span>⌘ Enter to open</span></div></div></div></div></section>';
 }
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
