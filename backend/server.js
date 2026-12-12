@@ -40,6 +40,9 @@ const allowedHosts = new Set(
     .map(value => value.trim().toLowerCase())
     .filter(Boolean)
 );
+allowedHosts.add('www.google.com');
+allowedHosts.add('google.com');
+
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
 
