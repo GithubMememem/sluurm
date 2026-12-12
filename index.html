@@ -81,42 +81,6 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 @media(max-width:760px){#header .sluurm-search{width:40px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0}#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
 
 
-/* Sluurm hero carousel: source feature styles expect one panel.
-   Keep the five featured panels layered inside a single hero viewport. */
-.sluurm-home-hero{
-  position:relative;
-  height:82svh;
-  min-height:560px;
-  max-height:900px;
-  padding-top:0!important;
-  overflow:hidden;
-  isolation:isolate;
-}
-.sluurm-home-hero>.sluurm-feature-slide{
-  position:absolute!important;
-  inset:0!important;
-  width:100%;
-  height:100%!important;
-  min-height:0;
-  max-height:none;
-  margin:0!important;
-  aspect-ratio:auto!important;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  z-index:1;
-  transition:opacity .7s ease,visibility .7s ease;
-}
-.sluurm-home-hero>.sluurm-feature-slide.is-active{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  z-index:2;
-}
-.sluurm-home-hero>.cc60c-module__3gaoCG__segs{z-index:5}
-@media(max-width:768px){
-  .sluurm-home-hero{height:72svh;min-height:480px;max-height:760px;padding-top:0!important}
-}
 </style>
 
 
@@ -459,16 +423,26 @@ function viewAuth(mode) {
 
 function heroHTML(feat) {
   if (!feat.length) return "";
-  const slides = feat.slice(0, 5).map((it, i) =>
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-slide' + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '" aria-hidden="' + (i !== 0) + '" style="' + artBg(it, "wide") + '">' +
-    (it.backdrop || it.cover ? '<img class="cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide cc60c-module__3gaoCG__ready" src="' + esc(it.backdrop || it.cover) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '"><a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' + metaLine(it, false) +
-    '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p><div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button><span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div></section>'
+  const items = feat.slice(0, 5);
+  const art = items.map((it, i) => {
+    const src = it.backdrop || it.cover;
+    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
+    if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
+    return '<img class="' + cls + '" data-slide-art="' + i + '" src="' + esc(src) + '" alt="" loading="' + (i ? "lazy" : "eager") + '" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
+  }).join("");
+  const copies = items.map((it, i) =>
+    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" aria-hidden="' + (i !== 0) + '">' +
+    '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' +
+    metaLine(it, false) + '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p>' +
+    '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button>' +
+    '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div>'
   ).join("");
-  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero"><h1 class="srOnly">Sluurm</h1>' + slides +
-    '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' +
-    feat.slice(0, 5).map((_, i) => '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"><i class="' + (i === 0 ? 'cc60c-module__3gaoCG__segNow' : '') + '"></i></button>').join("") +
-    '</div></div>';
+  const segments = items.map((it, i) =>
+    '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
+  ).join("");
+  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero"><h1 class="srOnly">Sluurm</h1>' +
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-shell">' +
+    art + copies + '</section><div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></div>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -633,13 +607,20 @@ function html(r) {
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
-  const slides = $(".sluurm-feature-slide"), segments = $(".cc60c-module__3gaoCG__seg");
-  if (!slides.length) return;
-  i = (i + slides.length) % slides.length; state.hero = i;
-  slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k === i ? "false" : "true"); const copy = $(".cc60c-module__3gaoCG__featureCopy", s); if (copy) copy.classList.toggle("cc60c-module__3gaoCG__copyOn", k === i); });
+  const art = $("[data-slide-art]"), copies = $("[data-slide-copy]"), segments = $(".cc60c-module__3gaoCG__seg");
+  if (!copies.length) return;
+  i = (i + copies.length) % copies.length; state.hero = i;
+  art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
+  copies.forEach((copy, k) => {
+    const active = k === i;
+    copy.classList.toggle("cc60c-module__3gaoCG__copyOn", active);
+    copy.setAttribute("aria-hidden", active ? "false" : "true");
+    const link = $(".cc60c-module__3gaoCG__featureHead", copy);
+    if (link) link.tabIndex = active ? 0 : -1;
+  });
   segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
   clearTimeout(state.heroTimer);
-  if (slides.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
+  if (copies.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
 }
 function updateArrows(sc) {
   const w = sc.closest("[data-row]"); if (!w) return;
