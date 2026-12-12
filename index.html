@@ -643,6 +643,7 @@ function launchProxy(raw, save = true) {
     else toast("Opened " + parsed.host);
     const input = $("#proxy-address"); if (input) input.value = parsed.url.href;
     const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML();
+    const count = $("#proxy-tab-count"); if (count) count.textContent = readProxyTabs().length + " saved";
   } catch (error) { toast(error.message || "Could not open that address."); }
 }
 function proxyTabsHTML() {
@@ -873,7 +874,7 @@ function onClick(e) {
     case "proxy-newtab": { const input = $("#proxy-address"); if (input) { input.value = ""; input.focus(); } break; }
     case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
     case "proxy-tab": { const tab = readProxyTabs()[+t.dataset.index]; if (tab) launchProxy(tab.url, false); break; }
-    case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $(".proxy-count"); if (count) count.textContent = tabs.length + " saved"; break; }
+    case "proxy-remove": { const tabs = readProxyTabs(); tabs.splice(+t.dataset.index, 1); writeProxyTabs(tabs); const list = $("#proxy-tab-list"); if (list) list.innerHTML = proxyTabsHTML(); const count = $("#proxy-tab-count"); if (count) count.textContent = tabs.length + " saved"; break; }
     case "reload": state.loading = true; state.loadError = false; paint(false); bootCatalog(); break;
     case "media": openLink(it.media, it.title, it.type === "game" ? "the trailer" : "screenshots"); break;
     case "lib": { const on = Lib.toggle(id); syncLib(id, on); toast(on ? "Added to your library" : "Removed from your library"); if (parse().name === "library") paint(false); break; }
@@ -899,7 +900,7 @@ function onInput(e) {
 }
 function onKey(e) {
   const t = e.target;
-  if (e.key === "Enter" && t && t.id === "proxy-address") { e.preventDefault(); launchProxy(t.value); return; }
+  if (e.key === "Enter" && t && t.id === "proxy-address") { e.preventDefault(); const value = t.value.trim(); if (/^https?:\/\//i.test(value) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(value)) launchProxy(value); else searchGoogle(value); return; }
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
