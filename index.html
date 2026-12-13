@@ -1608,7 +1608,9 @@ function rawFix(u) {
   let value = String(u).trim();
   try {
     const parsed = new URL(value, window.location.origin);
-    if (parsed.origin === window.location.origin) {
+    let backendOrigin = "";
+    try { backendOrigin = new URL(CFG.backendUrl).origin; } catch (_) {}
+    if (parsed.origin === window.location.origin || (backendOrigin && parsed.origin === backendOrigin)) {
       const match = parsed.pathname.match(/^\/proxy\/([a-z0-9.-]+)\/(.+)$/i);
       if (match) {
         let path = match[2];
@@ -1668,6 +1670,10 @@ window.SluurmMedia.fail = function(img) {
   img.setAttribute("data-sluurm-fallbacks", JSON.stringify(queue));
   if (next && next !== img.src) {
     img.src = next;
+    if (img.hasAttribute("data-slide-art") && img.classList.contains("cc60c-module__3gaoCG__ready")) {
+      const ambient = document.querySelector(".sluurm-home-ambient span");
+      if (ambient) ambient.style.backgroundImage = "url(" + JSON.stringify(next) + ")";
+    }
     return;
   }
   img.classList.add("sluurm-image-failed");
