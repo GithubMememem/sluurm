@@ -173,8 +173,11 @@ const allowedOriginRules = (process.env.PROXY_ALLOWED_ORIGINS || '')
   .filter(Boolean);
 
 function isAllowedProxyOrigin(target) {
-  if (!(target instanceof URL)) return false;
-  const targetPort = Number(target.port || (target.protocol === 'https:' ? 443 : 80));
+  if (!(target instanceof URL) || target.protocol !== 'https:') return false;
+  const targetPort = Number(target.port || 443);
+  if (targetPort !== 443) return false;
+  // Retain compatibility with explicitly listed legacy hosts.
+  if (canonicalProxyHost(target.hostname)) return true;
   return allowedOriginRules.some(rule => {
     if (target.protocol !== rule.protocol || targetPort !== rule.port) return false;
     if (!rule.wildcard) return target.hostname.toLowerCase() === rule.hostname;
