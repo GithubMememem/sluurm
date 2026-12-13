@@ -10,20 +10,63 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 import { Agent } from 'undici';
+import dns from 'node:dns';
+import net from 'node:net';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 // Railway sits behind one trusted reverse proxy; this keeps client IP handling valid.
 app.set('trust proxy', 1);
 const server = createServer(app);
-// Reuse TLS connections to each upstream host instead of reconnecting for every asset.
+// The proxy accepts public HTTPS hosts, but never private, loopback or link-local
+// destinations. Apply the same DNS check at connection time to reduce rebinding risk.
+function isPublicAddress(address) {
+  const family = net.isIP(address);
+  if (family === 4) {
+    const p = address.split('.').map(Number), [a,b] = p;
+    if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+    if (a === 100 && b >= 64 && b <= 127) return false;
+    if (a === 169 && b === 254) return false;
+    if (a === 172 && b >= 16 && b <= 31) return false;
+    if (a === 192 && (b === 0 || b === 168)) return false;
+    if (a === 198 && (b === 18 || b === 19 || b === 51)) return false;
+    if (a === 203 && b === 0) return false;
+    return true;
+  }
+  if (family === 6) {
+    const value = address.toLowerCase();
+    return value.startsWith('2') && !value.startsWith('2001:db8:') &&
+      !value.startsWith('2001:10:') && !value.startsWith('2002:');
+  }
+  return false;
+}
+function safeLookup(hostname, options, callback) {
+  dns.lookup(hostname, { all: true, verbatim: true }, (error, addresses) => {
+    if (error) return callback(error);
+    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) {
+      return callback(new Error('Proxy destination resolves to a non-public address.'));
+    }
+    if (options?.all) return callback(null, addresses);
+    return callback(null, addresses[0].address, addresses[0].family);
+  });
+}
+async function assertPublicProxyHost(host) {
+  if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return false;
+  if (net.isIP(host)) return isPublicAddress(host);
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(host)) return false;
+  try {
+    const addresses = await dns.promises.lookup(host, { all: true, verbatim: true });
+    return addresses.length > 0 && addresses.every(item => isPublicAddress(item.address));
+  } catch { return false; }
+}
 const upstreamAgent = new Agent({
   connections: 32,
   pipelining: 1,
   keepAliveTimeout: 10_000,
   keepAliveMaxTimeout: 60_000,
   headersTimeout: 30_000,
-  bodyTimeout: 60_000
+  bodyTimeout: 60_000,
+  connect: { lookup: safeLookup }
 });
 const PORT = Number(process.env.PORT || 3000);
 const FRONTEND_URL = process.env.FRONTEND_URL || 'https://githubmememem.github.io/sluurm/';
@@ -235,7 +278,10 @@ function proxiedPath(host, value, currentPath = '/') {
   try {
     const resolved = new URL(value, 'https://' + host + currentPath);
     const resolvedHost = resolved.hostname.toLowerCase();
-    if (!['http:', 'https:'].includes(resolved.protocol) || !allowedHosts.has(resolvedHost)) return value;
+    if (resolved.protocol !== 'https:' || !resolvedHost || resolved.username || resolved.password ||
+        resolvedHost === 'localhost' || resolvedHost.endsWith('.localhost') ||
+        resolvedHost.endsWith('.local') || resolvedHost.endsWith('.internal') ||
+        net.isIP(resolvedHost) && !isPublicAddress(resolvedHost)) return value;
     return proxyPrefix(resolvedHost) + resolved.pathname + resolved.search + resolved.hash;
   } catch { return value; }
 }
@@ -266,7 +312,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
-    const openShim = '<script>(function(){const allow=' + JSON.stringify([...allowedHosts]) + ';const parentOrigin=' + JSON.stringify(new URL(FRONTEND_URL).origin) + ';window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);return window;}}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;e.preventDefault();const h=u.hostname.toLowerCase();if(allow.includes(h)){location.assign(location.origin+"/proxy/"+h+u.pathname+u.search+u.hash);}else{try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>';
+    const openShim = '<script>(function(){const parentOrigin=' + JSON.stringify(new URL(FRONTEND_URL).origin) + ';function route(u){if(u.protocol!=="https:"||u.username||u.password||!u.hostname||u.hostname==="localhost"||u.hostname.endsWith(".local")||u.hostname.endsWith(".internal"))return false;location.assign(location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash);return true;}window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}if(route(u))return window;}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;e.preventDefault();if(!route(u)){try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>';
     const faviconTag = /<link\b[^>]*rel=["'](?:shortcut\s+)?icon["']/i.test(output) ? '' : '<link rel="icon" href="data:,">';
     // Preserve an upstream document's own <base> element. It is rewritten
     // above when its host is allowlisted; adding a second base before it
@@ -287,8 +333,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
 
 async function proxyHttp(req, res) {
   const host = String(req.params.host || '').toLowerCase();
-  if (!allowedHosts.has(host)) return res.status(403).type('text').send('This host is not in Sluurm’s proxy allowlist.');
-  if (host.includes(':') || host.includes('@') || host.includes('..')) return res.status(400).send('Invalid host.');
+  if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
   res.removeHeader('X-Frame-Options');
   res.removeHeader('Cross-Origin-Resource-Policy');
