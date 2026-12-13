@@ -129,7 +129,7 @@ app.use(helmet({
   contentSecurityPolicy: false,
   crossOriginEmbedderPolicy: false
 }));
-app.use(express.json({ limit: '20kb' }));
+app.use('/api', express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
