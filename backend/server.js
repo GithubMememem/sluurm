@@ -43,6 +43,7 @@ const allowedHosts = new Set(
 allowedHosts.add('www.google.com');
 allowedHosts.add('google.com');
 allowedHosts.add('raw.githubusercontent.com');
+allowedHosts.add('github.com');
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
