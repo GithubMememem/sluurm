@@ -465,6 +465,34 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 @media(hover:none){#view .cc60c-module__3gaoCG__tile:hover,#view .detail-art:hover{transform:none}#view .cc60c-module__3gaoCG__tile:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){#view,#view .cc60c-module__3gaoCG__row,#view .page-head h1,#view .detail-layout,#view .detail-section,.sluurm-game-player,.sluurm-game-player-bar,.sluurm-game-player-stage{animation:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img,#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:none!important}#view .cc60c-module__3gaoCG__track{scroll-behavior:auto}}
 </style>
+
+<style id="sluurm-natural-pass">
+/* A quieter finish: solid surfaces, useful spacing and no decorative glow. */
+.sluurm-browser-newtab{background:#090909!important}
+.sluurm-newtab-content{gap:0!important}
+.sluurm-newtab-logo{width:34px!important;height:34px!important;margin:0 0 18px!important;opacity:.9}
+.sluurm-newtab-kicker{font-size:10px!important;letter-spacing:.12em!important;color:#777!important}
+.sluurm-newtab-content h1{margin:8px 0 22px!important;font-size:30px!important;font-weight:550!important;letter-spacing:-.035em!important}
+.sluurm-newtab-search{max-width:620px!important;border-radius:8px!important;background:#151515!important;box-shadow:none!important}
+.sluurm-newtab-search button{border-radius:6px!important}
+.sluurm-newtab-links{gap:6px!important;margin-top:16px!important}
+.sluurm-newtab-links button{border-radius:6px!important;background:transparent!important;padding:7px 10px!important}
+.sluurm-newtab-links button:hover{background:#202020!important}
+.proxy-workspace .sluurm-browser-shell{border-radius:8px!important;box-shadow:none!important;border-color:#252525!important;background:#0b0b0b!important}
+.proxy-workspace .sluurm-browser-tabs{background:#111!important}
+.proxy-workspace .sluurm-browser-tabs .proxy-tab,.proxy-workspace .sluurm-browser-tabs .proxy-tab.is-active{border-radius:5px 5px 0 0!important;box-shadow:none!important}
+.proxy-workspace .sluurm-browser-toolbar{background:#151515!important}
+.proxy-workspace .sluurm-browser-addressbar{border-radius:6px!important;background:#0b0b0b!important}
+.proxy-workspace .sluurm-browser-content{background:#090909!important}
+.sluurm-game-player-bar{background:#101010!important}
+.sluurm-game-player-actions button{border-radius:6px!important;box-shadow:none!important}
+.sluurm-game-player-actions [data-player-action="controller"]{padding:0 12px!important;font-size:11px!important}
+.sluurm-controller-status{color:#888;font-size:10px;white-space:nowrap}
+.sluurm-game-player-actions [data-player-action="controller"][aria-pressed="true"]{border-color:#777;background:#202020;color:#fff}
+@media(max-width:760px){.sluurm-controller-status{display:none}.sluurm-game-player-actions [data-player-action="controller"]{font-size:10px!important;padding:0 8px!important}}
+@media(prefers-reduced-motion:reduce){#view{animation:none!important}}
+</style>
+
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1090,7 +1118,7 @@ function viewProxy(){
         '<button class="sluurm-browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("layers") + '</button>' +
       '</div>' +
       '<div class="sluurm-browser-content">' +
-        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><h1>Search or enter a URL</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search the web or enter a website" aria-label="Search the web or enter a website"><button type="button" data-act="proxy-open" aria-label="Search">↗</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div><p>Pages open inside this Sluurm window.</p></div></div>' +
+        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><img class="sluurm-newtab-logo" src="'+esc(assets().logo||"")+'" alt="Sluurm"><span class="sluurm-newtab-kicker">NEW TAB</span><h1>Where to?</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address"><button type="button" data-act="proxy-open" aria-label="Go">↵</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div></div></div>' +
         '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section>' +
       '</div>' +
     '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
@@ -1583,7 +1611,7 @@ async function bootCatalog() {
 /* ---------- launching ---------- */
 function closeGamePlayer() {
   const overlay=document.getElementById("sluurm-game-player");
-  if(overlay){const frame=overlay.querySelector("iframe");if(frame)frame.src="about:blank";overlay.remove();}
+  if(overlay){if(typeof overlay._controllerCleanup==="function")overlay._controllerCleanup();const frame=overlay.querySelector("iframe");if(frame)frame.src="about:blank";overlay.remove();}
   document.body.classList.remove("sluurm-playing");
 }
 function play(it) {
@@ -1605,14 +1633,49 @@ function play(it) {
     overlay.id="sluurm-game-player";
     overlay.className="sluurm-game-player";
     overlay.setAttribute("aria-label",it.title+" game player");
-    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
+    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="controller" aria-pressed="false" title="Connect a controller">Connect controller</button><span class="sluurm-controller-status" aria-live="polite">Keyboard and mouse ready</span><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="gamepad; fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
+    let controllerArmed=false, controllerPoll=null;
+    const controllerButton=overlay.querySelector('[data-player-action="controller"]');
+    const controllerStatus=overlay.querySelector(".sluurm-controller-status");
+    const connectedPads=()=>{try{return Array.from(navigator.getGamepads?navigator.getGamepads():[]).filter(Boolean);}catch{return[];}};
+    const updateController=()=>{
+      if(!controllerArmed)return;
+      const pads=connectedPads();
+      if(pads.length){
+        controllerStatus.textContent="Controller connected";
+        controllerButton.textContent="Controller connected";
+        controllerButton.setAttribute("aria-pressed","true");
+      }else{
+        controllerStatus.textContent="Press a button on your controller";
+        controllerButton.textContent="Waiting for controller…";
+      }
+    };
+    const onPadConnected=()=>updateController();
+    const onPadDisconnected=()=>updateController();
     overlay.addEventListener("click",e=>{
       const b=e.target.closest("[data-player-action]");if(!b)return;
       const frame=overlay.querySelector("iframe");
       if(b.dataset.playerAction==="close")closeGamePlayer();
       if(b.dataset.playerAction==="reload"&&frame){const current=frame.src;frame.src="about:blank";requestAnimationFrame(()=>frame.src=current);}
       if(b.dataset.playerAction==="fullscreen"&&frame){if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});}
+      if(b.dataset.playerAction==="controller"){
+        controllerArmed=true;
+        controllerButton.setAttribute("aria-pressed","true");
+        controllerButton.textContent="Waiting for controller…";
+        controllerStatus.textContent="Press a button on your controller";
+        updateController();
+        if(!controllerPoll)controllerPoll=window.setInterval(updateController,400);
+        if(frame){try{frame.contentWindow.focus();}catch{}}
+      }
     });
+    window.addEventListener("gamepadconnected",onPadConnected);
+    window.addEventListener("gamepaddisconnected",onPadDisconnected);
+    overlay.dataset.controllerCleanup="active";
+    overlay._controllerCleanup=()=>{
+      if(controllerPoll)window.clearInterval(controllerPoll);
+      window.removeEventListener("gamepadconnected",onPadConnected);
+      window.removeEventListener("gamepaddisconnected",onPadDisconnected);
+    };
     document.body.appendChild(overlay);
     document.body.classList.add("sluurm-playing");
     const gameFrame = overlay.querySelector("iframe");
@@ -1631,14 +1694,14 @@ function lights() {
 }
 function init() {
   const l = document.createElement("link"); l.rel = "icon"; l.href = assets().logo || ""; document.head.appendChild(l);
-  grain(); lights(); Atmos.start();
+  /* Keep the background still and let the catalogue artwork carry the page. */
   document.addEventListener("click", onClick);
   window.addEventListener("message", handleProxyMessage);
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-file"){importUserScript(e.target.files&&e.target.files[0]);e.target.value="";}}); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
-  window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); lights(); });
+  window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
