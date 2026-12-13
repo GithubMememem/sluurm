@@ -272,7 +272,7 @@ const hopHeaders = new Set([
   'te', 'trailers', 'transfer-encoding', 'upgrade', 'host', 'content-length',
   'content-encoding'
 ]);
-const textTypes = /^(text\/|application\/(javascript|x-javascript|json|manifest\+json|xml|xhtml\+xml))/i;
+const textTypes = /^(?:text\/|application\/(?:javascript|x-javascript|json|[^;]+\+json|xml|xhtml\+xml)|image\/svg\+xml)/i;
 
 function proxiedPath(host, value, currentPath = '/') {
   if (!value) return value;
@@ -310,8 +310,10 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
     output = output.replace(/\btarget\s*=\s*(?:"_blank"|'_blank'|_blank)/gi, 'target="_self"');
     output = output.replace(/@import\s+url\(\s*(?:"|')?fonts\/clear-sans\.css(?:"|')?\s*\)\s*;?/gi, '');
     output = output.replace(/(\b(?:src|href|action|poster|data|formaction)\s*=\s*)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
-    output = output.replace(/(\bsrcset\s*=\s*["'])([^"']+)/gi, (all, head, value) =>
-      head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
+    output = output.replace(/(\bsrcset\s*=\s*)(["'])(.*?)\2/gi, (all, attr, quote, value) =>
+      attr + quote + value.replace(/(^|[\s,])((?:https?:)?\/\/[^\s,]+)/gi, (part, lead, url) => lead + proxiedPath(host, url, currentPath)).replace(/(^|[\s,])\/(?!\/)/g, '$1' + prefix + '/') + quote);
+    output = output.replace(/(\bstyle\s*=\s*)(["'])([\s\S]*?)\2/gi, (all, attr, quote, value) =>
+      attr + quote + value.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (part, q, url) => 'url(' + q + proxiedPath(host, url, currentPath) + q + ')').replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/') + quote);
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     const openShim = `<script>(function(){
@@ -339,8 +341,18 @@ const push=history.pushState,replace=history.replaceState;history.pushState=func
     output = output.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (all, quote, url) => 'url(' + quote + proxiedPath(host, url, currentPath) + quote + ')');
     output = output.replace(/url\(\s*(["']?)\/\/([^)"']+)\1\s*\)/gi, (all, quote, path) => 'url(' + quote + proxiedPath(host, 'https://' + path, currentPath) + quote + ')');
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/(@import\s+)(["'])(https?:\/\/[^"']+)\2/gi, (all, lead, quote, url) => lead + quote + proxiedPath(host, url, currentPath) + quote);
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
+  } else if (/svg\+xml/i.test(contentType)) {
+    output = output.replace(absoluteUrlAttribute, (all, attr, quote, url) => attr + quote + proxiedPath(host, url, currentPath) + quote);
+    output = output.replace(/(\b(?:href|xlink:href)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
+    output = output.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (all, quote, url) => 'url(' + quote + proxiedPath(host, url, currentPath) + quote + ')');
+    output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
+  } else if (/json/i.test(contentType)) {
+    output = output.replace(/(["'])(https?:\/\/[^"']+)\1/gi, (all, quote, url) => quote + proxiedPath(host, url, currentPath) + quote);
+    output = output.replace(/(["'])(?:url|src|href|poster|image|thumbnail|icon)(["']\s*:\s*)(["'])\/(?!\/)/gi, '$1$2$3' + prefix + '/');
   } else if (/javascript|ecmascript/i.test(contentType)) {
+    output = output.replace(/(["'])(https?:\/\/[^"']+)\1/gi, (all, quote, url) => quote + proxiedPath(host, url, currentPath) + quote);
     output = output.replace(/(["'])\/(?!\/)([^"'\s]*)\1/g, (all, quote, path) =>
       quote + prefix + '/' + path + quote);
   }
@@ -390,7 +402,21 @@ async function proxyHttp(req, res) {
     const location = upstream.headers.get('location');
     if (location) {
       res.statusCode = upstream.status;
+      for (const [key, value] of upstream.headers) {
+        const lower = key.toLowerCase();
+        if (hopHeaders.has(lower) || lower === 'location' || lower === 'set-cookie' ||
+            lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||
+            lower === 'x-frame-options' || lower === 'cross-origin-resource-policy') continue;
+        res.setHeader(key, value);
+      }
+      const redirectCookies = upstream.headers.getSetCookie?.() || [];
+      if (redirectCookies.length) {
+        res.setHeader('Set-Cookie', redirectCookies.map(cookie =>
+          cookie.replace(/;\s*Domain=[^;]*/ig, '').replace(/;\s*Path=\//ig, '; Path=' + proxyPrefix(host) + '/')
+        ));
+      }
       res.setHeader('Location', proxiedPath(host, location, target.pathname));
+      res.setHeader('X-Sluurm-Proxy', '1');
       return res.end();
     }
 
