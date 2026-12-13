@@ -1515,7 +1515,7 @@ function builtInGames() {
   return local.concat(githubGames());
 }
 function applyCatalog(list) {
-  const restrictedCatalogTerms = /\\b(gun|firearm|rifle|pistol|shotgun|sniper|weapon|weapons|knife|knives|sword|blade|taser|pepper spray|mace|grenade|bomb|explosive|ammunition|crossbow|archery|archer|casino|poker|slots|betting|sportsbook|roulette|blackjack|gambling|cocaine|meth|marijuana|cannabis|alcohol|beer|wine|vodka|nicotine|vape|cigarette)\\b/i;
+  const restrictedCatalogTerms = /\b(gun|firearm|rifle|pistol|shotgun|sniper|weapon|weapons|knife|knives|sword|blade|taser|pepper spray|mace|grenade|bomb|explosive|ammunition|crossbow|archery|archer|casino|poker|slots|betting|sportsbook|roulette|blackjack|gambling|cocaine|meth|marijuana|cannabis|alcohol|beer|wine|vodka|nicotine|vape|cigarette)\b/i;
   const visibleList = list.filter(item => item.type !== "game" || !restrictedCatalogTerms.test([item.title,item.desc,item.provider,...(item.genres||[])].join(" ")));
   const merged = visibleList.concat(builtInGames().filter(game => !visibleList.some(item => item.id === game.id)));
   ITEMS.length = 0; merged.forEach((i) => ITEMS.push(i));
