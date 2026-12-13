@@ -1669,12 +1669,30 @@ function proxyAddress(raw) {
   let value = String(raw || "").trim();
   if (!value) throw new Error("Enter a website address.");
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
-  let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
-  if (u.protocol === "http:") { if (u.port && u.port !== "80") throw new Error("Only standard web ports are supported."); u.protocol = "https:"; u.port = ""; }
-  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
+  let u;
+  try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
+  if (u.protocol === "http:") {
+    if (u.port && u.port !== "80") throw new Error("Only standard web ports are supported.");
+    u.protocol = "https:";
+    u.port = "";
+  }
+  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || (u.port && u.port !== "443")) {
+    throw new Error("Use a normal HTTPS website address.");
+  }
+  u.hash = u.hash || "";
   const host = u.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) throw new Error("Local network addresses are not available in the proxy.");
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".internal")) {
+    throw new Error("Local network addresses are not available in the proxy.");
+  }
   return { url: u, host };
+}
+function proxyHostAllowed(host) {
+  const name = String(host || "").toLowerCase();
+  return proxyHosts.some(rule => {
+    if (rule === name) return true;
+    if (rule.startsWith("*.") && name.endsWith(rule.slice(1)) && name !== rule.slice(2)) return true;
+    return false;
+  });
 }
 function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
 function proxyInputIsAddress(raw) {
@@ -1722,7 +1740,7 @@ async function launchProxy(raw) {
     const p = proxyAddress(raw), b = proxyBackendUrl();
     if (!b) throw new Error("Proxy service is not configured.");
     await loadProxyHosts();
-    if (!proxyHosts.includes(p.host)) throw new Error("This domain is not enabled.");
+    if (!proxyHostAllowed(p.host)) throw new Error("This hostname is not enabled. It must be explicitly allowed by the Sluurm proxy owner.");
     const f = $("#proxy-frame"), w = $("#proxy-browser"), n = $("#proxy-newtab");
     if (!f || !w || !n) throw new Error("Browser workspace is not ready. Reopen the Proxy page.");
     let tabs = readProxyTabs();
@@ -1738,7 +1756,18 @@ async function launchProxy(raw) {
     toast("Opening " + p.host);
   } catch (e) { toast(e.message || "Could not open that page."); }
 }
-function proxyFrameTarget(raw){try{const u=new URL(raw),b=new URL(proxyBackendUrl());if(u.origin!==b.origin)return null;const m=/^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);return m?new URL("https://"+m[1]+(m[2]||"/")+u.search+u.hash):null;}catch{return null;}}
+function proxyFrameTarget(raw){
+  try {
+    const u = new URL(raw), backend = new URL(proxyBackendUrl());
+    if (u.origin === backend.origin) {
+      const match = /^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);
+      if (!match) return null;
+      const target = new URL("https://" + match[1] + (match[2] || "/") + u.search + u.hash);
+      return proxyHostAllowed(target.hostname) ? target : null;
+    }
+    return u.protocol === "https:" && proxyHostAllowed(u.hostname) ? u : null;
+  } catch { return null; }
+}
 function userScriptMatches(x,target){return(Array.isArray(x.matches)?x.matches:[]).some(p=>{if(typeof p!=="string")return false;let e=p.trim().replaceAll(".","\\.").replaceAll("/","\\/").replaceAll("*",".*");try{return new RegExp("^"+e+"$","i").test(target.href);}catch{return false;}});}
 function sendMatchingUserScripts(raw){const f=$("#proxy-frame"),b=proxyBackendUrl(),t=proxyFrameTarget(raw);if(!f?.contentWindow||!b||!t)return;const scripts=readUserScripts().filter(x=>x.enabled===true&&userScriptMatches(x,t)).map(x=>({name:x.name,code:x.code}));try{f.contentWindow.postMessage({type:"sluurm:run-userscripts",scripts},new URL(b).origin);}catch{}}
 function handleProxyMessage(e){
@@ -1797,17 +1826,21 @@ function proxyRemoveTab(index){
   else if(wasActive)activeProxyTab=Math.min(index,tabs.length-1);
   writeProxyTabs(tabs);renderProxyTabs();proxySetTab(activeProxyTab);
 }
-function proxyFrameCommand(command){const f=$("#proxy-frame"),b=proxyBackendUrl();if(!f?.contentWindow||!b)return;try{f.contentWindow.postMessage({type:"sluurm:"+command},new URL(b).origin);}catch{}}
+function proxyFrameCommand(command){
+  const frame=$("#proxy-frame"),backend=proxyBackendUrl();
+  if(!frame?.contentWindow||!backend)return;
+  try{frame.contentWindow.postMessage({type:"sluurm:"+command},new URL(backend).origin);}catch{}
+}
 
 function renderProxyHosts() {
   const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
-  if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
+  if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => h.startsWith("*.") ? '<span class="proxy-host proxy-host-rule">' + esc(h) + '<small>authorized subdomains</small></span>' : '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
   if (count) count.textContent = proxyHosts.length + " enabled";
   if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
   $$('[data-act="proxy-bookmark"]').forEach(button => {
     let host = "";
     try { host = new URL(button.dataset.url).hostname.toLowerCase(); } catch {}
-    const enabled = !!host && proxyHosts.includes(host);
+    const enabled = !!host && proxyHostAllowed(host);
     button.disabled = !enabled;
     button.title = enabled ? "Open " + host : host + " is not enabled on this proxy";
     button.setAttribute("aria-disabled", enabled ? "false" : "true");
@@ -1822,7 +1855,7 @@ function loadProxyHosts() {
   proxyHostsPromise = fetch(backend + "/api/proxy-hosts", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("Proxy host list unavailable"); return r.json(); })
     .then(data => {
-      proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^[a-z0-9.-]+$/.test(x)) : [];
+      proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^(?:\*\.)?[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(x) && !x.includes("..")) : [];
       proxyHostsLoaded = true;
       proxyHostsLoading = false;
       renderProxyHosts();
@@ -2246,7 +2279,7 @@ case "proxy-open": { submitProxyInput($("#proxy-address")?.value || ""); break; 
     case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
     case "proxy-newtab": { proxyNewTab(); break; }
     case "proxy-browser-go": { submitProxyInput($("#proxy-browser-address")?.value || ""); break; }
-    case "proxy-reload": { proxyFrameCommand("reload"); break; }
+    case "proxy-reload": { const tab=readProxyTabs()[activeProxyTab]; if(tab?.url) launchProxy(tab.url); else proxyFrameCommand("reload"); break; }
     case "proxy-back": { proxyFrameCommand("history-back"); break; }
     case "proxy-forward": { proxyFrameCommand("history-forward"); break; }
     case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
