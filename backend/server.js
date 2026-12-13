@@ -100,43 +100,19 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
+// Destination permissions are configuration, never inferred from base64url input.
+// Exact hostnames and narrowly scoped "*.owned-domain.example" rules are accepted.
+function isValidProxyHostRule(value) {
+  const host = value.startsWith('*.') ? value.slice(2) : value;
+  return host.length <= 253 &&
+    /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
+}
 const allowedHosts = new Set(
   (process.env.PROXY_ALLOWED_HOSTS || '')
     .split(',')
     .map(value => value.trim().toLowerCase())
-    .filter(Boolean)
+    .filter(value => value && isValidProxyHostRule(value))
 );
-allowedHosts.add('www.google.com');
-allowedHosts.add('google.com');
-allowedHosts.add('raw.githubusercontent.com');
-allowedHosts.add('github.com');
-allowedHosts.add('sausi-7.github.io');
-allowedHosts.add('l0wm00n.github.io');
-allowedHosts.add('cdn.jsdelivr.net');
-allowedHosts.add('truffled.lol');
-allowedHosts.add('rawcdn.githack.com');
-allowedHosts.add('cdn.tailwindcss.com');
-allowedHosts.add('fonts.googleapis.com');
-allowedHosts.add('fonts.gstatic.com');
-allowedHosts.add('www.gstatic.com');
-allowedHosts.add('melatonin.zaddy.space');
-
-// Explicit CDN dependencies observed in the proxy's denied-request logs.
-// Keep this list hostname-specific; do not turn it into open wildcard access.
-[
-  'github.githubassets.com',
-  'static.snapchat.com',
-  'cf-st.sc-cdn.net',
-  'static.cdninstagram.com',
-  'lf16-tiktok-web.tiktokcdn-us.com',
-  'lf16-cdn-tos.tiktokcdn-us.com',
-  'sf16-sg.tiktokcdn.com',
-  'i.ytimg.com',
-  'media.plix.gg',
-  'nerdordie.com',
-  'images.ctfassets.net',
-  'videos.ctfassets.net'
-].forEach(host => allowedHosts.add(host));
 
 // A bare domain is accepted only when its exact www-host is already approved.
 // This handles common canonical redirects without opening arbitrary domains or
