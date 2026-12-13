@@ -163,7 +163,8 @@ function parseAllowedOriginRule(value) {
   const hostname = match[3];
   if (!hostname || hostname.startsWith('.') || hostname.endsWith('.') || hostname.includes('..')) return null;
   const port = Number(match[4] || (protocol === 'https:' ? 443 : 80));
-  if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+  // This router currently maps encoded targets to HTTPS :443 origins only.
+  if (protocol !== 'https:' || port !== 443) return null;
   return { protocol, wildcard: Boolean(match[2]), hostname, port, source: raw };
 }
 const allowedOriginRules = (process.env.PROXY_ALLOWED_ORIGINS || '')
@@ -809,9 +810,22 @@ async function proxyHttp(req, res) {
   // Let fetch negotiate compressed responses; Node transparently decompresses them.
   headers['accept-encoding'] = 'gzip, deflate, br';
   if (headers.origin) headers.origin = target.origin;
+  const encodedProxyReferer = /^https?:\/\/[^/]+\/proxy\/([^/]+)\/~\/([A-Za-z0-9_-]{8,8192})(?:[?#].*)?$/i.exec(headers.referer || '');
   const proxyReferer = /^https?:\/\/[^/]+\/proxy\/([^/]+)(\/.*)?$/i.exec(headers.referer || '');
-  if (proxyReferer) headers.referer = 'https://' + proxyReferer[1] + (proxyReferer[2] || '/');
-  else if (!headers.referer || headers.referer.startsWith(FRONTEND_URL.replace(/\/+$/, ''))) headers.referer = target.origin + '/';
+  if (encodedProxyReferer) {
+    try {
+      const decodedReferer = decodeProxyTarget(encodedProxyReferer[2]);
+      if (decodedReferer.hostname.toLowerCase() === encodedProxyReferer[1].toLowerCase()) {
+        headers.referer = decodedReferer.href;
+      } else {
+        headers.referer = target.origin + '/';
+      }
+    } catch { headers.referer = target.origin + '/'; }
+  } else if (proxyReferer) {
+    headers.referer = 'https://' + proxyReferer[1] + (proxyReferer[2] || '/');
+  } else if (!headers.referer || headers.referer.startsWith(FRONTEND_URL.replace(/\/+$/, ''))) {
+    headers.referer = target.origin + '/';
+  }
 
   try {
     let body;
