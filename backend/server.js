@@ -366,7 +366,14 @@ async function proxyHttp(req, res) {
   res.removeHeader('X-Frame-Options');
   res.removeHeader('Cross-Origin-Resource-Policy');
 
-  const upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
+  let upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
+  // Some bundled games resolve an already-proxied absolute URL against their
+  // own <base> URL. Remove repeated /proxy/<same-host> segments so the URL
+  // lands on the original upstream path instead of nesting the proxy prefix.
+  const repeatedPrefix = '/proxy/' + host;
+  while (upstreamPath.includes(repeatedPrefix + '/')) {
+    upstreamPath = upstreamPath.split(repeatedPrefix + '/').join('/');
+  }
   const target = new URL(upstreamPath, 'https://' + host);
   const headers = { ...req.headers };
   // Never forward client-supplied IP/forwarding headers to an upstream site.
