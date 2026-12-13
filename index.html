@@ -295,6 +295,71 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 .proxy-workspace .proxy-allowlist-note{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#777;font-size:10px}.proxy-workspace .proxy-status-dot{width:6px;height:6px;border-radius:50%;background:#70c99a;box-shadow:0 0 10px #70c99a66}
 .proxy-workspace .proxy-browser{width:100%;height:min(72vh,860px);min-height:430px;margin:0;border:0;border-radius:0 0 17px 17px;background:#090909}.proxy-workspace .proxy-browser iframe{display:block;width:100%;height:100%;min-height:430px;border:0;background:#090909}.proxy-workspace .userscript-panel{top:154px;right:16px;z-index:40}
 @media(max-width:700px){.proxy-workspace{padding:90px 12px 38px}.proxy-workspace .chrome-toolbar{gap:4px;padding:8px}.proxy-workspace .chrome-toolbar .chrome-nav{width:29px;flex-basis:29px}.proxy-workspace .chrome-toolbar .chrome-lock{display:none}.proxy-workspace .chrome-toolbar .proxy-launch{padding:0 11px}.proxy-workspace .chrome-bookmarks{gap:4px;padding:0 8px}.proxy-workspace .chrome-bookmarks button{padding:5px 6px;font-size:9px}.proxy-workspace .chrome-bookmarks .bookmark-label,.proxy-workspace .bookmark-safe{display:none}.proxy-workspace .proxy-newtab{min-height:480px;padding:32px 14px}.proxy-workspace .proxy-tab{min-width:105px;flex-basis:140px}}
+
+/* Final browser workspace pass: full-height layout and a quieter Chrome-like frame. */
+.proxy-workspace{
+  width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;
+  margin:0!important;padding:72px 0 0!important;display:flex!important;flex-direction:column!important;
+}
+.proxy-workspace .chrome-shell{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;height:100%!important;
+  overflow:hidden!important;border:0!important;border-top:1px solid #ffffff12!important;border-radius:0!important;
+  background:#111!important;box-shadow:none!important;
+}
+.proxy-workspace .chrome-top{display:none!important}
+.proxy-workspace .proxy-tab-strip{
+  flex:0 0 43px!important;min-height:43px!important;align-items:end!important;padding:5px 12px 0!important;
+  gap:3px!important;background:#171717!important;border-bottom:1px solid #ffffff14!important;
+}
+.proxy-workspace .proxy-tab{
+  flex:0 1 230px!important;min-width:125px!important;max-width:250px!important;height:37px!important;
+  padding:0 7px 0 11px!important;border:1px solid #ffffff12!important;border-bottom:0!important;
+  border-radius:9px 9px 0 0!important;background:#202020!important;
+}
+.proxy-workspace .proxy-tab.is-active{background:#303030!important;border-color:#ffffff20!important}
+.proxy-workspace .proxy-tab-favicon{width:18px!important;height:18px!important;flex-basis:18px!important;border-radius:4px!important}
+.proxy-workspace .proxy-tab-label b{font-size:11px!important;font-weight:500!important}
+.proxy-workspace .proxy-tab-label small{font-size:9px!important}
+.proxy-workspace .chrome-toolbar{flex:0 0 auto!important;min-height:58px!important;padding:9px 16px!important;gap:7px!important;background:#252525!important}
+.proxy-workspace .chrome-toolbar .chrome-nav{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:50%!important;font-size:19px!important}
+.proxy-workspace .chrome-toolbar .chrome-lock{width:24px!important;flex-basis:24px!important}
+.proxy-workspace .chrome-toolbar .proxy-url{height:38px!important;border:1px solid transparent!important;border-radius:999px!important;background:#111!important;padding:0 16px!important;font-size:13px!important}
+.proxy-workspace .chrome-toolbar .proxy-url:focus{border-color:#ffffff28!important;background:#0c0c0c!important}
+.proxy-workspace .chrome-toolbar .proxy-launch{height:36px!important;padding:0 17px!important;border-radius:999px!important}
+.proxy-workspace .chrome-toolbar .chrome-icon{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:50%!important}
+.proxy-workspace .chrome-bookmarks{flex:0 0 36px!important;min-height:36px!important;display:flex!important;align-items:center!important;gap:4px!important;padding:0 17px!important;background:#202020!important}
+.proxy-workspace .chrome-bookmarks button{font-size:11px!important;padding:5px 10px!important}
+.proxy-workspace .proxy-newtab{
+  display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;padding:36px 20px!important;
+  border-radius:0!important;background:#111!important;
+}
+.proxy-workspace .proxy-newtab-center{width:min(620px,100%)!important;gap:22px!important;margin:0!important}
+.proxy-workspace .proxy-search-mark{width:68px!important;height:68px!important;padding:10px!important;border-radius:18px!important;background:#1d1d1d!important;box-shadow:none!important}
+.proxy-workspace .proxy-search-form{height:54px!important;border:1px solid #ffffff20!important;background:#1c1c1c!important;box-shadow:none!important}
+.proxy-workspace .proxy-search-form .proxy-url{height:42px!important;background:transparent!important}
+.proxy-workspace .proxy-search-form .proxy-launch{width:40px!important;height:40px!important;border-radius:50%!important}
+.proxy-workspace .proxy-shortcuts button{height:34px!important;padding:0 13px!important;border:1px solid #ffffff18!important;border-radius:7px!important;background:#1b1b1b!important;font-size:11px!important}
+.proxy-workspace .proxy-allowlist-note{font-size:10px!important}
+.proxy-workspace .proxy-browser{display:flex!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#090909!important}
+.proxy-workspace .proxy-browser[hidden]{display:none!important}
+.proxy-workspace .proxy-browser iframe{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important}
+.proxy-workspace .userscript-panel{top:124px!important;right:16px!important}
+@media(max-width:700px){
+  .proxy-workspace{height:100dvh!important;min-height:100dvh!important;padding:64px 0 66px!important}
+  .proxy-workspace .proxy-tab-strip{flex-basis:41px!important;min-height:41px!important;padding-left:7px!important;padding-right:7px!important}
+  .proxy-workspace .proxy-tab{flex:0 1 155px!important;min-width:104px!important;max-width:180px!important;height:35px!important}
+  .proxy-workspace .chrome-toolbar{min-height:53px!important;padding:7px 8px!important}
+  .proxy-workspace .chrome-toolbar .chrome-nav{width:28px!important;height:30px!important;flex-basis:28px!important}
+  .proxy-workspace .chrome-toolbar .proxy-launch{padding:0 10px!important}
+  .proxy-workspace .chrome-toolbar .chrome-icon{width:32px!important;height:32px!important;flex-basis:32px!important}
+  .proxy-workspace .chrome-bookmarks{flex-basis:33px!important;min-height:33px!important;padding:0 6px!important}
+  .proxy-workspace .chrome-bookmarks button{padding:4px 7px!important;font-size:10px!important}
+  .proxy-workspace .proxy-newtab{padding:24px 14px!important}
+  .proxy-workspace .proxy-browser iframe{min-height:0!important}
+  .proxy-workspace .userscript-panel{top:108px!important;right:8px!important}
+}
+
 </style>
 </head>
 <body>
