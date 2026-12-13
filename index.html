@@ -1322,7 +1322,7 @@ function onKey(e) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
     else if (e.key === "Escape") { hideSearch(); t.blur(); }
   } else if (e.key === "/" && !/INPUT|TEXTAREA/.test((t.tagName || "")) && $(".s-in")) { e.preventDefault(); $(".s-in").focus(); }
-  else if (e.key === "Escape") { closeDD(); closePops(); }
+  else if (e.key === "Escape") { if ($("#sluurm-game-player")) closeGamePlayer(); closeDD(); closePops(); }
 }
 
 /* ---------- forms ---------- */
