@@ -462,9 +462,9 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
       attr + quote + value.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (part, q, url) => 'url(' + q + proxiedPath(host, url, currentPath) + q + ')').replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/') + quote);
     output = output.replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
-    const openShim = \`<script>(function(){
-const parentOrigin=\${JSON.stringify(new URL(FRONTEND_URL).origin)};
-const initialHost=\${JSON.stringify(host)};
+    const openShim = `<script>(function(){
+const parentOrigin=${JSON.stringify(new URL(FRONTEND_URL).origin)};
+const initialHost=${JSON.stringify(host)};
 const nativeFetch=window.fetch.bind(window),NativeWS=window.WebSocket,nativeOpen=window.open.bind(window);
 function readProxyHost(){
   const match=location.pathname.match(/^\\/proxy\\/([^/]+)/);
@@ -608,7 +608,7 @@ history.replaceState=function(){const r=replace.apply(this,arguments);report();r
 window.addEventListener("popstate",report);
 window.addEventListener("load",report,{once:true});
 if(document.readyState==="complete")setTimeout(report,0);
-})();</script>\`
+})();</script>`
     const faviconTag = /<link\b[^>]*rel=["'](?:shortcut\s+)?icon["']/i.test(output) ? '' : '<link rel="icon" href="data:,">';
     // Preserve an upstream document's own <base> element. It is rewritten
     // above when its host is allowlisted; adding a second base before it
@@ -641,10 +641,10 @@ if(document.readyState==="complete")setTimeout(report,0);
 
 function serviceWorkerProxyShim(host) {
   const encodedHost = JSON.stringify(host);
-  return \`;(function(){
+  return `;(function(){
 if(!("ServiceWorkerGlobalScope" in self)||self.__sluurmProxyFetch)return;
 self.__sluurmProxyFetch=true;
-const initialHost=\${encodedHost},nativeFetch=self.fetch.bind(self);
+const initialHost=${encodedHost},nativeFetch=self.fetch.bind(self);
 function contextHost(){
   const match=self.location.pathname.match(/^\\/proxy\\/([^/]+)/);
   return match?match[1]:initialHost;
@@ -674,7 +674,7 @@ if(typeof self.importScripts==="function"){
   const nativeImportScripts=self.importScripts.bind(self);
   self.importScripts=function(){return nativeImportScripts.apply(self,[...arguments].map(url=>proxyURL(url)));};
 }
-})();\`;
+})();`;
 }
 
 async function proxyHttp(req, res) {
