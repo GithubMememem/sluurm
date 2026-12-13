@@ -316,11 +316,12 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     const openShim = `<script>(function(){
 const parentOrigin=${JSON.stringify(new URL(FRONTEND_URL).origin)},nativeFetch=window.fetch.bind(window),NativeWS=window.WebSocket;
-function proxyURL(value){try{const u=new URL(value,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:")return u.href;if(u.protocol==="http:")u.protocol="https:";if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
+function proxyURL(value){try{const u=new URL(value,location.href);if(u.protocol==="blob:"||u.protocol==="data:")return u.href;const match=location.pathname.match(/^\\/proxy\\/([^/]+)/),currentHost=match&&match[1];if(u.origin===location.origin){if(u.pathname.startsWith("/proxy/")||!currentHost)return u.href;return location.origin+"/proxy/"+currentHost+u.pathname+u.search+u.hash;}if(u.protocol==="http:")u.protocol="https:";if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
 window.open=function(url){const next=proxyURL(url);if(next&&next!==url){location.assign(next);return window;}if(next)return window;return null;};
 window.fetch=function(input,init){try{if(input instanceof Request){const next=proxyURL(input.url);if(next!==input.url)input=new Request(next,input);}else input=proxyURL(input);}catch(e){}return nativeFetch(input,init);};
 const xhrOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url){const args=Array.prototype.slice.call(arguments);args[1]=proxyURL(url);return xhrOpen.apply(this,args);};
 if(NativeWS){window.WebSocket=function(url,protocols){const next=proxyURL(String(url).replace(/^wss:/i,"https:")).replace(/^https:/i,"wss:");return protocols===undefined?new NativeWS(next):new NativeWS(next,protocols);};window.WebSocket.prototype=NativeWS.prototype;window.WebSocket.CONNECTING=NativeWS.CONNECTING;window.WebSocket.OPEN=NativeWS.OPEN;window.WebSocket.CLOSING=NativeWS.CLOSING;window.WebSocket.CLOSED=NativeWS.CLOSED;}
+if(navigator.serviceWorker&&navigator.serviceWorker.register){const nativeRegister=navigator.serviceWorker.register.bind(navigator.serviceWorker);navigator.serviceWorker.register=function(scriptURL,options){const next=proxyURL(scriptURL),opts=options?Object.assign({},options):{};if(opts.scope)opts.scope=proxyURL(opts.scope);return nativeRegister(next,opts);};}
 function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}
 window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});
 document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;const next=proxyURL(u.href);if(next&&next!==u.href){e.preventDefault();location.assign(next);}else{try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);
@@ -407,6 +408,10 @@ async function proxyHttp(req, res) {
     // GitHub raw responses can label HTML as text/plain, which makes games show source.
     const contentType = inferredTypes[ext] || upstreamType;
     if (contentType) res.setHeader('Content-Type', contentType);
+    // Service workers live under the host-specific proxy path, never the backend root.
+    if (req.headers['service-worker'] === 'script') {
+      res.setHeader('Service-Worker-Allowed', proxyPrefix(host) + '/');
+    }
     for (const [key, value] of upstream.headers) {
       const lower = key.toLowerCase();
       if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
