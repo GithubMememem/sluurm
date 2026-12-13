@@ -28,6 +28,11 @@ function normalizeProxyHostname(value) {
   return host;
 }
 
+function proxyAuthority(value) {
+  const host = normalizeProxyHostname(value);
+  return net.isIP(host) === 6 ? "[" + host + "]" : host;
+}
+
 function ipv6Words(address) {
   let value = String(address).toLowerCase().split("%")[0];
   if (value.includes(".")) {
@@ -448,7 +453,7 @@ const textTypes = /^(?:text\/|application\/(?:javascript|x-javascript|json|[^;]+
 function proxiedPath(host, value, currentPath = '/') {
   if (!value) return value;
   try {
-    const resolved = new URL(value, 'https://' + host + currentPath);
+    const resolved = new URL(value, 'https://' + proxyAuthority(host) + currentPath);
     if (resolved.protocol === 'http:') resolved.protocol = 'https:';
     if (resolved.protocol !== 'https:' || !resolved.hostname || resolved.username || resolved.password ||
         Number(resolved.port || 443) !== 443 || !isValidProxyHostname(resolved.hostname)) return value;
@@ -763,7 +768,7 @@ async function proxyHttp(req, res) {
     while (upstreamPath.includes(repeatedPrefix + '/')) {
       upstreamPath = upstreamPath.split(repeatedPrefix + '/').join('/');
     }
-    target = new URL(upstreamPath, 'https://' + host);
+    target = new URL(upstreamPath, 'https://' + proxyAuthority(host));
   }
   const headers = { ...req.headers };
   // Never forward client-supplied IP/forwarding headers to an upstream site.
@@ -908,7 +913,7 @@ app.use('/proxy/:host/~/:encodedTarget', (req, res) => {
   try {
     const target = decodeProxyTarget(req.params.encodedTarget);
     const routeHost = String(req.params.host || '').toLowerCase();
-    if (target.hostname.toLowerCase() !== routeHost) {
+    if (normalizeProxyHostname(target.hostname) !== normalizeProxyHostname(routeHost)) {
       return res.status(400).type('text').send('Encoded target hostname does not match its route.');
     }
     if (!isValidProxyHostname(routeHost)) {
@@ -945,7 +950,7 @@ server.on('upgrade', async (req, socket, head) => {
   if (!isValidProxyHostname(host) || !await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
-    target: 'wss://' + host, agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
+    target: 'wss://' + proxyAuthority(host), agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
   });
 });
 
