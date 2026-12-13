@@ -254,6 +254,27 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 .classroom-proxy .proxy-hosts{margin-top:0}
 .classroom-proxy .proxy-foot{padding:0 3px}
 @media(max-width:760px){.classroom-proxy{padding:78px 0 38px}.proxy-layout{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:0 12px}.proxy-rail-item{width:40px;min-height:48px}.proxy-rail-item span{font-size:8px}.proxy-content{grid-template-columns:1fr;gap:13px}.proxy-side-card{display:none}.proxy-course-tabs a{min-width:0;flex:1;padding:0 8px}.proxy-feed-card{padding:14px}.proxy-feed-head{align-items:flex-start}.classroom-proxy .proxy-tabs{grid-template-columns:1fr}}
+
+/* Sluurm browser + in-app game player refresh */
+.sluurm-browser-page{width:min(1480px,100%);max-width:none;min-height:calc(100vh - 70px);padding:92px clamp(14px,3vw,42px) 30px!important}
+.sluurm-browser-shell{height:calc(100vh - 128px);min-height:540px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:#0b0b0c;box-shadow:0 22px 70px #0007}
+.sluurm-browser-tabs{height:46px;min-height:46px;display:flex;align-items:end;gap:5px;padding:7px 9px 0;background:#111113;border-bottom:1px solid #ffffff12;overflow-x:auto;scrollbar-width:thin}
+.sluurm-browser-tabs .proxy-tab{display:flex;align-items:center;min-width:135px;max-width:230px;height:38px;padding:0 8px;border:1px solid transparent;border-bottom:0;border-radius:9px 9px 0 0;background:#19191b}
+.sluurm-browser-tabs .proxy-tab.is-active{background:#242426;border-color:#ffffff12}
+.sluurm-browser-tabs .proxy-tab-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:0;background:transparent;border:0;text-align:left}
+.sluurm-browser-tabs .proxy-tab-label{min-width:0;display:grid;gap:2px}.sluurm-browser-tabs .proxy-tab-label b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600}.sluurm-browser-tabs .proxy-tab-label small{display:none}
+.sluurm-browser-tabs .proxy-tab-favicon{width:21px;height:21px;border-radius:6px;font-size:10px}
+.sluurm-browser-tabs .proxy-tab-x{width:23px;height:23px;border:0;border-radius:6px;background:transparent;color:#888}.sluurm-browser-tabs .proxy-tab-x:hover{background:#ffffff15;color:#fff}
+.sluurm-browser-tabs .proxy-tab-add{width:30px;height:30px;margin:0 0 4px 2px;border:0;border-radius:8px;background:transparent;color:#aaa;font-size:18px}.sluurm-browser-tabs .proxy-tab-add:hover{background:#ffffff12;color:#fff}
+.sluurm-browser-toolbar{height:58px;min-height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#171719;border-bottom:1px solid #ffffff10}
+.sluurm-browser-nav{display:flex;gap:4px}.sluurm-browser-nav button,.sluurm-browser-tool{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#aaa;font-size:20px}.sluurm-browser-nav button:hover,.sluurm-browser-tool:hover{background:#ffffff10;color:#fff}
+.sluurm-browser-addressbar{height:39px;display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0 8px 0 13px;border:1px solid #ffffff12;border-radius:9px;background:#0c0c0d}
+.sluurm-address-mark{color:#858585;font-size:18px}.sluurm-browser-addressbar input{height:100%;flex:1;min-width:0;border:0;outline:0;background:transparent;color:#eee;font-size:12px}.sluurm-browser-addressbar button{width:27px;height:27px;border:0;border-radius:6px;background:#ffffff0d;color:#bbb}
+.sluurm-browser-content{position:relative;flex:1;min-height:0;background:#080809}.sluurm-browser-newtab{position:absolute;inset:0;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#191919 0,#0b0b0c 54%,#080809 100%)}
+.sluurm-newtab-content{width:min(590px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}.sluurm-newtab-logo{width:55px;height:55px;object-fit:contain;margin-bottom:19px}.sluurm-newtab-kicker{color:#777;font-size:9px;font-weight:750;letter-spacing:.2em}.sluurm-newtab-content h1{margin:9px 0 22px;font-size:clamp(29px,4vw,42px);font-weight:650;letter-spacing:-.055em}.sluurm-newtab-search{width:100%;height:52px;display:flex;align-items:center;gap:10px;padding:0 7px 0 17px;border:1px solid #ffffff20;border-radius:11px;background:#171719;box-shadow:0 10px 35px #0005}.sluurm-newtab-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:13px}.sluurm-newtab-search button{width:37px;height:37px;border:0;border-radius:8px;background:#f03000;color:#fff;font-size:18px}.sluurm-newtab-links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.sluurm-newtab-links button{padding:8px 12px;border:1px solid #ffffff12;border-radius:8px;background:#ffffff07;color:#aaa;font-size:11px}.sluurm-newtab-links button:hover{background:#ffffff12;color:#fff}.sluurm-newtab-content p{margin-top:28px;color:#626262;font-size:10px}
+.sluurm-browser-frame{position:absolute;inset:0;background:#fff}.sluurm-browser-frame iframe{width:100%;height:100%;display:block;border:0;background:#fff}
+.sluurm-game-player{position:fixed;z-index:9999;inset:0;display:flex;flex-direction:column;background:#080808;color:#fff}.sluurm-game-player-bar{height:54px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px;border-bottom:1px solid #ffffff16;background:#101011}.sluurm-game-player-brand{display:flex;align-items:center;gap:10px;min-width:0}.sluurm-game-player-brand img{width:28px;height:28px;object-fit:contain}.sluurm-game-player-brand span{display:grid;gap:2px;min-width:0}.sluurm-game-player-brand b{font-size:12px;font-weight:650}.sluurm-game-player-brand small{color:#777;font-size:9px}.sluurm-game-player-actions{display:flex;align-items:center;gap:7px}.sluurm-game-player-actions button{height:34px;min-width:34px;padding:0 10px;border:1px solid #ffffff15;border-radius:8px;background:#ffffff08;color:#ddd;font-size:15px}.sluurm-game-player-actions .sluurm-game-exit{padding:0 13px;font-size:11px}.sluurm-game-player-actions button:hover{background:#ffffff15;color:#fff}.sluurm-game-player-stage{flex:1;min-height:0;background:#050505}.sluurm-game-player-stage iframe{display:block;width:100%;height:100%;border:0;background:#050505}.sluurm-playing{overflow:hidden!important}
+@media(max-width:700px){.sluurm-browser-page{padding:78px 9px 12px!important}.sluurm-browser-shell{height:calc(100dvh - 100px);min-height:430px;border-radius:11px}.sluurm-browser-tabs{height:42px;min-height:42px}.sluurm-browser-tabs .proxy-tab{min-width:112px}.sluurm-browser-toolbar{height:52px;min-height:52px;gap:6px;padding:0 7px}.sluurm-browser-nav button{width:29px}.sluurm-browser-tool{width:30px}.sluurm-browser-addressbar{height:36px;padding-left:8px}.sluurm-newtab-content h1{font-size:30px}.sluurm-game-player-bar{padding:0 9px}.sluurm-game-player-actions{gap:4px}.sluurm-game-player-actions button{min-width:30px;padding:0 7px}}
 </style>
 <link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cac6cc54c0046.css">
 <link rel="stylesheet" href="https://vivarium.st/_next/static/chunks/cba4036ae8443.css">
@@ -1021,26 +1042,22 @@ function renderUserScripts(){const el=$("#userscript-list");if(!el)return;const 
 function importUserScript(file){if(!file)return;if(!/\.user\.js$|\.js$/i.test(file.name)){toast("Choose a JavaScript userscript.");return;}if(file.size>100*1024){toast("Userscript must be smaller than 100 KB.");return;}const reader=new FileReader();reader.onload=()=>{const code=String(reader.result||"");if(!code.trim()){toast("That userscript is empty.");return;}const matches=code.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("// @match ")).map(line=>line.slice(9).trim()).filter(Boolean);const list=readUserScripts();list.push({name:file.name,code,matches,enabled:false,added:Date.now()});if(saveUserScripts(list)){renderUserScripts();toast(matches.length?"Imported. Review its @match and enable it when trusted.":"Imported; add @match metadata before enabling it.");}else toast("Could not save this userscript.");};reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);}
 function viewProxy(){
   const logo=esc(assets().logo||"");
-  return '<section class="proxy-page proxy-workspace" id="proxy-workspace">' +
-    '<div class="chrome-shell">' +
-      '<div class="chrome-top"><div class="chrome-dots"><i></i><i></i><i></i></div><div class="chrome-brand"><img src="' + logo + '" alt=""><span>Sluurm Browser</span></div><span class="chrome-private">SLUURM WEB</span></div>' +
-      '<div class="proxy-tab-strip" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>' +
-      '<div class="chrome-toolbar">' +
-        '<button class="chrome-nav" type="button" data-act="proxy-back" aria-label="Back" title="Back">‹</button><button class="chrome-nav" type="button" data-act="proxy-forward" aria-label="Forward" title="Forward">›</button><button class="chrome-nav" type="button" data-act="proxy-reload" aria-label="Reload" title="Reload">↻</button><span class="chrome-lock" aria-hidden="true">⌑</span>' +
-        '<input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website" aria-label="Search Google or enter a website">' +
-        '<button class="proxy-launch" type="button" data-act="proxy-browser-go">Go</button><button class="chrome-icon" type="button" data-act="userscript-open" title="Userscripts and extensions" aria-label="Userscripts and extensions">' + ic("layers") + '</button>' +
+  return '<section class="proxy-page proxy-workspace sluurm-browser-page" id="proxy-workspace">' +
+    '<div class="sluurm-browser-shell">' +
+      '<div class="sluurm-browser-tabs" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>' +
+      '<div class="sluurm-browser-toolbar">' +
+        '<div class="sluurm-browser-nav"><button type="button" data-act="proxy-back" aria-label="Back" title="Back">‹</button><button type="button" data-act="proxy-forward" aria-label="Forward" title="Forward">›</button><button type="button" data-act="proxy-reload" aria-label="Reload" title="Reload">↻</button></div>' +
+        '<form class="sluurm-browser-addressbar" id="proxy-form"><span class="sluurm-address-mark">⌕</span><input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or enter a website address"><button type="button" data-act="proxy-browser-go" aria-label="Go">↵</button></form>' +
+        '<button class="sluurm-browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("layers") + '</button>' +
       '</div>' +
-      '<div class="chrome-bookmarks"><span class="bookmark-label">BOOKMARKS</span><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button><span class="bookmark-spacer"></span><span class="bookmark-safe" id="proxy-tab-count">1 tab</span></div>' +
-      '<div class="proxy-newtab" id="proxy-newtab"><div class="proxy-newtab-center"><div class="proxy-search-mark"><img src="' + logo + '" alt="Sluurm"></div>' +
-        '<form class="proxy-form proxy-search-form" id="proxy-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a website" aria-label="Search Google or enter a website"><button class="proxy-launch" type="button" data-act="proxy-open" aria-label="Go">↗</button></form>' +
-        '<div class="proxy-shortcuts"><button type="button" data-act="proxy-google">Google Search</button><button type="button" data-act="proxy-newtab">＋ New tab</button></div><p class="proxy-allowlist-note"><span class="proxy-status-dot"></span> Opens websites enabled for Sluurm</p>' +
-      '</div></div>' +
-      '<section class="proxy-browser" id="proxy-browser" hidden><iframe id="proxy-frame" title="Proxied website" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads"></iframe></section>' +
+      '<div class="sluurm-browser-content">' +
+        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><img class="sluurm-newtab-logo" src="' + logo + '" alt="Sluurm"><span class="sluurm-newtab-kicker">SLUURM BROWSER</span><h1>Where to?</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a URL" aria-label="Search Google or enter a URL"><button type="button" data-act="proxy-open" aria-label="Search">↗</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div><p>Pages open inside this Sluurm window.</p></div></div>' +
+        '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads"></iframe></section>' +
+      '</div>' +
     '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
-    '<section class="userscript-pane userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until you enable them. Only enable scripts you trust; they can read and change matching pages.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported here.</small></section>' +
+    '<section class="userscript-pane userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until enabled. Only enable scripts you trust.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported.</small></section>' +
   '</section>';
 }
-
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
   return '<section class="page"><div class="page-head"><div><h1>Library</h1><p class="muted">' + list.length + " saved</p></div></div>" +
@@ -1457,8 +1474,7 @@ function parseList(text) {
   return out;
 }
 function githubGames() {
-  // Curated browser games from sausi-7/games (MIT). External titles open in a
-  // separate tab so they do not depend on the proxy or an embedded frame.
+  // Curated browser games from sausi-7/games (MIT). Every title is opened in the in-app player.
   const root = "https://sausi-7.github.io/games/games/";
   const raw = "https://raw.githubusercontent.com/sausi-7/games/main/games/";
   const entries = [
@@ -1508,7 +1524,6 @@ function githubGames() {
     cover: cover || "",
     hue: (index * 37 + 178) % 360,
     desc,
-    external: true,
     sourceRepo: "https://github.com/sausi-7/games"
   }));
 }
@@ -1544,37 +1559,47 @@ async function bootCatalog() {
 }
 
 /* ---------- launching ---------- */
+function closeGamePlayer() {
+  const overlay=document.getElementById("sluurm-game-player");
+  if(overlay){const frame=overlay.querySelector("iframe");if(frame)frame.src="about:blank";overlay.remove();}
+  document.body.classList.remove("sluurm-playing");
+}
 function play(it) {
   if (!it || !it.url) { toast(it ? it.title + " doesn't have a published launch URL." : "This item cannot be opened."); return; }
   try {
     const destination = new URL(it.url, window.location.href);
-    if (destination.protocol !== "https:" && destination.protocol !== "http:") throw new Error("Unsupported URL scheme");
+    if (!["https:","http:"].includes(destination.protocol)) throw new Error("Unsupported URL scheme");
     rememberPlayed(it);
-    if (it.external === true) {
-      window.open(destination.href, "_blank", "noopener,noreferrer");
-      return;
+    const local = destination.origin === window.location.origin;
+    let src = destination.href;
+    if (!local) {
+      const host=destination.hostname.toLowerCase();
+      const permitted=new Set([...(Array.isArray(CFG.proxyHosts)?CFG.proxyHosts:[]),...(Array.isArray(proxyHosts)?proxyHosts:[])]);
+      if(!permitted.has(host)) throw new Error("This game's host is not enabled for in-page play yet.");
+      const backend=String(CFG.backendUrl||"").replace(/\/+$/,"");
+      if(!backend) throw new Error("Sluurm's game service is not configured.");
+      src=backend+"/proxy/"+host+destination.pathname+destination.search+destination.hash;
     }
-    const host = destination.hostname.toLowerCase();
-    if (host === window.location.hostname.toLowerCase()) {
-      window.location.assign(destination.href);
-      return;
-    }
-    const configuredHosts = Array.isArray(CFG.proxyHosts) ? CFG.proxyHosts : [];
-    const permittedHosts = new Set([...configuredHosts, ...(Array.isArray(proxyHosts) ? proxyHosts : [])]);
-    if (!permittedHosts.has(host)) {
-      toast("This destination is not enabled on the Sluurm proxy yet.");
-      return;
-    }
-    const backend = String(CFG.backendUrl || "").replace(/[/]+$/, "");
-    if (!backend) throw new Error("Sluurm proxy backend is not configured");
-    const proxiedUrl = backend + "/proxy/" + host + destination.pathname + destination.search + destination.hash;
-    window.location.assign(proxiedUrl);
+    closeGamePlayer();
+    const overlay=document.createElement("section");
+    overlay.id="sluurm-game-player";
+    overlay.className="sluurm-game-player";
+    overlay.setAttribute("aria-label",it.title+" game player");
+    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
+    overlay.addEventListener("click",e=>{
+      const b=e.target.closest("[data-player-action]");if(!b)return;
+      const frame=overlay.querySelector("iframe");
+      if(b.dataset.playerAction==="close")closeGamePlayer();
+      if(b.dataset.playerAction==="reload"&&frame){const current=frame.src;frame.src="about:blank";requestAnimationFrame(()=>frame.src=current);}
+      if(b.dataset.playerAction==="fullscreen"&&frame){if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});}
+    });
+    document.body.appendChild(overlay);
+    document.body.classList.add("sluurm-playing");
   } catch (e) {
-    console.error("Sluurm launch failed:", e);
-    toast("This app has an invalid address or the proxy is unavailable.");
+    console.error("Sluurm game launch failed:",e);
+    toast(e.message||"This game could not be opened inside Sluurm.");
   }
 }
-
 function lights() {
   const L = $("#lights"); if (!L) return;
   const cols = ["#ff4d4d", "#4dff88", "#ffd34d", "#ffffff", "#ff9a3d"], n = Math.ceil(window.innerWidth / 46);
