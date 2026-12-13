@@ -1693,7 +1693,7 @@ function proxyAddress(raw) {
   }
   u.hash = u.hash || "";
   const host = u.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".internal")) {
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
     throw new Error("Local network addresses are not available in the proxy.");
   }
   return { url: u, host };
@@ -1839,6 +1839,10 @@ function proxyRemoveTab(index){
   writeProxyTabs(tabs);renderProxyTabs();proxySetTab(activeProxyTab);
 }
 function proxyFrameCommand(command){
+  if(command==="reload"){
+    const tab=readProxyTabs()[activeProxyTab];
+    if(tab?.url)return launchProxy(tab.url);
+  }
   const frame=$("#proxy-frame"),backend=proxyBackendUrl();
   if(!frame?.contentWindow||!backend)return;
   try{frame.contentWindow.postMessage({type:"sluurm:"+command},new URL(backend).origin);}catch{}
