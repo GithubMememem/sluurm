@@ -302,7 +302,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
   let output = source;
   const prefix = proxyPrefix(host);
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
-  const absoluteUrlAttribute = /(\b(?:href|src|action|poster|data|formaction)\s*=\s*)(["'])(https?:\/\/[^"']+)\2/gi;
+  const absoluteUrlAttribute = /(\b(?:href|src|action|poster|data|formaction)\s*=\s*)(["'])((?:https?:)?\/\/[^"']+)\2/gi;
   output = output.replace(absoluteUrlAttribute,
     (all, attr, quote, url) => attr + quote + proxiedPath(host, url, currentPath) + quote);
   if (/html|xhtml/i.test(contentType)) {
@@ -335,6 +335,8 @@ const push=history.pushState,replace=history.replaceState;history.pushState=func
     if (/<head\b/i.test(output)) output = output.replace(/<head(\b[^>]*)>/i, headMarkup);
     else output = openShim + output;
   } else if (/css/i.test(contentType)) {
+    output = output.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (all, quote, url) => 'url(' + quote + proxiedPath(host, url, currentPath) + quote + ')');
+    output = output.replace(/url\(\s*(["']?)\/\/([^)"']+)\1\s*\)/gi, (all, quote, path) => 'url(' + quote + proxiedPath(host, 'https://' + path, currentPath) + quote + ')');
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
   } else if (/javascript|ecmascript/i.test(contentType)) {
