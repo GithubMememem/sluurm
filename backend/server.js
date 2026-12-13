@@ -279,6 +279,7 @@ function proxiedPath(host, value, currentPath = '/') {
   try {
     const resolved = new URL(value, 'https://' + host + currentPath);
     const resolvedHost = resolved.hostname.toLowerCase();
+    if (resolved.protocol === 'http:') resolved.protocol = 'https:';
     if (resolved.protocol !== 'https:' || !resolvedHost || resolved.username || resolved.password ||
         resolvedHost === 'localhost' || resolvedHost.endsWith('.localhost') ||
         resolvedHost.endsWith('.local') || resolvedHost.endsWith('.internal') ||
@@ -315,7 +316,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
     const openShim = `<script>(function(){
 const parentOrigin=${JSON.stringify(new URL(FRONTEND_URL).origin)},nativeFetch=window.fetch.bind(window),NativeWS=window.WebSocket;
-function proxyURL(value){try{const u=new URL(value,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:")return u.href;if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
+function proxyURL(value){try{const u=new URL(value,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:")return u.href;if(u.protocol==="http:")u.protocol="https:";if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
 window.open=function(url){const next=proxyURL(url);if(next&&next!==url){location.assign(next);return window;}if(next)return window;return null;};
 window.fetch=function(input,init){try{if(input instanceof Request){const next=proxyURL(input.url);if(next!==input.url)input=new Request(next,input);}else input=proxyURL(input);}catch(e){}return nativeFetch(input,init);};
 const xhrOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url){const args=Array.prototype.slice.call(arguments);args[1]=proxyURL(url);return xhrOpen.apply(this,args);};
