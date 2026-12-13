@@ -45,6 +45,14 @@ allowedHosts.add('google.com');
 allowedHosts.add('raw.githubusercontent.com');
 allowedHosts.add('github.com');
 allowedHosts.add('sausi-7.github.io');
+allowedHosts.add('l0wm00n.github.io');
+allowedHosts.add('cdn.jsdelivr.net');
+allowedHosts.add('truffled.lol');
+allowedHosts.add('rawcdn.githack.com');
+allowedHosts.add('cdn.tailwindcss.com');
+allowedHosts.add('fonts.googleapis.com');
+allowedHosts.add('fonts.gstatic.com');
+allowedHosts.add('www.gstatic.com');
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
