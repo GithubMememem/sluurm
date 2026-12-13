@@ -987,7 +987,7 @@ function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl|
 function searchGoogle(raw) {
   const q = String(raw || "").trim();
   if (!q) { toast("Type something to search."); return; }
-  launchProxy("https://www.google.com/search?q=" + encodeURIComponent(q));
+  launchProxy("https://www.bing.com/search?q=" + encodeURIComponent(q));
 }
 async function launchProxy(raw) {
   try {
