@@ -101,6 +101,11 @@ img{max-width:100%}
 .userscript-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff14;font-size:11px}
 .userscript-row button{border:0;background:transparent;color:#ff8b77;font-size:10px}
 .userscript-empty{color:#aaa;font-size:11px}
+.proxy-history-section{margin:28px 0 42px}
+.proxy-history-row>span:first-child{min-width:0;overflow:hidden}
+.proxy-history-row small{display:block;margin-top:4px;color:var(--text-muted);font-size:11px;overflow-wrap:anywhere}
+.proxy-history-row>span:last-child{display:flex;flex-shrink:0;gap:10px}
+.history-games-section{margin-top:38px}
 @media(max-width:650px){.proxy-newtab{min-height:calc(100vh - 130px);padding:20px 16px 70px}.proxy-search-mark{width:60px;height:60px;font-size:30px}.proxy-extension-button{right:16px;top:14px}}
 .proxy-browser{width:100%;height:min(78vh,900px);min-height:420px;margin-top:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#101010}.proxy-browser-toolbar{display:flex;align-items:center;gap:8px;padding:10px;background:#171717;border-bottom:1px solid #ffffff12}.proxy-browser-toolbar>button{width:36px;height:36px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;color:#ddd}.proxy-browser-toolbar .proxy-url{height:38px;min-width:0;padding:0 12px;border-radius:10px;background:#0d0d0d;font-size:12px}.proxy-browser-toolbar .proxy-launch{height:38px;padding:0 15px;background:#f03000;color:#fff}.proxy-browser iframe{display:block;width:100%;height:calc(100% - 59px);min-height:360px;border:0;background:#080808}.userscript-row small{display:block;max-width:205px;margin-top:4px;color:#888;font-size:9px;overflow-wrap:anywhere}.userscript-row>span:last-child{display:flex;gap:8px;flex:0 0 auto}
 </style>
@@ -1670,6 +1675,7 @@ function viewList(type, genre) {
 }
 
 const PROXY_TABS_KEY = "sluurm.proxy.tabs.v1";
+const PROXY_HISTORY_KEY = "sluurm.proxy.history.v1";
 let proxyHosts = [];
 let activeProxyTab = -1;
 let proxyHostsLoaded = false;
@@ -1677,6 +1683,33 @@ let proxyHostsLoading = false;
 let proxyHostsPromise = null;
 function readProxyTabs() { try { const v = JSON.parse(localStorage.getItem(PROXY_TABS_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.url === "string").slice(0,12) : []; } catch { return []; } }
 function writeProxyTabs(v) { try { localStorage.setItem(PROXY_TABS_KEY, JSON.stringify(v.slice(0,12))); } catch {} }
+function readProxyHistory() {
+  try {
+    const value = JSON.parse(localStorage.getItem(PROXY_HISTORY_KEY) || "[]");
+    return Array.isArray(value)
+      ? value.filter(item => item && typeof item.url === "string" && /^https:\/\//i.test(item.url)).slice(0,200)
+      : [];
+  } catch { return []; }
+}
+function writeProxyHistory(value) {
+  try { localStorage.setItem(PROXY_HISTORY_KEY, JSON.stringify(value.slice(0,200))); return true; }
+  catch { return false; }
+}
+function rememberProxyVisit(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    if (url.protocol !== "https:" || !url.hostname) return;
+    const href = url.href;
+    const history = readProxyHistory().filter(item => item.url !== href);
+    history.unshift({
+      url: href,
+      host: url.hostname,
+      title: url.hostname.replace(/^www\./i, ""),
+      visitedAt: Date.now()
+    });
+    writeProxyHistory(history);
+  } catch {}
+}
 function proxyAddress(raw) {
   let value = String(raw || "").trim();
   if (!value) throw new Error("Enter a website address.");
@@ -1801,6 +1834,7 @@ function handleProxyMessage(e){
   const address=$("#proxy-browser-address"),search=$("#proxy-address");
   if(address)address.value=target.href;
   if(search)search.value=target.href;
+  rememberProxyVisit(target.href);
   const tabs=readProxyTabs();
   if(tabs[activeProxyTab]){tabs[activeProxyTab].url=target.href;tabs[activeProxyTab].host=target.hostname;tabs[activeProxyTab].title=target.hostname.replace(/^www\./,"");writeProxyTabs(tabs);renderProxyTabs();}
   sendMatchingUserScripts(e.data.url);
@@ -1996,8 +2030,11 @@ function viewDiscover(){
 }
 function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean);
- return '<section class="page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played</p></div>'+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div>'+
-  gridOf(list,"Games you play will appear here.")+'</section>';
+ const browserHistory=readProxyHistory();
+ const browserRows=browserHistory.map((entry,index)=>'<div class="userscript-row proxy-history-row"><span><b>'+esc(entry.title||entry.host||"Website")+'</b><small>'+esc(entry.url)+'</small><small>'+esc(new Date(entry.visitedAt||Date.now()).toLocaleString())+'</small></span><span><button type="button" data-act="proxy-history-open" data-url="'+esc(entry.url)+'">Open</button><button type="button" data-act="proxy-history-remove" data-index="'+index+'">Remove</button></span></div>').join("");
+ return '<section class="page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+browserHistory.length+' browser visits saved</p></div>'+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear game history</button>':'')+'</div>'+
+  '<section class="proxy-history-section"><div class="discover-results-head"><h2>Browser history</h2>'+(browserHistory.length?'<button class="discover-surprise" data-act="proxy-history-clear">Clear browser history</button>':'')+'</div>'+(browserRows||'<div class="empty">Websites you open in the Sluurm proxy will be saved here.</div>')+'</section>'+
+  '<section class="history-games-section"><div class="discover-results-head"><h2>Recently played</h2></div>'+gridOf(list,"Games you play will appear here.")+'</section></section>';
 }
 
 function versionsFor(it) {
@@ -2278,6 +2315,23 @@ function onClick(e) {
     case "history-clear": {
       if (Auth.user()) Auth.mutate(account => { account.history = []; });
       try { localStorage.removeItem(RECENT_PLAY_KEY); } catch {}
+      paint(false);
+      break;
+    }
+    case "proxy-history-open": {
+      const url = t.dataset.url;
+      if (url) { go("#/proxy"); launchProxy(url); }
+      break;
+    }
+    case "proxy-history-remove": {
+      const history = readProxyHistory();
+      history.splice(Number(t.dataset.index), 1);
+      writeProxyHistory(history);
+      paint(false);
+      break;
+    }
+    case "proxy-history-clear": {
+      try { localStorage.removeItem(PROXY_HISTORY_KEY); } catch {}
       paint(false);
       break;
     }
