@@ -42,6 +42,7 @@ const allowedHosts = new Set(
 );
 allowedHosts.add('www.google.com');
 allowedHosts.add('google.com');
+allowedHosts.add('raw.githubusercontent.com');
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
@@ -315,12 +316,14 @@ async function proxyHttp(req, res) {
       svg: 'image/svg+xml', xml: 'application/xml; charset=utf-8',
       wasm: 'application/wasm'
     };
-    const contentType = /text\/plain/i.test(upstreamType) && inferredTypes[ext]
-      ? inferredTypes[ext] : upstreamType;
+    // Use known file extensions as the source of truth for browser assets.
+    // GitHub raw responses can label HTML as text/plain, which makes games show source.
+    const contentType = inferredTypes[ext] || upstreamType;
     if (contentType) res.setHeader('Content-Type', contentType);
     for (const [key, value] of upstream.headers) {
       const lower = key.toLowerCase();
       if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
+          ((ext === 'html' || ext === 'htm') && lower === 'content-disposition') ||
           lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||
           lower === 'x-frame-options' || lower === 'cross-origin-resource-policy') continue;
       res.setHeader(key, value);
