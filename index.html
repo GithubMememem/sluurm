@@ -1006,7 +1006,7 @@ function renderProxyHosts() {
   if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
   if (count) count.textContent = proxyHosts.length + " enabled";
   if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
-  $('[data-act="proxy-bookmark"]').forEach(button => {
+  $$('[data-act="proxy-bookmark"]').forEach(button => {
     let host = "";
     try { host = new URL(button.dataset.url).hostname.toLowerCase(); } catch {}
     const enabled = !!host && proxyHosts.includes(host);
