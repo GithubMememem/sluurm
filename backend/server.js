@@ -311,11 +311,11 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
     output = output.replace(/@import\s+url\(\s*(?:"|')?fonts\/clear-sans\.css(?:"|')?\s*\)\s*;?/gi, '');
     output = output.replace(/(\b(?:src|href|action|poster|data|formaction)\s*=\s*)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
     output = output.replace(/(\bsrcset\s*=\s*)(["'])(.*?)\2/gi, (all, attr, quote, value) =>
-      attr + quote + value.replace(/(^|[\s,])((?:https?:)?\/\/[^\s,]+)/gi, (part, lead, url) => lead + proxiedPath(host, url, currentPath)).replace(/(^|[\s,])\/(?!\/)/g, '$1' + prefix + '/') + quote);
+      attr + quote + value.replace(/(^|[\s,])((?:https?:)?\/\/[^\s,]+)/gi, (part, lead, url) => lead + proxiedPath(host, url, currentPath)).replace(/(^|[\s,])\/(?!\/|proxy\/)/g, '$1' + prefix + '/') + quote);
     output = output.replace(/(\bstyle\s*=\s*)(["'])([\s\S]*?)\2/gi, (all, attr, quote, value) =>
-      attr + quote + value.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (part, q, url) => 'url(' + q + proxiedPath(host, url, currentPath) + q + ')').replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/') + quote);
-    output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
-    output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
+      attr + quote + value.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (part, q, url) => 'url(' + q + proxiedPath(host, url, currentPath) + q + ')').replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/') + quote);
+    output = output.replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/(@import\s+)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
     const openShim = `<script>(function(){
 const parentOrigin=${JSON.stringify(new URL(FRONTEND_URL).origin)},nativeFetch=window.fetch.bind(window),NativeWS=window.WebSocket;
 function proxyURL(value){try{const u=new URL(value,location.href);if(u.protocol==="blob:"||u.protocol==="data:")return u.href;const match=location.pathname.match(/^\\/proxy\\/([^/]+)/),currentHost=match&&match[1];if(u.origin===location.origin){if(u.pathname.startsWith("/proxy/")||!currentHost)return u.href;return location.origin+"/proxy/"+currentHost+u.pathname+u.search+u.hash;}if(u.protocol==="http:")u.protocol="https:";if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
@@ -340,20 +340,20 @@ const push=history.pushState,replace=history.replaceState;history.pushState=func
   } else if (/css/i.test(contentType)) {
     output = output.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (all, quote, url) => 'url(' + quote + proxiedPath(host, url, currentPath) + quote + ')');
     output = output.replace(/url\(\s*(["']?)\/\/([^)"']+)\1\s*\)/gi, (all, quote, path) => 'url(' + quote + proxiedPath(host, 'https://' + path, currentPath) + quote + ')');
-    output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])(https?:\/\/[^"']+)\2/gi, (all, lead, quote, url) => lead + quote + proxiedPath(host, url, currentPath) + quote);
-    output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
+    output = output.replace(/(@import\s+)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
   } else if (/svg\+xml/i.test(contentType)) {
     output = output.replace(absoluteUrlAttribute, (all, attr, quote, url) => attr + quote + proxiedPath(host, url, currentPath) + quote);
-    output = output.replace(/(\b(?:href|xlink:href)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
+    output = output.replace(/(\b(?:href|xlink:href)\s*=\s*)(["'])\/(?!\/|proxy\/)/gi, '$1$2' + prefix + '/');
     output = output.replace(/url\(\s*(["']?)(https?:\/\/[^)"']+)\1\s*\)/gi, (all, quote, url) => 'url(' + quote + proxiedPath(host, url, currentPath) + quote + ')');
-    output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
+    output = output.replace(/url\(\s*(["']?)\/(?!\/|proxy\/)/gi, 'url($1' + prefix + '/');
   } else if (/json/i.test(contentType)) {
     output = output.replace(/(["'])(https?:\/\/[^"']+)\1/gi, (all, quote, url) => quote + proxiedPath(host, url, currentPath) + quote);
-    output = output.replace(/(["'])(?:url|src|href|poster|image|thumbnail|icon)(["']\s*:\s*)(["'])\/(?!\/)/gi, '$1$2$3' + prefix + '/');
+    output = output.replace(/(["'])(?:url|src|href|poster|image|thumbnail|icon)(["']\s*:\s*)(["'])\/(?!\/|proxy\/)/gi, '$1$2$3' + prefix + '/');
   } else if (/javascript|ecmascript/i.test(contentType)) {
     output = output.replace(/(["'])(https?:\/\/[^"']+)\1/gi, (all, quote, url) => quote + proxiedPath(host, url, currentPath) + quote);
-    output = output.replace(/(["'])\/(?!\/)([^"'\s]*)\1/g, (all, quote, path) =>
+    output = output.replace(/(["'])\/(?!\/|proxy\/)([^"'\s]*)\1/g, (all, quote, path) =>
       quote + prefix + '/' + path + quote);
   }
   return output;
