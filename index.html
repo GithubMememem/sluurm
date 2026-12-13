@@ -869,7 +869,7 @@ html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-fami
 <style id="sluurm-chrome-proxy-v3">
 /* Chrome-like browser chrome: solid surfaces, compact tabs, address bar and bookmarks. */
 body:has(#proxy-workspace){overflow:hidden!important}
-body:has(#proxy-workspace) #header{display:none!important}
+/* Keep Sluurm's global navigation visible above the browser. */
 body:has(#proxy-workspace) #atmos,
 body:has(#proxy-workspace) #grain,
 body:has(#proxy-workspace) #lights{display:none!important}
@@ -1067,6 +1067,23 @@ body:has(#proxy-workspace) #lights{display:none!important}
 }
 </style>
 
+<style id="sluurm-proxy-nav-restore">
+body:has(#proxy-workspace){overflow:hidden!important}
+body:has(#proxy-workspace) #header{
+ display:grid!important;position:fixed!important;top:0!important;left:0!important;right:0!important;
+ z-index:900!important;width:100%!important
+}
+#view:has(#proxy-workspace){
+ top:80px!important;right:0!important;bottom:0!important;left:0!important;
+ width:100vw!important;height:calc(100dvh - 80px)!important
+}
+@media(max-width:900px){
+ #view:has(#proxy-workspace){top:104px!important;height:calc(100dvh - 104px)!important}
+}
+@media(max-width:600px){
+ #view:has(#proxy-workspace){top:104px!important;height:calc(100dvh - 104px)!important}
+}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
