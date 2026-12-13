@@ -408,7 +408,8 @@ async function proxyHttp(req, res) {
       if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
           ((ext === 'html' || ext === 'htm') && lower === 'content-disposition') ||
           lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||
-          lower === 'x-frame-options' || lower === 'cross-origin-resource-policy') continue;
+          lower === 'x-frame-options' || lower === 'cross-origin-resource-policy' ||
+          lower === 'cross-origin-embedder-policy' || lower === 'cross-origin-opener-policy') continue;
       res.setHeader(key, value);
     }
     const cookies = upstream.headers.getSetCookie?.() || [];
