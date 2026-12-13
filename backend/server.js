@@ -270,7 +270,7 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
     // Preserve an upstream document's own <base> element. It is rewritten
     // above when its host is allowlisted; adding a second base before it
     // silently overrides the game's asset root (common in Unity/WebGL builds).
-    const hasUpstreamBase = /<base\\b/i.test(output);
+    const hasUpstreamBase = /<base\b/i.test(output);
     const headMarkup = '<head$1>' + (hasUpstreamBase ? '' : '<base href="' + prefix + currentPath.replace(/[^/]*$/, '') + '">') + faviconTag + openShim;
     if (/<head\b/i.test(output)) output = output.replace(/<head(\b[^>]*)>/i, headMarkup);
     else output = openShim + output;
