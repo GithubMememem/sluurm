@@ -63,7 +63,7 @@ function isPublicAddress(address) {
     const blocked = [
       [0x00000000, 8], [0x0a000000, 8], [0x64400000, 10], [0x7f000000, 8],
       [0xa9fe0000, 16], [0xac100000, 12], [0xc0000000, 24], [0xc0000200, 24],
-      [0xc0586300, 24], [0xc0a80000, 16], [0xc6120000, 15], [0xc6336400, 24],
+      [0xc0586300, 24], [0xc0a80000, 16], [0xa83f8110, 32] // Azure platform virtual IP, [0xc6120000, 15], [0xc6336400, 24],
       [0xcb007100, 24], [0xe0000000, 4], [0xf0000000, 4]
     ];
     return !blocked.some(([base, prefix]) => {
@@ -91,7 +91,7 @@ function isValidProxyHostname(value) {
       host.includes("..") || host.endsWith(".localhost") || host === "localhost" ||
       host.endsWith(".local") || host.endsWith(".internal")) return false;
   if (net.isIP(host)) return true;
-  return /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(host);
+  return /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
 }
 
 const publicDnsCache = new Map();
