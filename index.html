@@ -1474,86 +1474,26 @@ function parseList(text) {
   return out;
 }
 function githubGames() {
-  // Curated browser games from sausi-7/games (MIT). Every title is opened in the in-app player.
+  // Only include source paths whose published game titles were checked.
+  // All launches stay inside the Sluurm player; no game opens a new tab.
   const root = "https://sausi-7.github.io/games/games/";
   const raw = "https://raw.githubusercontent.com/sausi-7/games/main/games/";
   const entries = [
-    ["2048","2048","Puzzle","puzzle/2048","Slide tiles, merge matching numbers and work your way to 2048.",raw+"puzzle/2048/assets/bg1.png"],
-    ["sudoku","Sudoku","Puzzle","puzzle/sudoku","A classic number-logic puzzle."],
-    ["chess","Chess","Board","board/chess","Play a classic game of chess against the computer."],
-    ["basketball","Basketball","Sports","sports/basketball","Arc the ball through the hoop.",raw+"sports/basketball/assets/background.png"],
-    ["bowling","Bowling","Sports","sports/bowling","Line up the shot and clear the pins."],
-    ["bubble-pop","Bubble Pop","Casual","casual/bubble-pop","Match and pop groups of colourful bubbles.",raw+"casual/bubble-pop/assets/bg.png"],
-    ["candy-crush","Candy Crush","Casual","casual/candy-crush","A colourful match-three puzzle."],
-    ["cargo-stack","Cargo Stack","Puzzle","puzzle/cargo-stack","Fit the crates without running out of room.",raw+"puzzle/cargo-stack/assets/background.png"],
-    ["circuit-bulb","Circuit Bulb","Puzzle","puzzle/circuit-bulb","Connect the circuit and light the bulb.",raw+"puzzle/circuit-bulb/assets/background.png"],
-    ["connected","Connected","Puzzle","puzzle/connected","Link the nodes without crossing the paths.",raw+"puzzle/connected/assets/bg.png"],
-    ["colour-pour","Colour Pour","Puzzle","puzzle/colour-pour","Sort the colours into matching tubes."],
-    ["cooking","Cooking","Casual","casual/cooking","Prepare orders and keep the kitchen moving."],
-    ["cricket-123","Cricket 1-2-3","Sports","sports/cricket-123","Time your swing and score runs."],
-    ["cut-rope","Cut the Rope","Puzzle","puzzle/cut-rope","Solve the rope puzzle and get the candy to its target."],
-    ["four-dots","Four Dots","Puzzle","puzzle/four-dots","Tap the dots in the right pattern."],
-    ["fruit-basket","Fruit Basket","Casual","casual/fruit-basket","Catch the falling fruit in your basket."],
-    ["fruit-merge","Fruit Merge","Casual","casual/fruit-merge","Drop and combine matching fruit."],
-    ["hex-puzzle","Hex Puzzle","Puzzle","puzzle/hex-puzzle","Fit the hex blocks together to clear space."],
-    ["ludo","Ludo","Board","board/ludo","A colourful board-game classic against computer players."],
-    ["math-quest","Math Quest","Word & Quiz","word-quiz/math-quest","A quick-fire maths challenge.",raw+"word-quiz/math-quest/assets/hero.png"],
-    ["memory","Memory","Puzzle","puzzle/memory","Flip cards and find matching pairs."],
-    ["number-merge","Number Merge","Puzzle","puzzle/number-merge","Combine matching numbers to build a higher score."],
-    ["pairing","Pairing","Puzzle","puzzle/pairing","Match the pairs as quickly as you can."],
-    ["shape-fitter","Shape Fitter","Puzzle","puzzle/shape-fitter","Fit each shape into the right space."],
-    ["slide-puzzle","Slide Puzzle","Puzzle","puzzle/slide-puzzle","Rebuild the picture by sliding the tiles."],
-    ["snake-and-ladder","Snake & Ladder","Board","board/snake-and-ladder","Roll the dice and race to the final square."],
-    ["table-tennis","Table Tennis","Sports","sports/table-tennis","A quick table-tennis rally."],
-    ["tetris","Tetris","Puzzle","puzzle/tetris","Fit the falling blocks and clear lines."],
-    ["tic-tac-toe","Tic-Tac-Toe","Board","board/tic-tac-toe","Get three in a row to win.",raw+"board/tic-tac-toe/assets/background.png"],
-    ["tile-tap","Tile Tap","Puzzle","puzzle/tile-tap","Tap the right tiles and keep the streak going."],
-    ["wordle","Wordlee","Word & Quiz","word-quiz/wordle","Guess the five-letter word in six tries.",raw+"word-quiz/wordle/assets/background.png"],
-    ["words-of-wonder","Words of Wonder","Word & Quiz","word-quiz/words-of-wonder","Build words from a wheel of letters."],
-    ["line-trap","Line Trap","Puzzle","puzzle/line-trap","Keep the dot inside the line."]
+    ["sudoku","Sudoku","Puzzle","puzzle/sudoku","A classic number-logic puzzle. Find the missing numbers without repeating them in a row, column or box.",""],
+    ["chess","Chess","Board","board/chess","Play a classic game of chess against the computer.",raw+"board/chess/assets/images/htpbox.png"],
+    ["bowling","Bowling","Sports","sports/bowling","Line up the shot and try to clear all ten pins.",raw+"sports/bowling/assets/pin.png"]
   ];
-  const artwork = {
-    "puzzle/2048":"puzzle/2048/assets/bg1.png",
-    "board/chess":"board/chess/assets/images/htpbox.png",
-    "sports/basketball":"sports/basketball/assets/background.png",
-    "sports/bowling":"sports/bowling/assets/pin.png",
-    "casual/bubble-pop":"casual/bubble-pop/assets/bg.png",
-    "casual/candy-crush":"casual/candy-crush/assets/bg.png",
-    "puzzle/cargo-stack":"puzzle/cargo-stack/assets/background.png",
-    "puzzle/circuit-bulb":"puzzle/circuit-bulb/assets/background.png",
-    "puzzle/connected":"puzzle/connected/assets/bg.png",
-    "puzzle/colour-pour":"puzzle/colour-pour/assets/background.png",
-    "casual/cooking":"casual/cooking/assets/bg.png",
-    "sports/cricket-123":"sports/cricket-123/assets/background.png",
-    "puzzle/cut-rope":"puzzle/cut-rope/assets/background.png",
-    "puzzle/four-dots":"puzzle/four-dots/assets/hero.png",
-    "casual/fruit-basket":"casual/fruit-basket/assets/background.png",
-    "casual/fruit-merge":"casual/fruit-merge/assets/background.png",
-    "word-quiz/math-quest":"word-quiz/math-quest/assets/hero.png",
-    "puzzle/memory":"puzzle/memory/assets/Timer_bg.png",
-    "puzzle/number-merge":"puzzle/number-merge/assets/background.png",
-    "puzzle/pairing":"puzzle/pairing/assets/background.png",
-    "puzzle/shape-fitter":"puzzle/shape-fitter/assets/bg.png",
-    "puzzle/slide-puzzle":"puzzle/slide-puzzle/assets/background.png",
-    "board/snake-and-ladder":"board/snake-and-ladder/assets/bg.png",
-    "sports/table-tennis":"sports/table-tennis/assets/background.png",
-    "puzzle/tetris":"puzzle/tetris/assets/background.png",
-    "board/tic-tac-toe":"board/tic-tac-toe/assets/background.png",
-    "puzzle/tile-tap":"puzzle/tile-tap/assets/background.png",
-    "word-quiz/wordle":"word-quiz/wordle/assets/background.png",
-    "word-quiz/words-of-wonder":"word-quiz/words-of-wonder/assets/bg.png"
-  };
   return entries.map(([slug,title,genre,path,desc,cover], index) => ({
     id: "github-" + slug,
     type: "game",
     title,
     year: 2026,
     genres: [genre],
-    updated: "2026-12-12",
+    updated: "2026-12-13",
     url: root + path + "/index.html",
-    provider: "sausi-7/games",
-    cover: cover || (artwork[path] ? raw + artwork[path] : ""),
-    hue: (index * 37 + 178) % 360,
+    provider: "Sluurm Games",
+    cover,
+    hue: (index * 47 + 178) % 360,
     desc,
     sourceRepo: "https://github.com/sausi-7/games"
   }));
