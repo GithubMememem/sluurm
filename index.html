@@ -396,7 +396,7 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 </style>
 <style id="sluurm-final-polish">
 :root{--sluurm-font:var(--font-body,"Geist",Arial,sans-serif)}
-html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--sluurm-font)!important}
+html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-family:var(--sluurm-font)!important}
 #view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(16px,2.1vw,34px)!important;box-sizing:border-box}
 #view .cc60c-module__3gaoCG__root{--side:0px!important;width:100%!important;max-width:none!important}
 #view .cc60c-module__3gaoCG__flow,#view .cc60c-module__3gaoCG__main{width:100%!important;max-width:none!important;min-width:0}
@@ -642,6 +642,120 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
  #view .sluurm-browser-toolbar{gap:6px;padding:0 7px}
  #view .sluurm-browser-nav button{width:29px}
 }
+
+/* Shared interface polish */
+:root{--sluurm-font:var(--font-body,"Geist",sans-serif);--sluurm-line:rgba(255,255,255,.13)}
+html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-family:var(--sluurm-font)!important}
+#header .sluurm-search{width:clamp(180px,19vw,235px)!important;height:42px!important;padding:0 15px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:999px!important;background:rgba(9,14,14,.28)!important;backdrop-filter:blur(18px)!important}
+#header .sluurm-search .s-in{font-size:13px!important;font-weight:450!important}
+#header .sluurm-bar-button{border:1px solid rgba(255,255,255,.08)!important;background:rgba(9,14,14,.26)!important;backdrop-filter:blur(16px)!important}
+#header .s-res{border:1px solid rgba(255,255,255,.13)!important;border-radius:17px!important;background:rgba(17,20,20,.94)!important;backdrop-filter:blur(22px)!important}
+#header .sluurm-profile-wrap>.sluurm-bar-button{width:42px!important;height:42px!important}
+#header .sluurm-account-pop{width:248px!important;padding:9px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:15px!important;background:rgba(28,24,24,.90)!important;backdrop-filter:blur(24px)!important;box-shadow:0 18px 55px rgba(0,0,0,.42)!important}
+#header .sluurm-account-top{display:flex;align-items:center;gap:11px;padding:9px 9px 13px}
+#header .sluurm-account-top>span:last-child{display:grid;gap:3px;min-width:0}
+#header .sluurm-account-top b{font-size:13px;font-weight:650}
+#header .sluurm-account-top small{color:rgba(255,255,255,.52);font-size:10px}
+#header .sluurm-account-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.10)}
+#header .sluurm-account-divider{height:1px;margin:7px 3px;background:rgba(255,255,255,.10)}
+#header .sluurm-account-pop>a,#header .sluurm-account-pop>button{min-height:38px;padding:0 10px!important;border-radius:9px!important;font-size:12px!important}
+@media(max-width:760px){#header .sluurm-search{width:42px!important;height:40px!important;padding:0 12px!important}#header .sluurm-search .s-in{width:0!important;min-width:0!important}}
+#view .discover-page{padding-top:112px!important}
+.discover-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.discover-heading>div>span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:9px;font-weight:700;letter-spacing:.19em}
+.discover-heading h1{margin:0;font-size:clamp(31px,4vw,45px);font-weight:650;letter-spacing:-.05em}
+.discover-heading p{margin:8px 0 0;color:var(--text-muted);font-size:13px}
+.discover-surprise{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:0 14px;border:1px solid var(--sluurm-line);border-radius:999px;background:rgba(255,255,255,.065);font-size:11px;font-weight:600}
+.discover-filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:22px 0 27px;padding:8px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.045);backdrop-filter:blur(18px)}
+.discover-search{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-width:180px;height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.075);color:rgba(255,255,255,.78)}
+.discover-search input{width:100%;height:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.discover-search input::placeholder{color:rgba(255,255,255,.48)}
+.discover-filterbar .dd-btn{height:38px;border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.075);border-radius:999px;padding:0 13px;font-size:11px}
+.discover-filterbar .dd-menu{background:rgba(22,23,23,.97);backdrop-filter:blur(18px)}
+.discover-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
+.discover-results-head h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.discover-results-head>span{color:var(--text-muted);font-size:11px}
+.discover-results .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px 15px}
+.discover-shelves{margin-top:36px}.discover-genre-section{margin-top:34px}
+.discover-genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.discover-genre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.04);font-size:12px;transition:background .18s,border-color .18s}
+.discover-genre:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.18)}
+.discover-genre small{color:var(--text-muted);font-size:10px}
+@media(max-width:700px){.discover-heading{align-items:flex-start;flex-direction:column}.discover-filterbar{align-items:stretch}.discover-filterbar .dd{flex:1}.discover-filterbar .dd-btn{width:100%;justify-content:space-between}.discover-results .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#view .game-detail-page{width:100%!important;padding:0!important;margin:0!important}
+.game-detail-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;width:100%;min-height:610px;height:min(76svh,790px);padding:132px clamp(24px,4vw,60px) 98px;overflow:hidden;background:linear-gradient(120deg,hsla(var(--game-hue),28%,17%,.64),transparent 70%)}
+.game-detail-art{position:absolute;z-index:-2;inset:0;overflow:hidden;background:#111}
+.game-detail-art>.art{position:absolute;inset:0}
+.game-detail-art>.art .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.93;filter:saturate(1.08) brightness(.82)}
+.game-detail-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,6,6,.88) 0%,rgba(4,6,6,.61) 38%,rgba(4,6,6,.14) 78%,rgba(4,6,6,.08) 100%),linear-gradient(0deg,#070909 0%,rgba(7,9,9,.30) 28%,transparent 70%)}
+.game-detail-copy{position:relative;z-index:2;width:min(670px,72%);margin-bottom:3px}
+.game-detail-back{display:inline-flex;align-items:center;gap:7px;margin-bottom:20px;color:rgba(255,255,255,.78);font-size:11px}
+.game-detail-overline{display:block;margin-bottom:10px;color:rgba(255,255,255,.58);font-size:9px;font-weight:700;letter-spacing:.20em}
+.game-detail-title{margin:0 0 15px;font-size:clamp(42px,6vw,76px);font-weight:700;line-height:.98;letter-spacing:-.06em;text-shadow:0 3px 28px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.game-detail-copy .meta-line{gap:8px 15px;color:rgba(255,255,255,.76);font-size:11px}
+.game-detail-desc{max-width:650px;margin:17px 0 22px;color:rgba(255,255,255,.83);font-size:13px;line-height:1.7}
+.game-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.game-detail-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:164px;height:50px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:#090909;font-size:13px;font-weight:700}
+.game-detail-secondary,.game-detail-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(8,10,10,.55);color:#fff;backdrop-filter:blur(14px);font-size:12px}
+.game-detail-icon{width:46px;padding:0;border-radius:50%}
+.game-detail-icon.on{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.36)}
+.game-detail-tabs{position:absolute;z-index:4;left:clamp(24px,4vw,60px);right:clamp(24px,4vw,60px);bottom:0;display:flex;gap:26px;border-bottom:1px solid rgba(255,255,255,.17)}
+.game-detail-tabs button{position:relative;min-height:50px;padding:0 2px;border:0;background:transparent;color:rgba(255,255,255,.65);font-size:12px;font-weight:600}
+.game-detail-tabs button:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:#fff;content:"";opacity:0}
+.game-detail-tabs button.active,.game-detail-tabs button:hover{color:#fff}.game-detail-tabs button.active:after{opacity:1}
+.game-detail-content{max-width:1440px;margin:0 auto;padding:2px clamp(20px,3vw,42px) 70px}
+.game-detail-section{scroll-margin-top:98px;padding:31px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+.game-detail-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.game-detail-section-heading span{display:block;margin-bottom:7px;color:var(--text-muted);font-size:9px;font-weight:700;letter-spacing:.17em}
+.game-detail-section-heading h2{margin:0;font-size:21px;font-weight:650;letter-spacing:-.03em}
+.game-detail-about{max-width:880px;margin:0;color:rgba(255,255,255,.72);font-size:13px;line-height:1.75}
+.game-detail-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:17px}
+.game-detail-facts>div{display:grid;gap:6px;padding:13px 14px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.035)}
+.game-detail-facts span{color:var(--text-muted);font-size:10px}.game-detail-facts b{font-size:12px;font-weight:600}
+.game-detail-versions{max-width:900px}
+@media(max-width:760px){.game-detail-hero{height:76svh;min-height:570px;padding:106px 20px 92px}.game-detail-copy{width:100%}.game-detail-title{font-size:clamp(38px,10vw,56px)}.game-detail-tabs{left:20px;right:20px;gap:20px;overflow-x:auto}.game-detail-tabs button{flex:0 0 auto}}
+
+/* Full-window browser layout */
+#view .sluurm-browser-page{position:relative!important;width:100%!important;max-width:none!important;min-height:100svh!important;margin:0!important;padding:84px 8px 8px!important}
+.browser-surface{display:flex;flex-direction:column;width:100%;height:calc(100svh - 96px);min-height:420px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:rgba(10,12,12,.76);backdrop-filter:blur(20px);box-shadow:0 24px 75px rgba(0,0,0,.28)}
+.browser-tabstrip{height:43px;min-height:43px;display:flex;align-items:center;gap:5px;padding:5px 10px;background:rgba(13,15,15,.60);border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto}
+.browser-tabstrip .proxy-tab{height:32px;min-width:130px;max-width:220px;display:flex;align-items:center;gap:8px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:rgba(255,255,255,.035)}
+.browser-tabstrip .proxy-tab.is-active{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.095)}
+.browser-tabstrip .proxy-tab-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:0;border:0;background:transparent;text-align:left}
+.browser-tabstrip .proxy-tab-label{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser-tabstrip .proxy-tab-label b{font-size:11px;font-weight:550}.browser-tabstrip .proxy-tab-label small{display:none}
+.browser-tabstrip .proxy-tab-favicon{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:6px;background:rgba(255,255,255,.1);font-size:10px}
+.browser-tabstrip .proxy-tab-x{width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:rgba(255,255,255,.58)}
+.browser-tabstrip .proxy-tab-add{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:rgba(255,255,255,.68);font-size:17px}
+.browser-toolbar{height:53px;min-height:53px;display:flex;align-items:center;gap:10px;padding:0 13px;background:rgba(19,21,21,.72);border-bottom:1px solid rgba(255,255,255,.08)}
+.browser-controls{display:flex;gap:3px;flex:0 0 auto}
+.browser-controls button,.browser-tool{width:33px;height:33px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.72);font-size:18px}
+.browser-addressbar{height:37px;display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0 8px 0 13px;border:1px solid rgba(255,255,255,.085);border-radius:999px;background:rgba(255,255,255,.075)}
+.browser-addressbar:focus-within{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.10)}
+.browser-lock{display:grid;place-items:center;color:rgba(255,255,255,.57)}
+.browser-addressbar input{height:100%;flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.browser-addressbar input::placeholder{color:rgba(255,255,255,.42)}
+.browser-addressbar button{width:27px;height:27px;border:0;border-radius:50%;background:rgba(255,255,255,.10);color:#fff;font-size:14px}
+.browser-content{position:relative;flex:1;min-height:0;background:transparent}
+.browser-newtab{position:absolute;inset:0;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.055),transparent 52%)}
+.browser-start{width:min(610px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.browser-start-logo{width:53px;height:53px;object-fit:contain;margin-bottom:18px}
+.browser-start h1{margin:0 0 22px;font-size:clamp(28px,4vw,39px);font-weight:650;letter-spacing:-.045em}
+.browser-start-search{height:54px;width:100%;display:flex;align-items:center;gap:10px;padding:0 7px 0 18px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.075);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.20)}
+.browser-start-search>span{display:grid;place-items:center;color:rgba(255,255,255,.58)}
+.browser-start-search input{height:100%;flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:13px}
+.browser-start-search input::placeholder{color:rgba(255,255,255,.47)}
+.browser-start-search button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
+.browser-shortcuts{display:flex;gap:8px;margin-top:18px}
+.browser-shortcuts button{min-width:76px;height:34px;padding:0 13px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.74);font-size:11px}
+.browser-frame{position:absolute;inset:0;background:#fff}.browser-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+#view .userscript-panel{position:absolute;z-index:40;top:143px;right:20px;width:min(330px,calc(100vw - 28px));padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:rgba(22,24,24,.95);backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.42)}
+#view .userscript-panel-head{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#view .userscript-panel-head button{width:29px;height:29px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:19px}
+#view .userscript-panel p{margin:11px 0;color:rgba(255,255,255,.62);font-size:11px;line-height:1.5}
+#view .userscript-import{width:100%;height:37px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:11px}
+@media(max-width:700px){#view .sluurm-browser-page{padding:76px 5px 6px!important}.browser-surface{height:calc(100svh - 84px);min-height:380px;border-radius:11px}.browser-toolbar{gap:5px;padding:0 6px}.browser-controls button,.browser-tool{width:29px;height:31px}.browser-start h1{font-size:27px}}
+
 </style>
 </head>
 <body>
@@ -649,7 +763,6 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 <div id="__next">
 <canvas id="atmos" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
-<div id="lights" aria-hidden="true"></div>
 <header id="header" class="ccb9e-module__45KE7q__bar" hidden></header>
 <main id="view"></main>
 <nav id="tabs" hidden aria-label="Main"></nav>
@@ -923,7 +1036,7 @@ function art(it, k, shift) {
 }
 
 /* ---------- state ---------- */
-const state = { dd: {}, q: { ver: "" }, hero: 0, heroTimer: null, headerFor: null, loading: true, loadError: false };
+const state = { dd: {}, q: { ver: "", discover: "" }, hero: 0, heroTimer: null, headerFor: null, loading: true, loadError: false };
 let YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
 const typeOpts = [{ v: "game", label: "Games" }, { v: "app", label: "Apps" }];
 const yearOpts = [{ v: "all", label: "All time" }];
@@ -1003,7 +1116,7 @@ function heroHTML(feat) {
     return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
   }).join("");
   const copies = items.map((it, i) =>
-    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" aria-hidden="' + (i !== 0) + '">' +
+    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
     '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' +
     metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button>' +
@@ -1147,7 +1260,7 @@ async function launchProxy(raw) {
     const p = proxyAddress(raw), b = proxyBackendUrl();
     if (!b) throw new Error("Proxy service is not configured.");
     await loadProxyHosts();
-    if (!proxyHosts.includes(p.host)) throw new Error(p.host + " is not enabled in this proxy. Only configured, authorized domains can be opened.");
+    if (!proxyHosts.includes(p.host)) throw new Error("This domain is not enabled.");
     const f = $("#proxy-frame"), w = $("#proxy-browser"), n = $("#proxy-newtab");
     if (!f || !w || !n) throw new Error("Browser workspace is not ready. Reopen the Proxy page.");
     let tabs = readProxyTabs();
@@ -1160,8 +1273,8 @@ async function launchProxy(raw) {
     if (search) search.value = p.url.href;
     n.hidden = true; w.hidden = false;
     f.src = b + "/proxy/" + p.host + p.url.pathname + p.url.search + p.url.hash;
-    toast("Opening " + p.host + " inside Sluurm");
-  } catch (e) { toast(e.message || "Could not open that address."); }
+    toast("Opening " + p.host);
+  } catch (e) { toast(e.message || "Could not open that page."); }
 }
 function proxyFrameTarget(raw){try{const u=new URL(raw),b=new URL(proxyBackendUrl());if(u.origin!==b.origin)return null;const m=/^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);return m?new URL("https://"+m[1]+(m[2]||"/")+u.search+u.hash):null;}catch{return null;}}
 function userScriptMatches(x,target){return(Array.isArray(x.matches)?x.matches:[]).some(p=>{if(typeof p!=="string")return false;let e=p.trim().replaceAll(".","\\.").replaceAll("/","\\/").replaceAll("*",".*");try{return new RegExp("^"+e+"$","i").test(target.href);}catch{return false;}});}
@@ -1268,22 +1381,19 @@ function saveUserScripts(x){try{localStorage.setItem("sluurm.userscripts.v1",JSO
 function renderUserScripts(){const el=$("#userscript-list");if(!el)return;const list=readUserScripts();el.innerHTML=list.length?list.map((x,i)=>'<div class="userscript-row"><span><b>'+esc(x.name)+'</b><small>'+esc((x.matches||[]).join(", ")||"Missing @match metadata")+'</small></span><span><button type="button" data-act="userscript-toggle" data-index="'+i+'">'+(x.enabled?"Enabled":"Enable")+'</button><button type="button" data-act="userscript-remove" data-index="'+i+'">Remove</button></span></div>').join(""):'<p class="userscript-empty">No userscripts imported.</p>';}
 function importUserScript(file){if(!file)return;if(!/\.user\.js$|\.js$/i.test(file.name)){toast("Choose a JavaScript userscript.");return;}if(file.size>100*1024){toast("Userscript must be smaller than 100 KB.");return;}const reader=new FileReader();reader.onload=()=>{const code=String(reader.result||"");if(!code.trim()){toast("That userscript is empty.");return;}const matches=code.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("// @match ")).map(line=>line.slice(9).trim()).filter(Boolean);const list=readUserScripts();list.push({name:file.name,code,matches,enabled:false,added:Date.now()});if(saveUserScripts(list)){renderUserScripts();toast(matches.length?"Imported. Review its @match and enable it when trusted.":"Imported; add @match metadata before enabling it.");}else toast("Could not save this userscript.");};reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);}
 function viewProxy(){
-  return '<section class="proxy-page proxy-workspace sluurm-browser-page" id="proxy-workspace">' +
-    '<div class="sluurm-browser-shell">' +
-      '<div class="sluurm-browser-tabs" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>' +
-      '<div class="sluurm-browser-toolbar">' +
-        '<div class="sluurm-browser-nav"><button type="button" data-act="proxy-back" aria-label="Back" title="Back">‹</button><button type="button" data-act="proxy-forward" aria-label="Forward" title="Forward">›</button><button type="button" data-act="proxy-reload" aria-label="Reload" title="Reload">↻</button></div>' +
-        '<form class="sluurm-browser-addressbar" id="proxy-form"><span class="sluurm-address-mark">' + ic("search", "sm") + '</span><input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter a URL" aria-label="Search or enter a URL"><button type="button" data-act="proxy-browser-go" aria-label="Go">↵</button></form>' +
-        '<button class="sluurm-browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("layers") + '</button>' +
-      '</div>' +
-      '<div class="sluurm-browser-content">' +
-        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><img class="sluurm-newtab-logo" src="'+esc(assets().logo||"")+'" alt="Sluurm"><span class="sluurm-newtab-kicker">NEW TAB</span><h1>Where to?</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><span class="sluurm-newtab-search-icon">' + ic("search", "sm") + '</span><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search the web or enter a URL" aria-label="Search the web or enter a URL"><button type="button" data-act="proxy-open" aria-label="Search">↵</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div></div></div>' +
-        '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section>' +
-      '</div>' +
-    '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
-    '<section class="userscript-pane userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until enabled. Only enable scripts you trust.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported.</small></section>' +
-  '</section>';
+ return '<section class="proxy-page sluurm-browser-page" id="proxy-workspace"><div class="browser-surface">'+
+ '<div class="browser-tabstrip" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>'+
+ '<div class="browser-toolbar"><div class="browser-controls"><button type="button" data-act="proxy-back" aria-label="Back" title="Back">‹</button><button type="button" data-act="proxy-forward" aria-label="Forward" title="Forward">›</button><button type="button" data-act="proxy-reload" aria-label="Reload" title="Reload">↻</button></div>'+
+ '<form class="browser-addressbar" id="proxy-form"><span class="browser-lock">'+ic("search","sm")+'</span><input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address"><button type="button" data-act="proxy-browser-go" aria-label="Go">↵</button></form>'+
+ '<button class="browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">'+ic("layers")+'</button></div>'+
+ '<div class="browser-content"><div class="browser-newtab" id="proxy-newtab"><div class="browser-start"><img class="browser-start-logo" src="'+esc(assets().logo||"")+'" alt=""><h1>Where to?</h1>'+
+ '<form class="browser-start-search" id="proxy-newtab-form"><span>'+ic("search","sm")+'</span><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address"><button type="button" data-act="proxy-open" aria-label="Go">↵</button></form>'+
+ '<div class="browser-shortcuts"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button></div></div></div>'+
+ '<section class="browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section></div></div>'+
+ '<input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>'+
+ '<section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until you enable them.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div></section></section>';
 }
+
 function viewLibrary() {
   const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
   return '<section class="page"><div class="page-head"><div><h1>Library</h1><p class="muted">' + list.length + " saved</p></div></div>" +
@@ -1298,6 +1408,43 @@ function viewSearch(q) {
   const list = searchItems(q);
   return '<section class="page"><div class="page-head"><div><h1>Search</h1><p class="muted">' + list.length + ' result' + (list.length === 1 ? "" : "s") + ' for "' + esc(q) + '"</p></div></div>' + gridOf(list, "No matches. Try a title or a genre.") + "</section>";
 }
+
+function discoverFilteredItems(){
+ const type=state.dd["discover.type"]||"all",genre=state.dd["discover.genre"]||"all",year=state.dd["discover.year"]||"all",q=String(state.q.discover||"").trim().toLowerCase();
+ return ITEMS.filter(it=>{
+  if(type!=="all"&&it.type!==type)return false;
+  if(genre!=="all"&&!(it.genres||[]).includes(genre))return false;
+  if(year!=="all"&&String(it.year)!==String(year))return false;
+  if(q&&!(it.title+" "+(it.genres||[]).join(" ")+" "+(it.desc||"")+" "+(it.provider||"")).toLowerCase().includes(q))return false;
+  return true;
+ }).sort((a,b)=>(b.rating||0)-(a.rating||0)||byUpdated(a,b)||a.title.localeCompare(b.title));
+}
+function viewDiscover(){
+ const genres=Array.from(new Set(ITEMS.flatMap(it=>it.genres||[]))).sort((a,b)=>a.localeCompare(b));
+ const genreOptions=[{v:"all",label:"All genres"}].concat(genres.map(g=>({v:g,label:g})));
+ const yearOptions=[{v:"all",label:"Any year"}].concat(YEARS.map(y=>({v:String(y),label:String(y)})));
+ const best=ITEMS.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)||byUpdated(a,b)).slice(0,18);
+ const latest=ITEMS.slice().sort(byUpdated).slice(0,18),picks=recommendedGames().slice(0,18);
+ const popular=genres.map(g=>({name:g,count:ITEMS.filter(it=>(it.genres||[]).includes(g)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,12);
+ const genreTiles=popular.map(g=>'<a class="discover-genre" href="#/games/'+encodeURIComponent(g.name)+'"><span>'+esc(g.name)+'</span><small>'+g.count+'</small></a>').join("");
+ const filtered=discoverFilteredItems();
+ return '<section class="page discover-page"><div class="discover-heading"><div><span>DISCOVER</span><h1>Find something new</h1><p>Browse games and apps by title, genre or year.</p></div><button class="discover-surprise" data-act="discover-random">'+ic("shuffle","sm")+' Surprise me</button></div>'+
+  '<div class="discover-filterbar"><label class="discover-search">'+ic("search","sm")+'<input id="discover-search" type="search" placeholder="Search games and apps" autocomplete="off" value="'+esc(state.q.discover||"")+'"></label>'+
+  dd("discover.type",[{v:"all",label:"Everything"},{v:"game",label:"Games"},{v:"app",label:"Apps"}],state.dd["discover.type"]||"all",true)+
+  dd("discover.genre",genreOptions,state.dd["discover.genre"]||"all",true)+dd("discover.year",yearOptions,state.dd["discover.year"]||"all",true)+'</div>'+
+  '<div class="discover-results-head"><h2>Browse titles</h2><span id="discover-count">'+filtered.length+' titles</span></div>'+
+  '<div class="discover-results" id="discover-results">'+gridOf(filtered,"No titles match those filters.")+'</div>'+
+  '<div class="discover-shelves">'+rowSection(secHead("Top rated",null),best.map(wideCard).join(""),"No titles yet.")+
+  rowSection(secHead("Recently added",null),latest.map(wideCard).join(""),"No recent titles.")+
+  (picks.length?rowSection(secHead("Recommended games",null),picks.map(wideCard).join(""),""):"")+'</div>'+
+  '<section class="discover-genre-section"><div class="discover-results-head"><h2>Browse by genre</h2><span>'+popular.length+' categories</span></div><div class="discover-genre-grid">'+genreTiles+'</div></section></section>';
+}
+function viewHistory(){
+ const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean);
+ return '<section class="page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played</p></div>'+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div>'+
+  gridOf(list,"Games you play will appear here.")+'</section>';
+}
+
 function versionsFor(it) {
   const ch = state.dd["ver.channel"] || "all", q = (state.q.ver || "").trim().toLowerCase();
   return (it.versions || []).filter((v) => (ch === "all" || v.channel === ch) && (!q || (v.v + " " + v.title + " " + v.notes).toLowerCase().indexOf(q) > -1));
@@ -1327,9 +1474,34 @@ function related(it) {
   return ITEMS.filter((x) => x.id !== it.id && x.type === it.type).sort((a, b) => score(b) - score(a) || (b.rating || 0) - (a.rating || 0)).slice(0, 10);
 }
 
+function viewGameDetail(it) {
+  const following=Follow.has(it.id),relatedItems=related(it).slice(0,14);
+  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(pair=>pair[1]);
+  return '<section class="game-detail-page" style="--game-hue:'+hueOf(it)+'"><div class="game-detail-hero">'+
+    '<div class="game-detail-art">'+art(it,"wide")+'</div><div class="game-detail-shade"></div>'+
+    '<div class="game-detail-copy"><a class="game-detail-back" href="#/games">'+ic("left","sm")+' Games</a>'+
+    '<span class="game-detail-overline">GAME</span><h1 class="game-detail-title">'+esc(it.title)+'</h1>'+metaLine(it,true)+
+    (it.desc?'<p class="game-detail-desc">'+esc(it.desc)+'</p>':'')+
+    '<div class="game-detail-actions"><button class="game-detail-play" data-act="play" data-id="'+it.id+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
+    (it.media?'<button class="game-detail-secondary" data-act="media" data-id="'+it.id+'">'+ic("info","sm")+' Trailer</button>':'')+
+    '<button class="game-detail-icon '+(following?"on":"")+'" data-act="follow" data-id="'+it.id+'" aria-label="Follow updates">'+ic("bell")+'</button>'+
+    '<button class="game-detail-icon" data-act="lib" data-id="'+it.id+'" aria-label="Add to library">'+ic(Lib.has(it.id)?"check":"plus")+'</button>'+
+    '<button class="game-detail-icon" data-act="share" aria-label="Share">'+ic("share")+'</button></div></div>'+
+    '<div class="game-detail-tabs" role="group" aria-label="Game details"><button class="active" data-act="game-detail-scroll" data-target="game-overview">Overview</button>'+
+    '<button data-act="game-detail-scroll" data-target="game-related">More like this</button><button data-act="game-detail-scroll" data-target="game-details">Details</button></div></div>'+
+    '<div class="game-detail-content"><section class="game-detail-section" id="game-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>'+
+    '<p class="game-detail-about">'+esc(it.desc||("Open "+it.title+" and start playing."))+'</p></section>'+
+    (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(wideCard).join(""),"No similar games yet.")+'</section>':'')+
+    '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div>'+
+    '<div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></section>'+
+    (it.versions&&it.versions.length?'<section class="game-detail-section"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':'')+
+    '</div></section>';
+}
+
 function viewItem(id) {
   const it = BY_ID[id];
   if (!it) return state.loading ? skeleton("") : '<section class="page"><div class="empty">That title isn\'t here.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
+  if (it.type === "game") return viewGameDetail(it);
   const following = Follow.has(it.id), vers = it.versions || [];
   const typeLabel = it.type === "game" ? "GAME" : "APP";
   const versions = vers.length ? '<section class="versions detail-section"><div class="ver-head"><div><span class="detail-kicker">RELEASES</span><h2>Versions</h2></div><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' +
@@ -1357,16 +1529,21 @@ function viewItem(id) {
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["proxy", "Proxy", "#/proxy", "globe"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
-  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="' + esc(assets().logo || "") + '" alt=""><span>Sluurm</span></a>' +
-    '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">' +
-    NAV.map((n) => '<a class="ccb9e-module__45KE7q__link" href="' + n[2] + '" data-nav="' + n[0] + '"><span class="ccb9e-module__45KE7q__linkIcon">' + ic(n[3]) + '</span><span class="ccb9e-module__45KE7q__word">' + n[1] + '</span></a>').join("") +
-    '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>' +
-    '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><label class="sluurm-search" role="search" aria-label="Search">' + ic("search") +
-    '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>' +
-    '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">' + ic("bell") + '<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>' +
-    (user ? '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account">' + ic("user") + '</button><div class="pop"><div class="pop-title">@' + esc(user) + '</div><a href="#/library">' + ic("mark") + 'Library</a><button data-act="logout">' + ic("logout") + 'Log out</button></div></div>'
-      : '<a class="sluurm-auth-link" href="#/login">Log in</a><a class="sluurm-auth-link sluurm-auth-primary" href="#/signup">Sign up</a>') + '</div>';
+ const accountLabel=user?"@"+user:"Guest";
+ return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>Sluurm</span></a>'+
+ '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
+ '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>'+
+ '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><label class="sluurm-search" role="search" aria-label="Search">'+ic("search")+
+ '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>'+
+ '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
+ '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true">'+ic("user")+'</button>'+
+ '<div class="pop sluurm-account-pop"><div class="sluurm-account-top"><span class="sluurm-account-avatar">'+ic("user")+'</span><span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
+ (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/library">'+ic("user")+'<span>Account</span></a>')+
+ '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a>'+
+ (user?'<div class="sluurm-account-divider"></div><button data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
+ '</div></div></div>';
 }
+
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
   const n = notes();
@@ -1399,7 +1576,10 @@ function html(r) {
     case "games": return viewList("game", r.arg);
     case "apps": return viewList("app");
     case "proxy": return viewProxy();
-    case "library": return viewLibrary();    case "search": return viewSearch(r.arg);
+    case "library": return viewLibrary();
+    case "history": return viewHistory();
+    case "discover": return viewDiscover();
+    case "search": return viewSearch(r.arg);
     case "item": return viewItem(r.arg);
     default: return '<section class="page"><div class="empty">Page not found.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   }
@@ -1409,6 +1589,7 @@ function setHero(i) {
   const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
   if (!copies.length) return;
   i = (i + copies.length) % copies.length; state.hero = i;
+  Atmos.setHue(copies[i].dataset.slideHue || 156);
   const ambient = $(".sluurm-home-ambient span");
   const activeImage = art[i];
   if (ambient && activeImage && activeImage.tagName === "IMG" && activeImage.getAttribute("src")) {
@@ -1453,6 +1634,8 @@ function paint(reset) {
     chrome(user, r);
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
+    if (r.name === "item" && BY_ID[r.arg]) Atmos.setHue(hueOf(BY_ID[r.arg]));
+    else if (r.name !== "home") Atmos.setHue(156);
     if (r.name === "home") setHero(0);
     if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
     $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
@@ -1496,6 +1679,23 @@ function onClick(e) {
     case "pick": state.dd[id] = t.dataset.v; closeDD(); if (id === "ver.channel") { const c = BY_ID[parse().arg]; $("#ver-list").innerHTML = versionsHTML(c); $(".dd.pill .dd-btn").firstChild.nodeValue = t.textContent; } else paint(false); break;
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
+    case "discover-random": {
+      const list = discoverFilteredItems();
+      if (list.length) go("#/item/" + list[Math.floor(Math.random() * list.length)].id);
+      else toast("No titles match those filters.");
+      break;
+    }
+    case "history-clear": {
+      try { localStorage.removeItem(RECENT_PLAY_KEY); } catch {}
+      paint(false);
+      break;
+    }
+    case "game-detail-scroll": {
+      const target = $("#" + t.dataset.target);
+      if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      $(".game-detail-tabs button").forEach(button => button.classList.toggle("active", button === t));
+      break;
+    }
     case "play": if (it) play(it); break;
     case "random-game": {
       const choices = builtInGames();
@@ -1540,7 +1740,12 @@ function showSearch(q) {
 function onInput(e) {
   const t = e.target;
   if (t.matches(".s-in")) showSearch(t.value);
-  else if (t.id === "vsearch") { state.q.ver = t.value; const it = BY_ID[parse().arg]; if (it) $("#ver-list").innerHTML = versionsHTML(it); }
+  else if (t.id === "discover-search") {
+    state.q.discover = t.value;
+    const list = discoverFilteredItems(), results = $("#discover-results"), count = $("#discover-count");
+    if (results) results.innerHTML = gridOf(list, "No titles match those filters.");
+    if (count) count.textContent = list.length + (list.length === 1 ? " title" : " titles");
+  } else if (t.id === "vsearch") { state.q.ver = t.value; const it = BY_ID[parse().arg]; if (it) $("#ver-list").innerHTML = versionsHTML(it); }
 }
 function onKey(e) {
   const t = e.target;
@@ -1579,49 +1784,77 @@ async function doSubmit(box) {
 
 /* ---------- background ---------- */
 const Atmos = (() => {
-  let cv, ctx, low, lctx, W = 0, H = 0, parts = [], raf = 0, last = 0, t = 0, reduce = false;
-  const BL = [{ x: .2, y: .25, r: .55, h: 152, sx: .05, sy: .04, p: 0, a: .34 }, { x: .78, y: .3, r: .5, h: 172, sx: .04, sy: .06, p: 2, a: .28 }, { x: .5, y: .85, r: .6, h: 140, sx: .06, sy: .035, p: 4, a: .3 }, { x: .9, y: .9, r: .4, h: 190, sx: .035, sy: .05, p: 1, a: .2 }];
-  function spawn(init) {
-    const snow = Math.random() < .5, big = !snow && Math.random() < .18;
-    return { x: Math.random() * W, y: init ? Math.random() * H : (snow ? -10 : H + 20), r: snow ? .8 + Math.random() * 2 : big ? 2.5 + Math.random() * 4.5 : .6 + Math.random() * 1.6, vy: snow ? 18 + Math.random() * 28 : (big ? 9 : 14) + Math.random() * 18, d: snow ? -1 : 1, amp: 6 + Math.random() * 16, f: .3 + Math.random() * .7, ph: Math.random() * 6.28, a: .25 + Math.random() * .45, big, snow };
+  let cv,ctx,low,lctx,W=0,H=0,raf=0,last=0,time=0,hue=156,targetHue=156,reduce=false;
+  const clouds=[
+    {x:.16,y:.20,r:.68,o:-18,a:.34,sx:.035,sy:.025,p:0},
+    {x:.78,y:.28,r:.58,o:12,a:.29,sx:.028,sy:.034,p:2.2},
+    {x:.46,y:.82,r:.72,o:38,a:.24,sx:.025,sy:.03,p:4.1},
+    {x:.94,y:.76,r:.48,o:-42,a:.18,sx:.04,sy:.02,p:1.1}
+  ];
+  function setHue(value){
+    const n=Number(value);
+    targetHue=Number.isFinite(n)?((n%360)+360)%360:156;
+    if(reduce){hue=targetHue;draw(0);}
   }
-  function size() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    low.width = Math.max(40, Math.round(W / 12)); low.height = Math.max(24, Math.round(H / 12));
-    parts = []; for (let i = 0, n = Math.max(22, Math.min(64, Math.round(W * H / 24000))); i < n; i++) parts.push(spawn(true));
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.35);
+    W=Math.max(1,window.innerWidth);H=Math.max(1,window.innerHeight);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    low.width=Math.max(48,Math.round(W/13));low.height=Math.max(32,Math.round(H/13));
     draw(0);
   }
-  function draw(dt) {
-    t += dt;
-    lctx.globalCompositeOperation = "source-over"; lctx.fillStyle = "#030504"; lctx.fillRect(0, 0, low.width, low.height);
-    lctx.globalCompositeOperation = "lighter";
-    BL.forEach((b) => {
-      const x = (b.x + Math.sin(t * b.sx * 6.28 + b.p) * .12) * low.width, y = (b.y + Math.cos(t * b.sy * 6.28 + b.p) * .1) * low.height, r = b.r * Math.max(low.width, low.height);
-      const g = lctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "hsla(" + b.h + ",70%,32%," + b.a + ")"); g.addColorStop(1, "hsla(" + b.h + ",70%,20%,0)");
-      lctx.fillStyle = g; lctx.fillRect(0, 0, low.width, low.height);
+  function draw(dt){
+    if(!ctx||!lctx)return;
+    time+=dt;
+    const delta=((targetHue-hue+540)%360)-180;
+    hue=(hue+delta*(reduce?1:Math.min(1,dt*1.15))+360)%360;
+    lctx.globalCompositeOperation="source-over";
+    lctx.fillStyle="#060708";
+    lctx.fillRect(0,0,low.width,low.height);
+    lctx.globalCompositeOperation="lighter";
+    clouds.forEach(c=>{
+      const x=(c.x+Math.sin(time*c.sx+c.p)*.105)*low.width;
+      const y=(c.y+Math.cos(time*c.sy+c.p)*.085)*low.height;
+      const r=c.r*Math.max(low.width,low.height);
+      const shade=(hue+c.o+360)%360;
+      const glow=lctx.createRadialGradient(x,y,0,x,y,r);
+      glow.addColorStop(0,"hsla("+shade+",54%,34%,"+c.a+")");
+      glow.addColorStop(.48,"hsla("+shade+",48%,24%,"+(c.a*.42)+")");
+      glow.addColorStop(1,"hsla("+shade+",42%,16%,0)");
+      lctx.fillStyle=glow;
+      lctx.fillRect(0,0,low.width,low.height);
     });
-    ctx.imageSmoothingEnabled = true; ctx.drawImage(low, 0, 0, cv.width, cv.height);
-    ctx.save(); ctx.scale(cv.width / W, cv.width / W);
-    parts.forEach((p) => {
-      p.y -= p.vy * dt * p.d; p.x += Math.sin(t * p.f + p.ph) * p.amp * dt;
-      if (p.d > 0 ? p.y < -20 : p.y > H + 20) Object.assign(p, spawn(false));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-      if (p.big) { ctx.fillStyle = "rgba(120,255,180,.05)"; ctx.fill(); ctx.strokeStyle = "rgba(170,255,205," + p.a * .6 + ")"; ctx.lineWidth = 1; ctx.stroke(); ctx.beginPath(); ctx.arc(p.x - p.r * .35, p.y - p.r * .35, p.r * .22, 0, 6.2832); ctx.fillStyle = "rgba(255,255,255," + p.a * .9 + ")"; ctx.fill(); }
-      else { ctx.fillStyle = p.snow ? "rgba(255,255,255," + p.a * .85 + ")" : "rgba(170,255,205," + p.a * .7 + ")"; ctx.fill(); }
+    ctx.globalCompositeOperation="source-over";
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(low,0,0,cv.width,cv.height);
+    const vignette=ctx.createRadialGradient(cv.width*.5,cv.height*.38,cv.height*.08,cv.width*.5,cv.height*.45,Math.max(cv.width,cv.height)*.78);
+    vignette.addColorStop(0,"rgba(0,0,0,0)");
+    vignette.addColorStop(1,"rgba(0,0,0,.30)");
+    ctx.fillStyle=vignette;
+    ctx.fillRect(0,0,cv.width,cv.height);
+  }
+  function frame(now){
+    const dt=Math.min(.05,Math.max(0,(now-last)/1000));
+    last=now;draw(dt);raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    cv=$("#atmos");
+    if(!cv)return;
+    ctx=cv.getContext("2d",{alpha:false});
+    low=document.createElement("canvas");
+    lctx=low.getContext("2d");
+    reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    resize();
+    window.addEventListener("resize",resize,{passive:true});
+    if(reduce)return;
+    last=performance.now();
+    raf=requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange",()=>{
+      cancelAnimationFrame(raf);
+      if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}
     });
-    ctx.restore();
   }
-  function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; draw(dt); raf = requestAnimationFrame(frame); }
-  function start() {
-    cv = $("#atmos"); ctx = cv.getContext("2d", { alpha: false }); low = document.createElement("canvas"); lctx = low.getContext("2d");
-    reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    size(); window.addEventListener("resize", size);
-    if (reduce) return;
-    last = performance.now(); raf = requestAnimationFrame(frame);
-    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } });
-  }
-  return { start };
+  return {start,setHue};
 })();
 function grain() {
   const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), d = x.createImageData(128, 128);
@@ -1726,7 +1959,7 @@ function mapSite(g) {
     "Youtube Music": "https://music.youtube.com/"
   };
   const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
-  const provider = g.provider || (raw ? "Offline HTML Games" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
+  const provider = g.provider || (raw ? "Web" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
   const cover = rawFix(g.image || "");
   return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover, backdrop: cover, raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
 }
@@ -1927,13 +2160,6 @@ function play(it) {
     console.error("Sluurm game launch failed:",e);
     toast(e.message||"This game could not be opened inside Sluurm.");
   }
-}
-function lights() {
-  const L = $("#lights"); if (!L) return;
-  const cols = ["#ff4d4d", "#4dff88", "#ffd34d", "#ffffff", "#ff9a3d"], n = Math.ceil(window.innerWidth / 46);
-  let h = "";
-  for (let i = 0; i < n; i++) h += '<i style="left:' + (i * 100 / n + 1.2).toFixed(2) + "%;top:" + (3 + Math.abs(Math.sin(i * Math.PI / 5)) * 7).toFixed(1) + "px;--c:" + cols[i % cols.length] + ";animation-delay:" + ((i * 0.37) % 2.4).toFixed(2) + 's"></i>';
-  L.innerHTML = h;
 }
 function init() {
   const l = document.createElement("link"); l.rel = "icon"; l.href = assets().logo || ""; document.head.appendChild(l);
