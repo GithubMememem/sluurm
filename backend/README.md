@@ -5,6 +5,7 @@ Node.js backend for the Sluurm launcher.
 ## Features
 
 - SQLite-backed signup/login with bcrypt password hashes and signed expiring tokens.
+- Authenticated cross-device profile sync for saved games, followed titles and play history.
 - Catalog endpoint to fetch the configured catalog source server-side.
 - Optional reverse proxy restricted to exact hostnames in `PROXY_ALLOWED_HOSTS`.
 - Basic health endpoint at `/health`.
@@ -32,6 +33,8 @@ The API listens on `http://localhost:3000`.
 - `POST /api/auth/signup` — create an account.
 - `POST /api/auth/login` — sign in.
 - `GET /api/me` — validate a bearer token.
+- `GET /api/account/data` — retrieve the signed-in user's saved lists, follows and recent plays.
+- `PUT /api/account/data` — replace the signed-in user's saved lists, follows and recent plays.
 - `GET /api/catalog-source` — retrieve the configured catalog source.
 - `GET /health` — health check.
 - `/proxy/:host/*` — optional proxy for an allowlisted host.
