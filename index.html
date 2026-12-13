@@ -404,6 +404,37 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 .sluurm-home-actions a:hover{background:#ffffff14}
 @media(max-width:600px){#view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{padding-inline:15px!important}.sluurm-home-actions{gap:8px}}
 </style>
+<style id="sluurm-proxy-integration">
+.sluurm-browser-page{width:100%!important;max-width:none!important;min-height:calc(100dvh - 64px)!important;padding:78px clamp(14px,2.2vw,32px) 18px!important;box-sizing:border-box}
+.sluurm-browser-shell{height:calc(100dvh - 100px)!important;min-height:460px!important;border:1px solid #ffffff12!important;border-radius:12px!important;background:#090909!important;box-shadow:none!important}
+.sluurm-browser-tabs{height:42px!important;min-height:42px!important;align-items:center!important;gap:2px!important;padding:0 10px!important;background:#0b0b0b!important;border-bottom:1px solid #ffffff12!important}
+.sluurm-browser-tabs .proxy-tab{height:34px!important;min-width:118px!important;max-width:210px!important;border:0!important;border-radius:7px!important;background:transparent!important}
+.sluurm-browser-tabs .proxy-tab.is-active{background:#ffffff0b!important;border:1px solid #ffffff10!important}
+.sluurm-browser-tabs .proxy-tab-label b{font-size:11px!important;font-weight:550!important}
+.sluurm-browser-tabs .proxy-tab-favicon{width:17px!important;height:17px!important;border-radius:4px!important;background:#ffffff0d!important;color:#aaa!important}
+.sluurm-browser-tabs .proxy-tab-add{margin:0 0 0 3px!important;width:26px!important;height:26px!important;border-radius:6px!important}
+.sluurm-browser-toolbar{height:49px!important;min-height:49px!important;gap:8px!important;padding:0 11px!important;background:#0b0b0b!important;border-bottom:1px solid #ffffff12!important}
+.sluurm-browser-nav button,.sluurm-browser-tool{width:30px!important;height:30px!important;border-radius:7px!important;color:#999!important;font-size:18px!important}
+.sluurm-browser-nav button:hover,.sluurm-browser-tool:hover{background:#ffffff0d!important;color:#fff!important}
+.sluurm-browser-addressbar{height:34px!important;gap:8px!important;padding:0 7px 0 11px!important;border:1px solid #ffffff14!important;border-radius:7px!important;background:#111!important}
+.sluurm-browser-addressbar:focus-within{border-color:#f0300080!important}
+.sluurm-browser-addressbar input{font-size:12px!important}
+.sluurm-browser-addressbar button{width:25px!important;height:25px!important;border-radius:5px!important;background:#f03000!important;color:#fff!important}
+.sluurm-browser-content,.sluurm-browser-newtab{background:#080808!important}
+.sluurm-browser-newtab{background-image:none!important}
+.sluurm-newtab-content{width:min(560px,100%)!important;gap:0!important}
+.sluurm-newtab-content h1{margin:0 0 18px!important;font-size:clamp(21px,2.8vw,30px)!important;font-weight:600!important;letter-spacing:-.045em!important}
+.sluurm-newtab-search{height:46px!important;gap:8px!important;padding:0 6px 0 14px!important;border:1px solid #ffffff18!important;border-radius:8px!important;background:#111!important;box-shadow:none!important}
+.sluurm-newtab-search:focus-within{border-color:#f0300080!important}
+.sluurm-newtab-search input{font-size:12px!important}
+.sluurm-newtab-search button{width:33px!important;height:33px!important;border-radius:6px!important;background:#f03000!important}
+.sluurm-newtab-links{gap:7px!important;margin-top:15px!important}
+.sluurm-newtab-links button{padding:6px 10px!important;border:1px solid #ffffff14!important;border-radius:6px!important;background:#ffffff06!important;color:#aaa!important;font-size:10px!important}
+.sluurm-newtab-links button:hover{border-color:#f0300066!important;background:#f0300012!important;color:#fff!important}
+.sluurm-newtab-content p{margin-top:18px!important;color:#666!important;font-size:10px!important}
+.sluurm-browser-frame{background:#080808!important}
+@media(max-width:700px){.sluurm-browser-page{padding:72px 7px 8px!important;min-height:calc(100dvh - 58px)!important}.sluurm-browser-shell{height:calc(100dvh - 82px)!important;min-height:390px!important;border-radius:8px!important}.sluurm-browser-tabs{height:39px!important;min-height:39px!important;padding:0 5px!important}.sluurm-browser-toolbar{height:46px!important;min-height:46px!important;padding:0 5px!important;gap:4px!important}.sluurm-browser-nav button{width:26px!important}.sluurm-browser-tool{width:27px!important}.sluurm-browser-addressbar{height:33px!important}.sluurm-newtab-content h1{font-size:23px!important}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -861,7 +892,7 @@ function proxyAddress(raw) {
   let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
   if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
   const host = u.hostname.toLowerCase();
-  if (!proxyHosts.includes(host)) throw new Error("That host is not enabled on Sluurm's proxy yet.");
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) throw new Error("Local network addresses are not available in the proxy.");
   return { url: u, host };
 }
 function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
@@ -905,7 +936,7 @@ function proxyAddress(raw) {
   let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
   if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
   const host = u.hostname.toLowerCase();
-  if (!proxyHosts.includes(host)) throw new Error("That host is not enabled on Sluurm's proxy yet.");
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) throw new Error("Local network addresses are not available in the proxy.");
   return { url: u, host };
 }
 function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
@@ -953,7 +984,7 @@ function handleProxyMessage(e){
   const f=$("#proxy-frame"),b=proxyBackendUrl();
   if(!f?.contentWindow||e.source!==f.contentWindow||!b)return;
   try{if(e.origin!==new URL(b).origin)return;}catch{return;}
-  if(e.data?.type==="sluurm:external-blocked"){toast("That website is not enabled in the proxy allowlist.");return;}
+  if(e.data?.type==="sluurm:external-blocked"){toast("That address cannot be opened through the proxy.");return;}
   if(e.data?.type!=="sluurm:proxy-ready"||typeof e.data.url!=="string")return;
   const target=proxyFrameTarget(e.data.url);
   if(!target)return;
@@ -1047,7 +1078,6 @@ function saveUserScripts(x){try{localStorage.setItem("sluurm.userscripts.v1",JSO
 function renderUserScripts(){const el=$("#userscript-list");if(!el)return;const list=readUserScripts();el.innerHTML=list.length?list.map((x,i)=>'<div class="userscript-row"><span><b>'+esc(x.name)+'</b><small>'+esc((x.matches||[]).join(", ")||"Missing @match metadata")+'</small></span><span><button type="button" data-act="userscript-toggle" data-index="'+i+'">'+(x.enabled?"Enabled":"Enable")+'</button><button type="button" data-act="userscript-remove" data-index="'+i+'">Remove</button></span></div>').join(""):'<p class="userscript-empty">No userscripts imported.</p>';}
 function importUserScript(file){if(!file)return;if(!/\.user\.js$|\.js$/i.test(file.name)){toast("Choose a JavaScript userscript.");return;}if(file.size>100*1024){toast("Userscript must be smaller than 100 KB.");return;}const reader=new FileReader();reader.onload=()=>{const code=String(reader.result||"");if(!code.trim()){toast("That userscript is empty.");return;}const matches=code.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("// @match ")).map(line=>line.slice(9).trim()).filter(Boolean);const list=readUserScripts();list.push({name:file.name,code,matches,enabled:false,added:Date.now()});if(saveUserScripts(list)){renderUserScripts();toast(matches.length?"Imported. Review its @match and enable it when trusted.":"Imported; add @match metadata before enabling it.");}else toast("Could not save this userscript.");};reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);}
 function viewProxy(){
-  const logo=esc(assets().logo||"");
   return '<section class="proxy-page proxy-workspace sluurm-browser-page" id="proxy-workspace">' +
     '<div class="sluurm-browser-shell">' +
       '<div class="sluurm-browser-tabs" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>' +
@@ -1057,7 +1087,7 @@ function viewProxy(){
         '<button class="sluurm-browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">' + ic("layers") + '</button>' +
       '</div>' +
       '<div class="sluurm-browser-content">' +
-        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><img class="sluurm-newtab-logo" src="' + logo + '" alt="Sluurm"><span class="sluurm-newtab-kicker">SLUURM BROWSER</span><h1>Where to?</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search Google or enter a URL" aria-label="Search Google or enter a URL"><button type="button" data-act="proxy-open" aria-label="Search">↗</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div><p>Pages open inside this Sluurm window.</p></div></div>' +
+        '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><h1>Search or enter a URL</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search the web or enter a website" aria-label="Search the web or enter a website"><button type="button" data-act="proxy-open" aria-label="Search">↗</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div><p>Pages open inside this Sluurm window.</p></div></div>' +
         '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads"></iframe></section>' +
       '</div>' +
     '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
@@ -1487,35 +1517,6 @@ function gameCoverSvg(kind) {
   };
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(drawings[kind] || drawings.sudoku);
 }
-function sourceGameCover(kind) {
-  const themes = {
-    wordle: { bg:"#17231d", accent:"#6aaa64", label:"WORDLE", note:"FIND THE WORD" },
-    polytrack: { bg:"#111722", accent:"#7da5ff", label:"POLYTRACK", note:"TIME TRIAL" },
-    osu: { bg:"#241522", accent:"#ff79b8", label:"OSU!", note:"RHYTHM GAME" },
-    melatonin: { bg:"#20182b", accent:"#c69cff", label:"MELATONIN", note:"DREAM SEQUENCE" },
-    "wii-sports": { bg:"#14232b", accent:"#72c9ed", label:"WII SPORTS", note:"SPORTS COLLECTION" },
-    prodigy: { bg:"#18233a", accent:"#f0c66a", label:"PRODIGY", note:"MATH ADVENTURE" },
-    superflight: { bg:"#17202a", accent:"#83d2e6", label:"SUPERFLIGHT", note:"FLOW THROUGH THE SKY" },
-    fish: { bg:"#10272a", accent:"#65d6c0", label:"FISH", note:"UNDERWATER ARCADE" }
-  };
-  const t = themes[kind] || themes.wordle;
-  let motif = "";
-  if (kind === "wordle") {
-    motif = '<g transform="translate(52 62)"><rect width="58" height="58" rx="7" fill="'+t.accent+'"/><rect x="68" width="58" height="58" rx="7" fill="#53645a"/><rect x="136" width="58" height="58" rx="7" fill="#3b4a40"/><rect y="68" width="58" height="58" rx="7" fill="#53645a"/><rect x="68" y="68" width="58" height="58" rx="7" fill="'+t.accent+'"/><rect x="136" y="68" width="58" height="58" rx="7" fill="#3b4a40"/></g>';
-  } else if (kind === "polytrack") {
-    motif = '<path d="M-20 160 120 40 230 40 370 160 510 160 650 40" fill="none" stroke="#303b4c" stroke-width="62"/><path d="M-20 160 120 40 230 40 370 160 510 160 650 40" fill="none" stroke="'+t.accent+'" stroke-width="3" stroke-dasharray="14 14"/><path d="M260 135l38-18 42 12-10 20-60 2z" fill="#f5f5f5"/>';
-  } else if (kind === "osu") {
-    motif = '<circle cx="150" cy="126" r="62" fill="none" stroke="'+t.accent+'" stroke-width="10"/><circle cx="150" cy="126" r="37" fill="none" stroke="#fff" stroke-width="5"/><circle cx="150" cy="126" r="12" fill="'+t.accent+'"/><path d="M330 54l18 40 44 6-32 30 8 43-38-21-39 21 8-43-31-30 44-6z" fill="#fff" opacity=".85"/>';
-  } else if (kind === "melatonin") {
-    motif = '<circle cx="180" cy="120" r="70" fill="'+t.accent+'" opacity=".9"/><circle cx="212" cy="94" r="65" fill="'+t.bg+'"/><g fill="#fff"><circle cx="330" cy="58" r="4"/><circle cx="390" cy="120" r="3"/><circle cx="280" cy="180" r="3"/><path d="M360 35l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>';
-  } else if (kind === "wii-sports") {
-    motif = '<circle cx="190" cy="118" r="72" fill="#fff"/><path d="M124 92q66 50 132 0M124 144q66-50 132 0" fill="none" stroke="'+t.accent+'" stroke-width="12"/><path d="M360 45l38 38-38 38-38-38z" fill="'+t.accent+'"/>';
-  } else {
-    motif = '<path d="M95 180l35-72 44 30 46-82 46 82 44-30 35 72z" fill="'+t.accent+'" opacity=".9"/><circle cx="355" cy="62" r="24" fill="#fff" opacity=".85"/><path d="M355 25v74M318 62h74" stroke="'+t.bg+'" stroke-width="5"/>';
-  }
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+t.bg+'"/><stop offset="1" stop-color="#090b10"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="520" cy="40" r="180" fill="'+t.accent+'" opacity=".08"/>'+motif+'<path d="M0 265h640v95H0z" fill="#07090d" opacity=".65"/><text x="38" y="298" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.4">'+t.label+'</text><text x="40" y="324" fill="'+t.accent+'" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">'+t.note+'</text></svg>';
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
 function githubGames() {
   // Curated browser builds from L0WM00N/html. Games remain inside Sluurm's player.
   // Entries are limited to non-weapon, non-gambling titles with live browser pages.
@@ -1528,7 +1529,14 @@ function githubGames() {
     ["osu","osu!","Rhythm","osu.html","A rhythm game built around timing, beatmaps and precision."],
     ["melatonin","Melatonin","Rhythm","Melatonin.html","A dreamy rhythm game with music-driven levels."],
     ["wii-sports","Wii Sports","Sports","Wii Sports.html","A collection of motion-inspired sports games."],
-    ["prodigy","Prodigy","Educational","prodigy.html","A math adventure with quests and turn-based learning."]
+    ["prodigy","Prodigy","Educational","prodigy.html","A math adventure with quests and turn-based learning."],
+    ["webfishing","WebFishing","Simulation","WebFishing.html","A relaxed fishing game with a social, multiplayer feel."],
+    ["cooking-mama","Cooking Mama","Casual","cookingmama.htm","A casual cooking game built around preparing recipes."],
+    ["fluidism","Fluidism","Puzzle","fluidism.htm","A colorful physics-based puzzle experience."],
+    ["geometry-dash","Geometry Dash","Platformer","gdash.html","A rhythm platformer built around timing and obstacle courses."],
+    ["getting-over-it","Getting Over It","Platformer","gettingoverit.html","A precision climbing challenge with a simple control scheme."],
+    ["climbing-game","A Difficult Game About Climbing","Platformer","difficultgameaboutclimbing.html","A challenging climbing game focused on careful movement."],
+    ["fruit-ninja","Fruit Ninja","Arcade","fruitninja.html","A quick arcade game about slicing flying fruit."]
   ];
   return entries.map(([slug,title,genre,path,desc], index) => ({
     id: "l0wmoon-" + slug,
@@ -1539,7 +1547,6 @@ function githubGames() {
     updated: "2026-12-13",
     url: root + path,
     provider: "L0WM00N · HTML",
-    cover: sourceGameCover(slug),
     hue: (index * 53 + 192) % 360,
     desc,
     sourceRepo: "https://github.com/L0WM00N/html"
