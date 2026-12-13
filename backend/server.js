@@ -53,6 +53,7 @@ allowedHosts.add('cdn.tailwindcss.com');
 allowedHosts.add('fonts.googleapis.com');
 allowedHosts.add('fonts.gstatic.com');
 allowedHosts.add('www.gstatic.com');
+allowedHosts.add('melatonin.zaddy.space');
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
