@@ -704,11 +704,7 @@ const Lib = listOps("library"), Follow = listOps("follows");
 
 /* ---------- art ---------- */
 const hueOf = (it) => (typeof it.hue === "number" ? it.hue : 150);
-function artBg(it, k) {
-  const h = hueOf(it), h2 = (h + 48) % 360;
-  if (k === "poster") return "background:radial-gradient(120% 75% at 85% 8%,hsl(" + h + " 72% 36% / .95),transparent 62%),radial-gradient(85% 65% at 8% 100%,hsl(" + h2 + " 60% 24% / .9),transparent 70%),linear-gradient(165deg,hsl(" + h + " 45% 13%),hsl(" + h + " 40% 5%))";
-  return "background:radial-gradient(70% 110% at 78% 30%,hsl(" + h + " 70% 34% / .95),transparent 66%),radial-gradient(60% 90% at 12% 90%,hsl(" + h2 + " 60% 22% / .85),transparent 70%),linear-gradient(120deg,hsl(" + h + " 42% 11%),hsl(" + h + " 38% 5%))";
-}
+function artBg() { return "background:#151515"; }
 const mono = (it) => esc(it.title.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
 function art(it, k, shift) {
   const x = shift ? Object.assign({}, it, { hue: (hueOf(it) + shift) % 360 }) : it;
@@ -890,6 +886,7 @@ function proxyAddress(raw) {
   if (!value) throw new Error("Enter a website address.");
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
   let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
+  if (u.protocol === "http:") { if (u.port && u.port !== "80") throw new Error("Only standard web ports are supported."); u.protocol = "https:"; u.port = ""; }
   if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
   const host = u.hostname.toLowerCase();
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) throw new Error("Local network addresses are not available in the proxy.");
