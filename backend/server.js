@@ -138,7 +138,7 @@ app.use((req, res, next) => {
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
   }
   if (req.method === 'OPTIONS') {
     return origin && allowedOrigins.has(origin) ? res.sendStatus(204) : res.sendStatus(403);
@@ -167,6 +167,11 @@ db.exec(`CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 )`);
+db.exec(`CREATE TABLE IF NOT EXISTS account_data (
+  user_id INTEGER PRIMARY KEY,
+  data_json TEXT NOT NULL DEFAULT '{"library":[],"follows":[],"history":[]}',
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
 
 const getUser = db.prepare(
   'SELECT id, username, password_hash FROM users WHERE username = ?'
@@ -174,6 +179,16 @@ const getUser = db.prepare(
 const addUser = db.prepare(
   'INSERT INTO users (username, password_hash) VALUES (?, ?)'
 );
+const getAccountData = db.prepare(
+  'SELECT data_json, updated_at FROM account_data WHERE user_id = ?'
+);
+const saveAccountData = db.prepare(`
+  INSERT INTO account_data (user_id, data_json, updated_at)
+  VALUES (?, ?, CURRENT_TIMESTAMP)
+  ON CONFLICT(user_id) DO UPDATE SET
+    data_json = excluded.data_json,
+    updated_at = CURRENT_TIMESTAMP
+`);
 const makeToken = user => jwt.sign(
   { sub: String(user.id), username: user.username },
   JWT_SECRET,
@@ -262,6 +277,73 @@ app.get('/api/me', (req, res) => {
     return res.status(401).json({ error: 'Sign in required.' });
   }
 });
+
+function requireAccountToken(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET, { issuer: 'sluurm' });
+    const userId = Number(decoded.sub);
+    if (!Number.isSafeInteger(userId) || userId < 1) {
+      return res.status(401).json({ error: 'Sign in required.' });
+    }
+    req.accountUser = { id: userId, username: decoded.username };
+    return next();
+  } catch {
+    return res.status(401).json({ error: 'Sign in required.' });
+  }
+}
+
+function normalizeAccountData(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const cleanList = (input, limit) => {
+    if (!Array.isArray(input)) return [];
+    const result = [], seen = new Set();
+    for (const item of input) {
+      if (typeof item !== 'string' || !/^[a-zA-Z0-9._-]{1,160}$/.test(item) || seen.has(item)) continue;
+      seen.add(item);
+      result.push(item);
+      if (result.length >= limit) break;
+    }
+    return result;
+  };
+  return {
+    library: cleanList(value.library, 1000),
+    follows: cleanList(value.follows, 1000),
+    history: cleanList(value.history, 100)
+  };
+}
+
+app.get('/api/account/data', requireAccountToken, (req, res) => {
+  const row = getAccountData.get(req.accountUser.id);
+  let data = { library: [], follows: [], history: [] };
+  if (row?.data_json) {
+    try {
+      data = normalizeAccountData(JSON.parse(row.data_json)) || data;
+    } catch {
+      console.error('account data record could not be parsed for user:', req.accountUser.id);
+    }
+  }
+  res.set('Cache-Control', 'no-store');
+  return res.json({ data, updatedAt: row?.updated_at || null });
+});
+
+app.put('/api/account/data', requireAccountToken, (req, res) => {
+  const data = normalizeAccountData(req.body);
+  if (!data) {
+    return res.status(400).json({ error: 'Account data must be a JSON object.' });
+  }
+  try {
+    saveAccountData.run(req.accountUser.id, JSON.stringify(data));
+    res.set('Cache-Control', 'no-store');
+    return res.json({ data, saved: true });
+  } catch (error) {
+    console.error('account data save failed:', error);
+    return res.status(500).json({ error: 'Could not save account data.' });
+  }
+});
+
+
 
 app.get('/api/catalog-source', async (_req, res) => {
   try {
