@@ -840,7 +840,7 @@ function proxyAddress(raw) {
 function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
 function proxyInputIsAddress(raw) {
   const value = String(raw || "").trim();
-  return /^https?:\\/\\//i.test(value) || /^(?:[a-z0-9-]+\\.)+[a-z]{2,}(?::\\d+)?(?:[/?#]|$)/i.test(value);
+  return /^https?:\/\//i.test(value) || /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#]|$)/i.test(value);
 }
 function submitProxyInput(raw) {
   const value = String(raw || "").trim();
@@ -853,7 +853,7 @@ function proxyTabsHTML() {
   return tabs.map((tab, i) =>
     '<div class="proxy-tab' + (i === activeProxyTab ? ' is-active' : '') + '">' +
       '<button class="proxy-tab-main" type="button" data-act="proxy-tab" data-index="' + i + '" aria-current="' + (i === activeProxyTab ? 'page' : 'false') + '">' +
-        '<span class="proxy-tab-favicon">' + esc((tab.host || "S").replace(/^www\\./, "").charAt(0).toUpperCase() || "S") + '</span><span class="proxy-tab-label"><b>' + esc(tab.title || tab.host || "New tab") + '</b><small>' + esc(tab.host || "New tab") + '</small></span>' +
+        '<span class="proxy-tab-favicon">' + esc((tab.host || "S").replace(/^www\./, "").charAt(0).toUpperCase() || "S") + '</span><span class="proxy-tab-label"><b>' + esc(tab.title || tab.host || "New tab") + '</b><small>' + esc(tab.host || "New tab") + '</small></span>' +
       '</button><button class="proxy-tab-x" type="button" data-act="proxy-remove" data-index="' + i + '" aria-label="Close tab">×</button>' +
     '</div>'
   ).join("") + '<button class="proxy-tab-add" type="button" data-act="proxy-newtab" aria-label="New tab" title="New tab">＋</button>';
@@ -1069,9 +1069,13 @@ function recommendedGames() {
   const recent = readRecentPlayed().map(id => BY_ID[id]).filter(it => it && it.type === "game");
   const recentIds = new Set(recent.map(it => it.id));
   const genreCounts = {};
+  const safeGenres = new Set(["puzzle","casual","board","sports","racing","word & quiz","arcade","platformer"]);
+  const excluded = /\b(shooter|gun|weapon|war|battle|fight|combat|sniper|archer|bomb|blast|shoot|kill|zombie|blood|knife|demon|devil|enemy|laser|kaiju|attack|defense|horde|assassin|soldier|tank|rifle|pistol)\b/i;
   recent.forEach(it => (it.genres || []).forEach(g => { genreCounts[g] = (genreCounts[g] || 0) + 1; }));
   const score = it => (it.genres || []).reduce((n, g) => n + (genreCounts[g] || 0) * 4, 0) + (it.external ? 1 : 0);
-  return ITEMS.filter(it => it.type === "game" && !recentIds.has(it.id))
+  return ITEMS.filter(it => it.type === "game" && !recentIds.has(it.id) &&
+      (it.genres || []).some(g => safeGenres.has(String(g).toLowerCase())) &&
+      !excluded.test([it.title, it.desc, ...(it.genres || [])].join(" ")))
     .sort((a, b) => score(b) - score(a) || (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title))
     .slice(0, 16);
 }
