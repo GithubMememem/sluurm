@@ -121,6 +121,23 @@ allowedHosts.add('fonts.gstatic.com');
 allowedHosts.add('www.gstatic.com');
 allowedHosts.add('melatonin.zaddy.space');
 
+// Explicit CDN dependencies observed in the proxy's denied-request logs.
+// Keep this list hostname-specific; do not turn it into open wildcard access.
+[
+  'github.githubassets.com',
+  'static.snapchat.com',
+  'cf-st.sc-cdn.net',
+  'static.cdninstagram.com',
+  'lf16-tiktok-web.tiktokcdn-us.com',
+  'lf16-cdn-tos.tiktokcdn-us.com',
+  'sf16-sg.tiktokcdn.com',
+  'i.ytimg.com',
+  'media.plix.gg',
+  'nerdordie.com',
+  'images.ctfassets.net',
+  'videos.ctfassets.net'
+].forEach(host => allowedHosts.add(host));
+
 // A bare domain is accepted only when its exact www-host is already approved.
 // This handles common canonical redirects without opening arbitrary domains or
 // adding wildcard subdomain access.
