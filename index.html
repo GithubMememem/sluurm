@@ -756,6 +756,72 @@ html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-fami
 #view .userscript-import{width:100%;height:37px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:11px}
 @media(max-width:700px){#view .sluurm-browser-page{padding:76px 5px 6px!important}.browser-surface{height:calc(100svh - 84px);min-height:380px;border-radius:11px}.browser-toolbar{gap:5px;padding:0 6px}.browser-controls button,.browser-tool{width:29px;height:31px}.browser-start h1{font-size:27px}}
 
+
+/* Reference-style game detail geometry */
+#view .game-detail-hero{height:min(76svh,660px)!important;min-height:560px!important;padding:118px clamp(26px,4.2vw,62px) 92px!important}
+#view .game-detail-copy{width:min(740px,78%)!important;margin:0 0 2px!important}
+#view .game-detail-title{font-size:clamp(44px,5.2vw,66px)!important;line-height:.99!important;letter-spacing:-.055em!important;margin:0 0 14px!important}
+#view .game-detail-meta .meta-line{gap:8px 16px!important;font-size:12px!important}
+#view .game-detail-desc{max-width:660px!important;margin:17px 0 23px!important;font-size:13px!important;line-height:1.7!important}
+#view .game-detail-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important}
+#view .game-detail-actions>.game-detail-play,#view .detail-actions>[data-act="play"]{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 194px!important;
+ width:194px!important;min-width:194px!important;max-width:194px!important;height:54px!important;min-height:54px!important;
+ padding:0 22px!important;gap:11px!important;border:0!important;border-radius:999px!important;background:#fff!important;
+ color:#080808!important;font-size:14px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important;
+}
+#view .game-detail-play .game-detail-play-mark{display:grid!important;place-items:center!important;flex:0 0 22px!important;width:22px!important;height:22px!important}
+#view .game-detail-play .game-detail-play-mark .ic{width:21px!important;height:21px!important;stroke-width:2.5!important}
+#view .game-detail-play>span:last-child{display:block!important;flex:0 0 auto!important;white-space:nowrap!important}
+#view .game-detail-trailer{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:0 0 104px!important;
+ width:104px!important;height:50px!important;padding:0 17px!important;border:1px solid rgba(255,255,255,.15)!important;
+ border-radius:999px!important;background:rgba(5,7,7,.58)!important;color:#fff!important;font-size:13px!important;
+ font-weight:650!important;white-space:nowrap!important;backdrop-filter:blur(15px)!important;
+}
+#view .game-detail-utility-group{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+ height:50px!important;min-width:150px!important;padding:0 8px!important;border:1px solid rgba(255,255,255,.14)!important;
+ border-radius:999px!important;background:rgba(5,7,7,.58)!important;backdrop-filter:blur(15px)!important;
+}
+#view .game-detail-utility{
+ display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#fff!important;
+}
+#view .game-detail-utility:hover,#view .game-detail-utility.on{background:rgba(255,255,255,.14)!important}
+#view .game-detail-utility .ic{width:18px!important;height:18px!important}
+#view .game-detail-utility-divider{display:block!important;width:1px!important;height:23px!important;background:rgba(255,255,255,.16)!important}
+#view .game-detail-tabs{left:clamp(26px,4.2vw,62px)!important;right:clamp(26px,4.2vw,62px)!important;gap:28px!important}
+#view .game-detail-tabs button{min-height:50px!important;padding:0 2px!important;font-size:12px!important}
+#view .game-detail-section{scroll-margin-top:100px!important}
+#view .detail-actions{gap:10px!important}
+#view .detail-actions>.btn[data-act="play"]{flex:0 0 194px!important;width:194px!important;min-width:194px!important;max-width:194px!important;height:54px!important;min-height:54px!important;padding:0 22px!important}
+#view button[data-act="play"]{flex-shrink:0!important;white-space:nowrap!important}
+
+/* Target the actual browser-* elements in the current proxy markup. */
+#view:has(#proxy-workspace){position:fixed!important;inset:0!important;z-index:20!important;width:100vw!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;padding-top:64px!important;box-sizing:border-box!important}
+#view:has(#proxy-workspace) .sluurm-browser-page{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#view:has(#proxy-workspace) .browser-surface{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#080808!important;backdrop-filter:none!important}
+#view:has(#proxy-workspace) .browser-tabstrip{flex:0 0 43px!important;height:43px!important;min-height:43px!important;padding:0 14px!important;gap:5px!important;background:#0c0c0d!important}
+#view:has(#proxy-workspace) .browser-toolbar{flex:0 0 54px!important;height:54px!important;min-height:54px!important;padding:0 16px!important;gap:10px!important;background:#101011!important}
+#view:has(#proxy-workspace) .browser-content{position:relative!important;display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;background:#080808!important}
+#view:has(#proxy-workspace) .browser-newtab{position:absolute!important;inset:0!important;min-height:0!important}
+#view:has(#proxy-workspace) .browser-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:#080808!important}
+#view:has(#proxy-workspace) .browser-frame iframe{display:block!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important;background:#080808!important}
+#view:has(#proxy-workspace) .browser-addressbar{min-width:0!important;flex:1 1 auto!important}
+#view:has(#proxy-workspace) .browser-start{width:min(650px,92vw)!important}
+#view:has(#proxy-workspace) .browser-start-search{width:100%!important;height:54px!important}
+@media(max-width:760px){
+ #view .game-detail-hero{height:78svh!important;min-height:570px!important;padding:108px 20px 90px!important}
+ #view .game-detail-copy{width:100%!important}
+ #view .game-detail-title{font-size:clamp(40px,9vw,56px)!important}
+ #view .game-detail-actions>.game-detail-play,#view .detail-actions>[data-act="play"]{flex-basis:180px!important;width:180px!important;min-width:180px!important;max-width:180px!important}
+ #view .game-detail-tabs{left:20px!important;right:20px!important;gap:21px!important;overflow-x:auto!important}
+ #view:has(#proxy-workspace){padding-top:64px!important}
+ #view:has(#proxy-workspace) .browser-toolbar{gap:5px!important;padding:0 7px!important}
+ #view:has(#proxy-workspace) .browser-controls button,#view:has(#proxy-workspace) .browser-tool{width:29px!important}
+}
+
 </style>
 </head>
 <body>
@@ -802,6 +868,7 @@ window.SLUURM_DATA = (() => {
         mode: "api",
         loginEndpoint: "https://sluurm-backend-production.up.railway.app/api/auth/login",    // POST { username, password } -> { username, token }
         signupEndpoint: "https://sluurm-backend-production.up.railway.app/api/auth/signup",  // POST { username, password } -> { username, token }
+        dataEndpoint: "https://sluurm-backend-production.up.railway.app/api/account/data",
       },
     },
     items: [],
@@ -830,16 +897,20 @@ const byUpdated = (a, b) => String(b.updated || "").localeCompare(String(a.updat
 const RECENT_PLAY_KEY = "sluurm.recently-played.v1";
 function readRecentPlayed() {
   try {
-    const ids = JSON.parse(localStorage.getItem(RECENT_PLAY_KEY) || "[]");
-    return Array.isArray(ids) ? ids.filter(id => BY_ID[id]).slice(0, 12) : [];
+    const account = Auth.account();
+    const stored = account && Array.isArray(account.history)
+      ? account.history
+      : JSON.parse(localStorage.getItem(RECENT_PLAY_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter(id => BY_ID[id]).slice(0, 12) : [];
   } catch { return []; }
 }
 function rememberPlayed(it) {
   if (!it || !it.id) return;
-  try {
-    const ids = readRecentPlayed().filter(id => id !== it.id);
-    localStorage.setItem(RECENT_PLAY_KEY, JSON.stringify([it.id, ...ids].slice(0, 12)));
-  } catch {}
+  const ids = [it.id, ...readRecentPlayed().filter(id => id !== it.id)].slice(0, 12);
+  if (Auth.user()) Auth.mutate(account => { account.history = ids; });
+  else {
+    try { localStorage.setItem(RECENT_PLAY_KEY, JSON.stringify(ids)); } catch {}
+  }
 }
 
 /* ---------- icons ---------- */
@@ -936,6 +1007,7 @@ const Auth = (() => {
   const AK = "sluurm_accounts_v1", SK = "sluurm_session_v1";
   const ITER = 200000, ITER_JS = 60000, DAY = 864e5, SESSION_DAYS = 90;
   const enc = new TextEncoder();
+  let syncTimer = null, syncPromise = null;
   const toB64 = (buf) => { let s = ""; new Uint8Array(buf).forEach((b) => { s += String.fromCharCode(b); }); return btoa(s); };
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const key = (s) => String(s).trim().toLowerCase();
@@ -944,6 +1016,23 @@ const Auth = (() => {
   const rnd = (n) => { const b = new Uint8Array(n); if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b); else for (let i = 0; i < n; i++) b[i] = (Math.random() * 256) | 0; return b; };
   const accounts = () => ls.get(AK, {});
   const save = (a) => { ls.set(AK, a); };
+  const combine = (...lists) => {
+    const result = [], seen = new Set();
+    lists.forEach(list => {
+      (Array.isArray(list) ? list : []).forEach(id => {
+        if (typeof id !== "string" || !/^[a-zA-Z0-9._-]{1,160}$/.test(id) || seen.has(id)) return;
+        seen.add(id); result.push(id);
+      });
+    });
+    return result;
+  };
+  function accountPayload(account) {
+    return {
+      library: combine(account.library).slice(0, 1000),
+      follows: combine(account.follows).slice(0, 1000),
+      history: combine(account.history).slice(0, 100)
+    };
+  }
   async function derive(pw, salt, iter) {
     const c = window.crypto;
     if (!(c && c.subtle)) return SHA.pbkdf2(enc.encode(pw), salt, iter);
@@ -951,14 +1040,100 @@ const Auth = (() => {
     return new Uint8Array(await c.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, k, 256));
   }
   const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
-  function begin(username, token) {
-    const a = accounts(), k = key(username);
-    if (!a[k]) a[k] = { username, library: [], follows: [], created: Date.now() };
-    const g = ls.get(GK, null);   // titles saved before you had an account come with you
-    if (g) { ["library", "follows"].forEach((f) => { a[k][f] = a[k][f] || []; (g[f] || []).forEach((id) => { if (a[k][f].indexOf(id) < 0) a[k][f].push(id); }); }); ls.del(GK); }
-    save(a);
-    ls.set(SK, { username: a[k].username, token: token || null, exp: Date.now() + SESSION_DAYS * DAY });
-    return a[k].username;
+  async function accountRequest(method, payload, keepalive) {
+    const session = ls.get(SK, null);
+    if (AC.mode !== "api" || !session || !session.token || !AC.dataEndpoint) return null;
+    let response;
+    try {
+      response = await fetch(AC.dataEndpoint, {
+        method,
+        headers: {
+          "Authorization": "Bearer " + session.token,
+          ...(payload ? { "Content-Type": "application/json" } : {})
+        },
+        body: payload ? JSON.stringify(payload) : undefined,
+        credentials: "include",
+        cache: "no-store",
+        keepalive: !!keepalive
+      });
+    } catch {
+      throw new Error("Account sync is temporarily unavailable.");
+    }
+    let data = {};
+    try { data = await response.json(); } catch {}
+    if (!response.ok) throw new Error(data.error || "Account sync failed (" + response.status + ").");
+    return data;
+  }
+  async function syncRemote(mergeLocal) {
+    const session = ls.get(SK, null);
+    if (AC.mode !== "api" || !session || !session.token || !AC.dataEndpoint) return false;
+    if (syncPromise) await syncPromise;
+    const task = (async () => {
+      const all = accounts(), id = key(session.username), account = all[id];
+      if (!account) return false;
+      const remoteResult = await accountRequest("GET");
+      const remote = remoteResult && remoteResult.data ? remoteResult.data : {};
+      if (mergeLocal) {
+        account.library = combine(remote.library, account.library).slice(0, 1000);
+        account.follows = combine(remote.follows, account.follows).slice(0, 1000);
+        account.history = combine(account.history, remote.history).slice(0, 100);
+        await accountRequest("PUT", accountPayload(account));
+      } else {
+        account.library = combine(remote.library).slice(0, 1000);
+        account.follows = combine(remote.follows).slice(0, 1000);
+        account.history = combine(remote.history).slice(0, 100);
+      }
+      account.lastSyncedAt = Date.now();
+      all[id] = account;
+      save(all);
+      return true;
+    })();
+    syncPromise = task;
+    try { return await task; }
+    finally { if (syncPromise === task) syncPromise = null; }
+  }
+  async function pushRemote(keepalive) {
+    const session = ls.get(SK, null);
+    if (AC.mode !== "api" || !session || !session.token || !AC.dataEndpoint) return false;
+    const all = accounts(), id = key(session.username), account = all[id];
+    if (!account) return false;
+    await accountRequest("PUT", accountPayload(account), keepalive);
+    account.lastSyncedAt = Date.now();
+    all[id] = account;
+    save(all);
+    return true;
+  }
+  function scheduleSync() {
+    if (AC.mode !== "api") return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      syncTimer = null;
+      pushRemote(false).catch(error => console.warn("Sluurm account sync:", error.message));
+    }, 450);
+  }
+  async function begin(username, token) {
+    const all = accounts(), id = key(username), existedOnThisDevice = !!all[id];
+    if (!all[id]) all[id] = { username, library: [], follows: [], history: [], created: Date.now() };
+    const account = all[id], guest = ls.get(GK, null);
+    let guestHistory = [];
+    try { guestHistory = JSON.parse(localStorage.getItem(RECENT_PLAY_KEY) || "[]"); } catch {}
+    const hasGuestData = !!guest;
+    if (guest) {
+      account.library = combine(account.library, guest.library);
+      account.follows = combine(account.follows, guest.follows);
+      account.history = combine(account.history, guest.history, guestHistory).slice(0, 100);
+      ls.del(GK);
+      try { localStorage.removeItem(RECENT_PLAY_KEY); } catch {}
+    }
+    all[id] = account;
+    save(all);
+    ls.set(SK, { username: account.username, token: token || null, exp: Date.now() + SESSION_DAYS * DAY });
+    if (AC.mode === "api" && token) {
+      const shouldMergeRemote = !account.lastSyncedAt && (existedOnThisDevice || hasGuestData);
+      try { await syncRemote(shouldMergeRemote); }
+      catch (error) { console.warn("Sluurm account sync:", error.message); }
+    }
+    return account.username;
   }
   async function api(kind, body) {
     const url = kind === "signup" ? AC.signupEndpoint : AC.loginEndpoint;
@@ -972,13 +1147,16 @@ const Auth = (() => {
   }
   async function create(name, password, old) {
     const salt = rnd(16), iter = subtle() ? ITER : ITER_JS, hash = await derive(password, salt, iter), a = accounts();
-    a[key(name)] = { username: name, salt: toB64(salt), hash: toB64(hash), iter, created: Date.now(), library: old ? old.library || [] : [], follows: old ? old.follows || [] : [] };
+    a[key(name)] = {
+      username: name, salt: toB64(salt), hash: toB64(hash), iter, created: Date.now(),
+      library: old ? old.library || [] : [], follows: old ? old.follows || [] : [],
+      history: old ? old.history || [] : []
+    };
     save(a);
     return begin(name);
   }
   return {
     persistent: canStore,
-    // sign up with just a name and a password. if the name already has that password you're simply signed in.
     async signup({ username, password }) {
       const name = clean(username);
       if (AC.mode === "api") { const u = await api("signup", { username: name, password }); return begin(u.username || name, u.token); }
@@ -990,7 +1168,6 @@ const Auth = (() => {
       }
       return create(name, password, ex);
     },
-    // log in. a name that doesn't exist yet is just created, so there is nothing to get stuck on.
     async login({ username, password }) {
       const name = clean(username), id = key(name);
       if (AC.mode === "api") { const u = await api("login", { username: name, password }); return begin(u.username || name, u.token); }
@@ -1008,9 +1185,22 @@ const Auth = (() => {
     },
     account() { const u = this.user(); return u ? accounts()[key(u)] : null; },
     logout() { ls.del(SK); },
-    mutate(fn) { const u = this.user(); if (!u) return; const a = accounts(), k = key(u); fn(a[k]); save(a); },
+    mutate(fn) {
+      const u = this.user();
+      if (!u) return;
+      const all = accounts(), id = key(u);
+      fn(all[id]);
+      save(all);
+      scheduleSync();
+    },
+    flush() {
+      if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+      return pushRemote(true);
+    },
+    syncNow() { return syncRemote(false); }
   };
 })();
+
 const listOps = (field) => ({
   get() { const a = Auth.account() || ls.get(GK, {}); return a[field] || []; },
   has(id) { return this.get().indexOf(id) > -1; },
@@ -1475,27 +1665,62 @@ function related(it) {
 }
 
 function viewGameDetail(it) {
-  const following=Follow.has(it.id),relatedItems=related(it).slice(0,14);
-  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(pair=>pair[1]);
-  return '<section class="game-detail-page" style="--game-hue:'+hueOf(it)+'"><div class="game-detail-hero">'+
-    '<div class="game-detail-art">'+art(it,"wide")+'</div><div class="game-detail-shade"></div>'+
-    '<div class="game-detail-copy"><a class="game-detail-back" href="#/games">'+ic("left","sm")+' Games</a>'+
-    '<span class="game-detail-overline">GAME</span><h1 class="game-detail-title">'+esc(it.title)+'</h1>'+metaLine(it,true)+
-    (it.desc?'<p class="game-detail-desc">'+esc(it.desc)+'</p>':'')+
-    '<div class="game-detail-actions"><button class="game-detail-play" data-act="play" data-id="'+it.id+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
-    (it.media?'<button class="game-detail-secondary" data-act="media" data-id="'+it.id+'">'+ic("info","sm")+' Trailer</button>':'')+
-    '<button class="game-detail-icon '+(following?"on":"")+'" data-act="follow" data-id="'+it.id+'" aria-label="Follow updates">'+ic("bell")+'</button>'+
-    '<button class="game-detail-icon" data-act="lib" data-id="'+it.id+'" aria-label="Add to library">'+ic(Lib.has(it.id)?"check":"plus")+'</button>'+
-    '<button class="game-detail-icon" data-act="share" aria-label="Share">'+ic("share")+'</button></div></div>'+
-    '<div class="game-detail-tabs" role="group" aria-label="Game details"><button class="active" data-act="game-detail-scroll" data-target="game-overview">Overview</button>'+
-    '<button data-act="game-detail-scroll" data-target="game-related">More like this</button><button data-act="game-detail-scroll" data-target="game-details">Details</button></div></div>'+
-    '<div class="game-detail-content"><section class="game-detail-section" id="game-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>'+
-    '<p class="game-detail-about">'+esc(it.desc||("Open "+it.title+" and start playing."))+'</p></section>'+
-    (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(wideCard).join(""),"No similar games yet.")+'</section>':'')+
-    '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div>'+
-    '<div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></section>'+
-    (it.versions&&it.versions.length?'<section class="game-detail-section"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':'')+
-    '</div></section>';
+  const following = Follow.has(it.id), saved = Lib.has(it.id);
+  const relatedItems = related(it).slice(0, 14);
+  const facts = [
+    ["Year", it.year],
+    ["Genre", (it.genres || []).join(", ")],
+    ["Platform", it.platform],
+    ["Version", it.version],
+    ["Provider", it.provider],
+    ["Size", it.size]
+  ].filter(pair => pair[1]);
+  return '<section class="game-detail-page" style="--game-hue:' + hueOf(it) + '">' +
+    '<div class="game-detail-hero">' +
+      '<div class="game-detail-art">' + art(it, "wide") + '</div>' +
+      '<div class="game-detail-shade"></div>' +
+      '<div class="game-detail-copy">' +
+        '<h1 class="game-detail-title">' + esc(it.title) + '</h1>' +
+        '<div class="game-detail-meta">' + metaLine(it, false) + '</div>' +
+        (it.desc ? '<p class="game-detail-desc">' + esc(it.desc) + '</p>' : '') +
+        '<div class="game-detail-actions">' +
+          '<button class="game-detail-play" data-act="play" data-id="' + it.id + '">' +
+            '<span class="game-detail-play-mark">' + ic("play") + '</span><span>Play</span>' +
+          '</button>' +
+          (it.media ? '<a class="game-detail-trailer" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("info", "sm") + '<span>Trailer</span></a>' : '') +
+          '<div class="game-detail-utility-group">' +
+            '<button class="game-detail-utility" data-act="lib" data-id="' + it.id + '" aria-label="' + (saved ? "Remove from library" : "Add to library") + '" title="' + (saved ? "Saved" : "Add to library") + '">' + ic(saved ? "check" : "plus") + '</button>' +
+            '<span class="game-detail-utility-divider" aria-hidden="true"></span>' +
+            '<button class="game-detail-utility ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '" title="Follow updates">' + ic("bell") + '</button>' +
+            '<span class="game-detail-utility-divider" aria-hidden="true"></span>' +
+            '<button class="game-detail-utility" data-act="share" aria-label="Share" title="Share">' + ic("share") + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<nav class="game-detail-tabs" aria-label="Game information">' +
+        '<button class="active" data-act="game-detail-scroll" data-target="game-overview">Overview</button>' +
+        '<button data-act="game-detail-scroll" data-target="game-related">More like this</button>' +
+        '<button data-act="game-detail-scroll" data-target="game-details">Details</button>' +
+      '</nav>' +
+    '</div>' +
+    '<div class="game-detail-content">' +
+      '<section class="game-detail-section" id="game-overview">' +
+        '<div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>' +
+        '<p class="game-detail-about">' + esc(it.desc || "Explore this title and launch it from Sluurm.") + '</p>' +
+      '</section>' +
+      (relatedItems.length ? '<section class="game-detail-section game-detail-related" id="game-related">' +
+        rowSection(secHead("More like this", null), relatedItems.map(wideCard).join(""), "No similar games yet.") +
+      '</section>' : '') +
+      '<section class="game-detail-section" id="game-details">' +
+        '<div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div>' +
+        '<div class="game-detail-facts">' + facts.map(pair => '<div><span>' + esc(pair[0]) + '</span><b>' + esc(pair[1]) + '</b></div>').join("") + '</div>' +
+      '</section>' +
+      (it.versions && it.versions.length ? '<section class="game-detail-section">' +
+        '<div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">' + it.versions.length + '</span></div>' +
+        '<div class="game-detail-versions">' + versionsHTML(it) + '</div>' +
+      '</section>' : '') +
+    '</div>' +
+  '</section>';
 }
 
 function viewItem(id) {
@@ -1686,6 +1911,7 @@ function onClick(e) {
       break;
     }
     case "history-clear": {
+      if (Auth.user()) Auth.mutate(account => { account.history = []; });
       try { localStorage.removeItem(RECENT_PLAY_KEY); } catch {}
       paint(false);
       break;
@@ -2167,6 +2393,7 @@ function init() {
   Atmos.start();
   grain();
   document.addEventListener("click", onClick);
+  window.addEventListener("pagehide", () => { Auth.flush().catch(() => {}); });
   window.addEventListener("message", handleProxyMessage);
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-file"){importUserScript(e.target.files&&e.target.files[0]);e.target.value="";}}); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
@@ -2176,6 +2403,7 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-fi
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
+  if (Auth.user()) Auth.syncNow().catch(error => console.warn("Sluurm account sync:", error.message));
   bootCatalog();
 }
 function boot() {
