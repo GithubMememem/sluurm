@@ -956,7 +956,6 @@ async function searchGoogle(raw) {
 }
 async function launchProxy(raw) {
   try {
-    await ensureProxyHosts();
     const p = proxyAddress(raw), b = proxyBackendUrl();
     if (!b) throw new Error("Proxy service is not configured.");
     const f = $("#proxy-frame"), w = $("#proxy-browser"), n = $("#proxy-newtab");
