@@ -452,13 +452,14 @@ proxy.on('error', (error, req, res) => {
 
 app.use('/proxy/:host', proxyHttp);
 
-server.on('upgrade', (req, socket, head) => {
+server.on('upgrade', async (req, socket, head) => {
   const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
-  if (!match || !allowedHosts.has(match[1].toLowerCase())) return socket.destroy();
+  if (!match) return socket.destroy();
   const host = match[1].toLowerCase();
+  if (!await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
-    target: 'wss://' + host, changeOrigin: true, secure: true, headers: { host }
+    target: 'wss://' + host, agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
   });
 });
 
