@@ -1468,7 +1468,24 @@ function grain() {
 /* ---------- catalog: loaded live from the Unblocked-Games list ---------- */
 const GENRE_NAMES = { "Deportes": "Sports", "Carreras": "Racing", "Estrategia": "Strategy", "Simulación": "Simulation", "Plataformas": "Platformer", "Multijugador .IO": ".IO Multiplayer", "Idle y Clicker": "Idle & Clicker", "Other Apps & Services": "Apps & Services" };
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-function rawFix(u) { if (!u) return ""; const m = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(.+)$/.exec(u); return m ? "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] : u; }
+function rawFix(u) {
+  if (!u) return "";
+  let value = String(u).trim();
+  try {
+    const parsed = new URL(value, window.location.origin);
+    if (parsed.origin === window.location.origin) {
+      const match = parsed.pathname.match(/^\/proxy\/([a-z0-9.-]+)\/(.+)$/i);
+      if (match) {
+        let path = match[2];
+        const repeated = "proxy/" + match[1] + "/";
+        if (path.toLowerCase().startsWith(repeated.toLowerCase())) path = path.slice(repeated.length);
+        value = "https://" + match[1].toLowerCase() + "/" + path + parsed.search + parsed.hash;
+      }
+    }
+  } catch (_) {}
+  const githubRaw = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(.+)$/i.exec(value);
+  return githubRaw ? "https://raw.githubusercontent.com/" + githubRaw[1] + "/" + githubRaw[2] + "/" + githubRaw[3] : value;
+}
 function hashHue(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
 function mapSite(g) {
   const app = g.row === "Other Apps & Services", genre = GENRE_NAMES[g.row] || g.row || (app ? "Apps & Services" : "Games"), added = String(g.addedAt || "");
@@ -1486,7 +1503,7 @@ function mapSite(g) {
   };
   const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
   const provider = g.provider || (raw ? "Offline HTML Games" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
-  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
+  const cover = rawFix(g.image || "");\n  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover, backdrop: cover, raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
 }
 function parseList(text) {
   const source = String(text || "").trim();
@@ -1587,7 +1604,7 @@ function builtInGames() {
 function applyCatalog(list) {
   const restrictedCatalogTerms = /\b(gun|firearm|rifle|pistol|shotgun|sniper|weapon|weapons|knife|knives|sword|blade|taser|pepper spray|mace|grenade|bomb|explosive|ammunition|crossbow|archery|archer|casino|poker|slots|betting|sportsbook|roulette|blackjack|gambling|cocaine|meth|marijuana|cannabis|alcohol|beer|wine|vodka|nicotine|vape|cigarette)\b/i;
   const visibleList = list.filter(item => item.type !== "game" || !restrictedCatalogTerms.test([item.title,item.desc,item.provider,...(item.genres||[])].join(" ")));
-  const merged = visibleList.concat(builtInGames().filter(game => !visibleList.some(item => item.id === game.id)));
+  const normalizedList = visibleList.map(item => ({ ...item, raw: rawFix(item.raw || ""), url: rawFix(item.url || ""), cover: rawFix(item.cover || ""), backdrop: rawFix(item.backdrop || "") }));\n  const merged = normalizedList.concat(builtInGames().filter(game => !normalizedList.some(item => item.id === game.id)));
   ITEMS.length = 0; merged.forEach((i) => ITEMS.push(i));
   Object.keys(BY_ID).forEach((k) => { delete BY_ID[k]; }); ITEMS.forEach((i) => { BY_ID[i.id] = i; });
   refreshYearOptions();
