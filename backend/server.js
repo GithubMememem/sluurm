@@ -121,6 +121,24 @@ allowedHosts.add('fonts.gstatic.com');
 allowedHosts.add('www.gstatic.com');
 allowedHosts.add('melatonin.zaddy.space');
 
+// A bare domain is accepted only when its exact www-host is already approved.
+// This handles common canonical redirects without opening arbitrary domains or
+// adding wildcard subdomain access.
+function canonicalProxyHost(value) {
+  const host = String(value || '').trim().toLowerCase();
+  if (allowedHosts.has(host)) return host;
+  const wwwHost = 'www.' + host;
+  if (allowedHosts.has(wwwHost)) return wwwHost;
+  return null;
+}
+function publicProxyHostList() {
+  const result = new Set(allowedHosts);
+  for (const host of allowedHosts) {
+    if (host.startsWith('www.')) result.add(host.slice(4));
+  }
+  return [...result].sort();
+}
+
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
 
@@ -364,7 +382,7 @@ app.get('/api/catalog-source', async (_req, res) => {
 
 app.get('/api/proxy-hosts', (_req, res) => {
   res.set('Cache-Control', 'no-store');
-  return res.json({ hosts: [...allowedHosts] });
+  return res.json({ hosts: publicProxyHostList() });
 });
 
 // The HTTP proxy rewrites upstream navigation and asset paths so a proxied
@@ -464,8 +482,9 @@ const push=history.pushState,replace=history.replaceState;history.pushState=func
 }
 
 async function proxyHttp(req, res) {
-  const host = String(req.params.host || '').toLowerCase();
-  if (!allowedHosts.has(host)) return res.status(403).type('text').send('This host is not enabled for Sluurm proxying. Configure PROXY_ALLOWED_HOSTS for a domain you own or are authorized to use.');
+  const requestedHost = String(req.params.host || '').toLowerCase();
+  const host = canonicalProxyHost(requestedHost);
+  if (!host) return res.status(403).type('text').send('This host is not enabled for Sluurm proxying. Add the exact hostname to PROXY_ALLOWED_HOSTS for a domain you own or are authorized to test.');
   if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
   res.removeHeader('X-Frame-Options');
@@ -604,8 +623,9 @@ app.use('/proxy/:host', proxyHttp);
 server.on('upgrade', async (req, socket, head) => {
   const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
   if (!match) return socket.destroy();
-  const host = match[1].toLowerCase();
-  if (!allowedHosts.has(host) || !await assertPublicProxyHost(host)) return socket.destroy();
+  const requestedHost = match[1].toLowerCase();
+  const host = canonicalProxyHost(requestedHost);
+  if (!host || !await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
     target: 'wss://' + host, agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
