@@ -1129,7 +1129,7 @@ const Auth = (() => {
     save(all);
     ls.set(SK, { username: account.username, token: token || null, exp: Date.now() + SESSION_DAYS * DAY });
     if (AC.mode === "api" && token) {
-      const shouldMergeRemote = !account.lastSyncedAt && (existedOnThisDevice || hasGuestData);
+      const shouldMergeRemote = hasGuestData || (!account.lastSyncedAt && existedOnThisDevice);
       try { await syncRemote(shouldMergeRemote); }
       catch (error) { console.warn("Sluurm account sync:", error.message); }
     }
@@ -2403,7 +2403,7 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-fi
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
-  if (Auth.user()) Auth.syncNow().catch(error => console.warn("Sluurm account sync:", error.message));
+  if (Auth.user()) Auth.syncNow().then(() => paint(false)).catch(error => console.warn("Sluurm account sync:", error.message));
   bootCatalog();
 }
 function boot() {
