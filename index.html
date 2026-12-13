@@ -1213,7 +1213,7 @@ function onClick(e) {
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
     case "random-game": {
-      const choices = ITEMS.filter(item => item.type === "game" && item.url);
+      const choices = builtInGames();
       if (choices.length) play(choices[Math.floor(Math.random() * choices.length)]);
       else toast("No playable games are available yet.");
       break;
