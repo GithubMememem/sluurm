@@ -155,10 +155,66 @@ function canonicalProxyHost(value) {
   if ([...allowedHosts].some(rule => matchesAllowedProxyHost(wwwHost, rule))) return wwwHost;
   return null;
 }
+function parseAllowedOriginRule(value) {
+  const raw = String(value || '').trim().toLowerCase();
+  const match = /^(https?):\/\/(\*\.)?([a-z0-9.-]+)(?::(\d{1,5}))?$/.exec(raw);
+  if (!match) return null;
+  const protocol = match[1] + ':';
+  const hostname = match[3];
+  if (!hostname || hostname.startsWith('.') || hostname.endsWith('.') || hostname.includes('..')) return null;
+  const port = Number(match[4] || (protocol === 'https:' ? 443 : 80));
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+  return { protocol, wildcard: Boolean(match[2]), hostname, port, source: raw };
+}
+const allowedOriginRules = (process.env.PROXY_ALLOWED_ORIGINS || '')
+  .split(',')
+  .map(parseAllowedOriginRule)
+  .filter(Boolean);
+
+function isAllowedProxyOrigin(target) {
+  if (!(target instanceof URL)) return false;
+  const targetPort = Number(target.port || (target.protocol === 'https:' ? 443 : 80));
+  return allowedOriginRules.some(rule => {
+    if (target.protocol !== rule.protocol || targetPort !== rule.port) return false;
+    if (!rule.wildcard) return target.hostname.toLowerCase() === rule.hostname;
+    return target.hostname.toLowerCase().endsWith('.' + rule.hostname) &&
+      target.hostname.toLowerCase() !== rule.hostname;
+  });
+}
+function isAllowedProxyHostname(hostname) {
+  try { return isAllowedProxyOrigin(new URL('https://' + String(hostname || '').toLowerCase())); }
+  catch { return false; }
+}
+function encodeProxyTarget(target) {
+  const url = target instanceof URL ? target.href : new URL(String(target)).href;
+  return Buffer.from(url, 'utf8').toString('base64url');
+}
+function decodeProxyTarget(token) {
+  if (typeof token !== 'string' || token.length < 8 || token.length > 8192 ||
+      !/^[A-Za-z0-9_-]+$/.test(token)) {
+    throw new Error('Malformed encoded target.');
+  }
+  const decoded = Buffer.from(token, 'base64url').toString('utf8');
+  if (Buffer.from(decoded, 'utf8').toString('base64url') !== token) {
+    throw new Error('Non-canonical target encoding.');
+  }
+  const target = new URL(decoded);
+  if (target.protocol !== 'https:' || target.username || target.password ||
+      (target.port && target.port !== '443') || !target.hostname) {
+    throw new Error('Only public HTTPS origins on the standard port are supported.');
+  }
+  target.hash = '';
+  return target;
+}
 function publicProxyHostList() {
   const result = new Set(allowedHosts);
   for (const host of allowedHosts) {
     if (host.startsWith('www.')) result.add(host.slice(4));
+  }
+  // Expose configured origin rules to the launcher so permitted dynamic
+  // subdomains can be entered without adding every hostname separately.
+  for (const rule of allowedOriginRules) {
+    result.add((rule.wildcard ? '*.' : '') + rule.hostname);
   }
   return [...result].sort();
 }
@@ -430,7 +486,13 @@ function proxiedPath(host, value, currentPath = '/') {
         resolvedHost === 'localhost' || resolvedHost.endsWith('.localhost') ||
         resolvedHost.endsWith('.local') || resolvedHost.endsWith('.internal') ||
         net.isIP(resolvedHost) && !isPublicAddress(resolvedHost)) return value;
-    return proxyPrefix(resolvedHost) + resolved.pathname + resolved.search + resolved.hash;
+    if (isAllowedProxyOrigin(resolved)) {
+      return proxyPrefix(resolvedHost) + '/~/' + encodeProxyTarget(resolved);
+    }
+    if (canonicalProxyHost(resolvedHost)) {
+      return proxyPrefix(resolvedHost) + resolved.pathname + resolved.search + resolved.hash;
+    }
+    return value;
   } catch { return value; }
 }
 
@@ -490,7 +552,9 @@ function proxyURL(value,base){
       targetHost=readProxyHost();
       if(!targetHost)return socket?u.href.replace(/^https:/i,"wss:"):u.href;
     }
-    const path="/proxy/"+targetHost+(u.pathname||"/")+u.search+u.hash;
+    const path=u.origin===location.origin
+      ? "/proxy/"+targetHost+(u.pathname||"/")+u.search+u.hash
+      : "/proxy/"+targetHost+"/~/"+encodeTarget(u.href);
     const result=location.origin+path;
     return socket?result.replace(/^https:/i,"wss:"):result;
   }catch{return value instanceof URL?value.href:value instanceof Request?value.url:value;}
@@ -503,6 +567,12 @@ function upstreamLocation(){
     const path=route?(route[2]||"/"):u.pathname||"/";
     return new URL("https://"+host+path+u.search+u.hash).href;
   }catch{return location.href;}
+}
+function encodeTarget(value){
+  const bytes=new TextEncoder().encode(value);
+  let binary="";
+  for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");
 }
 function report(){
   try{parent.postMessage({type:"sluurm:proxy-ready",url:upstreamLocation()},parentOrigin);}catch{}
@@ -645,6 +715,12 @@ function serviceWorkerProxyShim(host) {
 if(!("ServiceWorkerGlobalScope" in self)||self.__sluurmProxyFetch)return;
 self.__sluurmProxyFetch=true;
 const initialHost=${encodedHost},nativeFetch=self.fetch.bind(self);
+function encodeTarget(value){
+  const bytes=new TextEncoder().encode(value);
+  let binary="";
+  for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");
+}
 function contextHost(){
   const match=self.location.pathname.match(/^\\/proxy\\/([^/]+)/);
   return match?match[1]:initialHost;
@@ -659,6 +735,9 @@ function proxyURL(value,base){
     const route=u.pathname.match(/^\\/proxy\\/([^/]+)(\\/.*)?$/);
     if(u.origin===self.location.origin&&route)return u.href;
     const host=u.origin===self.location.origin?contextHost():u.hostname.toLowerCase();
+    if(u.origin!==self.location.origin){
+      return self.location.origin+"/proxy/"+host+"/~/"+encodeTarget(u.href);
+    }
     return self.location.origin+"/proxy/"+host+(u.pathname||"/")+u.search+u.hash;
   }catch{return value instanceof URL?value.href:value instanceof Request?value.url:value;}
 }
@@ -678,23 +757,34 @@ if(typeof self.importScripts==="function"){
 }
 
 async function proxyHttp(req, res) {
-  const requestedHost = String(req.params.host || '').toLowerCase();
-  const host = canonicalProxyHost(requestedHost);
-  if (!host) return res.status(403).type('text').send('This host is not enabled for Sluurm proxying. Add the exact hostname to PROXY_ALLOWED_HOSTS for a domain you own or are authorized to test.');
+  const encodedTarget = req.proxyTarget instanceof URL ? req.proxyTarget : null;
+  const requestedHost = String(req.params.host || (encodedTarget && encodedTarget.hostname) || '').toLowerCase();
+  const legacyHost = canonicalProxyHost(requestedHost);
+  const host = encodedTarget ? encodedTarget.hostname.toLowerCase() :
+    (legacyHost || (isAllowedProxyHostname(requestedHost) ? requestedHost : null));
+  if (!host) return res.status(403).type('text').send('This origin is not enabled. Add its exact HTTPS origin or a narrowly scoped subdomain rule to PROXY_ALLOWED_ORIGINS.');
+  if (encodedTarget && !isAllowedProxyOrigin(encodedTarget)) {
+    return res.status(403).type('text').send('The encoded target origin is not authorized.');
+  }
   if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
   res.removeHeader('X-Frame-Options');
   res.removeHeader('Cross-Origin-Resource-Policy');
 
-  let upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
-  // Some bundled games resolve an already-proxied absolute URL against their
-  // own <base> URL. Remove repeated /proxy/<same-host> segments so the URL
-  // lands on the original upstream path instead of nesting the proxy prefix.
-  const repeatedPrefix = '/proxy/' + host;
-  while (upstreamPath.includes(repeatedPrefix + '/')) {
-    upstreamPath = upstreamPath.split(repeatedPrefix + '/').join('/');
+  let target;
+  if (encodedTarget) {
+    // The complete URL was decoded and origin-authorized by the route middleware.
+    target = new URL(encodedTarget.href);
+  } else {
+    let upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
+    // Some bundled games resolve an already-proxied absolute URL against their
+    // own <base> URL. Remove repeated /proxy/<same-host> segments.
+    const repeatedPrefix = '/proxy/' + host;
+    while (upstreamPath.includes(repeatedPrefix + '/')) {
+      upstreamPath = upstreamPath.split(repeatedPrefix + '/').join('/');
+    }
+    target = new URL(upstreamPath, 'https://' + host);
   }
-  const target = new URL(upstreamPath, 'https://' + host);
   const headers = { ...req.headers };
   // Never forward client-supplied IP/forwarding headers to an upstream site.
   // The upstream connection naturally uses this backend's public egress IP.
@@ -819,13 +909,48 @@ proxy.on('error', (error, req, res) => {
   if (res && !res.writableEnded) res.end('The configured app host could not be reached.');
 });
 
+// Encoded full-target route. The hostname in the path is checked against the
+// decoded URL, and the decoded origin must match PROXY_ALLOWED_ORIGINS.
+app.use('/proxy/:host/~/:encodedTarget', (req, res) => {
+  try {
+    const target = decodeProxyTarget(req.params.encodedTarget);
+    const routeHost = String(req.params.host || '').toLowerCase();
+    if (target.hostname.toLowerCase() !== routeHost) {
+      return res.status(400).type('text').send('Encoded target hostname does not match its route.');
+    }
+    if (!isAllowedProxyOrigin(target)) {
+      return res.status(403).type('text').send('The encoded target origin is not authorized.');
+    }
+    req.proxyTarget = target;
+    return proxyHttp(req, res);
+  } catch (error) {
+    return res.status(400).type('text').send('Invalid encoded target URL.');
+  }
+});
 app.use('/proxy/:host', proxyHttp);
 
 server.on('upgrade', async (req, socket, head) => {
+  const encodedMatch = req.url.match(/^\/proxy\/([^/]+)\/~\/([A-Za-z0-9_-]{8,8192})(?:\?.*)?$/);
+  if (encodedMatch) {
+    try {
+      const host = encodedMatch[1].toLowerCase();
+      const target = decodeProxyTarget(encodedMatch[2]);
+      if (target.hostname.toLowerCase() !== host || !isAllowedProxyOrigin(target) ||
+          !await assertPublicProxyHost(host)) return socket.destroy();
+      req.url = target.pathname + target.search;
+      return proxy.ws(req, socket, head, {
+        target: 'wss://' + target.host, agent: websocketAgent, changeOrigin: true,
+        secure: true, headers: { host: target.host }
+      });
+    } catch {
+      return socket.destroy();
+    }
+  }
   const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
   if (!match) return socket.destroy();
   const requestedHost = match[1].toLowerCase();
-  const host = canonicalProxyHost(requestedHost);
+  const host = canonicalProxyHost(requestedHost) ||
+    (isAllowedProxyHostname(requestedHost) ? requestedHost : null);
   if (!host || !await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
