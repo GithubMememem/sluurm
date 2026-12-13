@@ -435,6 +435,33 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 .sluurm-browser-frame{background:#080808!important}
 @media(max-width:700px){.sluurm-browser-page{padding:72px 7px 8px!important;min-height:calc(100dvh - 58px)!important}.sluurm-browser-shell{height:calc(100dvh - 82px)!important;min-height:390px!important;border-radius:8px!important}.sluurm-browser-tabs{height:39px!important;min-height:39px!important;padding:0 5px!important}.sluurm-browser-toolbar{height:46px!important;min-height:46px!important;padding:0 5px!important;gap:4px!important}.sluurm-browser-nav button{width:26px!important}.sluurm-browser-tool{width:27px!important}.sluurm-browser-addressbar{height:33px!important}.sluurm-newtab-content h1{font-size:23px!important}}
 </style>
+<style id="sluurm-vivarium-motion">
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-out:var(--ease);--t-press:.12s;--t-fast:.2s;--t-base:.3s;--t-slow:.45s;--t-lazy:.6s;--spring-island:.75s var(--ease);--spring-quick:.35s var(--ease);--spring-pop:.56s var(--ease)}
+/* Motion follows Vivarium's short, eased page arrivals and restrained card lift. */
+#view{animation:pageArrive var(--t-slow) cubic-bezier(.25,.1,.25,1) both}
+#view .cc60c-module__3gaoCG__section{animation:riseIn .52s var(--ease) both}
+#view .cc60c-module__3gaoCG__section:nth-of-type(2){animation-delay:.035s}
+#view .cc60c-module__3gaoCG__section:nth-of-type(3){animation-delay:.07s}
+#view .cc60c-module__3gaoCG__tile{transition:transform var(--t-base) var(--ease),opacity var(--t-fast) ease,filter var(--t-fast) ease}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{overflow:hidden}
+#view .cc60c-module__3gaoCG__tile img{transition:transform .65s var(--ease),filter .35s ease}
+#view .cc60c-module__3gaoCG__tile:hover{transform:translateY(-3px)}
+#view .cc60c-module__3gaoCG__tile:hover img{transform:scale(1.035)}
+#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:transform var(--t-base) var(--ease),background var(--t-fast) ease,border-color var(--t-fast) ease,color var(--t-fast) ease,box-shadow var(--t-base) var(--ease)}
+#view .btn:active,.sluurm-browser-tool:active,.sluurm-browser-nav button:active{transform:scale(.97)}
+#view .page-head h1,.detail-layout,.detail-section{animation:riseIn .55s var(--ease) both}
+#view .detail-art{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+#view .detail-art:hover{transform:translateY(-2px);box-shadow:0 32px 90px #0009}
+#view .cc60c-module__3gaoCG__track{scroll-behavior:smooth}
+.sluurm-game-player{animation:sluurmPlayerIn .32s var(--ease) both}
+.sluurm-game-player-bar{animation:sluurmBarIn .38s var(--ease) both}
+.sluurm-game-player-stage{animation:sluurmStageIn .42s var(--ease) both}
+@keyframes sluurmPlayerIn{from{opacity:0}to{opacity:1}}
+@keyframes sluurmBarIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@keyframes sluurmStageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:none){#view .cc60c-module__3gaoCG__tile:hover,#view .detail-art:hover{transform:none}#view .cc60c-module__3gaoCG__tile:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){#view,#view .cc60c-module__3gaoCG__section,#view .page-head h1,#view .detail-layout,#view .detail-section,.sluurm-game-player,.sluurm-game-player-bar,.sluurm-game-player-stage{animation:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img,#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:none!important}#view .cc60c-module__3gaoCG__track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -902,7 +929,6 @@ function submitProxyInput(raw) {
   if (!value) { toast("Enter a search or website address."); return; }
   return proxyInputIsAddress(value) ? launchProxy(value) : searchGoogle(value);
 }
-function searchGoogle(raw){const q=String(raw||"").trim();if(!q){toast("Type something to search.");return;}const u="https://www.google.com/search?q="+encodeURIComponent(q);if(proxyHosts.includes("www.google.com")||proxyHosts.includes("google.com"))launchProxy(u);else toast("Google Search is not enabled in the proxy host list yet.");}
 function proxyTabsHTML() {
   const tabs = readProxyTabs();
   return tabs.map((tab, i) =>
@@ -1574,73 +1600,7 @@ async function bootCatalog() {
 }
 
 /* ---------- launching ---------- */
-let sluurmControllerRaf = 0;
-let sluurmControllerFrame = null;
-let sluurmControllerKeys = new Set();
-function sendControllerKey(key, type) {
-  try {
-    const w = sluurmControllerFrame && sluurmControllerFrame.contentWindow;
-    const d = w && w.document;
-    if (!w || !d) return;
-    const code = key === " " ? "Space" : key.length === 1 ? "Key" + key.toUpperCase() : key;
-    d.dispatchEvent(new w.KeyboardEvent(type, { key, code, bubbles:true, cancelable:true }));
-  } catch {}
-}
-function stopControllerSupport() {
-  if (sluurmControllerRaf) cancelAnimationFrame(sluurmControllerRaf);
-  sluurmControllerRaf = 0;
-  for (const key of sluurmControllerKeys) sendControllerKey(key,"keyup");
-  sluurmControllerKeys.clear();
-  sluurmControllerFrame = null;
-}
-function startControllerSupport(overlay, frame) {
-  stopControllerSupport();
-  sluurmControllerFrame = frame;
-  const status = overlay.querySelector("[data-controller-status]");
-  const frameIsLocal = (() => { try { return new URL(frame.src,location.href).origin === location.origin; } catch { return false; } })();
-  let focusedForPad = false;
-  const tick = () => {
-    let pads = [];
-    try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : []; } catch {}
-    const pad = pads.find(p => p.connected);
-    if (status) {
-      status.dataset.connected = pad ? "true" : "false";
-      const label = status.querySelector("span");
-      if (label) label.textContent = pad
-        ? (frameIsLocal ? "Controller connected · mapped controls" : "Controller connected · native gamepad")
-        : "No controller connected";
-      status.title = pad ? (pad.id || "Game controller connected") : "Connect a controller, then press any button";
-    }
-    if (pad) {
-      if (!focusedForPad) { try { frame.contentWindow.focus(); } catch {} focusedForPad = true; }
-      if (frameIsLocal) {
-        const next = new Set();
-        const axes = pad.axes || [];
-        const buttons = pad.buttons || [];
-        if (axes[0] < -.35 || buttons[14]?.pressed) next.add("ArrowLeft");
-        if (axes[0] > .35 || buttons[15]?.pressed) next.add("ArrowRight");
-        if (axes[1] < -.35 || buttons[12]?.pressed) next.add("ArrowUp");
-        if (axes[1] > .35 || buttons[13]?.pressed) next.add("ArrowDown");
-        if (buttons[0]?.pressed) next.add(" ");
-        if (buttons[1]?.pressed) next.add("Escape");
-        if (buttons[2]?.pressed || buttons[9]?.pressed) next.add("Enter");
-        if (buttons[3]?.pressed) next.add("Shift");
-        for (const key of next) if (!sluurmControllerKeys.has(key)) sendControllerKey(key,"keydown");
-        for (const key of sluurmControllerKeys) if (!next.has(key)) sendControllerKey(key,"keyup");
-        sluurmControllerKeys = next;
-      }
-    } else {
-      focusedForPad = false;
-      for (const key of sluurmControllerKeys) sendControllerKey(key,"keyup");
-      sluurmControllerKeys.clear();
-    }
-    sluurmControllerRaf = requestAnimationFrame(tick);
-  };
-  frame.addEventListener("load", () => { if (focusedForPad) { try { frame.contentWindow.focus(); } catch {} } });
-  tick();
-}
 function closeGamePlayer() {
-  stopControllerSupport();
   const overlay=document.getElementById("sluurm-game-player");
   if(overlay){const frame=overlay.querySelector("iframe");if(frame)frame.src="about:blank";overlay.remove();}
   document.body.classList.remove("sluurm-playing");
@@ -1655,8 +1615,6 @@ function play(it) {
     let src = destination.href;
     if (!local) {
       const host=destination.hostname.toLowerCase();
-      const permitted=new Set([...(Array.isArray(CFG.proxyHosts)?CFG.proxyHosts:[]),...(Array.isArray(proxyHosts)?proxyHosts:[]),"sausi-7.github.io"]);
-      if(!permitted.has(host)) throw new Error("This game's host is not enabled for in-page play yet.");
       const backend=String(CFG.backendUrl||"").replace(/\/+$/,"");
       if(!backend) throw new Error("Sluurm's game service is not configured.");
       src=backend+"/proxy/"+host+destination.pathname+destination.search+destination.hash;
@@ -1666,7 +1624,7 @@ function play(it) {
     overlay.id="sluurm-game-player";
     overlay.className="sluurm-game-player";
     overlay.setAttribute("aria-label",it.title+" game player");
-    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-controller-status" data-controller-status data-connected="false"><i></i><span>No controller connected</span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
+    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
     overlay.addEventListener("click",e=>{
       const b=e.target.closest("[data-player-action]");if(!b)return;
       const frame=overlay.querySelector("iframe");
@@ -1677,7 +1635,7 @@ function play(it) {
     document.body.appendChild(overlay);
     document.body.classList.add("sluurm-playing");
     const gameFrame = overlay.querySelector("iframe");
-    if (gameFrame) startControllerSupport(overlay, gameFrame);
+    if (gameFrame) gameFrame.addEventListener("pointerdown", () => { try { gameFrame.contentWindow.focus(); } catch {} });
   } catch (e) {
     console.error("Sluurm game launch failed:",e);
     toast(e.message||"This game could not be opened inside Sluurm.");
