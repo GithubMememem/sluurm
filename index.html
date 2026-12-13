@@ -1512,6 +1512,37 @@ function githubGames() {
     ["words-of-wonder","Words of Wonder","Word & Quiz","word-quiz/words-of-wonder","Build words from a wheel of letters."],
     ["line-trap","Line Trap","Puzzle","puzzle/line-trap","Keep the dot inside the line."]
   ];
+  const artwork = {
+    "puzzle/2048":"puzzle/2048/assets/bg1.png",
+    "board/chess":"board/chess/assets/images/htpbox.png",
+    "sports/basketball":"sports/basketball/assets/background.png",
+    "sports/bowling":"sports/bowling/assets/pin.png",
+    "casual/bubble-pop":"casual/bubble-pop/assets/bg.png",
+    "casual/candy-crush":"casual/candy-crush/assets/bg.png",
+    "puzzle/cargo-stack":"puzzle/cargo-stack/assets/background.png",
+    "puzzle/circuit-bulb":"puzzle/circuit-bulb/assets/background.png",
+    "puzzle/connected":"puzzle/connected/assets/bg.png",
+    "puzzle/colour-pour":"puzzle/colour-pour/assets/background.png",
+    "casual/cooking":"casual/cooking/assets/bg.png",
+    "sports/cricket-123":"sports/cricket-123/assets/background.png",
+    "puzzle/cut-rope":"puzzle/cut-rope/assets/background.png",
+    "puzzle/four-dots":"puzzle/four-dots/assets/hero.png",
+    "casual/fruit-basket":"casual/fruit-basket/assets/background.png",
+    "casual/fruit-merge":"casual/fruit-merge/assets/background.png",
+    "word-quiz/math-quest":"word-quiz/math-quest/assets/hero.png",
+    "puzzle/memory":"puzzle/memory/assets/Timer_bg.png",
+    "puzzle/number-merge":"puzzle/number-merge/assets/background.png",
+    "puzzle/pairing":"puzzle/pairing/assets/background.png",
+    "puzzle/shape-fitter":"puzzle/shape-fitter/assets/bg.png",
+    "puzzle/slide-puzzle":"puzzle/slide-puzzle/assets/background.png",
+    "board/snake-and-ladder":"board/snake-and-ladder/assets/bg.png",
+    "sports/table-tennis":"sports/table-tennis/assets/background.png",
+    "puzzle/tetris":"puzzle/tetris/assets/background.png",
+    "board/tic-tac-toe":"board/tic-tac-toe/assets/background.png",
+    "puzzle/tile-tap":"puzzle/tile-tap/assets/background.png",
+    "word-quiz/wordle":"word-quiz/wordle/assets/background.png",
+    "word-quiz/words-of-wonder":"word-quiz/words-of-wonder/assets/bg.png"
+  };
   return entries.map(([slug,title,genre,path,desc,cover], index) => ({
     id: "github-" + slug,
     type: "game",
@@ -1521,7 +1552,7 @@ function githubGames() {
     updated: "2026-12-12",
     url: root + path + "/index.html",
     provider: "sausi-7/games",
-    cover: cover || "",
+    cover: cover || (artwork[path] ? raw + artwork[path] : ""),
     hue: (index * 37 + 178) % 360,
     desc,
     sourceRepo: "https://github.com/sausi-7/games"
@@ -1574,7 +1605,7 @@ function play(it) {
     let src = destination.href;
     if (!local) {
       const host=destination.hostname.toLowerCase();
-      const permitted=new Set([...(Array.isArray(CFG.proxyHosts)?CFG.proxyHosts:[]),...(Array.isArray(proxyHosts)?proxyHosts:[])]);
+      const permitted=new Set([...(Array.isArray(CFG.proxyHosts)?CFG.proxyHosts:[]),...(Array.isArray(proxyHosts)?proxyHosts:[]),"sausi-7.github.io"]);
       if(!permitted.has(host)) throw new Error("This game's host is not enabled for in-page play yet.");
       const backend=String(CFG.backendUrl||"").replace(/\/+$/,"");
       if(!backend) throw new Error("Sluurm's game service is not configured.");
