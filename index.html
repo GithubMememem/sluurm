@@ -853,7 +853,7 @@ function heroHTML(feat) {
   const copies = items.map((it, i) =>
     '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" aria-hidden="' + (i !== 0) + '">' +
     '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' +
-    metaLine(it, false) + '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc || "Explore this game on Sluurm.") + '</p>' +
+    metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button>' +
     '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div>'
   ).join("");
@@ -1182,7 +1182,7 @@ function viewItem(id) {
     '<div class="detail-layout"><div class="detail-visual"><div class="detail-art' + (it.type === "app" ? " is-app" : "") + '">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
     (it.media ? '<a class="detail-media" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("info", "sm") + ' View media</a>' : '') +
     '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
-    '<p class="desc">' + esc(it.desc || "No description has been added yet.") + '</p><div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
+    (it.desc ? '<p class="desc">' + esc(it.desc) + '</p>' : '') + '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
     '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
     '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
     '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
@@ -1486,7 +1486,7 @@ function mapSite(g) {
   };
   const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
   const provider = g.provider || (raw ? "Offline HTML Games" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
-  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, provider, hue: hashHue(String(g.title)), desc: (app ? "App" : genre + " game") + " added " + (fmtDate(added) || "recently") + "." };
+  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
 }
 function parseList(text) {
   const source = String(text || "").trim();
