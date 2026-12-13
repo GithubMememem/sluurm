@@ -94,11 +94,6 @@ img{max-width:100%}
 .userscript-empty{color:#aaa;font-size:11px}
 @media(max-width:650px){.proxy-newtab{min-height:calc(100vh - 130px);padding:20px 16px 70px}.proxy-search-mark{width:60px;height:60px;font-size:30px}.proxy-extension-button{right:16px;top:14px}}
 .proxy-browser{width:100%;height:min(78vh,900px);min-height:420px;margin-top:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#101010}.proxy-browser-toolbar{display:flex;align-items:center;gap:8px;padding:10px;background:#171717;border-bottom:1px solid #ffffff12}.proxy-browser-toolbar>button{width:36px;height:36px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;color:#ddd}.proxy-browser-toolbar .proxy-url{height:38px;min-width:0;padding:0 12px;border-radius:10px;background:#0d0d0d;font-size:12px}.proxy-browser-toolbar .proxy-launch{height:38px;padding:0 15px;background:#f03000;color:#fff}.proxy-browser iframe{display:block;width:100%;height:calc(100% - 59px);min-height:360px;border:0;background:#080808}.userscript-row small{display:block;max-width:205px;margin-top:4px;color:#888;font-size:9px;overflow-wrap:anywhere}.userscript-row>span:last-child{display:flex;gap:8px;flex:0 0 auto}
-.sluurm-controller-status{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 10px;border:1px solid #ffffff14;border-radius:999px;background:#ffffff06;color:#929292;font-size:10px;white-space:nowrap}
-.sluurm-controller-status i{width:7px;height:7px;border-radius:50%;background:#666;box-shadow:0 0 0 3px #ffffff08}
-.sluurm-controller-status[data-connected="true"]{color:#d7e9dc;border-color:#5da87544;background:#5da87512}
-.sluurm-controller-status[data-connected="true"] i{background:#72d795;box-shadow:0 0 0 3px #72d79522}
-@media(max-width:700px){.sluurm-controller-status{font-size:0;gap:0;padding:0;width:30px;justify-content:center}.sluurm-controller-status i{width:8px;height:8px}}
 </style>
 
 
@@ -952,33 +947,11 @@ function renderProxyTabs() {
   const count = $("#proxy-tab-count");
   if (count) count.textContent = tabs.length + (tabs.length === 1 ? " tab" : " tabs");
 }
-function proxyAddress(raw) {
-  let value = String(raw || "").trim();
-  if (!value) throw new Error("Enter a website address.");
-  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
-  let u; try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
-  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.port && u.port !== "443") throw new Error("Use a normal HTTPS website address.");
-  const host = u.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) throw new Error("Local network addresses are not available in the proxy.");
-  return { url: u, host };
-}
 function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
-async function ensureProxyHosts() {
-  if (proxyHostsLoaded) return;
-  if (!proxyHostsLoading) loadProxyHosts();
-  const started = Date.now();
-  while (proxyHostsLoading && Date.now() - started < 12000) await new Promise(resolve => setTimeout(resolve, 80));
-  if (!proxyHostsLoaded) throw new Error("The proxy host list could not be loaded. Check the proxy service and try again.");
-}
-async function searchGoogle(raw) {
+function searchGoogle(raw) {
   const q = String(raw || "").trim();
   if (!q) { toast("Type something to search."); return; }
-  try {
-    await ensureProxyHosts();
-    const host = proxyHosts.includes("www.google.com") ? "www.google.com" : "google.com";
-    if (!proxyHosts.includes(host)) throw new Error("Google Search is not enabled in the proxy host list.");
-    await launchProxy("https://" + host + "/search?q=" + encodeURIComponent(q));
-  } catch (e) { toast(e.message || "Search could not be opened."); }
+  launchProxy("https://www.google.com/search?q=" + encodeURIComponent(q));
 }
 async function launchProxy(raw) {
   try {
@@ -1110,7 +1083,7 @@ function viewProxy(){
       '</div>' +
       '<div class="sluurm-browser-content">' +
         '<div class="sluurm-browser-newtab" id="proxy-newtab"><div class="sluurm-newtab-content"><h1>Search or enter a URL</h1><form class="sluurm-newtab-search" id="proxy-newtab-form"><input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search the web or enter a website" aria-label="Search the web or enter a website"><button type="button" data-act="proxy-open" aria-label="Search">↗</button></form><div class="sluurm-newtab-links"><button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button><button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button><button type="button" data-act="proxy-bookmark" data-url="https://www.youtube.com/">YouTube</button><button type="button" data-act="proxy-bookmark" data-url="https://www.reddit.com/">Reddit</button></div><p>Pages open inside this Sluurm window.</p></div></div>' +
-        '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; gamepad; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section>' +
+        '<section class="sluurm-browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Sluurm browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section>' +
       '</div>' +
     '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
     '<section class="userscript-pane userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until enabled. Only enable scripts you trust.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported.</small></section>' +
@@ -1624,7 +1597,7 @@ function play(it) {
     overlay.id="sluurm-game-player";
     overlay.className="sluurm-game-player";
     overlay.setAttribute("aria-label",it.title+" game player");
-    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
+    overlay.innerHTML='<header class="sluurm-game-player-bar"><div class="sluurm-game-player-brand"><img src="'+esc(assets().logo||"")+'" alt=""><span><b>'+esc(it.title)+'</b><small>'+esc(it.provider||"Sluurm Games")+'</small></span></div><div class="sluurm-game-player-actions"><button type="button" data-player-action="reload" title="Reload game">↻</button><button type="button" data-player-action="fullscreen" title="Fullscreen">⛶</button><button type="button" data-player-action="close" class="sluurm-game-exit">Exit game ×</button></div></header><div class="sluurm-game-player-stage"><iframe title="'+esc(it.title)+'" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals allow-popups" src="'+esc(src)+'"></iframe></div>';
     overlay.addEventListener("click",e=>{
       const b=e.target.closest("[data-player-action]");if(!b)return;
       const frame=overlay.querySelector("iframe");
