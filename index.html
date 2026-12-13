@@ -559,7 +559,7 @@ function artBg(it, k) {
 const mono = (it) => esc(it.title.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
 function art(it, k, shift) {
   const x = shift ? Object.assign({}, it, { hue: (hueOf(it) + shift) % 360 }) : it;
-  const artOverrides = { "1-on-1-soccer-1": "https://media.plix.gg/flash/game-thumbs/1-on-1-soccer/960.webp?v=1781866397532" };
+  const artOverrides = { "1-on-1-soccer-1": "https://media.plix.gg/flash/game-thumbs/1-on-1-soccer/960.webp?v=1781866397532", "1-on-1-tennis-2": "https://www.playfg.com/assets/covers/1-on-1-tennis.webp" };
   const src = artOverrides[it.id] || (k === "poster" ? it.cover : it.backdrop || it.cover);
   const imageSrc = src ? String(src).replace(/\/mqdefault\.(jpg|webp)(\?.*)?$/i, "/maxresdefault.$1$2").replace(/\/400x246\//i, "/800x492/").replace(/\/280px-/i, "/640px-").replace(/\/thumbnail\/width\/360\/height\/360/i, "/thumbnail/width/900/height/900") : "";
   const fallbackSrc = src && /ytimg\.com/i.test(src) ? String(src).replace(/\/(?:maxresdefault|mqdefault)\.(jpg|webp)(\?.*)?$/i, "/hqdefault.jpg") : "";
@@ -915,7 +915,7 @@ function viewProxy(){
       '</div></div>' +
       '<section class="proxy-browser" id="proxy-browser" hidden><iframe id="proxy-frame" title="Proxied website" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads"></iframe></section>' +
     '</div><input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>' +
-    '<section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until you enable them. Only enable scripts you trust; they can read and change matching pages.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported here.</small></section>' +
+    '<section class="userscript-pane userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until you enable them. Only enable scripts you trust; they can read and change matching pages.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div><small>Scripts run only on matching @match URLs. Browser extension packages (.crx) are not supported here.</small></section>' +
   '</section>';
 }
 
