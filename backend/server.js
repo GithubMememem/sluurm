@@ -41,24 +41,46 @@ function isPublicAddress(address) {
   }
   return false;
 }
-function safeLookup(hostname, options, callback) {
-  dns.lookup(hostname, { all: true, verbatim: true }, (error, addresses) => {
-    if (error) return callback(error);
-    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) {
-      return callback(new Error('Proxy destination resolves to a non-public address.'));
+const publicDnsCache = new Map();
+const PUBLIC_DNS_TTL_MS = 30_000;
+async function resolvePublicAddresses(hostname) {
+  const host = String(hostname || "").toLowerCase();
+  const family = net.isIP(host);
+  if (family) {
+    if (!isPublicAddress(host)) throw new Error("Proxy destination resolves to a non-public address.");
+    return [{ address: host, family }];
+  }
+  const now = Date.now();
+  const cached = publicDnsCache.get(host);
+  if (cached && cached.expiresAt > now) return cached.promise;
+  const pending = dns.promises.lookup(host, { all: true, verbatim: true }).then(addresses => {
+    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) throw new Error("Proxy destination resolves to a non-public address.");
+    return addresses;
+  }).catch(error => {
+    const current = publicDnsCache.get(host);
+    if (current && current.promise === pending) publicDnsCache.delete(host);
+    throw error;
+  });
+  publicDnsCache.set(host, { expiresAt: now + PUBLIC_DNS_TTL_MS, promise: pending });
+  if (publicDnsCache.size > 256) {
+    for (const [key, value] of publicDnsCache) {
+      if (value.expiresAt <= now || publicDnsCache.size > 256) publicDnsCache.delete(key);
+      if (publicDnsCache.size <= 192) break;
     }
+  }
+  return pending;
+}
+function safeLookup(hostname, options, callback) {
+  resolvePublicAddresses(hostname).then(addresses => {
     if (options?.all) return callback(null, addresses);
     return callback(null, addresses[0].address, addresses[0].family);
-  });
+  }).catch(callback);
 }
 async function assertPublicProxyHost(host) {
   if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return false;
-  if (net.isIP(host)) return isPublicAddress(host);
-  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host)) return false;
-  try {
-    const addresses = await dns.promises.lookup(host, { all: true, verbatim: true });
-    return addresses.length > 0 && addresses.every(item => isPublicAddress(item.address));
-  } catch { return false; }
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host) && !net.isIP(host)) return false;
+  try { await resolvePublicAddresses(host); return true; }
+  catch { return false; }
 }
 const upstreamAgent = new Agent({
   connections: 32,
@@ -361,6 +383,7 @@ const push=history.pushState,replace=history.replaceState;history.pushState=func
 
 async function proxyHttp(req, res) {
   const host = String(req.params.host || '').toLowerCase();
+  if (!allowedHosts.has(host)) return res.status(403).type('text').send('This host is not enabled for Sluurm proxying. Configure PROXY_ALLOWED_HOSTS for a domain you own or are authorized to use.');
   if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
   res.removeHeader('X-Frame-Options');
@@ -500,7 +523,7 @@ server.on('upgrade', async (req, socket, head) => {
   const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
   if (!match) return socket.destroy();
   const host = match[1].toLowerCase();
-  if (!await assertPublicProxyHost(host)) return socket.destroy();
+  if (!allowedHosts.has(host) || !await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
     target: 'wss://' + host, agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
