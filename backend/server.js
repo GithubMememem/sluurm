@@ -12,6 +12,7 @@ import { createServer } from 'node:http';
 import { Agent } from 'undici';
 import dns from 'node:dns';
 import net from 'node:net';
+import https from 'node:https';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -35,7 +36,7 @@ function isPublicAddress(address) {
   }
   if (family === 6) {
     const value = address.toLowerCase();
-    return value.startsWith('2') && !value.startsWith('2001:db8:') &&
+    return /^[23]/.test(value) && !value.startsWith('2001:db8:') &&
       !value.startsWith('2001:10:') && !value.startsWith('2002:');
   }
   return false;
@@ -53,7 +54,7 @@ function safeLookup(hostname, options, callback) {
 async function assertPublicProxyHost(host) {
   if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return false;
   if (net.isIP(host)) return isPublicAddress(host);
-  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(host)) return false;
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host)) return false;
   try {
     const addresses = await dns.promises.lookup(host, { all: true, verbatim: true });
     return addresses.length > 0 && addresses.every(item => isPublicAddress(item.address));
@@ -312,7 +313,18 @@ function rewriteUpstreamText(source, host, currentPath, contentType) {
       head + value.replace(/(^|,\s*)\/(?!\/)/g, '$1' + prefix + '/'));
     output = output.replace(/url\(\s*(["']?)\/(?!\/)/gi, 'url($1' + prefix + '/');
     output = output.replace(/(@import\s+)(["'])\/(?!\/)/gi, '$1$2' + prefix + '/');
-    const openShim = '<script>(function(){const parentOrigin=' + JSON.stringify(new URL(FRONTEND_URL).origin) + ';function route(u){if(u.protocol!=="https:"||u.username||u.password||!u.hostname||u.hostname==="localhost"||u.hostname.endsWith(".local")||u.hostname.endsWith(".internal"))return false;location.assign(location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash);return true;}window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}if(route(u))return window;}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;e.preventDefault();if(!route(u)){try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>';
+    const openShim = `<script>(function(){
+const parentOrigin=${JSON.stringify(new URL(FRONTEND_URL).origin)},nativeFetch=window.fetch.bind(window),NativeWS=window.WebSocket;
+function proxyURL(value){try{const u=new URL(value,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:")return u.href;if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return value;return location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash;}catch(e){return value;}}
+window.open=function(url){const next=proxyURL(url);if(next&&next!==url){location.assign(next);return window;}if(next)return window;return null;};
+window.fetch=function(input,init){try{if(input instanceof Request){const next=proxyURL(input.url);if(next!==input.url)input=new Request(next,input);}else input=proxyURL(input);}catch(e){}return nativeFetch(input,init);};
+const xhrOpen=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url){const args=Array.prototype.slice.call(arguments);args[1]=proxyURL(url);return xhrOpen.apply(this,args);};
+if(NativeWS){window.WebSocket=function(url,protocols){const next=proxyURL(String(url).replace(/^wss:/i,"https:")).replace(/^https:/i,"wss:");return protocols===undefined?new NativeWS(next):new NativeWS(next,protocols);};window.WebSocket.prototype=NativeWS.prototype;window.WebSocket.CONNECTING=NativeWS.CONNECTING;window.WebSocket.OPEN=NativeWS.OPEN;window.WebSocket.CLOSING=NativeWS.CLOSING;window.WebSocket.CLOSED=NativeWS.CLOSED;}
+function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}
+window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});
+document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;const next=proxyURL(u.href);if(next&&next!==u.href){e.preventDefault();location.assign(next);}else{try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);
+const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);
+})();</script>`;function route(u){if(u.protocol!=="https:"||u.username||u.password||!u.hostname||u.hostname==="localhost"||u.hostname.endsWith(".local")||u.hostname.endsWith(".internal"))return false;location.assign(location.origin+"/proxy/"+u.hostname.toLowerCase()+u.pathname+u.search+u.hash);return true;}window.open=function(url){if(!url)return null;try{const u=new URL(url,location.href);if(u.origin===location.origin||u.protocol==="blob:"||u.protocol==="data:"){location.assign(u.href);return window;}if(route(u))return window;}catch(e){}return null;};const ran=new Set();function report(){try{parent.postMessage({type:"sluurm:proxy-ready",url:location.href},parentOrigin)}catch(e){}}window.addEventListener("message",function(e){if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;const type=e.data.type;if(type==="sluurm:history-back"){history.back();return;}if(type==="sluurm:history-forward"){history.forward();return;}if(type==="sluurm:reload"){location.reload();return;}if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;e.data.scripts.forEach(function(item){if(!item||typeof item.code!=="string"||item.code.length>100000)return;const key=String(item.name||"script")+"|"+location.href;if(ran.has(key))return;ran.add(key);try{const script=document.createElement("script");script.textContent=item.code;(document.head||document.documentElement).appendChild(script);script.remove();}catch(err){}})});document.addEventListener("click",function(e){const a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{return;}if(u.origin===location.origin)return;e.preventDefault();if(!route(u)){try{parent.postMessage({type:"sluurm:external-blocked",url:u.href},parentOrigin)}catch(e){}}},true);const push=history.pushState,replace=history.replaceState;history.pushState=function(){const r=push.apply(this,arguments);report();return r;};history.replaceState=function(){const r=replace.apply(this,arguments);report();return r;};window.addEventListener("popstate",report);window.addEventListener("load",report,{once:true});if(document.readyState==="complete")setTimeout(report,0);})();</script>';
     const faviconTag = /<link\b[^>]*rel=["'](?:shortcut\s+)?icon["']/i.test(output) ? '' : '<link rel="icon" href="data:,">';
     // Preserve an upstream document's own <base> element. It is rewritten
     // above when its host is allowlisted; adding a second base before it
@@ -426,8 +438,9 @@ async function proxyHttp(req, res) {
   }
 }
 
+const websocketAgent = new https.Agent({ keepAlive: true, lookup: safeLookup });
 const proxy = httpProxy.createProxyServer({
-  changeOrigin: true, secure: true, xfwd: true, ws: true,
+  agent: websocketAgent, changeOrigin: true, secure: true, xfwd: true, ws: true,
   cookieDomainRewrite: '', autoRewrite: true, followRedirects: false,
   timeout: 60000, proxyTimeout: 60000
 });
