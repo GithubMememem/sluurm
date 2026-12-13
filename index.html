@@ -434,9 +434,17 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 :root{--ease:cubic-bezier(.22,1,.36,1);--ease-out:var(--ease);--t-press:.12s;--t-fast:.2s;--t-base:.3s;--t-slow:.45s;--t-lazy:.6s;--spring-island:.75s var(--ease);--spring-quick:.35s var(--ease);--spring-pop:.56s var(--ease)}
 /* Motion follows Vivarium's short, eased page arrivals and restrained card lift. */
 #view{animation:pageArrive var(--t-slow) cubic-bezier(.25,.1,.25,1) both}
-#view .cc60c-module__3gaoCG__section{animation:riseIn .52s var(--ease) both}
-#view .cc60c-module__3gaoCG__section:nth-of-type(2){animation-delay:.035s}
-#view .cc60c-module__3gaoCG__section:nth-of-type(3){animation-delay:.07s}
+#view .cc60c-module__3gaoCG__row{animation:riseIn .52s var(--ease) both}
+#view .cc60c-module__3gaoCG__row:nth-of-type(2){animation-delay:.035s}
+#view .cc60c-module__3gaoCG__row:nth-of-type(3){animation-delay:.07s}
+#view .cc60c-module__3gaoCG__row:nth-of-type(4){animation-delay:.105s}
+#view .cc60c-module__3gaoCG__row:nth-of-type(5){animation-delay:.14s}
+#view .cc60c-module__3gaoCG__row:nth-of-type(6){animation-delay:.175s}
+#view .cc60c-module__3gaoCG__panel{animation:riseIn .62s var(--ease) both}
+#view .cc60c-module__3gaoCG__featureCopy{transition:opacity .35s var(--ease),transform .45s var(--ease)}
+#view .cc60c-module__3gaoCG__head{transition:opacity var(--t-base) ease}
+#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{will-change:transform}
+@media(prefers-reduced-motion:reduce){#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{will-change:auto}}
 #view .cc60c-module__3gaoCG__tile{transition:transform var(--t-base) var(--ease),opacity var(--t-fast) ease,filter var(--t-fast) ease}
 #view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{overflow:hidden}
 #view .cc60c-module__3gaoCG__tile img{transition:transform .65s var(--ease),filter .35s ease}
@@ -455,7 +463,7 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
 @keyframes sluurmBarIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 @keyframes sluurmStageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(hover:none){#view .cc60c-module__3gaoCG__tile:hover,#view .detail-art:hover{transform:none}#view .cc60c-module__3gaoCG__tile:hover img{transform:none}}
-@media(prefers-reduced-motion:reduce){#view,#view .cc60c-module__3gaoCG__section,#view .page-head h1,#view .detail-layout,#view .detail-section,.sluurm-game-player,.sluurm-game-player-bar,.sluurm-game-player-stage{animation:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img,#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:none!important}#view .cc60c-module__3gaoCG__track{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){#view,#view .cc60c-module__3gaoCG__row,#view .page-head h1,#view .detail-layout,#view .detail-section,.sluurm-game-player,.sluurm-game-player-bar,.sluurm-game-player-stage{animation:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img,#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:none!important}#view .cc60c-module__3gaoCG__track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
