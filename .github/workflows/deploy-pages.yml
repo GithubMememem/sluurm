@@ -48,6 +48,7 @@ jobs:
             'c4eff1fbd15623a3fb9f5bfe25b08634fe5f0ea0ab50412e17fd0bb5d5aec60d' 'dist/assets/vivarium/cfbbe214935d5.css' \
             'f97db38f3c17a7e688f29febe383fd8f939a688b03389b48f3ecab121c8491b2' 'dist/assets/vivarium/dither.png' | sha256sum -c -
           if [ -d mall ]; then cp -R mall dist/mall; fi
+          if [ -d games ]; then cp -R games dist/games; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
