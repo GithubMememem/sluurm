@@ -230,6 +230,16 @@ function proxiedPath(host, value, currentPath = '/') {
 }
 
 function rewriteUpstreamText(source, host, currentPath, contentType) {
+  // Some catalog games are HTML documents wrapped in a bootstrap <script>
+  // that writes their real document with document.write(). Do not run HTML
+  // regex rewrites against markup inside that JavaScript string: injecting a
+  // <base> tag there corrupts the script and leaves the game blank.
+  const trimmedSource = String(source).trimStart();
+  const firstScriptEnd = trimmedSource.search(/<\/script\s*>/i);
+  const firstHead = trimmedSource.search(/<head\b/i);
+  if (/^<script\b/i.test(trimmedSource) && firstScriptEnd >= 0 && firstHead > -1 && firstHead < firstScriptEnd) {
+    return source;
+  }
   let output = source;
   const prefix = proxyPrefix(host);
   output = output.split('https://' + host).join(prefix).split('http://' + host).join(prefix);
