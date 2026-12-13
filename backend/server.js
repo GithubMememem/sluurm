@@ -559,9 +559,22 @@ function proxyURL(value,base){
     return socket?result.replace(/^https:/i,"wss:"):result;
   }catch{return value instanceof URL?value.href:value instanceof Request?value.url:value;}
 }
+function decodeTargetToken(token){
+  const base64=token.replace(/-/g,"+").replace(/_/g,"/");
+  const binary=atob(base64+"=".repeat((4-base64.length%4)%4));
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
 function upstreamLocation(){
   try{
-    const u=new URL(location.href),route=u.pathname.match(/^\\/proxy\\/([^/]+)(\\/.*)?$/);
+    const u=new URL(location.href);
+    const encoded=u.pathname.match(/^\\/proxy\\/([^/]+)\\/~\\/([A-Za-z0-9_-]+)$/);
+    if(encoded){
+      const target=new URL(decodeTargetToken(encoded[2]));
+      return target.hostname.toLowerCase()===encoded[1].toLowerCase()?target.href:u.href;
+    }
+    const route=u.pathname.match(/^\\/proxy\\/([^/]+)(\\/.*)?$/);
     const host=route?route[1]:readProxyHost();
     if(!host)return u.href;
     const path=route?(route[2]||"/"):u.pathname||"/";
