@@ -18,8 +18,17 @@ button{cursor:pointer}
 img{max-width:100%}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--primary,#fff);outline-offset:3px}
-#atmos,#grain{display:none!important}
-#view{position:relative;z-index:1;min-height:100vh}
+/* Fixed viewport atmosphere behind every route. */
+#atmos,#grain,#lights{position:fixed!important;inset:0!important;pointer-events:none!important}
+#atmos{z-index:0!important;display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important}
+#grain{z-index:0!important;display:block!important;opacity:.035!important;background-repeat:repeat!important;mix-blend-mode:screen}
+#lights{z-index:0!important;display:block!important;overflow:hidden!important}
+#lights:before,#lights:after{content:"";position:absolute;inset:-18%;pointer-events:none;filter:blur(58px);will-change:transform}
+#lights:before{background:radial-gradient(ellipse 43% 32% at 14% 17%,rgba(210,225,220,.10),transparent 72%),radial-gradient(ellipse 36% 29% at 82% 27%,rgba(150,185,174,.09),transparent 74%);animation:sluurm-fog-drift-a 34s ease-in-out infinite alternate}
+#lights:after{background:radial-gradient(ellipse 48% 30% at 53% 86%,rgba(215,224,220,.075),transparent 72%),radial-gradient(ellipse 30% 25% at 91% 72%,rgba(130,160,151,.07),transparent 74%);animation:sluurm-fog-drift-b 42s ease-in-out infinite alternate}
+@keyframes sluurm-fog-drift-a{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(2%,1.5%,0) scale(1.07)}}
+@keyframes sluurm-fog-drift-b{from{transform:translate3d(1%,1.5%,0) scale(1.04)}to{transform:translate3d(-2%,-1%,0) scale(1)}}
+#view{position:relative;z-index:1;min-height:100vh;background:transparent}
 .sr,.srOnly{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .ic{width:20px;height:20px;flex:0 0 auto}.ic.sm{width:14px;height:14px}
 .muted{color:var(--text-muted,rgba(255,255,255,.58))}
@@ -620,6 +629,19 @@ html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--s
  #view .sluurm-home-ambient span,#view .sluurm-feature-shell .cc60c-module__3gaoCG__art,
  #view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img{transition:none!important}
 }
+
+/* Full-window browser workspace; retain the current Sluurm type system. */
+#view .sluurm-browser-page{width:100%!important;max-width:none!important;min-height:100svh!important;margin:0!important;padding:84px 10px 12px!important}
+#view .sluurm-browser-page .sluurm-browser-shell{width:100%!important;height:calc(100svh - 104px)!important;min-height:420px!important;margin:0!important}
+#view .sluurm-browser-page .sluurm-browser-content{flex:1 1 auto!important;min-height:0!important}
+#view .sluurm-browser-page .sluurm-browser-frame{position:absolute!important;inset:0!important}
+#view .sluurm-browser-page .sluurm-browser-frame iframe{width:100%!important;height:100%!important;min-height:0!important}
+@media(max-width:700px){
+ #view .sluurm-browser-page{padding:76px 6px 8px!important}
+ #view .sluurm-browser-page .sluurm-browser-shell{height:calc(100svh - 94px)!important;min-height:390px!important;border-radius:11px}
+ #view .sluurm-browser-toolbar{gap:6px;padding:0 7px}
+ #view .sluurm-browser-nav button{width:29px}
+}
 </style>
 </head>
 <body>
@@ -1067,6 +1089,7 @@ let proxyHosts = [];
 let activeProxyTab = -1;
 let proxyHostsLoaded = false;
 let proxyHostsLoading = false;
+let proxyHostsPromise = null;
 function readProxyTabs() { try { const v = JSON.parse(localStorage.getItem(PROXY_TABS_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.url === "string").slice(0,12) : []; } catch { return []; } }
 function writeProxyTabs(v) { try { localStorage.setItem(PROXY_TABS_KEY, JSON.stringify(v.slice(0,12))); } catch {} }
 function proxyAddress(raw) {
@@ -1117,12 +1140,14 @@ function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl|
 function searchGoogle(raw) {
   const q = String(raw || "").trim();
   if (!q) { toast("Type something to search."); return; }
-  launchProxy("https://www.bing.com/search?q=" + encodeURIComponent(q));
+  launchProxy("https://www.google.com/search?q=" + encodeURIComponent(q));
 }
 async function launchProxy(raw) {
   try {
     const p = proxyAddress(raw), b = proxyBackendUrl();
     if (!b) throw new Error("Proxy service is not configured.");
+    await loadProxyHosts();
+    if (!proxyHosts.includes(p.host)) throw new Error(p.host + " is not enabled in this proxy. Only configured, authorized domains can be opened.");
     const f = $("#proxy-frame"), w = $("#proxy-browser"), n = $("#proxy-newtab");
     if (!f || !w || !n) throw new Error("Browser workspace is not ready. Reopen the Proxy page.");
     let tabs = readProxyTabs();
@@ -1214,25 +1239,29 @@ function renderProxyHosts() {
   });
 }
 function loadProxyHosts() {
-  if (proxyHostsLoaded) { renderProxyHosts(); return; }
-  if (proxyHostsLoading) return;
+  if (proxyHostsLoaded) { renderProxyHosts(); return Promise.resolve(proxyHosts); }
+  if (proxyHostsPromise) return proxyHostsPromise;
+  const backend = proxyBackendUrl();
+  if (!backend) return Promise.reject(new Error("Proxy service is not configured."));
   proxyHostsLoading = true;
-  const backend = window.SLUURM_DATA?.config?.backendUrl;
-  if (!backend) { proxyHostsLoading = false; return; }
-  fetch(backend.replace(/\/$/, "") + "/api/proxy-hosts", { cache: "no-store" })
+  proxyHostsPromise = fetch(backend + "/api/proxy-hosts", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("Proxy host list unavailable"); return r.json(); })
     .then(data => {
       proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^[a-z0-9.-]+$/.test(x)) : [];
       proxyHostsLoaded = true;
       proxyHostsLoading = false;
       renderProxyHosts();
+      return proxyHosts;
     })
-    .catch(() => {
+    .catch(error => {
       proxyHostsLoading = false;
+      proxyHostsPromise = null;
       const el = $("#proxy-host-list"), st = $("#proxy-service-state");
       if (el) el.innerHTML = '<span class="muted">Could not load the allowed-host list.</span>';
       if (st) st.textContent = "Service unavailable";
+      throw error;
     });
+  return proxyHostsPromise;
 }
 function readUserScripts(){try{const x=JSON.parse(localStorage.getItem("sluurm.userscripts.v1")||"[]");return Array.isArray(x)?x:[];}catch{return [];}}
 function saveUserScripts(x){try{localStorage.setItem("sluurm.userscripts.v1",JSON.stringify(x));return true;}catch{return false;}}
@@ -1908,7 +1937,9 @@ function lights() {
 }
 function init() {
   const l = document.createElement("link"); l.rel = "icon"; l.href = assets().logo || ""; document.head.appendChild(l);
-  /* Keep the background still and let the catalogue artwork carry the page. */
+  /* Start the shared atmosphere once; fixed layers stay behind every route. */
+  Atmos.start();
+  grain();
   document.addEventListener("click", onClick);
   window.addEventListener("message", handleProxyMessage);
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-file"){importUserScript(e.target.files&&e.target.files[0]);e.target.value="";}}); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
