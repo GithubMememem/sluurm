@@ -19,91 +19,32 @@ const app = express();
 // Railway sits behind one trusted reverse proxy; this keeps client IP handling valid.
 app.set('trust proxy', 1);
 const server = createServer(app);
-// Resolve every proxy hostname before connecting. Only globally routable addresses
-// are accepted, and the same validated DNS answers are reused by the socket lookup.
-function normalizeProxyHostname(value) {
-  let host = String(value || "").trim().toLowerCase();
-  if (host.startsWith("[") && host.endsWith("]")) host = host.slice(1, -1);
-  if (!net.isIP(host) && host.endsWith(".")) host = host.slice(0, -1);
-  return host;
-}
-
-function proxyAuthority(value) {
-  const host = normalizeProxyHostname(value);
-  return net.isIP(host) === 6 ? "[" + host + "]" : host;
-}
-
-function ipv6Words(address) {
-  let value = String(address).toLowerCase().split("%")[0];
-  if (value.includes(".")) {
-    const lastColon = value.lastIndexOf(":");
-    const ipv4 = value.slice(lastColon + 1).split(".").map(Number);
-    if (ipv4.length !== 4 || ipv4.some(part => !Number.isInteger(part) || part < 0 || part > 255)) return null;
-    const high = ((ipv4[0] << 8) | ipv4[1]).toString(16);
-    const low = ((ipv4[2] << 8) | ipv4[3]).toString(16);
-    value = value.slice(0, lastColon + 1) + high + ":" + low;
-  }
-  const halves = value.split("::");
-  if (halves.length > 2) return null;
-  const left = halves[0] ? halves[0].split(":") : [];
-  const right = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
-  let words;
-  if (halves.length === 2) {
-    const zeroCount = 8 - left.length - right.length;
-    if (zeroCount < 1) return null;
-    words = [...left, ...Array(zeroCount).fill("0"), ...right];
-  } else {
-    words = value.split(":");
-  }
-  if (words.length !== 8 || words.some(word => !/^[0-9a-f]{1,4}$/.test(word))) return null;
-  return words.map(word => parseInt(word, 16));
-}
-
+// The proxy accepts public HTTPS hosts, but never private, loopback or link-local
+// destinations. Apply the same DNS check at connection time to reduce rebinding risk.
 function isPublicAddress(address) {
   const family = net.isIP(address);
   if (family === 4) {
-    const parts = address.split(".").map(Number);
-    if (parts.length !== 4 || parts.some(part => !Number.isInteger(part) || part < 0 || part > 255)) return false;
-    const value = parts.reduce((result, part) => (result * 256 + part) >>> 0, 0);
-    const blocked = [
-      [0x00000000, 8], [0x0a000000, 8], [0x64400000, 10], [0x7f000000, 8],
-      [0xa9fe0000, 16], [0xac100000, 12], [0xc0000000, 24], [0xc0000200, 24],
-      [0xc0586300, 24], [0xc0a80000, 16], [0xa83f8110, 32] // Azure platform virtual IP, [0xc6120000, 15], [0xc6336400, 24],
-      [0xcb007100, 24], [0xe0000000, 4], [0xf0000000, 4]
-    ];
-    return !blocked.some(([base, prefix]) => {
-      const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
-      return (value & mask) === (base & mask);
-    });
-  }
-
-  if (family === 6) {
-    const words = ipv6Words(address);
-    if (!words) return false;
-    // Global-unicast 2000::/3 only; exclude special-use and documentation blocks.
-    if ((words[0] & 0xe000) !== 0x2000) return false;
-    if (words[0] === 0x2001 && (words[1] <= 0x01ff || words[1] === 0x0db8)) return false;
-    if (words[0] === 0x2002) return false; // 6to4
-    if (words[0] === 0x3fff && words[1] <= 0x0fff) return false; // documentation
+    const p = address.split('.').map(Number), [a,b] = p;
+    if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+    if (a === 100 && b >= 64 && b <= 127) return false;
+    if (a === 169 && b === 254) return false;
+    if (a === 172 && b >= 16 && b <= 31) return false;
+    if (a === 192 && (b === 0 || b === 168)) return false;
+    if (a === 198 && (b === 18 || b === 19 || b === 51)) return false;
+    if (a === 203 && b === 0) return false;
     return true;
+  }
+  if (family === 6) {
+    const value = address.toLowerCase();
+    return /^[23]/.test(value) && !value.startsWith('2001:db8:') &&
+      !value.startsWith('2001:10:') && !value.startsWith('2002:');
   }
   return false;
 }
-
-function isValidProxyHostname(value) {
-  const host = normalizeProxyHostname(value);
-  if (!host || host.length > 253 || host.includes("@") || host.includes("/") || host.includes("\\") ||
-      host.includes("..") || host.endsWith(".localhost") || host === "localhost" ||
-      host.endsWith(".local") || host.endsWith(".internal")) return false;
-  if (net.isIP(host)) return true;
-  return /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
-}
-
 const publicDnsCache = new Map();
 const PUBLIC_DNS_TTL_MS = 30_000;
 async function resolvePublicAddresses(hostname) {
-  const host = normalizeProxyHostname(hostname);
-  if (!isValidProxyHostname(host)) throw new Error("Invalid proxy hostname.");
+  const host = String(hostname || "").toLowerCase();
   const family = net.isIP(host);
   if (family) {
     if (!isPublicAddress(host)) throw new Error("Proxy destination resolves to a non-public address.");
@@ -113,9 +54,7 @@ async function resolvePublicAddresses(hostname) {
   const cached = publicDnsCache.get(host);
   if (cached && cached.expiresAt > now) return cached.promise;
   const pending = dns.promises.lookup(host, { all: true, verbatim: true }).then(addresses => {
-    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) {
-      throw new Error("Proxy destination resolves to a non-public address.");
-    }
+    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) throw new Error("Proxy destination resolves to a non-public address.");
     return addresses;
   }).catch(error => {
     const current = publicDnsCache.get(host);
@@ -124,36 +63,25 @@ async function resolvePublicAddresses(hostname) {
   });
   publicDnsCache.set(host, { expiresAt: now + PUBLIC_DNS_TTL_MS, promise: pending });
   if (publicDnsCache.size > 256) {
-    for (const [key, entry] of publicDnsCache) {
-      if (entry.expiresAt <= now || publicDnsCache.size > 256) publicDnsCache.delete(key);
+    for (const [key, value] of publicDnsCache) {
+      if (value.expiresAt <= now || publicDnsCache.size > 256) publicDnsCache.delete(key);
       if (publicDnsCache.size <= 192) break;
     }
   }
   return pending;
 }
-
 function safeLookup(hostname, options, callback) {
-  if (typeof options === "function") {
-    callback = options;
-    options = {};
-  }
   resolvePublicAddresses(hostname).then(addresses => {
-    const family = Number(options?.family || 0);
-    const matching = family ? addresses.filter(item => item.family === family) : addresses;
-    if (!matching.length) throw new Error("No public address matches the requested IP family.");
-    if (options?.all) return callback(null, matching);
-    return callback(null, matching[0].address, matching[0].family);
+    if (options?.all) return callback(null, addresses);
+    return callback(null, addresses[0].address, addresses[0].family);
   }).catch(callback);
 }
-
-async function assertPublicProxyHost(hostname) {
-  try {
-    return (await resolvePublicAddresses(hostname)).length > 0;
-  } catch {
-    return false;
-  }
+async function assertPublicProxyHost(host) {
+  if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return false;
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host) && !net.isIP(host)) return false;
+  try { await resolvePublicAddresses(host); return true; }
+  catch { return false; }
 }
-
 const upstreamAgent = new Agent({
   connections: 32,
   pipelining: 1,
@@ -172,6 +100,71 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
+// Destination permissions are configuration, never inferred from base64url input.
+// Exact hostnames and narrowly scoped "*.owned-domain.example" rules are accepted.
+function isValidProxyHostRule(value) {
+  const host = value.startsWith('*.') ? value.slice(2) : value;
+  return host.length <= 253 &&
+    /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
+}
+const allowedHosts = new Set(
+  (process.env.PROXY_ALLOWED_HOSTS || '')
+    .split(',')
+    .map(value => value.trim().toLowerCase())
+    .filter(value => value && isValidProxyHostRule(value))
+);
+
+// A bare domain is accepted only when its exact www-host is already approved.
+// This handles common canonical redirects without opening arbitrary domains or
+// adding wildcard subdomain access.
+function matchesAllowedProxyHost(host, rule) {
+  if (rule.startsWith('*.')) {
+    const suffix = rule.slice(1);
+    return host.endsWith(suffix) && host !== rule.slice(2);
+  }
+  return host === rule;
+}
+function canonicalProxyHost(value) {
+  const host = String(value || '').trim().toLowerCase();
+  if ([...allowedHosts].some(rule => matchesAllowedProxyHost(host, rule))) return host;
+  const wwwHost = 'www.' + host;
+  if ([...allowedHosts].some(rule => matchesAllowedProxyHost(wwwHost, rule))) return wwwHost;
+  return null;
+}
+function parseAllowedOriginRule(value) {
+  const raw = String(value || '').trim().toLowerCase();
+  const match = /^(https?):\/\/(\*\.)?([a-z0-9.-]+)(?::(\d{1,5}))?$/.exec(raw);
+  if (!match) return null;
+  const protocol = match[1] + ':';
+  const hostname = match[3];
+  if (!hostname || hostname.startsWith('.') || hostname.endsWith('.') || hostname.includes('..')) return null;
+  const port = Number(match[4] || (protocol === 'https:' ? 443 : 80));
+  // This router currently maps encoded targets to HTTPS :443 origins only.
+  if (protocol !== 'https:' || port !== 443) return null;
+  return { protocol, wildcard: Boolean(match[2]), hostname, port, source: raw };
+}
+const allowedOriginRules = (process.env.PROXY_ALLOWED_ORIGINS || '')
+  .split(',')
+  .map(parseAllowedOriginRule)
+  .filter(Boolean);
+
+function isAllowedProxyOrigin(target) {
+  if (!(target instanceof URL) || target.protocol !== 'https:') return false;
+  const targetPort = Number(target.port || 443);
+  if (targetPort !== 443) return false;
+  // Retain compatibility with explicitly listed legacy hosts.
+  if (canonicalProxyHost(target.hostname)) return true;
+  return allowedOriginRules.some(rule => {
+    if (target.protocol !== rule.protocol || targetPort !== rule.port) return false;
+    if (!rule.wildcard) return target.hostname.toLowerCase() === rule.hostname;
+    return target.hostname.toLowerCase().endsWith('.' + rule.hostname) &&
+      target.hostname.toLowerCase() !== rule.hostname;
+  });
+}
+function isAllowedProxyHostname(hostname) {
+  try { return isAllowedProxyOrigin(new URL('https://' + String(hostname || '').toLowerCase())); }
+  catch { return false; }
+}
 function encodeProxyTarget(target) {
   const url = target instanceof URL ? target.href : new URL(String(target)).href;
   return Buffer.from(url, 'utf8').toString('base64url');
@@ -193,6 +186,19 @@ function decodeProxyTarget(token) {
   target.hash = '';
   return target;
 }
+function publicProxyHostList() {
+  const result = new Set(allowedHosts);
+  for (const host of allowedHosts) {
+    if (host.startsWith('www.')) result.add(host.slice(4));
+  }
+  // Expose configured origin rules to the launcher so permitted dynamic
+  // subdomains can be entered without adding every hostname separately.
+  for (const rule of allowedOriginRules) {
+    result.add((rule.wildcard ? '*.' : '') + rule.hostname);
+  }
+  return [...result].sort();
+}
+
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
 
@@ -436,7 +442,7 @@ app.get('/api/catalog-source', async (_req, res) => {
 
 app.get('/api/proxy-hosts', (_req, res) => {
   res.set('Cache-Control', 'no-store');
-  return res.json({ hosts: [], policy: 'public-https-only' });
+  return res.json({ hosts: publicProxyHostList() });
 });
 
 // The HTTP proxy rewrites upstream navigation and asset paths so a proxied
@@ -453,16 +459,20 @@ const textTypes = /^(?:text\/|application\/(?:javascript|x-javascript|json|[^;]+
 function proxiedPath(host, value, currentPath = '/') {
   if (!value) return value;
   try {
-    const resolved = new URL(value, 'https://' + proxyAuthority(host) + currentPath);
-    if (resolved.protocol === 'http:') resolved.protocol = 'https:';
-    if (resolved.protocol !== 'https:' || !resolved.hostname || resolved.username || resolved.password ||
-        Number(resolved.port || 443) !== 443 || !isValidProxyHostname(resolved.hostname)) return value;
+    const resolved = new URL(value, 'https://' + host + currentPath);
     const resolvedHost = resolved.hostname.toLowerCase();
-    if (normalizeProxyHostname(resolvedHost) === normalizeProxyHostname(host)) {
+    if (resolved.protocol === 'http:') resolved.protocol = 'https:';
+    if (resolved.protocol !== 'https:' || !resolvedHost || resolved.username || resolved.password ||
+        resolvedHost === 'localhost' || resolvedHost.endsWith('.localhost') ||
+        resolvedHost.endsWith('.local') || resolvedHost.endsWith('.internal') ||
+        net.isIP(resolvedHost) && !isPublicAddress(resolvedHost)) return value;
+    if (isAllowedProxyOrigin(resolved)) {
+      return proxyPrefix(resolvedHost) + '/~/' + encodeProxyTarget(resolved);
+    }
+    if (canonicalProxyHost(resolvedHost)) {
       return proxyPrefix(resolvedHost) + resolved.pathname + resolved.search + resolved.hash;
     }
-    // The receiving route validates every DNS answer before opening a connection.
-    return proxyPrefix(resolvedHost) + '/~/' + encodeProxyTarget(resolved);
+    return value;
   } catch { return value; }
 }
 
@@ -741,24 +751,22 @@ if(typeof self.importScripts==="function"){
 
 async function proxyHttp(req, res) {
   const encodedTarget = req.proxyTarget instanceof URL ? req.proxyTarget : null;
-  const requestedHost = normalizeProxyHostname(req.params.host || (encodedTarget && encodedTarget.hostname) || '');
-  const host = encodedTarget ? normalizeProxyHostname(encodedTarget.hostname) : requestedHost;
-  if (!host || !isValidProxyHostname(host)) {
-    return res.status(400).type('text').send('Invalid proxy hostname.');
+  const requestedHost = String(req.params.host || (encodedTarget && encodedTarget.hostname) || '').toLowerCase();
+  const legacyHost = canonicalProxyHost(requestedHost);
+  const host = encodedTarget ? encodedTarget.hostname.toLowerCase() :
+    (legacyHost || (isAllowedProxyHostname(requestedHost) ? requestedHost : null));
+  if (!host) return res.status(403).type('text').send('This origin is not enabled. Add its exact HTTPS origin or a narrowly scoped subdomain rule to PROXY_ALLOWED_ORIGINS.');
+  if (encodedTarget && !isAllowedProxyOrigin(encodedTarget)) {
+    return res.status(403).type('text').send('The encoded target origin is not authorized.');
   }
-  if (encodedTarget && normalizeProxyHostname(encodedTarget.hostname) !== requestedHost) {
-    return res.status(400).type('text').send('Encoded target hostname does not match its route.');
-  }
-  if (!await assertPublicProxyHost(host)) {
-    return res.status(403).type('text').send('This destination does not resolve exclusively to public internet IP addresses.');
-  }
+  if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
   res.removeHeader('X-Frame-Options');
   res.removeHeader('Cross-Origin-Resource-Policy');
 
   let target;
   if (encodedTarget) {
-    // The complete URL was decoded and its hostname is checked; DNS/IP validation runs before connecting.
+    // The complete URL was decoded and origin-authorized by the route middleware.
     target = new URL(encodedTarget.href);
   } else {
     let upstreamPath = req.originalUrl.replace(/^\/proxy\/[^/]+/, '') || '/';
@@ -768,7 +776,7 @@ async function proxyHttp(req, res) {
     while (upstreamPath.includes(repeatedPrefix + '/')) {
       upstreamPath = upstreamPath.split(repeatedPrefix + '/').join('/');
     }
-    target = new URL(upstreamPath, 'https://' + proxyAuthority(host));
+    target = new URL(upstreamPath, 'https://' + host);
   }
   const headers = { ...req.headers };
   // Never forward client-supplied IP/forwarding headers to an upstream site.
@@ -907,17 +915,17 @@ proxy.on('error', (error, req, res) => {
   if (res && !res.writableEnded) res.end('The configured app host could not be reached.');
 });
 
-// Encoded full-target route. The route hostname must match the decoded URL;
-// DNS/IP validation is performed before the upstream connection.
+// Encoded full-target route. The hostname in the path is checked against the
+// decoded URL, and the decoded origin must match PROXY_ALLOWED_ORIGINS.
 app.use('/proxy/:host/~/:encodedTarget', (req, res) => {
   try {
     const target = decodeProxyTarget(req.params.encodedTarget);
     const routeHost = String(req.params.host || '').toLowerCase();
-    if (normalizeProxyHostname(target.hostname) !== normalizeProxyHostname(routeHost)) {
+    if (target.hostname.toLowerCase() !== routeHost) {
       return res.status(400).type('text').send('Encoded target hostname does not match its route.');
     }
-    if (!isValidProxyHostname(routeHost)) {
-      return res.status(400).type('text').send('Invalid proxy hostname.');
+    if (!isAllowedProxyOrigin(target)) {
+      return res.status(403).type('text').send('The encoded target origin is not authorized.');
     }
     req.proxyTarget = target;
     return proxyHttp(req, res);
@@ -933,7 +941,7 @@ server.on('upgrade', async (req, socket, head) => {
     try {
       const host = encodedMatch[1].toLowerCase();
       const target = decodeProxyTarget(encodedMatch[2]);
-      if (normalizeProxyHostname(target.hostname) !== normalizeProxyHostname(host) ||
+      if (target.hostname.toLowerCase() !== host || !isAllowedProxyOrigin(target) ||
           !await assertPublicProxyHost(host)) return socket.destroy();
       req.url = target.pathname + target.search;
       return proxy.ws(req, socket, head, {
@@ -946,11 +954,13 @@ server.on('upgrade', async (req, socket, head) => {
   }
   const match = req.url.match(/^\/proxy\/([^/]+)(\/.*)?$/);
   if (!match) return socket.destroy();
-  const host = normalizeProxyHostname(match[1]);
-  if (!isValidProxyHostname(host) || !await assertPublicProxyHost(host)) return socket.destroy();
+  const requestedHost = match[1].toLowerCase();
+  const host = canonicalProxyHost(requestedHost) ||
+    (isAllowedProxyHostname(requestedHost) ? requestedHost : null);
+  if (!host || !await assertPublicProxyHost(host)) return socket.destroy();
   req.url = match[2] || '/';
   proxy.ws(req, socket, head, {
-    target: 'wss://' + proxyAuthority(host), agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
+    target: 'wss://' + host, agent: websocketAgent, changeOrigin: true, secure: true, headers: { host }
   });
 });
 
