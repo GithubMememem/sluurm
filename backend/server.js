@@ -44,6 +44,7 @@ allowedHosts.add('www.google.com');
 allowedHosts.add('google.com');
 allowedHosts.add('raw.githubusercontent.com');
 allowedHosts.add('github.com');
+allowedHosts.add('sausi-7.github.io');
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
   'https://raw.githubusercontent.com/EML0073/Unblocked-Games/main/jokunlistea.js';
