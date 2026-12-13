@@ -1772,7 +1772,15 @@ function proxyFrameTarget(raw){
   try {
     const u = new URL(raw), backend = new URL(proxyBackendUrl());
     if (u.origin === backend.origin) {
-      const match = /^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);
+      const encoded = /^\\/proxy\\/([^/]+)\\/~\\/([A-Za-z0-9_-]+)$/.exec(u.pathname);
+      if (encoded) {
+        const token = encoded[2].replace(/-/g, "+").replace(/_/g, "/");
+        const binary = atob(token + "=".repeat((4 - token.length % 4) % 4));
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        const target = new URL(new TextDecoder().decode(bytes));
+        return target.hostname.toLowerCase() === encoded[1].toLowerCase() && proxyHostAllowed(target.hostname) ? target : null;
+      }
+      const match = /^\\/proxy\\/([^/]+)(\\/.*)?$/.exec(u.pathname);
       if (!match) return null;
       const target = new URL("https://" + match[1] + (match[2] || "/") + u.search + u.hash);
       return proxyHostAllowed(target.hostname) ? target : null;
