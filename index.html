@@ -361,6 +361,20 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 }
 
 </style>
+<style id="sluurm-final-polish">
+:root{--sluurm-font:var(--font-body,"Geist",Arial,sans-serif)}
+html,body,button,input,select,textarea,#header,#view,#view *{font-family:var(--sluurm-font)!important}
+#view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(16px,2.1vw,34px)!important;box-sizing:border-box}
+#view .cc60c-module__3gaoCG__root{--side:0px!important;width:100%!important;max-width:none!important}
+#view .cc60c-module__3gaoCG__flow,#view .cc60c-module__3gaoCG__main{width:100%!important;max-width:none!important;min-width:0}
+.sluurm-home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 22px;padding:0 2px}
+.sluurm-home-actions span{color:var(--text-muted,rgba(255,255,255,.58));font-size:12px}
+.sluurm-home-actions button,.sluurm-home-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid #ffffff1d;border-radius:999px;background:#ffffff08;color:#eee;font-size:11px;font-weight:650}
+.sluurm-home-actions button{background:#f03000;border-color:#f03000;color:#fff}
+.sluurm-home-actions button:hover{background:#ff4520}
+.sluurm-home-actions a:hover{background:#ffffff14}
+@media(max-width:600px){#view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{padding-inline:15px!important}.sluurm-home-actions{gap:8px}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -432,6 +446,20 @@ const verb = (it) => (it.type === "game" ? "Play" : "Open");
 const kindOf = (it) => (it.type === "game" ? "Game" : "App");
 const fmtDate = (s) => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
 const byUpdated = (a, b) => String(b.updated || "").localeCompare(String(a.updated || ""));
+const RECENT_PLAY_KEY = "sluurm.recently-played.v1";
+function readRecentPlayed() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(RECENT_PLAY_KEY) || "[]");
+    return Array.isArray(ids) ? ids.filter(id => BY_ID[id]).slice(0, 12) : [];
+  } catch { return []; }
+}
+function rememberPlayed(it) {
+  if (!it || !it.id) return;
+  try {
+    const ids = readRecentPlayed().filter(id => id !== it.id);
+    localStorage.setItem(RECENT_PLAY_KEY, JSON.stringify([it.id, ...ids].slice(0, 12)));
+  } catch {}
+}
 
 /* ---------- icons ---------- */
 const P = {
@@ -738,7 +766,11 @@ function viewHome() {
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const featured = games.filter((i) => i.featured || i.backdrop || i.cover).slice(0, 5);
   const hero = featured.length ? heroHTML(featured) : '<div class="cc60c-module__3gaoCG__root"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide"><div class="cc60c-module__3gaoCG__featureCopy"><div class="cc60c-module__3gaoCG__featureHead"><span>Sluurm</span></div><p class="cc60c-module__3gaoCG__text">Games, apps and services in one place.</p><div class="cc60c-module__3gaoCG__acts"><a class="cc60c-module__3gaoCG__play" href="#/games">' + ic("pad") + ' Explore games</a><a class="cc60c-module__3gaoCG__play" href="#/apps">Browse apps</a></div></div></section></div>';
-  let rows = trendingRow("r1");
+  const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
+  let rows = recentPlays.length
+    ? rowSection(secHead("Continue playing", "#/games"), recentPlays.map(wideCard).join(""), "")
+    : "";
+  rows += trendingRow("r1");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(wideCard).join(""), "Updated games and apps will appear here.");
   rows += trendingRow("r2");
   const genreCounts = {};
@@ -747,7 +779,9 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' + hero + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' + hero +
+    '<div class="sluurm-home-actions"><span>Not sure what to play?</span><button type="button" data-act="random-game">Surprise me</button><a href="#/games">Browse all games</a></div>' +
+    '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
@@ -1034,6 +1068,7 @@ function viewItem(id) {
     (it.year ? '<div><span>YEAR</span><b>' + esc(it.year) + '</b></div>' : '') +
     (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
     (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
+    (it.provider ? '<div><span>PROVIDER</span><b>' + esc(it.provider) + '</b></div>' : '') +
     (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
     (relatedItems.length ? '<section class="detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps"), null), relatedItems.map((item) => item.type === "app" ? appCard(item) : wideCard(item)).join(""), "No related items yet.") + '</section>' : '');
 }
@@ -1177,6 +1212,12 @@ function onClick(e) {
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
     case "play": if (it) play(it); break;
+    case "random-game": {
+      const choices = ITEMS.filter(item => item.type === "game" && item.url);
+      if (choices.length) play(choices[Math.floor(Math.random() * choices.length)]);
+      else toast("No playable games are available yet.");
+      break;
+    }
     case "userscript-remove": { const list=readUserScripts();list.splice(+t.dataset.index,1);saveUserScripts(list);renderUserScripts();break; }
     case "userscript-toggle": { const list=readUserScripts(),x=list[+t.dataset.index];if(!x)return;if(!x.matches?.length){toast("This script needs @match metadata.");break;}x.enabled=!x.enabled;saveUserScripts(list);renderUserScripts();if(x.enabled){const raw=$("#proxy-browser-address")?.value;if(raw){try{const p=proxyAddress(raw),b=proxyBackendUrl();sendMatchingUserScripts(b+"/proxy/"+p.host+p.url.pathname+p.url.search+p.url.hash);}catch{}}}toast(x.enabled?"Userscript enabled.":"Userscript disabled.");break; }
     case "userscript-open": { const panel=$("#userscript-panel"); if(panel){panel.hidden=!panel.hidden;renderUserScripts();} break; }
@@ -1323,7 +1364,8 @@ function mapSite(g) {
     "Youtube Music": "https://music.youtube.com/"
   };
   const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
-  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, hue: hashHue(String(g.title)), desc: (app ? "App" : genre + " game") + " added " + (fmtDate(added) || "recently") + "." };
+  const provider = g.provider || (raw ? "Offline HTML Games" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
+  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover: g.image || "", backdrop: g.image || "", raw, url, provider, hue: hashHue(String(g.title)), desc: (app ? "App" : genre + " game") + " added " + (fmtDate(added) || "recently") + "." };
 }
 function parseList(text) {
   const source = String(text || "").trim();
@@ -1377,8 +1419,17 @@ function parseList(text) {
   });
   return out;
 }
+function builtInGames() {
+  const base = new URL("./games/", window.location.href).href;
+  return [
+    { id: "sluurm-memory-match", type: "game", title: "Memory Match", year: 2026, genres: ["Puzzle"], updated: "2026-12-12", url: base + "memory-match.html", provider: "Sluurm Arcade", hue: 28, desc: "A quick matching game. Find all eight pairs in as few moves as you can." },
+    { id: "sluurm-snake", type: "game", title: "Snake", year: 2026, genres: ["Arcade"], updated: "2026-12-12", url: base + "snake.html", provider: "Sluurm Arcade", hue: 145, desc: "Guide the snake, collect dots and try to beat your high score." },
+    { id: "sluurm-2048", type: "game", title: "2048", year: 2026, genres: ["Puzzle"], updated: "2026-12-12", url: base + "2048.html", provider: "Sluurm Arcade", hue: 42, desc: "Slide matching number tiles together and work your way up to 2048." }
+  ];
+}
 function applyCatalog(list) {
-  ITEMS.length = 0; list.forEach((i) => ITEMS.push(i));
+  const merged = list.concat(builtInGames().filter(game => !list.some(item => item.id === game.id)));
+  ITEMS.length = 0; merged.forEach((i) => ITEMS.push(i));
   Object.keys(BY_ID).forEach((k) => { delete BY_ID[k]; }); ITEMS.forEach((i) => { BY_ID[i.id] = i; });
   refreshYearOptions();
 }
@@ -1404,10 +1455,16 @@ function play(it) {
   try {
     const destination = new URL(it.url, window.location.href);
     if (destination.protocol !== "https:" && destination.protocol !== "http:") throw new Error("Unsupported URL scheme");
+    rememberPlayed(it);
     const host = destination.hostname.toLowerCase();
-    const proxyHosts = Array.isArray(CFG.proxyHosts) ? CFG.proxyHosts : [];
-    if (proxyHosts.indexOf(host) < 0) {
-      toast("This destination is not configured for the Sluurm proxy yet.");
+    if (host === window.location.hostname.toLowerCase()) {
+      window.location.assign(destination.href);
+      return;
+    }
+    const configuredHosts = Array.isArray(CFG.proxyHosts) ? CFG.proxyHosts : [];
+    const permittedHosts = new Set([...configuredHosts, ...(Array.isArray(proxyHosts) ? proxyHosts : [])]);
+    if (!permittedHosts.has(host)) {
+      toast("This destination is not enabled on the Sluurm proxy yet.");
       return;
     }
     const backend = String(CFG.backendUrl || "").replace(/[/]+$/, "");
