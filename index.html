@@ -1378,13 +1378,13 @@ function html(r) {
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
 function setHero(i) {
   const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
+  if (!copies.length) return;
+  i = (i + copies.length) % copies.length; state.hero = i;
   const ambient = $(".sluurm-home-ambient span");
   const activeImage = art[i];
   if (ambient && activeImage && activeImage.tagName === "IMG" && activeImage.getAttribute("src")) {
-    ambient.style.backgroundImage = 'url("' + activeImage.src.replace(/["\\\\]/g, "\\\\$&") + '")';
+    ambient.style.backgroundImage = "url(" + JSON.stringify(activeImage.src) + ")";
   }
-  if (!copies.length) return;
-  i = (i + copies.length) % copies.length; state.hero = i;
   art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
   copies.forEach((copy, k) => {
     const active = k === i;
@@ -1632,13 +1632,13 @@ function mediaCandidates(raw) {
     const secure = new URL(parsed.href); secure.protocol = "https:";
     direct.push(secure.href);
   }
-  const youtube = /(?:^|\\.)ytimg\\.com$/i.test(parsed.hostname) &&
-    /\\/vi(?:_webp)?\\/([^/]+)\\/(?:maxresdefault|sddefault|hqdefault|mqdefault)\\.(?:jpg|webp)$/i.exec(parsed.pathname);
+  const youtube = /(?:^|\.)ytimg\.com$/i.test(parsed.hostname) &&
+    /\/vi(?:_webp)?\/([^/]+)\/(?:maxresdefault|sddefault|hqdefault|mqdefault)\.(?:jpg|webp)$/i.exec(parsed.pathname);
   if (youtube) {
     direct.push("https://i.ytimg.com/vi/" + youtube[1] + "/hqdefault.jpg");
     direct.push("https://i.ytimg.com/vi/" + youtube[1] + "/sddefault.jpg");
   }
-  const backend = String(CFG.backendUrl || "").replace(/\\/+$/, "");
+  const backend = String(CFG.backendUrl || "").replace(/\/+$/, "");
   const proxied = [];
   if (backend) {
     for (const candidate of direct) {
