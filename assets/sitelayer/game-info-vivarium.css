@@ -46,7 +46,7 @@
   transition:background .18s,color .18s,transform .18s!important;
 }
 #view .game-detail-rail a svg,#view .game-detail-rail button svg{width:17px!important;height:17px!important}
-#view .game-detail-rail a:hover,#view .game-detail-rail button:hover{background:rgba(255,255,255,.10)!important;color:#fff!important;transform:translateY(-1px)}
+#view .game-detail-rail a:hover,#view .game-detail-rail button:hover,#view .game-detail-rail button.active{background:rgba(255,255,255,.10)!important;color:#fff!important;transform:translateY(-1px)}
 #view .game-detail-rail-back{margin-bottom:5px!important;border-bottom:1px solid var(--detail-line)!important;border-radius:10px 10px 5px 5px!important;color:#fff!important}
 #view .game-detail-main{min-width:0!important;overflow:hidden!important;border-radius:22px!important}
 #view .game-detail-hero{
