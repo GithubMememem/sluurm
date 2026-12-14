@@ -2773,7 +2773,7 @@ document.addEventListener("input", onInput); document.addEventListener("keydown"
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
-  window.addEventListener("resize", () => { $$$(".cc60c-module__3gaoCG__track").forEach(updateArrows); });
+  window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
