@@ -2041,6 +2041,68 @@ function finishTour() {
   state.tourStep=0;go("#/");
 }
 
+
+function viewCommunity() {
+  return '<section class="page community-page"><div class="page-head"><div><span class="account-kicker">SLUURM COMMUNITY</span><h1>Community</h1><p class="muted">A shared room to talk about games and what you’re playing.</p></div><button class="discover-surprise" data-act="chat-refresh">Refresh chat</button></div>'+
+  '<div class="community-layout"><section class="account-panel community-chat-panel"><div class="community-chat-head"><div><span>PUBLIC ROOM</span><h2>The lobby</h2></div><span class="community-live"><i></i> Live updates</span></div>'+
+  '<div id="community-messages" class="community-messages" aria-live="polite"><div class="community-loading">Loading the lobby…</div></div>'+
+  '<div class="community-chat-compose"><textarea id="community-message" maxlength="500" rows="2" placeholder="Write a message… (Enter to send, Shift + Enter for a new line)"></textarea><button class="btn btn-light" data-act="chat-send">Send</button></div>'+
+  '<small class="community-note">Keep it friendly. Don’t share your phone number, email, location, or other private details. Messages are public.</small></section>'+
+  '<aside class="account-panel community-people-panel"><div class="community-chat-head"><div><span>PEOPLE</span><h2>Find users</h2></div></div><label class="community-user-search"><span>⌕</span><input id="community-user-search" type="search" placeholder="Search usernames"></label><div id="community-user-results" class="community-user-results"><p>Search for other Sluurm users.</p></div><div class="community-safety"><b>Keep control</b><p>Report messages that cross the line. Block accounts you don’t want to see. Private messages aren’t available in this room.</p></div></aside></div></section>';
+}
+function communityMessageHTML(m) {
+  const date=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+  return '<article class="community-message" data-message-id="'+Number(m.id)+'">'+
+    '<a class="community-message-avatar" href="#/profile/'+encodeURIComponent(m.username)+'">'+avatarHTML(m,"community-avatar")+'</a>'+
+    '<div class="community-message-body"><div class="community-message-meta"><a href="#/profile/'+encodeURIComponent(m.username)+'">'+esc(m.displayName||m.username)+'</a><span>@'+esc(m.username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
+    (m.username!==Auth.user()?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">Report</button><button data-act="chat-block" data-username="'+esc(m.username)+'" aria-label="Block user">Block</button></div>':"")+'</article>';
+}
+function scheduleCommunityPoll() {
+  clearTimeout(communityPollTimer);
+  if(parse().name!=="community")return;
+  communityPollTimer=setTimeout(async()=>{await loadCommunity(false);scheduleCommunityPoll();},5000);
+}
+async function loadCommunity(initial=true) {
+  const box=$("#community-messages");if(!box||!Auth.user())return;
+  if(initial){state.communityLastId=0;box.innerHTML='<div class="community-loading">Loading the lobby…</div>';}
+  try{
+    const result=await accountApi("/community/messages?after="+(initial?0:(state.communityLastId||0)));
+    const messages=result.messages||[];
+    if(initial)box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty">It’s quiet in here. Start the conversation.</div>';
+    else if(messages.length){const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",messages.map(communityMessageHTML).join(""));}
+    messages.forEach(m=>{state.communityLastId=Math.max(state.communityLastId||0,Number(m.id)||0);});
+    if(initial||messages.length)box.scrollTop=box.scrollHeight;
+  }catch(error){if(initial)box.innerHTML='<div class="community-empty">'+esc(error.message)+'</div>';}
+}
+async function sendCommunityMessage() {
+  const input=$("#community-message"),body=input?.value.trim();if(!body)return;
+  const button=$('[data-act="chat-send"]');if(button)button.disabled=true;
+  try{
+    const result=await accountApi("/community/messages",{method:"POST",body:JSON.stringify({body})});
+    if(input)input.value="";
+    const box=$("#community-messages"),empty=box?.querySelector(".community-empty");if(empty)empty.remove();
+    if(box&&result.message){box.insertAdjacentHTML("beforeend",communityMessageHTML(result.message));box.scrollTop=box.scrollHeight;state.communityLastId=Math.max(state.communityLastId||0,Number(result.message.id)||0);}
+  }catch(error){toast(error.message);}
+  finally{if(button)button.disabled=false;}
+}
+async function reportCommunityMessage(id) {
+  if(!window.confirm("Report this message to the Sluurm team?"))return;
+  try{await accountApi("/community/report",{method:"POST",body:JSON.stringify({messageId:Number(id),reason:"other"})});toast("Report submitted.");}
+  catch(error){toast(error.message);}
+}
+async function blockCommunityUser(username) {
+  if(!window.confirm("Block @"+username+"? Their messages will no longer appear in your lobby."))return;
+  try{await accountApi("/community/block",{method:"POST",body:JSON.stringify({username})});toast("User blocked.");await loadCommunity(true);}
+  catch(error){toast(error.message);}
+}
+async function searchCommunityUsers(query) {
+  const box=$("#community-user-results");if(!box)return;
+  try{
+    const result=await accountApi("/community/users?search="+encodeURIComponent(query||""));
+    box.innerHTML=(result.users||[]).length?result.users.map(user=>'<a class="community-user" href="#/profile/'+encodeURIComponent(user.username)+'">'+avatarHTML(user,"community-user-avatar")+'<span><b>'+esc(user.displayName||user.username)+'</b><small>@'+esc(user.username)+'</small></span><i>↗</i></a>').join(""):'<p>No users found.</p>';
+  }catch(error){box.innerHTML='<p>'+esc(error.message)+'</p>';}
+}
+
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
   const n = notes();
@@ -2137,8 +2199,13 @@ function paint(reset) {
     if (r.name === "item" && BY_ID[r.arg]) Atmos.setHue(hueOf(BY_ID[r.arg]));
     else if (r.name !== "home") Atmos.setHue(156);
     if (r.name === "home") setHero(0);
+    if (r.name === "account") loadAccountProfile();
+    if (r.name === "profile") loadPublicProfile(r.arg);
+    if (r.name === "community") { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); searchCommunityUsers(""); }
+    else clearTimeout(communityPollTimer);
+    if (user && !state.profileLoaded) loadAccountProfile();
     if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
-    $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
+    $(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   }
@@ -2255,6 +2322,7 @@ function onInput(e) {
     if (results) results.innerHTML = gridOf(list, "No titles match those filters.");
     if (count) count.textContent = list.length + (list.length === 1 ? " title" : " titles");
   } else if (t.id === "vsearch") { state.q.ver = t.value; const it = BY_ID[parse().arg]; if (it) $("#ver-list").innerHTML = versionsHTML(it); }
+  else if (t.id === "community-user-search") { clearTimeout(communitySearchTimer); communitySearchTimer=setTimeout(()=>searchCommunityUsers(t.value),220); }
 }
 function onKey(e) {
   const t = e.target;
