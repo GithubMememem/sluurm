@@ -1175,6 +1175,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <div id="grain" aria-hidden="true"></div>
 <header id="header" class="ccb9e-module__45KE7q__bar" hidden></header>
 <div id="community-dock-root" hidden></div>
+<div id="community-popover-root"></div>
 <main id="view"></main>
 <nav id="tabs" hidden aria-label="Main"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2091,7 +2092,7 @@ function formatJoinedAt(value) {
 }
 function followedCommunityUsers() { return ls.get("sluurm_community_follows_v1",[]); }
 function openCommunityUserCard(button) {
-  const host=$("#community-user-card-host")||$("#community-dock-root");
+  const host=$("#community-popover-root")||$("#community-user-card-host")||$("#community-dock-root");
   if(!host)return;
   const username=button.dataset.username||"";
   if(!username)return;
@@ -2136,7 +2137,7 @@ function communityMessageHTML(m) {
   return '<article class="community-message" data-message-id="'+Number(m.id)+'">'+
     '<button type="button" class="community-message-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
     '<div class="community-message-body"><div class="community-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
-    (own?"":'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>')+'</article>';
+    (Auth.user()&&!own?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>')+'</article>';
 }
 function scheduleCommunityPoll() {
   clearTimeout(communityPollTimer);
@@ -2166,7 +2167,7 @@ async function sendCommunityMessage() {
   const input=state.chatDockOpen?$("#community-dock-message"):$("#community-message");
   const body=input?.value.trim();if(!body)return;
   if(!Auth.user()){go("#/login");return;}
-  const button=state.chatDockOpen?$('#community-dock-root [data-act="chat-send"]'):$('[data-act="chat-send"]');
+  const button=state.chatDockOpen?$("#community-dock-root [data-act='chat-send']"):$("#view [data-act='chat-send']");
   if(button)button.disabled=true;
   try{
     const channel=state.communityChannel==="all"?"general":state.communityChannel;
