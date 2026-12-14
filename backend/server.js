@@ -407,11 +407,39 @@ app.get('/api/account/data', requireAccountToken, (req, res) => {
 });
 
 app.put('/api/account/data', requireAccountToken, (req, res) => {
-  const data = normalizeAccountData(req.body);
-  if (!data) {
+  const incoming = normalizeAccountData(req.body);
+  if (!incoming) {
     return res.status(400).json({ error: 'Account data must be a JSON object.' });
   }
   try {
+    // Keep history additive across devices so a save from one device cannot
+    // accidentally erase a newer game launch recorded by another device.
+    const existingRow = getAccountData.get(req.accountUser.id);
+    let existing = { library: [], follows: [], history: [] };
+    if (existingRow?.data_json) {
+      try {
+        existing = normalizeAccountData(JSON.parse(existingRow.data_json)) || existing;
+      } catch {
+        console.error('account data record could not be parsed for user:', req.accountUser.id);
+      }
+    }
+    const mergeList = (primary, secondary, limit) => {
+      const result = [], seen = new Set();
+      for (const item of [...primary, ...secondary]) {
+        if (typeof item !== 'string' || seen.has(item)) continue;
+        seen.add(item);
+        result.push(item);
+        if (result.length >= limit) break;
+      }
+      return result;
+    };
+    const clearHistory = req.body?.clearHistory === true;
+    const data = {
+      // Library and follows keep their replacement semantics so removals stay removed.
+      library: incoming.library,
+      follows: incoming.follows,
+      history: clearHistory ? [] : mergeList(incoming.history, existing.history, 100)
+    };
     saveAccountData.run(req.accountUser.id, JSON.stringify(data));
     res.set('Cache-Control', 'no-store');
     return res.json({ data, saved: true });
