@@ -74,7 +74,7 @@
   background:#fff!important;
   color:#090909!important;
   box-shadow:rgba(0,0,0,.5) 0 10px 26px -12px!important;
-  font:700 20px/1 inherit!important;
+  font-family:inherit!important;font-size:20px!important;font-weight:700!important;line-height:1!important;
   letter-spacing:0!important;
   transition:background var(--sluurm-v-fast) var(--sluurm-v-ease),transform var(--sluurm-v-fast) var(--sluurm-v-ease),filter var(--sluurm-v-fast)!important;
 }
