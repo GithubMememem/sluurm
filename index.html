@@ -1281,7 +1281,9 @@ function encodeSaveFrameName(id){
 }
 function handleGameSaveMessage(event){
   const frame=$("#sluurm-game-player iframe");
-  if(!frame||!event.data||event.data.type!=="sluurm:game-save"||event.source!==frame.contentWindow)return;
+  // Game frames can contain nested same-origin frames; trust only the configured
+  // backend origin and the active player's exact catalogue ID.
+  if(!frame||!event.data||event.data.type!=="sluurm:game-save")return;
   let origin="";try{origin=new URL(CFG.backendUrl).origin;}catch{}
   if(!origin||event.origin!==origin||event.data.gameId!==frame.dataset.sluurmGameId)return;
   if(writeGameCheckpoint(event.data.gameId,event.data.storage,event.data.savedAt)){
