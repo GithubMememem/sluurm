@@ -268,7 +268,7 @@ const saveAccountData = db.prepare(`
     updated_at = CURRENT_TIMESTAMP
 `);
 
-db.exec(\x60CREATE TABLE IF NOT EXISTS user_profiles (user_id INTEGER PRIMARY KEY, display_name TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', avatar_data TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS community_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE INDEX IF NOT EXISTS idx_community_messages_created ON community_messages(id DESC); CREATE TABLE IF NOT EXISTS community_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, reporter_id INTEGER NOT NULL, message_id INTEGER NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(reporter_id, message_id)); CREATE TABLE IF NOT EXISTS community_blocks (blocker_id INTEGER NOT NULL, blocked_id INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(blocker_id, blocked_id), CHECK(blocker_id <> blocked_id));\x60);
+db.exec("CREATE TABLE IF NOT EXISTS user_profiles (user_id INTEGER PRIMARY KEY, display_name TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', avatar_data TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS community_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE INDEX IF NOT EXISTS idx_community_messages_created ON community_messages(id DESC); CREATE TABLE IF NOT EXISTS community_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, reporter_id INTEGER NOT NULL, message_id INTEGER NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(reporter_id, message_id)); CREATE TABLE IF NOT EXISTS community_blocks (blocker_id INTEGER NOT NULL, blocked_id INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(blocker_id, blocked_id), CHECK(blocker_id <> blocked_id));"); CREATE TABLE IF NOT EXISTS community_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE INDEX IF NOT EXISTS idx_community_messages_created ON community_messages(id DESC); CREATE TABLE IF NOT EXISTS community_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, reporter_id INTEGER NOT NULL, message_id INTEGER NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(reporter_id, message_id)); CREATE TABLE IF NOT EXISTS community_blocks (blocker_id INTEGER NOT NULL, blocked_id INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(blocker_id, blocked_id), CHECK(blocker_id <> blocked_id));\x60);
 const makeToken = user => jwt.sign(
   { sub: String(user.id), username: user.username },
   JWT_SECRET,
@@ -504,7 +504,7 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
 const getProfileByUser = db.prepare('SELECT display_name, bio, avatar_data, updated_at FROM user_profiles WHERE user_id = ?');
 const saveProfile = db.prepare("INSERT INTO user_profiles (user_id, display_name, bio, avatar_data, updated_at) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET display_name=excluded.display_name, bio=excluded.bio, avatar_data=excluded.avatar_data, updated_at=CURRENT_TIMESTAMP");
 const findPublicUser = db.prepare('SELECT id, username, created_at FROM users WHERE username = ? COLLATE NOCASE');
-const listCommunityUsers = db.prepare("SELECT u.username, p.display_name, p.bio, p.avatar_data FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id WHERE u.username LIKE ? ESCAPE '\\' COLLATE NOCASE ORDER BY u.username COLLATE NOCASE LIMIT 24");
+const listCommunityUsers = db.prepare("SELECT u.username, p.display_name, p.bio, p.avatar_data FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id WHERE u.username LIKE ? COLLATE NOCASE ORDER BY u.username COLLATE NOCASE LIMIT 24");
 function publicProfile(user) {
   const p = getProfileByUser.get(user.id) || {};
   return { username:user.username, displayName:p.display_name || user.username, bio:p.bio || '', avatar:p.avatar_data || '', joinedAt:user.created_at || null };
@@ -544,7 +544,62 @@ app.put('/api/profile/me', requireAccountToken, (req, res) => {
   return res.json({ profile:publicProfile(findPublicUser.get(req.accountUser.username)), saved:true });
 });
 app.get('/api/community/users', requireAccountToken, (req, res) => {
-  const query = String(req.query.search || '').trim().slice(0,32).replace(/[\\%_]/g, '\\
+  const query = String(req.query.search || '').trim().slice(0,32).replace(/[^\w -]/g, '');
+  const users = listCommunityUsers.all('%' + query + '%')
+    .filter(user => user.username.toLowerCase() !== req.accountUser.username.toLowerCase())
+    .map(user => ({ username:user.username, displayName:user.display_name || user.username, bio:user.bio || '', avatar:user.avatar_data || '' }));
+  return res.json({ users });
+});
+const getCommunityMessages = db.prepare("SELECT m.id,m.user_id,u.username,m.body,m.created_at,p.display_name,p.avatar_data FROM community_messages m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles p ON p.user_id=u.id WHERE m.id>? AND m.user_id NOT IN (SELECT blocked_id FROM community_blocks WHERE blocker_id=? UNION SELECT blocker_id FROM community_blocks WHERE blocked_id=?) ORDER BY m.id DESC LIMIT 60");
+const insertCommunityMessage = db.prepare('INSERT INTO community_messages (user_id, body) VALUES (?, ?)');
+const lastCommunityMessage = db.prepare('SELECT created_at FROM community_messages WHERE user_id = ? ORDER BY id DESC LIMIT 1');
+const reportCommunityMessage = db.prepare('INSERT OR IGNORE INTO community_reports (reporter_id, message_id, reason) VALUES (?, ?, ?)');
+const findCommunityMessage = db.prepare('SELECT id, user_id FROM community_messages WHERE id = ?');
+const addCommunityBlock = db.prepare('INSERT OR IGNORE INTO community_blocks (blocker_id, blocked_id) VALUES (?, ?)');
+const removeCommunityBlock = db.prepare('DELETE FROM community_blocks WHERE blocker_id = ? AND blocked_id = ?');
+const findBlockedUser = db.prepare('SELECT id, username FROM users WHERE username = ? COLLATE NOCASE');
+const listCommunityBlocks = db.prepare('SELECT u.username FROM community_blocks b JOIN users u ON u.id=b.blocked_id WHERE b.blocker_id=? ORDER BY u.username COLLATE NOCASE');
+const unsafeCommunityText = [/https?:\/\//i, /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i, /(?:\+?\d[\d\s().-]{7,}\d)/, /\b(?:kill yourself|kys|send nudes|nudes|porn|rape|doxx|doxing)\b/i];
+const communityLimiter = rateLimit({ windowMs:60000, limit:12, standardHeaders:true, legacyHeaders:false });
+app.get('/api/community/messages', requireAccountToken, (req, res) => {
+  const after = Math.max(0, Math.floor(Number(req.query.after) || 0));
+  const rows = getCommunityMessages.all(after, req.accountUser.id, req.accountUser.id).reverse();
+  return res.json({ messages:rows.map(row => ({ id:row.id, username:row.username, displayName:row.display_name || row.username, avatar:row.avatar_data || '', body:row.body, createdAt:row.created_at })) });
+});
+app.post('/api/community/messages', requireAccountToken, communityLimiter, (req, res) => {
+  const body = typeof req.body?.body === 'string' ? req.body.body.trim() : '';
+  if (!body || body.length > 500) return res.status(400).json({ error:'Messages must be 1–500 characters.' });
+  if (unsafeCommunityText.some(pattern => pattern.test(body))) return res.status(400).json({ error:'That message cannot be posted. Keep contact details and unsafe content out of chat.' });
+  const previous = lastCommunityMessage.get(req.accountUser.id);
+  if (previous && Date.now() - new Date(previous.created_at.replace(' ','T') + 'Z').getTime() < 3000) return res.status(429).json({ error:'Wait a moment before sending another message.' });
+  const result = insertCommunityMessage.run(req.accountUser.id, body);
+  const user = findPublicUser.get(req.accountUser.username), profile = publicProfile(user);
+  return res.status(201).json({ message:{ id:Number(result.lastInsertRowid), username:user.username, displayName:profile.displayName, avatar:profile.avatar, body, createdAt:new Date().toISOString() } });
+});
+app.post('/api/community/report', requireAccountToken, (req, res) => {
+  const messageId = Math.floor(Number(req.body?.messageId)), reason = String(req.body?.reason || '');
+  if (!Number.isSafeInteger(messageId) || messageId < 1 || !['spam','harassment','unsafe','other'].includes(reason)) return res.status(400).json({ error:'Choose a valid message and report reason.' });
+  const message = findCommunityMessage.get(messageId);
+  if (!message || message.user_id === req.accountUser.id) return res.status(404).json({ error:'Message not found.' });
+  reportCommunityMessage.run(req.accountUser.id, messageId, reason);
+  return res.json({ reported:true });
+});
+app.get('/api/community/blocks', requireAccountToken, (req, res) => res.json({ usernames:listCommunityBlocks.all(req.accountUser.id).map(row => row.username) }));
+app.post('/api/community/block', requireAccountToken, (req, res) => {
+  const username = String(req.body?.username || '').trim().slice(0,32);
+  if (!validUsername(username)) return res.status(400).json({ error:'Invalid username.' });
+  const target = findBlockedUser.get(username);
+  if (!target || target.id === req.accountUser.id) return res.status(404).json({ error:'User not found.' });
+  addCommunityBlock.run(req.accountUser.id, target.id);
+  return res.json({ blocked:true });
+});
+app.delete('/api/community/block/:username', requireAccountToken, (req, res) => {
+  const target = findBlockedUser.get(String(req.params.username || '').trim().slice(0,32));
+  if (!target) return res.status(404).json({ error:'User not found.' });
+  removeCommunityBlock.run(req.accountUser.id, target.id);
+  return res.json({ blocked:false });
+});
+
 app.get('/api/catalog-source', async (_req, res) => {');
   const users = listCommunityUsers.all('%' + query + '%')
     .filter(user => user.username.toLowerCase() !== req.accountUser.username.toLowerCase())
