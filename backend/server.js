@@ -271,6 +271,7 @@ const saveAccountData = db.prepare(`
 db.exec("CREATE TABLE IF NOT EXISTS user_profiles (user_id INTEGER PRIMARY KEY, display_name TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', avatar_data TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS community_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE INDEX IF NOT EXISTS idx_community_messages_created ON community_messages(id DESC); CREATE TABLE IF NOT EXISTS community_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, reporter_id INTEGER NOT NULL, message_id INTEGER NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(reporter_id, message_id)); CREATE TABLE IF NOT EXISTS community_blocks (blocker_id INTEGER NOT NULL, blocked_id INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(blocker_id, blocked_id), CHECK(blocker_id <> blocked_id));");
 const communityMessageColumns = db.prepare("PRAGMA table_info(community_messages)").all();
 if (!communityMessageColumns.some(column => column.name === "channel")) db.exec("ALTER TABLE community_messages ADD COLUMN channel TEXT NOT NULL DEFAULT 'general'");
+db.exec("CREATE TABLE IF NOT EXISTS community_presence (user_id INTEGER PRIMARY KEY, last_seen INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE); CREATE INDEX IF NOT EXISTS idx_community_presence_last_seen ON community_presence(last_seen);");
 
 const makeToken = user => jwt.sign(
   { sub: String(user.id), username: user.username },
@@ -582,6 +583,19 @@ app.get('/api/community/messages', optionalAccountToken, communityReadLimiter, (
   const rows = getCommunityMessages.all(after, channel, channel, viewerId, viewerId).reverse();
   res.set('Cache-Control','no-store');
   return res.json({ messages:rows.map(row => ({ id:row.id, username:row.username, displayName:row.display_name || row.username, avatar:row.avatar_data || '', body:row.body, channel:row.channel || 'general', createdAt:row.created_at })) });
+});
+const touchCommunityPresence = db.prepare("INSERT INTO community_presence (user_id,last_seen) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen");
+const countCommunityPresence = db.prepare("SELECT COUNT(*) AS count FROM community_presence WHERE last_seen > ?");
+app.get('/api/community/presence', communityReadLimiter, (_req, res) => {
+  const now = Math.floor(Date.now()/1000);
+  const row = countCommunityPresence.get(now - 50);
+  return res.json({ count:Number(row?.count || 0), windowSeconds:50 });
+});
+app.post('/api/community/presence', requireAccountToken, communityReadLimiter, (req, res) => {
+  const now = Math.floor(Date.now()/1000);
+  touchCommunityPresence.run(req.accountUser.id, now);
+  db.prepare("DELETE FROM community_presence WHERE last_seen < ?").run(now - 86400);
+  return res.json({ ok:true });
 });
 app.post('/api/community/messages', requireAccountToken, communityLimiter, (req, res) => {
   const body = typeof req.body?.body === 'string' ? req.body.body.trim() : '';
