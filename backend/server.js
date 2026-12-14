@@ -635,6 +635,122 @@ function upstreamLocation(){
     return new URL("https://"+host+path+u.search+u.hash).href;
   }catch{return location.href;}
 }
+// Give each game a separate browser-storage namespace and restore its last checkpoint.
+const launchSave=(function(){
+  try{
+    const pieces=String(window.name||"").split(":");
+    if(pieces.length===3 && pieces[0]==="sluurm-save" &&
+       /^[A-Za-z0-9._-]{1,160}$/.test(pieces[1]) &&
+       /^[A-Za-z0-9_-]*$/.test(pieces[2])){
+      try{sessionStorage.setItem("__sluurm_game_id",pieces[1]);}catch{}
+      const decoded=pieces[2]?JSON.parse(decodeTargetToken(pieces[2])):{};
+      window.name="";
+      return {gameId:pieces[1],storage:decoded&&typeof decoded==="object"&&!Array.isArray(decoded)?decoded:{}};
+    }
+    return {gameId:sessionStorage.getItem("__sluurm_game_id")||"",storage:null};
+  }catch{return {gameId:"",storage:null};}
+})();
+const saveGameId=launchSave.gameId;
+const nativeLocalStorage=window.localStorage;
+const saveStoragePrefix=saveGameId?"__sluurm_game_"+saveGameId+":":"";
+let saveTimer=null;
+function scopedStorageKeys(){
+  const keys=[];
+  if(!saveStoragePrefix)return keys;
+  for(let i=0;i<nativeLocalStorage.length;i++){
+    const key=nativeLocalStorage.key(i);
+    if(key&&key.indexOf(saveStoragePrefix)===0)keys.push(key.slice(saveStoragePrefix.length));
+  }
+  return keys;
+}
+function reportGameSave(){
+  if(!saveGameId)return;
+  try{
+    const storage={};let size=0;
+    scopedStorageKeys().forEach(function(key){
+      const value=nativeLocalStorage.getItem(saveStoragePrefix+key);
+      if(typeof value!=="string"||size+key.length+value.length>48000)return;
+      storage[key]=value;size+=key.length+value.length;
+    });
+    window.top.postMessage({type:"sluurm:game-save",gameId:saveGameId,storage:storage,savedAt:Date.now()},parentOrigin);
+  }catch{}
+}
+function scheduleGameSave(){
+  if(!saveGameId)return;
+  if(saveTimer)clearTimeout(saveTimer);
+  saveTimer=setTimeout(reportGameSave,850);
+}
+if(saveGameId){
+  const methods={
+    get length(){return scopedStorageKeys().length;},
+    key(index){const keys=scopedStorageKeys();return keys[index]===undefined?null:keys[index];},
+    getItem(key){return nativeLocalStorage.getItem(saveStoragePrefix+String(key));},
+    setItem(key,value){nativeLocalStorage.setItem(saveStoragePrefix+String(key),String(value));scheduleGameSave();},
+    removeItem(key){nativeLocalStorage.removeItem(saveStoragePrefix+String(key));scheduleGameSave();},
+    clear(){scopedStorageKeys().forEach(key=>nativeLocalStorage.removeItem(saveStoragePrefix+key));scheduleGameSave();}
+  };
+  const storageFacade=new Proxy(methods,{
+    get(target,property){
+      if(property in target)return Reflect.get(target,property);
+      if(typeof property==="string")return nativeLocalStorage.getItem(saveStoragePrefix+property);
+      return undefined;
+    },
+    set(target,property,value){
+      if(typeof property==="string"){
+        nativeLocalStorage.setItem(saveStoragePrefix+property,String(value));
+        scheduleGameSave();
+        return true;
+      }
+      return false;
+    }
+  });
+  try{
+    Object.defineProperty(window,"localStorage",{configurable:true,enumerable:true,get:function(){return storageFacade;}});
+  }catch{
+    try{
+      const proto=window.Storage&&window.Storage.prototype;
+      if(proto){
+        const get=proto.getItem,set=proto.setItem,remove=proto.removeItem,clear=proto.clear,key=proto.key;
+        proto.getItem=function(name){return this===nativeLocalStorage?get.call(this,saveStoragePrefix+String(name)):get.call(this,name);};
+        proto.setItem=function(name,value){
+          const result=this===nativeLocalStorage?set.call(this,saveStoragePrefix+String(name),value):set.call(this,name,value);
+          if(this===nativeLocalStorage)scheduleGameSave();
+          return result;
+        };
+        proto.removeItem=function(name){
+          const result=this===nativeLocalStorage?remove.call(this,saveStoragePrefix+String(name)):remove.call(this,name);
+          if(this===nativeLocalStorage)scheduleGameSave();
+          return result;
+        };
+        proto.clear=function(){
+          if(this===nativeLocalStorage){
+            scopedStorageKeys().forEach(name=>remove.call(this,saveStoragePrefix+name));
+            scheduleGameSave();return;
+          }
+          return clear.call(this);
+        };
+        proto.key=function(index){
+          if(this!==nativeLocalStorage)return key.call(this,index);
+          const names=scopedStorageKeys();return names[index]===undefined?null:names[index];
+        };
+      }
+    }catch{}
+  }
+  if(launchSave.storage&&typeof launchSave.storage==="object"){
+    Object.entries(launchSave.storage).forEach(([key,value])=>{
+      if(typeof key==="string"&&typeof value==="string"&&key.length<=512&&value.length<=16000){
+        try{nativeLocalStorage.setItem(saveStoragePrefix+key,value);}catch{}
+      }
+    });
+  }
+  window.addEventListener("message",function(event){
+    if(event.source!==window.parent||event.origin!==parentOrigin||!event.data)return;
+    if(event.data.type==="sluurm:save-now")reportGameSave();
+  });
+  window.addEventListener("pagehide",reportGameSave);
+  window.addEventListener("beforeunload",reportGameSave);
+  setInterval(reportGameSave,12000);
+}
 function encodeTarget(value){
   const bytes=new TextEncoder().encode(value);
   let binary="";
