@@ -1935,6 +1935,112 @@ function headerHTML(user) {
  '</div></div></div>';
 }
 
+
+const COMMUNITY_API = "/api";
+let communityPollTimer = null, communitySearchTimer = null;
+function accountToken() { return ls.get("sluurm_session_v1", null)?.token || ""; }
+async function accountApi(path, options = {}) {
+  const token = accountToken();
+  if (!token) throw new Error("Sign in to use this feature.");
+  const headers = { "Authorization":"Bearer "+token, ...(options.body ? {"Content-Type":"application/json"} : {}), ...(options.headers||{}) };
+  let response;
+  try { response = await fetch(CFG.backendUrl + COMMUNITY_API + path, { ...options, headers, credentials:"include", cache:"no-store" }); }
+  catch { throw new Error("Sluurm could not reach the account service."); }
+  let data = {};
+  try { data = await response.json(); } catch {}
+  if (!response.ok) throw new Error(data.error || "That request did not work.");
+  return data;
+}
+function avatarHTML(profile, className) {
+  const name = profile?.displayName || profile?.username || "?";
+  return '<span class="'+esc(className||"slu-avatar")+'">'+(profile?.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<b>'+esc(name.slice(0,1).toUpperCase())+'</b>')+'</span>';
+}
+function viewAccount() {
+  const p=state.accountProfile||{username:Auth.user(),displayName:Auth.user(),bio:"",avatar:""};
+  const library=Lib.get().length, history=readRecentPlayed().length;
+  return '<section class="page account-page"><div class="page-head"><div><span class="account-kicker">YOUR SPACE</span><h1>Account</h1><p class="muted">Manage your Sluurm profile and preferences.</p></div><a class="discover-surprise" href="#/tour">Take the site tour</a></div>'+
+  '<div class="account-layout"><section class="account-panel profile-edit-panel"><div class="account-panel-head"><div><span>PROFILE</span><h2>Your profile</h2></div><a class="account-text-link" href="#/profile/'+encodeURIComponent(Auth.user()||"")+'">View public profile ↗</a></div>'+
+  '<div class="profile-edit-top"><div id="profile-avatar-preview">'+avatarHTML(p,"account-avatar")+'</div><div><b>@'+esc(Auth.user()||"")+'</b><p>Choose a picture that represents you.</p><label class="account-upload" for="profile-picture">Upload picture</label><input id="profile-picture" type="file" accept="image/png,image/jpeg,image/webp" hidden><small>PNG, JPEG or WebP · max 5 MB</small></div></div>'+
+  '<div class="field"><label for="profile-display-name">Display name</label><input class="input" id="profile-display-name" maxlength="32" value="'+esc(p.displayName||"")+'" placeholder="How people see you"></div>'+
+  '<div class="field"><label for="profile-bio">Bio</label><textarea class="input account-bio-input" id="profile-bio" maxlength="160" placeholder="A little about you">'+esc(p.bio||"")+'</textarea><small class="account-char-count">Up to 160 characters</small></div>'+
+  '<div class="account-save-row"><span id="profile-save-status">Changes are visible on your public profile.</span><button class="btn btn-light" data-act="account-save">Save profile</button></div></section>'+
+  '<aside class="account-side"><section class="account-panel account-stat-panel"><span>YOUR SLUURM</span><div class="account-stat-grid"><div><b>'+library+'</b><small>Saved titles</small></div><div><b>'+history+'</b><small>Recently played</small></div></div><a href="#/library">Open your library ↗</a></section>'+
+  '<section class="account-panel account-links-panel"><span>QUICK LINKS</span><a href="#/community">Community chat <i>↗</i></a><a href="#/history">Play history <i>↗</i></a><a href="#/tour">Site tour <i>↗</i></a></section>'+
+  '<section class="account-panel account-safety-panel"><span>COMMUNITY CONTROLS</span><p>Chat is public. You can report messages and block accounts. Never post private contact details.</p></section></aside></div></section>';
+}
+function viewPublicProfile(username) {
+  return '<section class="page public-profile-page"><a class="back" href="#/community">← Community</a><div id="public-profile-content" class="public-profile-loading"><div class="profile-skeleton"></div><span>Loading profile…</span></div></section>';
+}
+const TOUR_STEPS = [
+  {eyebrow:"WELCOME TO SLUURM",title:"Your games, all in one place.",body:"Sluurm brings your game library and web apps together in one clean launcher.",target:"Home",detail:"Start here to pick up where you left off and find something new."},
+  {eyebrow:"FIND SOMETHING",title:"Explore games and apps.",body:"Browse the Games and Apps sections, or use search to jump straight to a title.",target:"Games · Apps · Search",detail:"Open a title to see its details, versions, and play options."},
+  {eyebrow:"YOUR LIBRARY",title:"Keep your favorites close.",body:"Save titles to your library, follow updates, and check your play history.",target:"Library · History",detail:"Sign in on another device with the same account to sync supported history and saves."},
+  {eyebrow:"YOUR PROFILE",title:"Make your account yours.",body:"Add a profile picture, choose a display name, and write a short bio.",target:"Account · Profile",detail:"Your public profile is visible to other Sluurm users."},
+  {eyebrow:"THE LOBBY",title:"Meet the community.",body:"Join the public lobby to talk about games with other Sluurm users.",target:"Community",detail:"Messages are public. Report or block users when needed, and never share private contact details."}
+];
+function viewTour() {
+  const n=Math.min(state.tourStep||0,TOUR_STEPS.length-1),step=TOUR_STEPS[n];
+  return '<section class="page tour-page"><div class="tour-wrap"><div class="tour-top"><a class="back" href="#/">← Back to Sluurm</a><button class="tour-skip" data-act="tour-skip">Skip tour</button></div><div class="tour-card"><div class="tour-progress">'+TOUR_STEPS.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join("")+'</div><span class="tour-eyebrow">'+step.eyebrow+'</span><span class="tour-step-count">0'+(n+1)+' / 0'+TOUR_STEPS.length+'</span><h1>'+step.title+'</h1><p>'+step.body+'</p><div class="tour-target"><span>EXPLORE</span><b>'+step.target+'</b><small>'+step.detail+'</small></div><div class="tour-controls">'+(n?'<button class="discover-surprise" data-act="tour-back">Back</button>':'<span></span>')+'<button class="btn btn-light" data-act="tour-next">'+(n===TOUR_STEPS.length-1?"Finish tour":"Continue")+' ↗</button></div></div><div class="tour-foot">You can replay this any time from your account menu.</div></div></section>';
+}
+async function loadAccountProfile() {
+  try {
+    const result=await accountApi("/profile/me");
+    state.accountProfile=result.profile; state.profileAvatar=result.profile.avatar||""; state.profileLoaded=true;
+    const preview=$("#profile-avatar-preview"), name=$("#profile-display-name"), bio=$("#profile-bio");
+    if(preview)preview.innerHTML=avatarHTML(result.profile,"account-avatar");
+    if(name)name.value=result.profile.displayName||"";
+    if(bio)bio.value=result.profile.bio||"";
+    state.headerFor=null;chrome(Auth.user(),parse());
+  } catch(error) { state.profileLoaded=true; const status=$("#profile-save-status"); if(status)status.textContent=error.message; }
+}
+async function saveAccountProfile() {
+  const status=$("#profile-save-status");
+  try {
+    if(status)status.textContent="Saving…";
+    const result=await accountApi("/profile/me",{method:"PUT",body:JSON.stringify({
+      displayName:$("#profile-display-name")?.value||"",
+      bio:$("#profile-bio")?.value||"",
+      avatar:state.profileAvatar||""
+    })});
+    state.accountProfile=result.profile;state.profileLoaded=true;state.headerFor=null;paint(false);
+    toast("Profile saved.");
+  } catch(error) { if(status)status.textContent=error.message; }
+}
+function loadProfilePicture(file) {
+  if(!file)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>5*1024*1024){toast("Choose a PNG, JPEG or WebP picture under 5 MB.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const image=new Image();
+    image.onload=()=>{
+      const canvas=document.createElement("canvas"),size=256;canvas.width=size;canvas.height=size;
+      const ctx=canvas.getContext("2d"),scale=Math.max(size/image.width,size/image.height),w=image.width*scale,h=image.height*scale;
+      ctx.drawImage(image,(size-w)/2,(size-h)/2,w,h);
+      let data=canvas.toDataURL("image/jpeg",.78);
+      if(data.length>175000)data=canvas.toDataURL("image/jpeg",.62);
+      state.profileAvatar=data;
+      const preview=$("#profile-avatar-preview");if(preview)preview.innerHTML=avatarHTML({displayName:Auth.user(),avatar:data},"account-avatar");
+      const status=$("#profile-save-status");if(status)status.textContent="Picture ready. Save your profile to publish it.";
+    };
+    image.onerror=()=>toast("That image could not be opened.");
+    image.src=String(reader.result||"");
+  };
+  reader.onerror=()=>toast("Could not read that picture.");
+  reader.readAsDataURL(file);
+}
+async function loadPublicProfile(username) {
+  const box=$("#public-profile-content");if(!box)return;
+  try{
+    const result=await accountApi("/profile/"+encodeURIComponent(username));
+    const p=result.profile;
+    box.innerHTML='<section class="account-panel public-profile-card">'+avatarHTML(p,"public-profile-avatar")+'<span class="account-kicker">SLUURM MEMBER</span><h1>'+esc(p.displayName||p.username)+'</h1><p class="public-profile-handle">@'+esc(p.username)+'</p><p class="public-profile-bio">'+esc(p.bio||"No bio yet.")+'</p><div class="public-profile-actions">'+(p.username===Auth.user()?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<a class="discover-surprise" href="#/community">Open community</a>')+'</div></section>';
+  }catch(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
+}
+function finishTour() {
+  try{localStorage.setItem("sluurm_tour_done_v1","1");}catch{}
+  state.tourStep=0;go("#/");
+}
+
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
   const n = notes();
