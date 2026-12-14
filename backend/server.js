@@ -229,7 +229,7 @@ app.use(helmet({
   contentSecurityPolicy: false,
   crossOriginEmbedderPolicy: false
 }));
-app.use('/api', express.json({ limit: '1mb' }));
+app.use('/api', express.json({ limit: '2mb' }));
 app.use('/api/auth', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -372,6 +372,50 @@ function requireAccountToken(req, res, next) {
   }
 }
 
+function normalizeGameSaves(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const records = Object.entries(value)
+    .filter(([gameId, record]) => /^[a-zA-Z0-9._-]{1,160}$/.test(gameId) &&
+      record && typeof record === 'object' && !Array.isArray(record))
+    .map(([gameId, record]) => {
+      const input = record.storage && typeof record.storage === 'object' && !Array.isArray(record.storage)
+        ? record.storage : {};
+      const storage = {};
+      let bytes = 0;
+      for (const [key, raw] of Object.entries(input)) {
+        if (typeof key !== 'string' || key.length > 512 || typeof raw !== 'string' ||
+            raw.length > 16000 || bytes + key.length + raw.length > 48000) continue;
+        storage[key] = raw;
+        bytes += key.length + raw.length;
+        if (Object.keys(storage).length >= 256) break;
+      }
+      return {
+        gameId,
+        savedAt: Number.isFinite(Number(record.savedAt)) ? Math.max(0, Math.floor(Number(record.savedAt))) : 0,
+        storage
+      };
+    })
+    .sort((a, b) => b.savedAt - a.savedAt);
+  const result = {};
+  let total = 0;
+  for (const record of records) {
+    const size = JSON.stringify(record).length;
+    if (total + size > 520000) continue;
+    result[record.gameId] = { savedAt: record.savedAt, storage: record.storage };
+    total += size;
+    if (Object.keys(result).length >= 32) break;
+  }
+  return result;
+}
+function mergeGameSaves(primary, secondary) {
+  const left = normalizeGameSaves(primary), right = normalizeGameSaves(secondary);
+  const merged = { ...right };
+  for (const [gameId, record] of Object.entries(left)) {
+    const previous = merged[gameId];
+    if (!previous || Number(record.savedAt || 0) >= Number(previous.savedAt || 0)) merged[gameId] = record;
+  }
+  return normalizeGameSaves(merged);
+}
 function normalizeAccountData(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const cleanList = (input, limit) => {
@@ -388,13 +432,14 @@ function normalizeAccountData(value) {
   return {
     library: cleanList(value.library, 1000),
     follows: cleanList(value.follows, 1000),
-    history: cleanList(value.history, 100)
+    history: cleanList(value.history, 100),
+    gameSaves: normalizeGameSaves(value.gameSaves)
   };
 }
 
 app.get('/api/account/data', requireAccountToken, (req, res) => {
   const row = getAccountData.get(req.accountUser.id);
-  let data = { library: [], follows: [], history: [] };
+  let data = { library: [], follows: [], history: [], gameSaves: {} };
   if (row?.data_json) {
     try {
       data = normalizeAccountData(JSON.parse(row.data_json)) || data;
@@ -412,10 +457,10 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
     return res.status(400).json({ error: 'Account data must be a JSON object.' });
   }
   try {
-    // Keep history additive across devices so a save from one device cannot
-    // accidentally erase a newer game launch recorded by another device.
+    // History is additive across devices. Cloud saves use a per-game timestamp
+    // so the most recent checkpoint wins when two devices update the same game.
     const existingRow = getAccountData.get(req.accountUser.id);
-    let existing = { library: [], follows: [], history: [] };
+    let existing = { library: [], follows: [], history: [], gameSaves: {} };
     if (existingRow?.data_json) {
       try {
         existing = normalizeAccountData(JSON.parse(existingRow.data_json)) || existing;
@@ -435,10 +480,11 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
     };
     const clearHistory = req.body?.clearHistory === true;
     const data = {
-      // Library and follows keep their replacement semantics so removals stay removed.
+      // Library and follows retain replacement semantics so removals stay removed.
       library: incoming.library,
       follows: incoming.follows,
-      history: clearHistory ? [] : mergeList(incoming.history, existing.history, 100)
+      history: clearHistory ? [] : mergeList(incoming.history, existing.history, 100),
+      gameSaves: mergeGameSaves(incoming.gameSaves, existing.gameSaves)
     };
     saveAccountData.run(req.accountUser.id, JSON.stringify(data));
     res.set('Cache-Control', 'no-store');
