@@ -1928,11 +1928,12 @@ function headerHTML(user) {
  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>Sluurm</span></a>'+
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>'+
- '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><label class="sluurm-search" role="search" aria-label="Search">'+ic("search")+
- '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>'+
+ '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><div class="sluurm-vivarium-search" role="search" aria-label="Search">'+
+ '<button type="button" class="sluurm-search-trigger" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span>Search</span>'+ic("search")+'</button>'+
+ '<div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
  '<button type="button" class="sluurm-quick-icon sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><circle cx="8.5" cy="11.5" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r=".7" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r=".7" fill="currentColor" stroke="none"/></svg></button>'+
- '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
- '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true">'+ic("user")+'</button>'+
+ '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
+ '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true" aria-expanded="false">'+ic("user")+'</button>'+
  '<div class="pop sluurm-account-pop"><div class="sluurm-account-top">'+avatarHTML(state.accountProfile||{username:user||"Guest",displayName:user||"Guest"},"sluurm-account-avatar")+'<span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
  (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/account">'+ic("user")+'<span>Account & profile</span></a><a href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a><a href="#/community">'+ic("globe")+'<span>Community chat</span></a>')+
  '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a><a href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
@@ -2237,6 +2238,7 @@ let cur = "";
 /* in-page navigation: does not depend on hashchange firing, so it also works inside sandboxed previews */
 function go(h, replace) {
   cur = h;
+  closeHeaderSearch();
   const memberCard=$("#community-user-card");if(memberCard)memberCard.remove();
   try { window.history[replace ? "replaceState" : "pushState"](null, "", h); } catch (e) {}
   route();
@@ -2348,8 +2350,21 @@ function route() {
 let toastT;
 function toast(m) { const t = $("#toast"); if (!t) return; t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 const closeDD = () => $$(".dd.open").forEach((d) => d.classList.remove("open"));
-const closePops = () => $$(".has-pop.open").forEach((d) => d.classList.remove("open"));
+const closePops = () => $(".has-pop.open").forEach((d) => { d.classList.remove("open"); const button=$("button",d); if(button)button.setAttribute("aria-expanded","false"); });
 function hideSearch() { const s = $(".s-res"); if (s) s.hidden = true; }
+function openHeaderSearch() {
+  const wrap=$(".sluurm-vivarium-search"), panel=$("#sluurm-search-panel"), input=$(".s-in",wrap);
+  if(!wrap||!panel)return;
+  panel.hidden=false;wrap.classList.add("is-open");
+  const button=$(".sluurm-search-trigger",wrap);if(button)button.setAttribute("aria-expanded","true");
+  if(input){input.focus();showSearch(input.value);}
+}
+function closeHeaderSearch() {
+  const wrap=$(".sluurm-vivarium-search"),panel=$("#sluurm-search-panel");
+  if(!wrap||!panel)return;
+  hideSearch();panel.hidden=true;wrap.classList.remove("is-open");
+  const button=$(".sluurm-search-trigger",wrap);if(button)button.setAttribute("aria-expanded","false");
+}
 function syncLib(id, on) { $$('[data-act="lib"][data-id="' + id + '"]').forEach((b) => { b.innerHTML = ic(on ? "check" : "plus"); }); const s = $(".side .stat:last-child b"); if (s) s.textContent = Lib.get().length; }
 function copy(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
@@ -2363,7 +2378,7 @@ function onClick(e) {
   if(memberCard&&!el.closest("#community-user-card")&&!el.closest('[data-act="chat-user-card"]'))memberCard.remove();
   if (!el.closest(".dd")) closeDD();
   if (!el.closest(".has-pop")) closePops();
-  if (!el.closest(".search")) hideSearch();
+  if (!el.closest(".sluurm-vivarium-search")) closeHeaderSearch();
   const a = el.closest && el.closest('a[href^="#/"]');
   if (a && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) { e.preventDefault(); closePops(); go(a.getAttribute("href")); return; }
   const t = el.closest("[data-act]"); if (!t) return;
@@ -2418,8 +2433,10 @@ function onClick(e) {
     case "lib": { const on = Lib.toggle(id); syncLib(id, on); toast(on ? "Added to your library" : "Removed from your library"); if (parse().name === "library") paint(false); break; }
     case "follow": { const on = Follow.toggle(id); t.classList.toggle("on", on); $("#pip").hidden = !notes().length; toast(on ? "Following " + it.title : "Unfollowed " + it.title); break; }
     case "share": copy(window.location.href.split("#")[0] + cur).then(() => toast("Link copied"), () => toast("Couldn't copy the link")); break;
-    case "bell": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) { $("#bell-pop").innerHTML = bellHTML(); w.classList.add("open"); } break; }
-    case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) w.classList.add("open"); break; }
+    case "bell": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) { $("#bell-pop").innerHTML = bellHTML(); w.classList.add("open"); t.setAttribute("aria-expanded","true"); } break; }
+    case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) {w.classList.add("open");t.setAttribute("aria-expanded","true");} break; }
+    case "search-open": openHeaderSearch(); break;
+    case "search-close": closeHeaderSearch(); break;
     case "chat-toggle": {
       closePops(); state.chatDockOpen=!state.chatDockOpen; renderCommunityDock();
       clearTimeout(communityPollTimer);
@@ -2478,8 +2495,8 @@ function onKey(e) {
   if(e.key==="Escape"){const card=$("#community-user-card");if(card)card.remove();if(state.chatDockOpen){state.chatDockOpen=false;renderCommunityDock();clearTimeout(communityPollTimer);if(parse().name==="community")scheduleCommunityPoll();}}
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
-    else if (e.key === "Escape") { hideSearch(); t.blur(); }
-  } else if (e.key === "/" && !/INPUT|TEXTAREA/.test((t.tagName || "")) && $(".s-in")) { e.preventDefault(); $(".s-in").focus(); }
+    else if (e.key === "Escape") { closeHeaderSearch(); t.blur(); }
+  } else if (e.key === "/" && !/INPUT|TEXTAREA/.test((t.tagName || "")) && $(".s-in")) { e.preventDefault(); openHeaderSearch(); }
   else if (e.key === "Escape") { if ($("#sluurm-game-player")) closeGamePlayer(); closeDD(); closePops(); }
 }
 
