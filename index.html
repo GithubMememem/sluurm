@@ -2206,7 +2206,7 @@ function paint(reset) {
     else clearTimeout(communityPollTimer);
     if (user && !state.profileLoaded && r.name !== "account") loadAccountProfile();
     if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
-    $(".cc60c-module__3gaoCG__track").forEach(updateArrows);
+    $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
   }
@@ -2266,8 +2266,8 @@ function onClick(e) {
     case "game-detail-scroll": {
       const target = $("#" + t.dataset.target);
       if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
-      $(".game-detail-tabs button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
-      $(".game-detail-rail button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
+      $$(".game-detail-tabs button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
+      $$(".game-detail-rail button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
       break;
     }
     case "game-cloud-sync": {
@@ -2773,7 +2773,7 @@ document.addEventListener("input", onInput); document.addEventListener("keydown"
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
-  window.addEventListener("resize", () => { $$(".cc60c-module__3gaoCG__track").forEach(updateArrows); });
+  window.addEventListener("resize", () => { $$$(".cc60c-module__3gaoCG__track").forEach(updateArrows); });
   window.addEventListener("hashchange", sync); window.addEventListener("popstate", sync);
   cur = window.location.hash || "";
   route();
