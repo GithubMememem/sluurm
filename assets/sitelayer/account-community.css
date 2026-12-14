@@ -84,3 +84,217 @@
 @media(max-width:850px){.account-layout,.community-layout{grid-template-columns:1fr}.community-people-panel{position:static}.account-side{grid-template-columns:repeat(2,minmax(0,1fr))}.account-safety-panel{grid-column:1/-1}}
 @media(max-width:600px){#view .account-page,#view .community-page,#view .public-profile-page,#view .tour-page{padding:92px 15px 42px!important}.account-panel{padding:16px;border-radius:15px}.account-side{grid-template-columns:1fr}.account-safety-panel{grid-column:auto}.profile-edit-top{align-items:flex-start;padding:12px;gap:13px}.account-avatar{width:72px;height:72px}.account-save-row{align-items:flex-start;flex-direction:column}.account-save-row .btn{width:100%}.community-chat-panel{min-height:560px;padding:13px}.community-messages{max-height:55vh;min-height:330px}.community-message{gap:8px;padding:10px 4px}.community-avatar{width:31px;height:31px}.community-message-tools{flex-direction:column}.community-chat-compose{align-items:stretch;flex-direction:column}.community-chat-compose .btn{width:100%}.tour-card{padding:25px 20px}.tour-step-count{top:77px;right:20px}.public-profile-card{padding:30px 18px}.public-profile-card h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.profile-skeleton{animation:none}}
+
+
+
+/* Vivarium-style live chat drawer, profile popovers and responsive community layout. */
+#header,#header .sluurm-tools,#header .sluurm-pop-wrap{overflow:visible!important}
+#header .sluurm-profile-wrap{
+  position:relative!important;display:flex!important;flex:0 0 40px!important;
+  width:40px!important;min-width:40px!important;overflow:visible!important;
+}
+#header .sluurm-profile-wrap>.sluurm-account-pop{
+  display:none!important;position:fixed!important;top:84px!important;right:20px!important;left:auto!important;
+  z-index:520!important;width:256px!important;min-width:256px!important;max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 104px)!important;overflow:auto!important;box-sizing:border-box!important;
+  flex-direction:column!important;align-items:stretch!important;gap:2px!important;
+  padding:10px!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:17px!important;
+  background:rgba(19,22,22,.96)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(28px) saturate(145%)!important;backdrop-filter:blur(28px) saturate(145%)!important;
+  box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  white-space:normal!important;
+}
+#header .sluurm-profile-wrap.open>.sluurm-account-pop{display:flex!important}
+#header .sluurm-profile-wrap>.sluurm-account-pop>a,
+#header .sluurm-profile-wrap>.sluurm-account-pop>button{
+  display:flex!important;position:relative!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-start!important;gap:11px!important;width:100%!important;min-width:0!important;
+  min-height:40px!important;height:auto!important;margin:0!important;padding:0 11px!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  color:rgba(255,255,255,.9)!important;font:500 12px/1.35 var(--font-body,"Geist",system-ui,sans-serif)!important;
+  text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow:visible!important;
+}
+#header .sluurm-profile-wrap>.sluurm-account-pop>a:hover,
+#header .sluurm-profile-wrap>.sluurm-account-pop>button:hover{background:rgba(255,255,255,.09)!important}
+#header .sluurm-profile-wrap>.sluurm-account-pop>a svg,
+#header .sluurm-profile-wrap>.sluurm-account-pop>button svg{display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important}
+#header .sluurm-profile-wrap>.sluurm-account-pop>a span,
+#header .sluurm-profile-wrap>.sluurm-account-pop>button span{display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;overflow-wrap:normal!important;white-space:normal!important}
+#header .sluurm-profile-wrap .sluurm-account-top{display:flex!important;align-items:center!important;gap:11px!important;padding:7px 8px 12px!important}
+#header .sluurm-profile-wrap .sluurm-account-top>span:last-child{display:grid!important;flex:1 1 auto!important;min-width:0!important;gap:3px!important}
+#header .sluurm-profile-wrap .sluurm-account-top b{font-size:13px!important;line-height:1.3!important}
+#header .sluurm-profile-wrap .sluurm-account-top small{font-size:10px!important;line-height:1.3!important;color:rgba(255,255,255,.55)!important}
+#header .sluurm-profile-wrap .sluurm-account-divider{display:block!important;flex:0 0 1px!important;width:auto!important;height:1px!important;margin:6px 4px!important;background:rgba(255,255,255,.11)!important}
+
+/* Global drawer layer lives independently from the app's page layout. */
+#community-dock-root{position:fixed!important;inset:0!important;z-index:450!important;pointer-events:none!important}
+#community-dock-root[hidden]{display:none!important}
+.community-dock-scrim{
+  position:fixed!important;inset:70px 0 0!important;width:100%!important;height:calc(100dvh - 70px)!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  cursor:default!important;pointer-events:auto!important;
+}
+.community-dock{
+  position:fixed!important;top:88px!important;right:20px!important;z-index:2!important;
+  display:flex!important;flex-direction:column!important;width:min(390px,calc(100vw - 28px))!important;
+  height:min(700px,calc(100dvh - 106px))!important;min-height:360px!important;max-height:calc(100dvh - 100px)!important;
+  padding:0!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:21px!important;background:rgba(13,17,16,.95)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(28px) saturate(135%)!important;backdrop-filter:blur(28px) saturate(135%)!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055)!important;
+  pointer-events:auto!important;animation:communityDockIn .24s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes communityDockIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.community-dock-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  flex:0 0 auto!important;padding:19px 18px 14px!important;border-bottom:1px solid rgba(255,255,255,.08)!important;
+}
+.community-dock-live{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.56);font-size:9px;font-weight:700;letter-spacing:.15em}
+.community-dock-live i{width:7px;height:7px;border-radius:50%;background:#76d6a1;box-shadow:0 0 12px rgba(118,214,161,.4)}
+.community-dock-head h2{margin:6px 0 0;font-size:21px;font-weight:650;letter-spacing:-.04em}
+.community-dock-head-actions{display:flex;gap:5px}
+.community-dock-head-actions button{
+  display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.055);color:rgba(255,255,255,.76);font-size:20px;line-height:1;
+}
+.community-dock-head-actions button:hover{background:rgba(255,255,255,.13);color:#fff}
+.community-dock-tabs{display:flex;align-items:center;gap:20px;flex:0 0 auto;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.community-dock-tabs button{
+  position:relative;min-height:43px;padding:0 1px;border:0;border-radius:0;background:transparent;
+  color:rgba(255,255,255,.53);font-size:11px;font-weight:600;white-space:nowrap;
+}
+.community-dock-tabs button:hover,.community-dock-tabs button.active{color:#fff}
+.community-dock-tabs button.active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:#f2f2f2;border-radius:2px;content:""}
+.community-dock-messages{
+  display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-height:0;overflow-y:auto;
+  padding:8px 10px 15px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+.community-dock-messages .community-message{gap:9px;padding:10px 7px;border-radius:10px}
+.community-dock-messages .community-message:hover{background:rgba(255,255,255,.045)}
+.community-dock-messages .community-avatar{width:32px;height:32px;border:0;background:#343b3a;font-size:11px}
+.community-dock-messages .community-message-body{flex:1 1 auto;min-width:0}
+.community-dock-messages .community-message-meta{gap:7px;align-items:baseline}
+.community-dock-messages .community-message-meta>button{
+  max-width:155px;padding:0;border:0;background:transparent;color:#fff;font-size:11px;font-weight:700;
+  text-align:left;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;cursor:pointer;
+}
+.community-dock-messages .community-message-meta>button:hover{text-decoration:underline;text-underline-offset:3px}
+.community-dock-messages .community-message-meta>span,.community-dock-messages .community-message-meta>time{font-size:9px;color:rgba(255,255,255,.42)}
+.community-dock-messages .community-message-body>p{margin:4px 0 0;color:rgba(255,255,255,.86);font-size:12px;line-height:1.55}
+.community-dock-messages .community-message-tools{gap:2px;opacity:.55}
+.community-dock-messages .community-message-tools button{font-size:9px}
+.community-dock-compose{
+  display:flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important;
+  margin:0 14px!important;padding:10px 0 4px!important;border-top:1px solid rgba(255,255,255,.10)!important;
+}
+.community-dock-compose textarea{
+  display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:42px!important;
+  max-height:110px!important;padding:12px 14px!important;resize:vertical!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:13px!important;background:rgba(255,255,255,.055)!important;color:#fff!important;
+  font:400 12px/1.45 var(--font-body,"Geist",system-ui,sans-serif)!important;outline:none!important;
+}
+.community-dock-compose textarea:focus{border-color:rgba(255,255,255,.28)!important;background:rgba(255,255,255,.075)!important}
+.community-dock-compose textarea::placeholder{color:rgba(255,255,255,.42)!important}
+.community-dock-compose button{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;background:#f4f4f4!important;color:#101010!important;
+  font-size:22px!important;font-weight:650!important;
+}
+.community-dock-compose button:hover{background:#fff!important;transform:translateY(-1px)}
+.community-dock-note{flex:0 0 auto;margin:4px 16px 12px!important;color:rgba(255,255,255,.38)!important;font-size:9px!important;line-height:1.4!important}
+.community-dock-guest{display:grid;gap:7px;flex:0 0 auto;margin:0 14px 14px;padding:14px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.035)}
+.community-dock-guest>span{font-size:12px;font-weight:650}
+.community-dock-guest p{margin:0;color:rgba(255,255,255,.53);font-size:10px;line-height:1.5}
+.community-dock-guest .btn{width:100%;min-height:38px;margin-top:3px;font-size:11px}
+.community-dock .community-loading,.community-dock .community-empty{min-height:120px;font-size:11px}
+
+/* Clickable member avatars and the floating Vivarium-like profile card. */
+.community-message-avatar{
+  display:grid!important;flex:0 0 36px!important;width:36px!important;height:36px!important;
+  place-items:center!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;cursor:pointer!important;
+}
+.community-message-meta>a{display:none}
+.community-message-meta>button{
+  padding:0;border:0;background:transparent;color:#fff;font-size:12px;font-weight:700;
+  cursor:pointer;text-align:left;
+}
+.community-message-meta>button:hover{text-decoration:underline;text-underline-offset:3px}
+.community-user-card{
+  position:fixed!important;z-index:560!important;display:flex!important;flex-direction:column!important;
+  gap:10px!important;min-width:0!important;padding:13px!important;border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:18px!important;background:rgba(18,19,20,.97)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(24px) saturate(140%)!important;backdrop-filter:blur(24px) saturate(140%)!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.52)!important;animation:communityCardIn .16s ease both;
+}
+@keyframes communityCardIn{from{opacity:0;transform:translateY(5px) scale(.985)}to{opacity:1;transform:none}}
+.community-user-card-top{display:flex;align-items:center;gap:11px;min-width:0}
+.community-user-card-avatar{display:grid;flex:0 0 52px;width:52px;height:52px;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:#343b3a;font-size:17px}
+.community-user-card-top>div{display:grid;gap:3px;flex:1 1 auto;min-width:0}
+.community-user-card-top>div>b{overflow:hidden;font-size:14px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.community-user-card-top>div>small{color:rgba(255,255,255,.52);font-size:10px}
+.community-user-card-top>div>span{margin-top:2px;color:rgba(255,255,255,.58);font-size:10px}
+.community-user-card-close{align-self:flex-start;width:25px;height:25px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#ccc;font-size:17px}
+.community-user-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.community-user-card-actions button,.community-user-card-actions a{
+  display:flex;align-items:center;justify-content:center;min-height:37px;padding:0 10px;
+  border:0;border-radius:999px;background:rgba(255,255,255,.11);color:#fff;
+  font-size:11px;font-weight:650;text-decoration:none;
+}
+.community-user-card-actions button:first-child{background:#f4f4f4;color:#111}
+.community-user-card-actions button:first-child:hover{background:#fff}
+.community-user-card-actions a:hover{background:rgba(255,255,255,.18)}
+.community-user-card-loading{padding:13px 5px;color:rgba(255,255,255,.63);font-size:11px}
+
+/* Centered member page, similar to the supplied profile reference. */
+#view .public-profile-page{
+  position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;min-height:calc(100dvh - 80px)!important;padding:118px 18px 70px!important;
+  overflow:hidden!important;
+}
+.public-profile-back{position:absolute;top:102px;left:clamp(16px,3vw,42px);z-index:2}
+.public-profile-cover{
+  position:absolute;top:0;right:0;left:0;height:min(45vh,340px);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 5%,rgba(186,206,194,.14),transparent 65%),
+    linear-gradient(180deg,rgba(8,16,14,.03),rgba(5,9,8,.75) 87%,transparent);
+}
+.public-profile-card{
+  position:relative!important;z-index:1!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;width:min(560px,100%)!important;margin:48px auto 0!important;
+  padding:0 34px 30px!important;border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:25px!important;background:linear-gradient(180deg,rgba(23,27,26,.94),rgba(9,11,11,.94))!important;
+  -webkit-backdrop-filter:blur(28px) saturate(130%)!important;backdrop-filter:blur(28px) saturate(130%)!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05)!important;text-align:center!important;
+}
+.public-profile-avatar{
+  width:116px!important;height:116px!important;flex:0 0 116px!important;margin:-58px 0 13px!important;
+  border:6px solid rgba(27,30,29,.96)!important;box-shadow:0 8px 32px rgba(0,0,0,.4)!important;
+}
+.public-profile-card h1{font-size:36px!important;font-weight:750!important;letter-spacing:-.055em!important}
+.public-profile-handle{margin:6px 0 0!important;color:rgba(255,255,255,.49)!important;font-size:12px!important}
+.public-profile-joined{margin-top:16px;color:rgba(255,255,255,.66);font-size:11px}
+.public-profile-bio{margin:16px 0 8px!important}
+.public-profile-actions{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin-top:15px!important}
+.public-profile-actions .btn{min-width:118px;min-height:40px;font-size:11px}
+.public-profile-more{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 17px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.055);color:#fff;font-size:11px;text-decoration:none}
+.public-profile-more:hover{background:rgba(255,255,255,.11)}
+
+.community-channel-tabs{display:flex;align-items:center;gap:17px;flex:0 0 auto;margin:0 2px 10px;padding:0 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+.community-channel-tabs button{position:relative;min-height:38px;padding:0 2px;border:0;background:transparent;color:rgba(255,255,255,.5);font-size:11px;font-weight:600}
+.community-channel-tabs button.active,.community-channel-tabs button:hover{color:#fff}
+.community-channel-tabs button.active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:#fff;content:""}
+@media(max-width:760px){
+  #header .sluurm-profile-wrap>.sluurm-account-pop{top:74px!important;right:9px!important;width:min(256px,calc(100vw - 18px))!important;min-width:min(256px,calc(100vw - 18px))!important}
+  .community-dock{top:76px!important;right:9px!important;width:calc(100vw - 18px)!important;height:calc(100dvh - 86px)!important;max-height:calc(100dvh - 86px)!important;min-height:300px!important;border-radius:18px!important}
+  .community-dock-head{padding:15px 14px 12px!important}
+  .community-dock-tabs{gap:18px!important;padding-inline:14px!important}
+  .community-dock-messages{padding-inline:7px!important}
+  .community-user-card{max-width:calc(100vw - 24px)!important}
+  #view .public-profile-page{min-height:calc(100dvh - 70px)!important;padding:108px 14px 50px!important}
+  .public-profile-back{top:84px!important;left:16px!important}
+  .public-profile-card{margin-top:42px!important;padding:0 20px 25px!important}
+  .public-profile-card h1{font-size:31px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .community-dock,.community-user-card{animation:none!important}
+}
