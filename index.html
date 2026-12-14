@@ -1712,7 +1712,7 @@ const libBtn = (it) => '<button data-act="lib" data-id="' + it.id + '" aria-labe
 /* ---------- views ---------- */
 function viewWelcome() {
   return '<section class="center"><img class="logo-big" src="' + assets().logo + '" alt="Sluurm Launcher" draggable="false"><div class="col"><a class="btn btn-light" href="#/signup">' + ic("userplus") + "<span>Sign up</span></a>" +
-    '<a class="btn btn-glass" href="#/login">' + ic("login") + "<span>Log in</span></a></div></section>";
+    '<a class="btn btn-glass" href="#/login">' + ic("login") + "<span>Log in</span></a></div><a class="link" href="#/tour">Take a quick tour</a></section>";
 }
 function field(id, label, type, ac, ph, extra) {
   const eye = type === "password" ? '<button type="button" class="pw-toggle" data-act="pw" data-id="' + id + '" aria-label="Show password">' + ic("eye") + "</button>" : "";
@@ -1929,7 +1929,7 @@ function headerHTML(user) {
  '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
  '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true">'+ic("user")+'</button>'+
  '<div class="pop sluurm-account-pop"><div class="sluurm-account-top">'+avatarHTML(state.accountProfile||{username:user||"Guest",displayName:user||"Guest"},"sluurm-account-avatar")+'<span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
- (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/account">'+ic("user")+'<span>Account & profile</span></a><a href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a><a href="#/community">'+ic("message")+'<span>Community chat</span></a>')+
+ (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/account">'+ic("user")+'<span>Account & profile</span></a><a href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a><a href="#/community">'+ic("globe")+'<span>Community chat</span></a>')+
  '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a><a href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
  (user?'<div class="sluurm-account-divider"></div><button data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
@@ -2087,8 +2087,8 @@ async function sendCommunityMessage() {
   finally{if(button)button.disabled=false;}
 }
 async function reportCommunityMessage(id) {
-  if(!window.confirm("Report this message to the Sluurm team?"))return;
-  try{await accountApi("/community/report",{method:"POST",body:JSON.stringify({messageId:Number(id),reason:"other"})});toast("Report submitted.");}
+  if(!window.confirm("Report this message for review?"))return;
+  try{await accountApi("/community/report",{method:"POST",body:JSON.stringify({messageId:Number(id),reason:"other"})});toast("Report saved.");}
   catch(error){toast(error.message);}
 }
 async function blockCommunityUser(username) {
@@ -2216,7 +2216,7 @@ function route() {
   // Match Vivarium's public-first browsing: the catalog and home page work without an account.
   // Sluurm accounts remain available for library sync, follows and saved preferences.
   if (user && authPage) { go("#/", true); return; }
-  if (["account","community","tour"].includes(r.name) && !user) { go("#/login", true); return; }
+  if (["account","community"].includes(r.name) && !user) { go("#/login", true); return; }
   if (r.name === "item") { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
   paint(true);
 }
