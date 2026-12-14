@@ -1787,7 +1787,9 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);\n  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page sluurm-home-feed"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' +\n    heroHTML(featured) + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
+  const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page sluurm-home-feed"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' +
+    heroHTML(featured) + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
