@@ -2137,7 +2137,7 @@ function communityMessageHTML(m) {
   return '<article class="community-message" data-message-id="'+Number(m.id)+'">'+
     '<button type="button" class="community-message-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
     '<div class="community-message-body"><div class="community-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
-    (Auth.user()&&!own?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>')+'</article>';
+    (Auth.user()&&!own?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>':"")+'</article>';
 }
 function scheduleCommunityPoll() {
   clearTimeout(communityPollTimer);
