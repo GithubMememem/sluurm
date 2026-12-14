@@ -2275,7 +2275,7 @@ function chrome(user, r) {
   header.className = "ccb9e-module__45KE7q__bar";
   document.body.classList.toggle("app", showChrome);
   header.hidden = !showChrome; tabs.hidden = !showChrome;
-  if (!showChrome) return;
+  if (!showChrome) { state.chatDockOpen=false; renderCommunityDock(); return; }
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : r.name;
   $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
@@ -2283,6 +2283,7 @@ function chrome(user, r) {
   if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
   $("#pip").hidden = !notes().length;
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
+  renderCommunityDock();
 }
 function paint(reset) {
   const r = parse(), user = Auth.user();
@@ -2298,6 +2299,7 @@ function paint(reset) {
     if (r.name === "account") loadAccountProfile();
     else if (r.name === "profile") loadPublicProfile(r.arg);
     if (r.name === "community") { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); searchCommunityUsers(""); }
+    else if (state.chatDockOpen) { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); }
     else clearTimeout(communityPollTimer);
     if (user && !state.profileLoaded && r.name !== "account") loadAccountProfile();
     if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
@@ -2390,6 +2392,27 @@ function onClick(e) {
     case "share": copy(window.location.href.split("#")[0] + cur).then(() => toast("Link copied"), () => toast("Couldn't copy the link")); break;
     case "bell": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) { $("#bell-pop").innerHTML = bellHTML(); w.classList.add("open"); } break; }
     case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) w.classList.add("open"); break; }
+    case "chat-toggle": {
+      closePops(); state.chatDockOpen=!state.chatDockOpen; renderCommunityDock();
+      clearTimeout(communityPollTimer);
+      if(state.chatDockOpen)loadCommunity(true).then(scheduleCommunityPoll);
+      else if(parse().name==="community")scheduleCommunityPoll();
+      break;
+    }
+    case "chat-close": {
+      state.chatDockOpen=false;renderCommunityDock();clearTimeout(communityPollTimer);
+      if(parse().name==="community")scheduleCommunityPoll();
+      break;
+    }
+    case "chat-channel": {
+      state.communityChannel=t.dataset.channel||"all";
+      $(".community-channel-tabs button,.community-dock-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.channel===state.communityChannel));
+      loadCommunity(true).then(scheduleCommunityPoll);
+      break;
+    }
+    case "chat-user-card": openCommunityUserCard(t); break;
+    case "chat-user-card-close": { const card=$("#community-user-card");if(card)card.remove();break; }
+    case "chat-user-follow": toggleCommunityFollow(t.dataset.username,t);break;
     case "logout": Auth.logout(); state.headerFor = null; state.profileLoaded=false; state.accountProfile=null; state.profileAvatar=""; closePops(); go("#/"); toast("Logged out"); break;
     case "submit": doSubmit(t.closest("[data-auth]")); break;
     case "account-save": saveAccountProfile(); break;
@@ -2423,7 +2446,8 @@ function onInput(e) {
 function onKey(e) {
   const t = e.target;
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
-  if (t.id === "community-message" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCommunityMessage(); return; }
+  if ((t.id === "community-message" || t.id === "community-dock-message") && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCommunityMessage(); return; }
+  if(e.key==="Escape"){const card=$("#community-user-card");if(card)card.remove();if(state.chatDockOpen){state.chatDockOpen=false;renderCommunityDock();clearTimeout(communityPollTimer);if(parse().name==="community")scheduleCommunityPoll();}}
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
     else if (e.key === "Escape") { hideSearch(); t.blur(); }
