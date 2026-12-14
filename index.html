@@ -2065,7 +2065,7 @@ function renderCommunityDock() {
   if(!root)return;
   const user=Auth.user()||"guest";
   const toggle=$(".sluurm-community-shortcut");
-  if(toggle)toggle.setAttribute("aria-expanded",state.chatDockOpen?"true":"false");
+  if(toggle){toggle.setAttribute("aria-expanded",state.chatDockOpen?"true":"false");toggle.setAttribute("aria-label",state.chatDockOpen?"Close community chat":"Open community chat");}
   root.hidden=!state.chatDockOpen;
   if(!state.chatDockOpen)return;
   if(root.dataset.mounted!=="1"||root.dataset.user!==user){
@@ -2334,6 +2334,8 @@ function openLink(url, title, what) { if (url) window.open(url, "_blank", "noope
 
 function onClick(e) {
   const el = e.target;
+  const memberCard=$("#community-user-card");
+  if(memberCard&&!el.closest("#community-user-card")&&!el.closest('[data-act="chat-user-card"]'))memberCard.remove();
   if (!el.closest(".dd")) closeDD();
   if (!el.closest(".has-pop")) closePops();
   if (!el.closest(".search")) hideSearch();
