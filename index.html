@@ -1942,7 +1942,7 @@ function headerHTML(user) {
 
 
 const COMMUNITY_API = "/api";
-let communityPollTimer = null, communitySearchTimer = null;
+let communityPollTimer = null, communitySearchTimer = null, communityPresenceTimer = null;
 function accountToken() { return ls.get("sluurm_session_v1", null)?.token || ""; }
 async function accountApi(path, options = {}) {
   const token = accountToken();
@@ -2067,12 +2067,13 @@ function renderCommunityDock() {
   const toggle=$(".sluurm-community-shortcut");
   if(toggle){toggle.setAttribute("aria-expanded",state.chatDockOpen?"true":"false");toggle.setAttribute("aria-label",state.chatDockOpen?"Close community chat":"Open community chat");}
   root.hidden=!state.chatDockOpen;
+  syncCommunityPresencePolling();
   if(!state.chatDockOpen)return;
   if(root.dataset.mounted!=="1"||root.dataset.user!==user){
     const tabs=[["all","All"],["general","General"],["games","Games"],["help","Help"]];
     root.innerHTML='<button class="community-dock-scrim" data-act="chat-close" aria-label="Close community chat"></button>'+
       '<aside class="community-dock" role="dialog" aria-modal="false" aria-label="Sluurm community chat">'+
-      '<div class="community-dock-head"><div><span class="community-dock-live"><i></i> LIVE COMMUNITY</span><h2>The lobby</h2></div>'+
+      '<div class="community-dock-head"><div><span class="community-dock-live"><i></i><b id="community-online-count">Checking readers…</b></span><h2>The lobby</h2></div>'+
       '<div class="community-dock-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">↻</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">×</button></div></div>'+
       '<div class="community-dock-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="'+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
       '<div class="community-dock-messages" id="community-dock-messages" aria-live="polite"><div class="community-loading">Loading the lobby…</div></div>'+
@@ -2083,6 +2084,29 @@ function renderCommunityDock() {
   }
   root.hidden=false;
   $$(".community-dock-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.channel===state.communityChannel));
+}
+async function refreshCommunityPresence() {
+  try {
+    if (Auth.user()) await accountApi("/community/presence", {method:"POST", body:"{}"});
+    const response=await fetch(CFG.backendUrl+COMMUNITY_API+"/community/presence",{cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Presence unavailable");
+    const count=Math.max(0,Number(data.count)||0);
+    const label=count.toLocaleString()+" reading";
+    $(".community-online-count").forEach(node=>node.textContent=label);
+  } catch {
+    $(".community-online-count").forEach(node=>node.textContent="Live updates");
+  }
+}
+function syncCommunityPresencePolling() {
+  const active=state.chatDockOpen||parse().name==="community";
+  if(active&&!communityPresenceTimer){
+    refreshCommunityPresence();
+    communityPresenceTimer=setInterval(refreshCommunityPresence,25000);
+  } else if(!active&&communityPresenceTimer){
+    clearInterval(communityPresenceTimer);
+    communityPresenceTimer=null;
+  }
 }
 function formatJoinedAt(value) {
   if(!value)return "Sluurm member";
