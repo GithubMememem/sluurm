@@ -1,0 +1,128 @@
+/* Adapted from the supplied computed styles. Scoped to Sluurm's existing
+   Vivarium navigation, feature art and card imagery; no global SVG/path reset. */
+
+/* Navigation links: compact 40px pill hit areas, centered icon/text. */
+#header a.ccb9e-module__45KE7q__link{
+  display:flex;
+  position:relative;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  width:auto;
+  min-height:40px;
+  height:40px;
+  margin:0;
+  padding:0 15px;
+  border-radius:999px;
+  background:transparent;
+  color:rgba(255,255,255,.94);
+  font:600 14px/1.45 var(--font-body,"Geist",system-ui,sans-serif);
+  text-align:center;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .2s ease,color .2s ease,opacity .2s ease;
+}
+#header a.ccb9e-module__45KE7q__link:hover{
+  background:rgba(255,255,255,.085);
+  color:#fff;
+}
+#header a.ccb9e-module__45KE7q__link[aria-current="page"],
+#header a.ccb9e-module__45KE7q__link[aria-current="true"]{
+  background:rgba(255,255,255,.10);
+  color:#fff;
+}
+
+/* Keep SVG geometry crisp and predictable without affecting SVG artwork
+   elsewhere in the app. */
+#header a.ccb9e-module__45KE7q__link svg,
+#header .sluurm-bar-button svg,
+#header .sluurm-tools svg{
+  display:block;
+  flex:0 0 auto;
+  width:19px;
+  height:19px;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  color:currentColor;
+}
+#header a.ccb9e-module__45KE7q__link svg path,
+#header .sluurm-bar-button svg path,
+#header .sluurm-tools svg path{
+  fill:currentColor;
+  stroke:currentColor;
+}
+
+/* Feature artwork is responsive rather than fixed to the inspected desktop
+   pixel dimensions. The original carousel controls its visibility/opacity. */
+#view .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__slide{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  object-fit:cover;
+  object-position:center;
+  overflow:hidden;
+  border-radius:inherit;
+}
+#view .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__slide[aria-hidden="true"]{
+  pointer-events:none;
+}
+
+/* Landscape artwork sizing from the supplied 16:9 card element, made fluid. */
+#view img.z6f7c-module__.z64bb-module__{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  object-fit:cover;
+  object-position:center;
+  overflow:hidden;
+}
+
+/* Icon wrappers retain a centered 40px interaction target. */
+#view span.c751e-module__O-1r8G__wrap{
+  display:grid;
+  position:relative;
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  place-items:center;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  color:inherit;
+}
+#view span.c751e-module__O-1r8G__wrap svg{
+  display:block;
+  width:22px;
+  height:22px;
+  margin:0;
+  padding:0;
+  overflow:visible;
+}
+#view span.c751e-module__O-1r8G__wrap svg path{
+  fill:currentColor;
+  stroke:currentColor;
+}
+
+@media(max-width:760px){
+  #header a.ccb9e-module__45KE7q__link{
+    min-height:38px;
+    height:38px;
+    padding-inline:11px;
+    font-size:13px;
+  }
+  #header a.ccb9e-module__45KE7q__link svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  #header a.ccb9e-module__45KE7q__link{transition:none}
+}
