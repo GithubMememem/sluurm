@@ -2031,7 +2031,7 @@ function loadProfilePicture(file) {
 async function loadPublicProfile(username) {
   const box=$("#public-profile-content");if(!box)return;
   try{
-    const result=await accountApi("/profile/"+encodeURIComponent(username));
+    const response=await fetch(CFG.backendUrl+COMMUNITY_API+"/profile/"+encodeURIComponent(username),{cache:"no-store"}); const result=await response.json().catch(()=>({})); if(!response.ok)throw new Error(result.error||"That profile could not be found.");
     const p=result.profile;
     box.innerHTML='<section class="account-panel public-profile-card">'+avatarHTML(p,"public-profile-avatar")+'<span class="account-kicker">SLUURM MEMBER</span><h1>'+esc(p.displayName||p.username)+'</h1><p class="public-profile-handle">@'+esc(p.username)+'</p><p class="public-profile-bio">'+esc(p.bio||"No bio yet.")+'</p><div class="public-profile-actions">'+(p.username===Auth.user()?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<a class="discover-surprise" href="#/community">Open community</a>')+'</div></section>';
   }catch(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
@@ -2200,10 +2200,10 @@ function paint(reset) {
     else if (r.name !== "home") Atmos.setHue(156);
     if (r.name === "home") setHero(0);
     if (r.name === "account") loadAccountProfile();
-    if (r.name === "profile") loadPublicProfile(r.arg);
+    else if (r.name === "profile") loadPublicProfile(r.arg);
     if (r.name === "community") { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); searchCommunityUsers(""); }
     else clearTimeout(communityPollTimer);
-    if (user && !state.profileLoaded) loadAccountProfile();
+    if (user && !state.profileLoaded && r.name !== "account") loadAccountProfile();
     if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
     $(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
@@ -2294,7 +2294,7 @@ function onClick(e) {
     case "share": copy(window.location.href.split("#")[0] + cur).then(() => toast("Link copied"), () => toast("Couldn't copy the link")); break;
     case "bell": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) { $("#bell-pop").innerHTML = bellHTML(); w.classList.add("open"); } break; }
     case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) w.classList.add("open"); break; }
-    case "logout": Auth.logout(); state.headerFor = null; closePops(); go("#/"); toast("Logged out"); break;
+    case "logout": Auth.logout(); state.headerFor = null; state.profileLoaded=false; state.accountProfile=null; state.profileAvatar=""; closePops(); go("#/"); toast("Logged out"); break;
     case "submit": doSubmit(t.closest("[data-auth]")); break;
     case "account-save": saveAccountProfile(); break;
     case "tour-next": if((state.tourStep||0)<TOUR_STEPS.length-1){state.tourStep=(state.tourStep||0)+1;paint(false);}else finishTour(); break;
@@ -2349,7 +2349,7 @@ async function doSubmit(box) {
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span class="label">' + (mode === "login" ? "Logging in..." : "Creating account...") + "</span>"; }
     const body = { username: u.value, password: p.value };
     const name = mode === "login" ? await Auth.login(body) : await Auth.signup(body);
-    state.headerFor = null;
+    state.headerFor = null; state.profileLoaded=false; state.accountProfile=null; state.profileAvatar="";
     let tourDone=false;try{tourDone=localStorage.getItem("sluurm_tour_done_v1")==="1";}catch{}
     go(tourDone?"#/":"#/tour"); toast("Welcome, " + name);
   } catch (err) {
