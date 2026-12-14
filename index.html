@@ -2055,38 +2055,126 @@ function viewCommunity() {
   '<small class="community-note">Keep it friendly. Don’t share your phone number, email, location, or other private details. Messages are public.</small></section>'+
   '<aside class="account-panel community-people-panel"><div class="community-chat-head"><div><span>PEOPLE</span><h2>Find users</h2></div></div><label class="community-user-search"><span>⌕</span><input id="community-user-search" type="search" placeholder="Search usernames"></label><div id="community-user-results" class="community-user-results"><p>Search for other Sluurm users.</p></div><div class="community-safety"><b>Keep control</b><p>Report messages that cross the line. Block accounts you don’t want to see. Private messages aren’t available in this room.</p></div></aside></div></section>';
 }
+
+function renderCommunityDock() {
+  const root=$("#community-dock-root");
+  if(!root)return;
+  const user=Auth.user()||"guest";
+  const toggle=$(".sluurm-community-shortcut");
+  if(toggle)toggle.setAttribute("aria-expanded",state.chatDockOpen?"true":"false");
+  root.hidden=!state.chatDockOpen;
+  if(!state.chatDockOpen)return;
+  if(root.dataset.mounted!=="1"||root.dataset.user!==user){
+    const tabs=[["all","All"],["general","General"],["games","Games"],["help","Help"]];
+    root.innerHTML='<button class="community-dock-scrim" data-act="chat-close" aria-label="Close community chat"></button>'+
+      '<aside class="community-dock" role="dialog" aria-modal="false" aria-label="Sluurm community chat">'+
+      '<div class="community-dock-head"><div><span class="community-dock-live"><i></i> LIVE COMMUNITY</span><h2>The lobby</h2></div>'+
+      '<div class="community-dock-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">↻</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">×</button></div></div>'+
+      '<div class="community-dock-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="'+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
+      '<div class="community-dock-messages" id="community-dock-messages" aria-live="polite"><div class="community-loading">Loading the lobby…</div></div>'+
+      (user==="guest"?'<div class="community-dock-guest"><span>Join the conversation</span><p>Sign in to send messages and manage your community experience.</p><a class="btn btn-light" href="#/login">Sign in</a></div>':
+      '<div class="community-dock-compose"><textarea id="community-dock-message" maxlength="500" rows="1" placeholder="Message the lobby…" aria-label="Message the lobby"></textarea><button data-act="chat-send" aria-label="Send message">↑</button></div><p class="community-dock-note">Public chat · Keep personal details private.</p>')+
+      '</aside><div id="community-user-card-host"></div>';
+    root.dataset.mounted="1";root.dataset.user=user;
+  }
+  root.hidden=false;
+  $$(".community-dock-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.channel===state.communityChannel));
+}
+function formatJoinedAt(value) {
+  if(!value)return "Sluurm member";
+  const raw=String(value);
+  const date=new Date(/Z|[+-]\d\d:\d\d$/.test(raw)?raw:raw.replace(" ","T")+"Z");
+  return Number.isNaN(date.getTime())?"Sluurm member":"Joined "+date.toLocaleDateString([], {month:"long",year:"numeric"});
+}
+function followedCommunityUsers() { return ls.get("sluurm_community_follows_v1",[]); }
+function openCommunityUserCard(button) {
+  const host=$("#community-user-card-host")||$("#community-dock-root");
+  if(!host)return;
+  const username=button.dataset.username||"";
+  if(!username)return;
+  const old=$("#community-user-card");if(old)old.remove();
+  const rect=button.getBoundingClientRect();
+  const card=document.createElement("div");card.id="community-user-card";card.className="community-user-card";
+  card.innerHTML='<div class="community-user-card-loading">Loading profile…</div>';
+  host.appendChild(card);
+  const place=()=>{
+    const width=Math.min(292,window.innerWidth-24);
+    let left=Math.min(window.innerWidth-width-12,Math.max(12,rect.left));
+    let top=rect.bottom+8;
+    if(top+210>window.innerHeight)top=Math.max(12,rect.top-218);
+    card.style.left=left+"px";card.style.top=top+"px";card.style.width=width+"px";
+  };
+  place();
+  fetch(CFG.backendUrl+COMMUNITY_API+"/profile/"+encodeURIComponent(username),{cache:"no-store"})
+    .then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Profile unavailable.");return data.profile;})
+    .then(profile=>{
+      if(!card.isConnected)return;
+      const followed=followedCommunityUsers().includes(profile.username.toLowerCase());
+      card.innerHTML='<div class="community-user-card-top">'+avatarHTML(profile,"community-user-card-avatar")+
+        '<div><b>'+esc(profile.displayName||profile.username)+'</b><small>@'+esc(profile.username)+'</small><span>'+esc(formatJoinedAt(profile.joinedAt))+'</span></div>'+
+        '<button class="community-user-card-close" data-act="chat-user-card-close" aria-label="Close profile card">×</button></div>'+
+        '<div class="community-user-card-actions">'+(profile.username.toLowerCase()===String(Auth.user()||"").toLowerCase()?'<a href="#/account">Edit profile</a>':'<button data-act="chat-user-follow" data-username="'+esc(profile.username)+'">'+(followed?"Following":"Follow")+'</button>')+
+        '<a href="#/profile/'+encodeURIComponent(profile.username)+'">Profile</a></div>';
+      place();
+    }).catch(error=>{if(card.isConnected)card.innerHTML='<div class="community-user-card-loading">'+esc(error.message)+'</div>';});
+}
+function toggleCommunityFollow(username, button) {
+  const key=String(username||"").toLowerCase();
+  const follows=followedCommunityUsers();
+  const next=follows.includes(key)?follows.filter(v=>v!==key):follows.concat(key);
+  ls.set("sluurm_community_follows_v1",next);
+  if(button)button.textContent=next.includes(key)?"Following":"Follow";
+}
+
 function communityMessageHTML(m) {
   const date=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+  const username=String(m.username||"");
+  const own=username.toLowerCase()===String(Auth.user()||"").toLowerCase();
   return '<article class="community-message" data-message-id="'+Number(m.id)+'">'+
-    '<a class="community-message-avatar" href="#/profile/'+encodeURIComponent(m.username)+'">'+avatarHTML(m,"community-avatar")+'</a>'+
-    '<div class="community-message-body"><div class="community-message-meta"><a href="#/profile/'+encodeURIComponent(m.username)+'">'+esc(m.displayName||m.username)+'</a><span>@'+esc(m.username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
-    (m.username!==Auth.user()?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">Report</button><button data-act="chat-block" data-username="'+esc(m.username)+'" aria-label="Block user">Block</button></div>':"")+'</article>';
+    '<button type="button" class="community-message-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
+    '<div class="community-message-body"><div class="community-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
+    (own?"":'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>')+'</article>';
 }
 function scheduleCommunityPoll() {
   clearTimeout(communityPollTimer);
-  if(parse().name!=="community")return;
-  communityPollTimer=setTimeout(async()=>{await loadCommunity(false);scheduleCommunityPoll();},5000);
+  if(parse().name!=="community"&&!state.chatDockOpen)return;
+  communityPollTimer=setTimeout(async()=>{await loadCommunity(false);scheduleCommunityPoll();},4500);
 }
 async function loadCommunity(initial=true) {
-  const box=$("#community-messages");if(!box||!Auth.user())return;
-  if(initial){state.communityLastId=0;box.innerHTML='<div class="community-loading">Loading the lobby…</div>';}
+  const boxes=[$("#community-messages"),$("#community-dock-messages")].filter(Boolean);
+  if(!boxes.length)return;
+  if(initial){state.communityLastId=0;boxes.forEach(box=>box.innerHTML='<div class="community-loading">Loading the lobby…</div>');}
   try{
-    const result=await accountApi("/community/messages?after="+(initial?0:(state.communityLastId||0)));
+    const channel=state.communityChannel||"all";
+    const token=accountToken();
+    const headers=token?{"Authorization":"Bearer "+token}:{};
+    const response=await fetch(CFG.backendUrl+COMMUNITY_API+"/community/messages?after="+(initial?0:(state.communityLastId||0))+"&channel="+encodeURIComponent(channel),{headers,cache:"no-store"});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Could not load the community chat.");
     const messages=result.messages||[];
-    if(initial)box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty">It’s quiet in here. Start the conversation.</div>';
-    else if(messages.length){const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",messages.map(communityMessageHTML).join(""));}
+    if(initial)boxes.forEach(box=>box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty">It’s quiet in here. Start the conversation.</div>');
+    else if(messages.length)boxes.forEach(box=>{const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",messages.map(communityMessageHTML).join(""));});
     messages.forEach(m=>{state.communityLastId=Math.max(state.communityLastId||0,Number(m.id)||0);});
-    if(initial||messages.length)box.scrollTop=box.scrollHeight;
-  }catch(error){if(initial)box.innerHTML='<div class="community-empty">'+esc(error.message)+'</div>';}
+    if(initial)boxes.forEach(box=>box.scrollTop=box.scrollHeight);
+    else if(messages.length)boxes.forEach(box=>{if(box.scrollHeight-box.scrollTop-box.clientHeight<100)box.scrollTop=box.scrollHeight;});
+  }catch(error){if(initial)boxes.forEach(box=>box.innerHTML='<div class="community-empty">'+esc(error.message)+'</div>');}
 }
 async function sendCommunityMessage() {
-  const input=$("#community-message"),body=input?.value.trim();if(!body)return;
-  const button=$('[data-act="chat-send"]');if(button)button.disabled=true;
+  const input=state.chatDockOpen?$("#community-dock-message"):$("#community-message");
+  const body=input?.value.trim();if(!body)return;
+  if(!Auth.user()){go("#/login");return;}
+  const button=state.chatDockOpen?$('#community-dock-root [data-act="chat-send"]'):$('[data-act="chat-send"]');
+  if(button)button.disabled=true;
   try{
-    const result=await accountApi("/community/messages",{method:"POST",body:JSON.stringify({body})});
+    const channel=state.communityChannel==="all"?"general":state.communityChannel;
+    const result=await accountApi("/community/messages",{method:"POST",body:JSON.stringify({body,channel})});
     if(input)input.value="";
-    const box=$("#community-messages"),empty=box?.querySelector(".community-empty");if(empty)empty.remove();
-    if(box&&result.message){box.insertAdjacentHTML("beforeend",communityMessageHTML(result.message));box.scrollTop=box.scrollHeight;state.communityLastId=Math.max(state.communityLastId||0,Number(result.message.id)||0);}
+    const boxes=[$("#community-messages"),$("#community-dock-messages")].filter(Boolean);
+    const message=result.message;
+    if(message){
+      boxes.forEach(box=>{const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",communityMessageHTML(message));box.scrollTop=box.scrollHeight;});
+      state.communityLastId=Math.max(state.communityLastId||0,Number(message.id)||0);
+    }
   }catch(error){toast(error.message);}
   finally{if(button)button.disabled=false;}
 }
