@@ -2578,6 +2578,16 @@ document.addEventListener("input", onInput); document.addEventListener("keydown"
   cur = window.location.hash || "";
   route();
   if (Auth.user()) Auth.syncNow().then(() => paint(false)).catch(error => console.warn("Sluurm account sync:", error.message));
+  // Refresh shared history when this tab becomes active again after another
+  // device may have recorded more games.
+  let accountRefreshAt = 0;
+  const refreshSharedAccount = () => {
+    if (!Auth.user() || document.hidden || Date.now() - accountRefreshAt < 8000) return;
+    accountRefreshAt = Date.now();
+    Auth.syncNow().then(() => paint(false)).catch(error => console.warn("Sluurm account refresh:", error.message));
+  };
+  window.addEventListener("focus", refreshSharedAccount);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshSharedAccount(); });
   bootCatalog();
 }
 function boot() {
