@@ -2117,8 +2117,8 @@ function openCommunityUserCard(button) {
       card.innerHTML='<div class="community-user-card-top">'+avatarHTML(profile,"community-user-card-avatar")+
         '<div><b>'+esc(profile.displayName||profile.username)+'</b><small>@'+esc(profile.username)+'</small><span>'+esc(formatJoinedAt(profile.joinedAt))+'</span></div>'+
         '<button class="community-user-card-close" data-act="chat-user-card-close" aria-label="Close profile card">×</button></div>'+
-        '<div class="community-user-card-actions">'+(profile.username.toLowerCase()===String(Auth.user()||"").toLowerCase()?'<a href="#/account">Edit profile</a>':'<button data-act="chat-user-follow" data-username="'+esc(profile.username)+'">'+(followed?"Following":"Follow")+'</button>')+
-        '<a href="#/profile/'+encodeURIComponent(profile.username)+'">Profile</a></div>';
+        '<div class="community-user-card-actions">'+(profile.username.toLowerCase()===String(Auth.user()||"").toLowerCase()?'<a href="#/account">Edit profile</a>':(Auth.user()?'<button data-act="chat-user-follow" data-username="'+esc(profile.username)+'">'+(followed?"Following":"Follow")+'</button>':'<a href="#/login">Follow</a>'))+
+        '<a href="#/profile/'+encodeURIComponent(profile.username)+'">Profile</a>'+(Auth.user()?'':'<a class="community-user-card-signin" href="#/login">Sign in</a>')+'</div>';
       place();
     }).catch(error=>{if(card.isConnected)card.innerHTML='<div class="community-user-card-loading">'+esc(error.message)+'</div>';});
 }
@@ -2213,6 +2213,7 @@ let cur = "";
 /* in-page navigation: does not depend on hashchange firing, so it also works inside sandboxed previews */
 function go(h, replace) {
   cur = h;
+  const memberCard=$("#community-user-card");if(memberCard)memberCard.remove();
   try { window.history[replace ? "replaceState" : "pushState"](null, "", h); } catch (e) {}
   route();
 }
