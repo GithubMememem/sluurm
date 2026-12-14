@@ -1,0 +1,197 @@
+/* Sluurm's small adaptation layer for the supplied Vivarium stylesheet.
+   The original Sluurm typeface, page background, content and behavior stay intact. */
+:root{
+  --sluurm-v-surface:rgba(18,18,18,.50);
+  --sluurm-v-raised:rgba(255,255,255,.075);
+  --sluurm-v-raised-hover:rgba(255,255,255,.12);
+  --sluurm-v-blur:blur(20px) saturate(140%);
+  --sluurm-v-ring:inset 0 0 0 1px rgba(255,255,255,.075);
+  --sluurm-v-card-radius:22px;
+  --sluurm-v-menu-radius:18px;
+  --sluurm-v-ease:cubic-bezier(.22,1,.36,1);
+  --sluurm-v-fast:.2s;
+  --sluurm-v-base:.3s;
+}
+
+/* Vivarium's translucent island treatment, mapped to Sluurm's own controls. */
+#header .ccb9e-module__45KE7q__links,
+#header .sluurm-tools,
+#header .sluurm-brand,
+#view .sluurm-browser-tabs,
+#view .sluurm-browser-toolbar,
+#view .sluurm-game-player-bar,
+#view .game-detail-secondary,
+#view .game-detail-icon,
+#view .game-detail-utility,
+#view .game-detail-save-card{
+  -webkit-backdrop-filter:var(--sluurm-v-blur);
+  backdrop-filter:var(--sluurm-v-blur);
+}
+#header .ccb9e-module__45KE7q__links::before,
+#header .sluurm-tools::before,
+#header .sluurm-brand::before{
+  background:var(--sluurm-v-surface)!important;
+  -webkit-backdrop-filter:var(--sluurm-v-blur);
+  backdrop-filter:var(--sluurm-v-blur);
+  box-shadow:var(--sluurm-v-ring);
+  border-radius:999px;
+}
+#header .sluurm-tools button,
+#header .sluurm-tools a{
+  transition:background var(--sluurm-v-fast) var(--sluurm-v-ease),transform var(--sluurm-v-fast) var(--sluurm-v-ease),color var(--sluurm-v-fast);
+}
+#header .sluurm-tools button:hover,
+#header .sluurm-tools a:hover{
+  background:var(--sluurm-v-raised-hover);
+}
+
+/* Cards use the source's restrained radius, image crop and hover timing. */
+#view .cc60c-module__3gaoCG__tile{
+  border-radius:var(--sluurm-v-card-radius);
+  transition:transform var(--sluurm-v-base) var(--sluurm-v-ease),filter var(--sluurm-v-base) var(--sluurm-v-ease);
+}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip,
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img{
+  border-radius:inherit;
+}
+@media(hover:hover){
+  #view .cc60c-module__3gaoCG__tile:hover{
+    transform:translateY(-3px);
+  }
+}
+
+/* The large play action keeps Sluurm's current font, but uses the supplied
+   rounded hero-button proportions and interaction states. */
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm,
+#view .game-detail-play{
+  min-width:0!important;
+  min-height:52px!important;
+  height:52px!important;
+  padding:0 34px!important;
+  gap:10px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#090909!important;
+  box-shadow:rgba(0,0,0,.5) 0 10px 26px -12px!important;
+  font:700 20px/1 inherit!important;
+  letter-spacing:0!important;
+  transition:background var(--sluurm-v-fast) var(--sluurm-v-ease),transform var(--sluurm-v-fast) var(--sluurm-v-ease),filter var(--sluurm-v-fast)!important;
+}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm:hover,
+#view .game-detail-play:hover{
+  background:#e4e4e4!important;
+  transform:translateY(-1px);
+  filter:none!important;
+}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm:active,
+#view .game-detail-play:active{
+  transform:scale(.96)!important;
+}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm svg,
+#view .game-detail-play svg{
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+}
+
+/* Browser controls borrow Vivarium's quiet glass surfaces without changing
+   the browser layout or making the proxy leave the Sluurm page. */
+#view .sluurm-browser-tabs{
+  background:rgba(16,16,18,.56)!important;
+  border-bottom:1px solid rgba(255,255,255,.07)!important;
+}
+#view .sluurm-browser-toolbar{
+  background:rgba(16,16,18,.48)!important;
+  border-bottom:1px solid rgba(255,255,255,.07)!important;
+}
+#view .sluurm-browser-nav button,
+#view .sluurm-browser-tool,
+#view .sluurm-browser-tabs .proxy-tab-add,
+#view .sluurm-browser-tabs .proxy-tab-x{
+  border-radius:999px!important;
+  transition:background var(--sluurm-v-fast) var(--sluurm-v-ease),color var(--sluurm-v-fast),transform var(--sluurm-v-fast) var(--sluurm-v-ease)!important;
+}
+#view .sluurm-browser-nav button:hover,
+#view .sluurm-browser-tool:hover,
+#view .sluurm-browser-tabs .proxy-tab-add:hover,
+#view .sluurm-browser-tabs .proxy-tab-x:hover{
+  background:var(--sluurm-v-raised-hover)!important;
+}
+#view .sluurm-browser-addressbar{
+  border-color:rgba(255,255,255,.09)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.065)!important;
+  box-shadow:var(--sluurm-v-ring);
+  transition:background var(--sluurm-v-fast),border-color var(--sluurm-v-fast);
+}
+#view .sluurm-browser-addressbar:focus-within{
+  background:rgba(255,255,255,.09)!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+
+/* Secondary actions and tabs follow the same compact pill language. */
+#view .game-detail-secondary,
+#view .game-detail-icon,
+#view .game-detail-utility{
+  background:rgba(18,18,18,.52)!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:var(--sluurm-v-ring);
+  transition:background var(--sluurm-v-fast),border-color var(--sluurm-v-fast),transform var(--sluurm-v-fast) var(--sluurm-v-ease);
+}
+#view .game-detail-secondary:hover,
+#view .game-detail-icon:hover,
+#view .game-detail-utility:hover{
+  background:rgba(255,255,255,.12)!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+#view .game-detail-tabs{
+  border-bottom-color:rgba(255,255,255,.13)!important;
+}
+#view .game-detail-tabs button{
+  transition:color var(--sluurm-v-fast),opacity var(--sluurm-v-fast);
+}
+#view .game-detail-save-card{
+  background:rgba(18,18,18,.54)!important;
+  border-color:rgba(255,255,255,.1)!important;
+  box-shadow:var(--sluurm-v-ring);
+}
+
+#view :is(button,a,input):focus-visible{
+  outline:2px solid rgba(255,255,255,.86);
+  outline-offset:3px;
+}
+@media(prefers-reduced-transparency:reduce){
+  #header .ccb9e-module__45KE7q__links,
+  #header .sluurm-tools,
+  #header .sluurm-brand,
+  #view .sluurm-browser-tabs,
+  #view .sluurm-browser-toolbar,
+  #view .sluurm-game-player-bar,
+  #view .game-detail-secondary,
+  #view .game-detail-icon,
+  #view .game-detail-utility,
+  #view .game-detail-save-card{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background-color:#151515!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view .cc60c-module__3gaoCG__tile,
+  #view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm,
+  #view .game-detail-play,
+  #view .sluurm-browser-nav button,
+  #view .sluurm-browser-tool{
+    transition:none!important;
+  }
+}
+@media(max-width:700px){
+  #view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm,
+  #view .game-detail-play{
+    min-height:48px!important;
+    height:48px!important;
+    padding:0 26px!important;
+    font-size:18px!important;
+  }
+}
