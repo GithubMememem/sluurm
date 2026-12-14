@@ -1101,6 +1101,24 @@ body:has(#proxy-workspace){overflow:hidden!important}
 }
 </style>
 
+<style id="sluurm-home-feed-refresh">
+#view .c7b6f-module__sR0ihW__page.sluurm-home-feed{
+  padding-top:calc(var(--bar-h,64px) + 20px)!important;
+}
+#view .sluurm-home-feed .cc60c-module__3gaoCG__flow,
+#view .sluurm-home-feed .cc60c-module__3gaoCG__main{
+  margin-top:0!important;padding-top:0!important;
+}
+/* Keep all Sluurm headings on the existing interface typeface. */
+#view .page-head h1,
+#view .discover-heading h1,
+#view .d-title,
+#view .auth-panel h1,
+#view .detail-section .ver-head h2,
+#view .detail-related .sec-title{
+  font-family:var(--sluurm-font,"Geist",Arial,sans-serif)!important;
+}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1185,8 +1203,10 @@ function readRecentPlayed() {
 function rememberPlayed(it) {
   if (!it || !it.id) return;
   const ids = [it.id, ...readRecentPlayed().filter(id => id !== it.id)].slice(0, 12);
-  if (Auth.user()) Auth.mutate(account => { account.history = ids; });
-  else {
+  if (Auth.user()) {
+    Auth.mutate(account => { account.history = ids; });
+    Auth.flush().catch(error => console.warn("Sluurm game history sync:", error.message));
+  } else {
     try { localStorage.setItem(RECENT_PLAY_KEY, JSON.stringify(ids)); } catch {}
   }
 }
@@ -1371,12 +1391,14 @@ const Auth = (() => {
     try { return await task; }
     finally { if (syncPromise === task) syncPromise = null; }
   }
-  async function pushRemote(keepalive) {
+  async function pushRemote(keepalive, options = {}) {
     const session = ls.get(SK, null);
     if (AC.mode !== "api" || !session || !session.token || !AC.dataEndpoint) return false;
     const all = accounts(), id = key(session.username), account = all[id];
     if (!account) return false;
-    await accountRequest("PUT", accountPayload(account), keepalive);
+    const payload = accountPayload(account);
+    if (options.clearHistory === true) payload.clearHistory = true;
+    await accountRequest("PUT", payload, keepalive);
     account.dirty = false;
     account.lastSyncedAt = Date.now();
     all[id] = account;
@@ -1476,9 +1498,9 @@ const Auth = (() => {
       save(all);
       scheduleSync();
     },
-    flush() {
+    flush(options = {}) {
       if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
-      return pushRemote(true);
+      return pushRemote(true, options);
     },
     syncNow() {
       if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
@@ -1620,8 +1642,6 @@ function viewHome() {
   const games = ITEMS.filter((i) => i.type === "game");
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
-  const featured = games.filter((i) => i.featured || i.backdrop || i.cover).slice(0, 5);
-  const hero = featured.length ? heroHTML(featured) : '<div class="cc60c-module__3gaoCG__root"><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide"><div class="cc60c-module__3gaoCG__featureCopy"><div class="cc60c-module__3gaoCG__featureHead"><span>Sluurm</span></div><p class="cc60c-module__3gaoCG__text">Games, apps and services in one place.</p><div class="cc60c-module__3gaoCG__acts"><a class="cc60c-module__3gaoCG__play" href="#/games">' + ic("pad") + ' Explore games</a><a class="cc60c-module__3gaoCG__play" href="#/apps">Browse apps</a></div></div></section></div>';
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
   let rows = recentPlays.length
     ? rowSection(secHead("Continue playing", "#/games"), recentPlays.map(wideCard).join(""), "")
@@ -1637,8 +1657,7 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
-  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' + hero +
-    '<div class="sluurm-home-actions"><span>Not sure what to play?</span><button type="button" data-act="random-game">Surprise me</button><a href="#/games">Browse all games</a></div>' +
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page sluurm-home-feed"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' +
     '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
 }
 
@@ -1674,367 +1693,10 @@ function viewList(type, genre) {
   return '<section class="page"><div class="rows">' + rows + "</div></section>";
 }
 
-const PROXY_TABS_KEY = "sluurm.proxy.tabs.v1";
-const PROXY_HISTORY_KEY = "sluurm.proxy.history.v1";
-let proxyHosts = [];
-let activeProxyTab = -1;
-let proxyHostsLoaded = false;
-let proxyHostsLoading = false;
-let proxyHostsPromise = null;
-function readProxyTabs() { try { const v = JSON.parse(localStorage.getItem(PROXY_TABS_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.url === "string").slice(0,12) : []; } catch { return []; } }
-function writeProxyTabs(v) { try { localStorage.setItem(PROXY_TABS_KEY, JSON.stringify(v.slice(0,12))); } catch {} }
-function readProxyHistory() {
-  try {
-    const value = JSON.parse(localStorage.getItem(PROXY_HISTORY_KEY) || "[]");
-    return Array.isArray(value)
-      ? value.filter(item => item && typeof item.url === "string" && /^https:\/\//i.test(item.url)).slice(0,200)
-      : [];
-  } catch { return []; }
-}
-function writeProxyHistory(value) {
-  try { localStorage.setItem(PROXY_HISTORY_KEY, JSON.stringify(value.slice(0,200))); return true; }
-  catch { return false; }
-}
-function rememberProxyVisit(rawUrl) {
-  try {
-    const url = new URL(rawUrl);
-    if (url.protocol !== "https:" || !url.hostname) return;
-    const href = url.href;
-    const history = readProxyHistory().filter(item => item.url !== href);
-    history.unshift({
-      url: href,
-      host: url.hostname,
-      title: url.hostname.replace(/^www\./i, ""),
-      visitedAt: Date.now()
-    });
-    writeProxyHistory(history);
-  } catch {}
-}
-function proxyAddress(raw) {
-  let value = String(raw || "").trim();
-  if (!value) throw new Error("Enter a website address.");
-  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
-  let u;
-  try { u = new URL(value); } catch { throw new Error("That address is not valid."); }
-  if (u.protocol === "http:") {
-    if (u.port && u.port !== "80") throw new Error("Only standard web ports are supported.");
-    u.protocol = "https:";
-    u.port = "";
-  }
-  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || (u.port && u.port !== "443")) {
-    throw new Error("Use a normal HTTPS website address.");
-  }
-  u.hash = u.hash || "";
-  const host = u.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
-    throw new Error("Local network addresses are not available in the proxy.");
-  }
-  return { url: u, host };
-}
-function proxyHostAllowed(host) {
-  const name = String(host || "").toLowerCase();
-  return proxyHosts.some(rule => {
-    if (rule === name) return true;
-    if (rule.startsWith("*.") && name.endsWith(rule.slice(1)) && name !== rule.slice(2)) return true;
-    return false;
-  });
-}
-function proxyBackendUrl(){return String(window.SLUURM_DATA?.config?.backendUrl||"").replace(/\/$/,"");}
-function proxyInputIsAddress(raw) {
-  const value = String(raw || "").trim();
-  return /^https?:\/\//i.test(value) || /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#]|$)/i.test(value);
-}
-function submitProxyInput(raw) {
-  const value = String(raw || "").trim();
-  if (!value) { toast("Enter a search or website address."); return; }
-  return proxyInputIsAddress(value) ? launchProxy(value) : searchGoogle(value);
-}
-function proxyTabsHTML() {
-  const tabs = readProxyTabs();
-  return tabs.map((tab, i) => {
-    const label = tab.title || tab.host || "New tab";
-    return '<div class="proxy-tab' + (i === activeProxyTab ? ' is-active' : '') + '" role="presentation">' +
-      '<button class="proxy-tab-main" type="button" data-act="proxy-tab" data-index="' + i + '" role="tab" aria-selected="' + (i === activeProxyTab ? 'true' : 'false') + '" title="' + esc(label) + '">' +
-        '<span class="proxy-tab-favicon">' + ic("globe", "sm") + '</span>' +
-        '<span class="proxy-tab-label"><b>' + esc(label) + '</b></span>' +
-      '</button>' +
-      '<button class="proxy-tab-x" type="button" data-act="proxy-remove" data-index="' + i + '" aria-label="Close ' + esc(label) + ' tab" title="Close tab">×</button>' +
-    '</div>';
-  }).join("") + '<button class="proxy-tab-add" type="button" data-act="proxy-newtab" aria-label="New tab" title="New tab">＋</button>';
-}
-function renderProxyTabs() {
-  const el = $("#proxy-tab-strip");
-  let tabs = readProxyTabs();
-  if (!tabs.length) { tabs = [{ title: "New tab", host: "", url: "" }]; writeProxyTabs(tabs); }
-  if (activeProxyTab < 0 || activeProxyTab >= tabs.length) {
-    const saved = Number(localStorage.getItem("sluurm.proxy.active.v1"));
-    activeProxyTab = Number.isInteger(saved) && saved >= 0 && saved < tabs.length ? saved : 0;
-  }
-  if (el) el.innerHTML = proxyTabsHTML();
-  try { localStorage.setItem("sluurm.proxy.active.v1", String(activeProxyTab)); } catch {}
-  const count = $("#proxy-tab-count");
-  if (count) count.textContent = tabs.length + (tabs.length === 1 ? " tab" : " tabs");
-}
-function searchGoogle(raw) {
-  const q = String(raw || "").trim();
-  if (!q) { toast("Type something to search."); return; }
-  launchProxy("https://www.google.com/search?q=" + encodeURIComponent(q));
-}
-async function launchProxy(raw) {
-  try {
-    const p = proxyAddress(raw), b = proxyBackendUrl();
-    if (!b) throw new Error("Proxy service is not configured.");
-    await loadProxyHosts();
-    if (!proxyHostAllowed(p.host)) throw new Error("This hostname is not enabled. It must be explicitly allowed by the Sluurm proxy owner.");
-    const f = $("#proxy-frame"), w = $("#proxy-browser"), n = $("#proxy-newtab");
-    if (!f || !w || !n) throw new Error("Browser workspace is not ready. Reopen the Proxy page.");
-    let tabs = readProxyTabs();
-    if (!tabs.length) tabs = [{ title: "New tab", host: "", url: "" }];
-    if (activeProxyTab < 0 || activeProxyTab >= tabs.length) activeProxyTab = 0;
-    tabs[activeProxyTab] = { title: p.host.replace(/^www\./, ""), host: p.host, url: p.url.href };
-    writeProxyTabs(tabs); renderProxyTabs();
-    const address = $("#proxy-browser-address"), search = $("#proxy-address");
-    if (address) address.value = p.url.href;
-    if (search) search.value = p.url.href;
-    n.hidden = true; w.hidden = false;
-    f.src = b + "/proxy/" + p.host + p.url.pathname + p.url.search + p.url.hash;
-    toast("Opening " + p.host);
-  } catch (e) { toast(e.message || "Could not open that page."); }
-}
-function proxyFrameTarget(raw){
-  try {
-    const u = new URL(raw), backend = new URL(proxyBackendUrl());
-    if (u.origin === backend.origin) {
-      const encoded = /^\/proxy\/([^/]+)\/~\/([A-Za-z0-9_-]+)$/.exec(u.pathname);
-      if (encoded) {
-        const token = encoded[2].replace(/-/g, "+").replace(/_/g, "/");
-        const binary = atob(token + "=".repeat((4 - token.length % 4) % 4));
-        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-        const target = new URL(new TextDecoder().decode(bytes));
-        return target.hostname.toLowerCase() === encoded[1].toLowerCase() && proxyHostAllowed(target.hostname) ? target : null;
-      }
-      const match = /^\/proxy\/([^/]+)(\/.*)?$/.exec(u.pathname);
-      if (!match) return null;
-      const target = new URL("https://" + match[1] + (match[2] || "/") + u.search + u.hash);
-      return proxyHostAllowed(target.hostname) ? target : null;
-    }
-    return u.protocol === "https:" && proxyHostAllowed(u.hostname) ? u : null;
-  } catch { return null; }
-}
-function userScriptMatches(x,target){return(Array.isArray(x.matches)?x.matches:[]).some(p=>{if(typeof p!=="string")return false;let e=p.trim().replaceAll(".","\\.").replaceAll("/","\\/").replaceAll("*",".*");try{return new RegExp("^"+e+"$","i").test(target.href);}catch{return false;}});}
-function sendMatchingUserScripts(raw){const f=$("#proxy-frame"),b=proxyBackendUrl(),t=proxyFrameTarget(raw);if(!f?.contentWindow||!b||!t)return;const scripts=readUserScripts().filter(x=>x.enabled===true&&userScriptMatches(x,t)).map(x=>({name:x.name,code:x.code}));try{f.contentWindow.postMessage({type:"sluurm:run-userscripts",scripts},new URL(b).origin);}catch{}}
-function handleProxyMessage(e){
-  const f=$("#proxy-frame"),b=proxyBackendUrl();
-  if(!f?.contentWindow||e.source!==f.contentWindow||!b)return;
-  try{if(e.origin!==new URL(b).origin)return;}catch{return;}
-  if(e.data?.type==="sluurm:external-blocked"){toast("That address cannot be opened through the proxy.");return;}
-  if(e.data?.type!=="sluurm:proxy-ready"||typeof e.data.url!=="string")return;
-  const target=proxyFrameTarget(e.data.url);
-  if(!target)return;
-  const address=$("#proxy-browser-address"),search=$("#proxy-address");
-  if(address)address.value=target.href;
-  if(search)search.value=target.href;
-  rememberProxyVisit(target.href);
-  const tabs=readProxyTabs();
-  if(tabs[activeProxyTab]){tabs[activeProxyTab].url=target.href;tabs[activeProxyTab].host=target.hostname;tabs[activeProxyTab].title=target.hostname.replace(/^www\./,"");writeProxyTabs(tabs);renderProxyTabs();}
-  sendMatchingUserScripts(e.data.url);
-}
-function proxyNewTab(){
-  let tabs=readProxyTabs();
-  if(tabs.length>=12){toast("You can have up to 12 open tabs.");return;}
-  tabs.push({title:"New tab",host:"",url:""});
-  activeProxyTab=tabs.length-1;
-  writeProxyTabs(tabs);renderProxyTabs();
-  const f=$("#proxy-frame"),w=$("#proxy-browser"),n=$("#proxy-newtab");
-  if(f)f.src="about:blank";
-  if(w)w.hidden=true;
-  if(n)n.hidden=false;
-  const a=$("#proxy-address"),b=$("#proxy-browser-address");
-  if(a){a.value="";a.focus();}
-  if(b)b.value="";
-}
-function proxySetTab(index){
-  const tabs=readProxyTabs(),tab=tabs[index];
-  if(!tab)return;
-  activeProxyTab=index;
-  try{localStorage.setItem("sluurm.proxy.active.v1",String(index));}catch{}
-  renderProxyTabs();
-  if(tab.url)launchProxy(tab.url);
-  else{
-    const f=$("#proxy-frame"),w=$("#proxy-browser"),n=$("#proxy-newtab");
-    if(f)f.src="about:blank";
-    if(w)w.hidden=true;
-    if(n)n.hidden=false;
-    const a=$("#proxy-address"),b=$("#proxy-browser-address");
-    if(a){a.value="";a.focus();}
-    if(b)b.value="";
-  }
-}
-function proxyRemoveTab(index){
-  const tabs=readProxyTabs();
-  if(index<0||index>=tabs.length)return;
-  const wasActive=index===activeProxyTab;
-  tabs.splice(index,1);
-  if(!tabs.length){tabs.push({title:"New tab",host:"",url:""});activeProxyTab=0;}
-  else if(index<activeProxyTab)activeProxyTab--;
-  else if(wasActive)activeProxyTab=Math.min(index,tabs.length-1);
-  writeProxyTabs(tabs);renderProxyTabs();proxySetTab(activeProxyTab);
-}
-function proxyFrameCommand(command){
-  if(command==="reload"){
-    const tab=readProxyTabs()[activeProxyTab];
-    if(tab?.url)return launchProxy(tab.url);
-  }
-  const frame=$("#proxy-frame"),backend=proxyBackendUrl();
-  if(!frame?.contentWindow||!backend)return;
-  try{frame.contentWindow.postMessage({type:"sluurm:"+command},new URL(backend).origin);}catch{}
-}
-
-function renderProxyHosts() {
-  const el = $("#proxy-host-list"), count = $("#proxy-host-count"), stateEl = $("#proxy-service-state");
-  if (el) el.innerHTML = proxyHosts.length ? proxyHosts.map(h => h.startsWith("*.") ? '<span class="proxy-host proxy-host-rule">' + esc(h) + '<small>authorized subdomains</small></span>' : '<button class="proxy-host" data-act="proxy-host" data-host="' + esc(h) + '">' + esc(h) + '<span>↗</span></button>').join("") : '<span class="muted">No permitted hosts configured yet.</span>';
-  if (count) count.textContent = proxyHosts.length + " enabled";
-  if (stateEl) stateEl.textContent = proxyHosts.length ? "Proxy service ready" : "No hosts enabled";
-  $$('[data-act="proxy-bookmark"]').forEach(button => {
-    let host = "";
-    try { host = new URL(button.dataset.url).hostname.toLowerCase(); } catch {}
-    const enabled = !!host && proxyHostAllowed(host);
-    button.disabled = !enabled;
-    button.title = enabled ? "Open " + host : host + " is not enabled on this proxy";
-    button.setAttribute("aria-disabled", enabled ? "false" : "true");
-  });
-}
-function loadProxyHosts() {
-  if (proxyHostsLoaded) { renderProxyHosts(); return Promise.resolve(proxyHosts); }
-  if (proxyHostsPromise) return proxyHostsPromise;
-  const backend = proxyBackendUrl();
-  if (!backend) return Promise.reject(new Error("Proxy service is not configured."));
-  proxyHostsLoading = true;
-  proxyHostsPromise = fetch(backend + "/api/proxy-hosts", { cache: "no-store" })
-    .then(r => { if (!r.ok) throw new Error("Proxy host list unavailable"); return r.json(); })
-    .then(data => {
-      proxyHosts = Array.isArray(data.hosts) ? data.hosts.map(x => String(x).toLowerCase()).filter(x => /^(?:\*\.)?[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(x) && !x.includes("..")) : [];
-      proxyHostsLoaded = true;
-      proxyHostsLoading = false;
-      renderProxyHosts();
-      return proxyHosts;
-    })
-    .catch(error => {
-      proxyHostsLoading = false;
-      proxyHostsPromise = null;
-      const el = $("#proxy-host-list"), st = $("#proxy-service-state");
-      if (el) el.innerHTML = '<span class="muted">Could not load the allowed-host list.</span>';
-      if (st) st.textContent = "Service unavailable";
-      throw error;
-    });
-  return proxyHostsPromise;
-}
-function readUserScripts(){try{const x=JSON.parse(localStorage.getItem("sluurm.userscripts.v1")||"[]");return Array.isArray(x)?x:[];}catch{return [];}}
-function saveUserScripts(x){try{localStorage.setItem("sluurm.userscripts.v1",JSON.stringify(x));return true;}catch{return false;}}
-function renderUserScripts(){const el=$("#userscript-list");if(!el)return;const list=readUserScripts();el.innerHTML=list.length?list.map((x,i)=>'<div class="userscript-row"><span><b>'+esc(x.name)+'</b><small>'+esc((x.matches||[]).join(", ")||"Missing @match metadata")+'</small></span><span><button type="button" data-act="userscript-toggle" data-index="'+i+'">'+(x.enabled?"Enabled":"Enable")+'</button><button type="button" data-act="userscript-remove" data-index="'+i+'">Remove</button></span></div>').join(""):'<p class="userscript-empty">No userscripts imported.</p>';}
-function importUserScript(file){if(!file)return;if(!/\.user\.js$|\.js$/i.test(file.name)){toast("Choose a JavaScript userscript.");return;}if(file.size>100*1024){toast("Userscript must be smaller than 100 KB.");return;}const reader=new FileReader();reader.onload=()=>{const code=String(reader.result||"");if(!code.trim()){toast("That userscript is empty.");return;}const matches=code.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("// @match ")).map(line=>line.slice(9).trim()).filter(Boolean);const list=readUserScripts();list.push({name:file.name,code,matches,enabled:false,added:Date.now()});if(saveUserScripts(list)){renderUserScripts();toast(matches.length?"Imported. Review its @match and enable it when trusted.":"Imported; add @match metadata before enabling it.");}else toast("Could not save this userscript.");};reader.onerror=()=>toast("Could not read that file.");reader.readAsText(file);}
-function viewProxy(){
- return '<section class="proxy-page sluurm-browser-page" id="proxy-workspace" aria-label="Sluurm browser"><div class="browser-surface">'+
- '<div class="browser-tabstrip" id="proxy-tab-strip" role="tablist" aria-label="Browser tabs"></div>'+
- '<div class="browser-toolbar">'+
-   '<div class="browser-controls">'+
-     '<button type="button" data-act="proxy-back" aria-label="Back" title="Back">'+ic("left","sm")+'</button>'+
-     '<button type="button" data-act="proxy-forward" aria-label="Forward" title="Forward">'+ic("right","sm")+'</button>'+
-     '<button type="button" data-act="proxy-reload" aria-label="Reload" title="Reload">↻</button>'+
-   '</div>'+
-   '<form class="browser-addressbar" id="proxy-form">'+
-     '<span class="browser-origin-mark" aria-hidden="true">'+ic("globe","sm")+'</span>'+
-     '<input class="proxy-url" id="proxy-browser-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address">'+
-     '<button type="button" data-act="proxy-browser-go" aria-label="Go" title="Go">↵</button>'+
-   '</form>'+
-   '<div class="browser-toolbar-end">'+
-     '<span class="browser-relay-state" title="Traffic is sent through Sluurm’s hosted server. No residential-IP masking is used."><i aria-hidden="true"></i><span>Hosted relay</span></span>'+
-     '<button class="browser-tool" type="button" data-act="userscript-open" title="Userscripts" aria-label="Userscripts">'+ic("layers","sm")+'</button>'+
-   '</div>'+
- '</div>'+
- '<div class="browser-bookmarks" aria-label="Bookmarks">'+
-   '<span class="browser-bookmark-label">Bookmarks</span>'+
-   '<button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/" title="Open Google">Google</button>'+
-   '<button type="button" data-act="proxy-bookmark" data-url="https://github.com/" title="Open GitHub">GitHub</button>'+
-   '<button type="button" data-act="proxy-bookmark" data-url="https://raw.githubusercontent.com/" title="Open GitHub Raw">GitHub Raw</button>'+
- '</div>'+
- '<div class="browser-content">'+
-   '<div class="browser-newtab" id="proxy-newtab">'+
-     '<div class="browser-start">'+
-       '<img class="browser-start-logo" src="'+esc(assets().logo||"")+'" alt="" aria-hidden="true">'+
-       '<span class="browser-start-eyebrow">SLUURM BROWSER</span>'+
-       '<h1>Where to?</h1>'+
-       '<form class="browser-start-search" id="proxy-newtab-form">'+
-         '<span class="browser-start-search-icon" aria-hidden="true">'+ic("search","sm")+'</span>'+
-         '<input class="proxy-url" id="proxy-address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter a website" aria-label="Search or enter a website">'+
-         '<button type="button" data-act="proxy-open" aria-label="Go" title="Go">↵</button>'+
-       '</form>'+
-       '<div class="browser-shortcuts">'+
-         '<button type="button" data-act="proxy-bookmark" data-url="https://www.google.com/">Google</button>'+
-         '<button type="button" data-act="proxy-bookmark" data-url="https://github.com/">GitHub</button>'+
-       '</div>'+
-       '<p class="browser-start-note">Pages load through Sluurm’s hosted relay. Some websites limit embedded sessions.</p>'+
-     '</div>'+
-   '</div>'+
-   '<section class="browser-frame" id="proxy-browser" hidden><iframe id="proxy-frame" title="Browser page" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-pointer-lock allow-presentation"></iframe></section>'+
- '</div>'+
- '<input type="file" id="userscript-file" accept=".user.js,.js,text/javascript,application/javascript" hidden>'+
- '<section class="userscript-panel" id="userscript-panel" hidden><div class="userscript-panel-head"><strong>Userscripts</strong><button type="button" data-act="userscript-close">×</button></div><p>Imported scripts stay off until you enable them.</p><button class="userscript-import" type="button" data-act="userscript-import">＋ Import userscript</button><div id="userscript-list"></div></section>'+
- '</div></section>';
-}
-
-function viewLibrary() {
-  const list = Lib.get().map((id) => BY_ID[id]).filter(Boolean);
-  return '<section class="page"><div class="page-head"><div><h1>Library</h1><p class="muted">' + list.length + " saved</p></div></div>" +
-    gridOf(list, 'Nothing saved yet.<br>Hit the + on any game or app to keep it here.<br><a class="btn btn-light" href="#/games">Browse games</a>') + "</section>";
-}
-function searchItems(q) {
-  q = q.trim().toLowerCase();
-  if (!q) return [];
-  return ITEMS.filter((i) => (i.title + " " + (i.genres || []).join(" ") + " " + kindOf(i)).toLowerCase().indexOf(q) > -1);
-}
-function viewSearch(q) {
-  const list = searchItems(q);
-  return '<section class="page"><div class="page-head"><div><h1>Search</h1><p class="muted">' + list.length + ' result' + (list.length === 1 ? "" : "s") + ' for "' + esc(q) + '"</p></div></div>' + gridOf(list, "No matches. Try a title or a genre.") + "</section>";
-}
-
-function discoverFilteredItems(){
- const type=state.dd["discover.type"]||"all",genre=state.dd["discover.genre"]||"all",year=state.dd["discover.year"]||"all",q=String(state.q.discover||"").trim().toLowerCase();
- return ITEMS.filter(it=>{
-  if(type!=="all"&&it.type!==type)return false;
-  if(genre!=="all"&&!(it.genres||[]).includes(genre))return false;
-  if(year!=="all"&&String(it.year)!==String(year))return false;
-  if(q&&!(it.title+" "+(it.genres||[]).join(" ")+" "+(it.desc||"")+" "+(it.provider||"")).toLowerCase().includes(q))return false;
-  return true;
- }).sort((a,b)=>(b.rating||0)-(a.rating||0)||byUpdated(a,b)||a.title.localeCompare(b.title));
-}
-function viewDiscover(){
- const genres=Array.from(new Set(ITEMS.flatMap(it=>it.genres||[]))).sort((a,b)=>a.localeCompare(b));
- const genreOptions=[{v:"all",label:"All genres"}].concat(genres.map(g=>({v:g,label:g})));
- const yearOptions=[{v:"all",label:"Any year"}].concat(YEARS.map(y=>({v:String(y),label:String(y)})));
- const best=ITEMS.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)||byUpdated(a,b)).slice(0,18);
- const latest=ITEMS.slice().sort(byUpdated).slice(0,18),picks=recommendedGames().slice(0,18);
- const popular=genres.map(g=>({name:g,count:ITEMS.filter(it=>(it.genres||[]).includes(g)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,12);
- const genreTiles=popular.map(g=>'<a class="discover-genre" href="#/games/'+encodeURIComponent(g.name)+'"><span>'+esc(g.name)+'</span><small>'+g.count+'</small></a>').join("");
- const filtered=discoverFilteredItems();
- return '<section class="page discover-page"><div class="discover-heading"><div><span>DISCOVER</span><h1>Find something new</h1><p>Browse games and apps by title, genre or year.</p></div><button class="discover-surprise" data-act="discover-random">'+ic("shuffle","sm")+' Surprise me</button></div>'+
-  '<div class="discover-filterbar"><label class="discover-search">'+ic("search","sm")+'<input id="discover-search" type="search" placeholder="Search games and apps" autocomplete="off" value="'+esc(state.q.discover||"")+'"></label>'+
-  dd("discover.type",[{v:"all",label:"Everything"},{v:"game",label:"Games"},{v:"app",label:"Apps"}],state.dd["discover.type"]||"all",true)+
-  dd("discover.genre",genreOptions,state.dd["discover.genre"]||"all",true)+dd("discover.year",yearOptions,state.dd["discover.year"]||"all",true)+'</div>'+
-  '<div class="discover-results-head"><h2>Browse titles</h2><span id="discover-count">'+filtered.length+' titles</span></div>'+
-  '<div class="discover-results" id="discover-results">'+gridOf(filtered,"No titles match those filters.")+'</div>'+
-  '<div class="discover-shelves">'+rowSection(secHead("Top rated",null),best.map(wideCard).join(""),"No titles yet.")+
-  rowSection(secHead("Recently added",null),latest.map(wideCard).join(""),"No recent titles.")+
-  (picks.length?rowSection(secHead("Recommended games",null),picks.map(wideCard).join(""),""):"")+'</div>'+
-  '<section class="discover-genre-section"><div class="discover-results-head"><h2>Browse by genre</h2><span>'+popular.length+' categories</span></div><div class="discover-genre-grid">'+genreTiles+'</div></section></section>';
-}
 function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean);
- const browserHistory=readProxyHistory();
- const browserRows=browserHistory.map((entry,index)=>'<div class="userscript-row proxy-history-row"><span><b>'+esc(entry.title||entry.host||"Website")+'</b><small>'+esc(entry.url)+'</small><small>'+esc(new Date(entry.visitedAt||Date.now()).toLocaleString())+'</small></span><span><button type="button" data-act="proxy-history-open" data-url="'+esc(entry.url)+'">Open</button><button type="button" data-act="proxy-history-remove" data-index="'+index+'">Remove</button></span></div>').join("");
- return '<section class="page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+browserHistory.length+' browser visits saved</p></div>'+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear game history</button>':'')+'</div>'+
-  '<section class="proxy-history-section"><div class="discover-results-head"><h2>Browser history</h2>'+(browserHistory.length?'<button class="discover-surprise" data-act="proxy-history-clear">Clear browser history</button>':'')+'</div>'+(browserRows||'<div class="empty">Websites you open in the Sluurm proxy will be saved here.</div>')+'</section>'+
-  '<section class="history-games-section"><div class="discover-results-head"><h2>Recently played</h2></div>'+gridOf(list,"Games you play will appear here.")+'</section></section>';
+ return '<section class="page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played</p></div>'+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div>'+
+  gridOf(list,"Games you play will appear here.")+'</section>';
 }
 
 function versionsFor(it) {
@@ -2153,7 +1815,7 @@ function viewItem(id) {
 }
 
 /* ---------- header ---------- */
-const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["proxy", "Proxy", "#/proxy", "globe"], ["library", "Library", "#/library", "mark"]];
+const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
  const accountLabel=user?"@"+user:"Guest";
@@ -2202,7 +1864,6 @@ function html(r) {
     case "music": return viewBlank();
     case "games": return viewList("game", r.arg);
     case "apps": return viewList("app");
-    case "proxy": return viewProxy();
     case "library": return viewLibrary();
     case "history": return viewHistory();
     case "discover": return viewDiscover();
@@ -2313,25 +1974,11 @@ function onClick(e) {
       break;
     }
     case "history-clear": {
-      if (Auth.user()) Auth.mutate(account => { account.history = []; });
+      if (Auth.user()) {
+        Auth.mutate(account => { account.history = []; });
+        Auth.flush({ clearHistory: true }).catch(error => console.warn("Sluurm history clear:", error.message));
+      }
       try { localStorage.removeItem(RECENT_PLAY_KEY); } catch {}
-      paint(false);
-      break;
-    }
-    case "proxy-history-open": {
-      const url = t.dataset.url;
-      if (url) { go("#/proxy"); launchProxy(url); }
-      break;
-    }
-    case "proxy-history-remove": {
-      const history = readProxyHistory();
-      history.splice(Number(t.dataset.index), 1);
-      writeProxyHistory(history);
-      paint(false);
-      break;
-    }
-    case "proxy-history-clear": {
-      try { localStorage.removeItem(PROXY_HISTORY_KEY); } catch {}
       paint(false);
       break;
     }
@@ -2348,22 +1995,6 @@ function onClick(e) {
       else toast("No playable games are available yet.");
       break;
     }
-    case "userscript-remove": { const list=readUserScripts();list.splice(+t.dataset.index,1);saveUserScripts(list);renderUserScripts();break; }
-    case "userscript-toggle": { const list=readUserScripts(),x=list[+t.dataset.index];if(!x)return;if(!x.matches?.length){toast("This script needs @match metadata.");break;}x.enabled=!x.enabled;saveUserScripts(list);renderUserScripts();if(x.enabled){const raw=$("#proxy-browser-address")?.value;if(raw){try{const p=proxyAddress(raw),b=proxyBackendUrl();sendMatchingUserScripts(b+"/proxy/"+p.host+p.url.pathname+p.url.search+p.url.hash);}catch{}}}toast(x.enabled?"Userscript enabled.":"Userscript disabled.");break; }
-    case "userscript-open": { const panel=$("#userscript-panel"); if(panel){panel.hidden=!panel.hidden;renderUserScripts();} break; }
-    case "userscript-close": { const panel=$("#userscript-panel"); if(panel)panel.hidden=true; break; }
-    case "userscript-import": { $("#userscript-file")?.click(); break; }
-case "proxy-open": { submitProxyInput($("#proxy-address")?.value || ""); break; }
-    case "proxy-google": { searchGoogle($("#proxy-address")?.value || ""); break; }
-    case "proxy-newtab": { proxyNewTab(); break; }
-    case "proxy-browser-go": { submitProxyInput($("#proxy-browser-address")?.value || ""); break; }
-    case "proxy-reload": { const tab=readProxyTabs()[activeProxyTab]; if(tab?.url) launchProxy(tab.url); else proxyFrameCommand("reload"); break; }
-    case "proxy-back": { proxyFrameCommand("history-back"); break; }
-    case "proxy-forward": { proxyFrameCommand("history-forward"); break; }
-    case "proxy-host": { const host = t.dataset.host; if (host) { const input = $("#proxy-address"); if (input) input.value = "https://" + host; launchProxy("https://" + host); } break; }
-    case "proxy-tab": { proxySetTab(+t.dataset.index); break; }
-    case "proxy-remove": { proxyRemoveTab(+t.dataset.index); break; }
-    case "proxy-bookmark": { const url=t.dataset.url; if(url)launchProxy(url); break; }
     case "reload": state.loading = true; state.loadError = false; paint(false); bootCatalog(); break;
     case "media": openLink(it.media, it.title, it.type === "game" ? "the trailer" : "screenshots"); break;
     case "lib": { const on = Lib.toggle(id); syncLib(id, on); toast(on ? "Added to your library" : "Removed from your library"); if (parse().name === "library") paint(false); break; }
@@ -2394,10 +2025,6 @@ function onInput(e) {
 }
 function onKey(e) {
   const t = e.target;
-  if (e.key === "Enter" && t && (t.id === "proxy-address" || t.id === "proxy-browser-address")) { e.preventDefault(); submitProxyInput(t.value); return; }
-  if (parse().name === "proxy" && (e.ctrlKey || e.metaKey)) { const k=e.key.toLowerCase(); if(k==="l"){e.preventDefault();$("#proxy-browser-address")?.focus();$("#proxy-browser-address")?.select();return;} if(k==="t"){e.preventDefault();proxyNewTab();return;} if(k==="w"){e.preventDefault();proxyRemoveTab(activeProxyTab);return;} if(k==="r"){e.preventDefault();proxyFrameCommand("reload");return;} }
-  if (parse().name === "proxy" && e.altKey && e.key === "ArrowLeft") { e.preventDefault(); proxyFrameCommand("history-back"); return; }
-  if (parse().name === "proxy" && e.altKey && e.key === "ArrowRight") { e.preventDefault(); proxyFrameCommand("history-forward"); return; }
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
@@ -2813,8 +2440,7 @@ function init() {
   grain();
   document.addEventListener("click", onClick);
   window.addEventListener("pagehide", () => { Auth.flush().catch(() => {}); });
-  window.addEventListener("message", handleProxyMessage);
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="userscript-file"){importUserScript(e.target.files&&e.target.files[0]);e.target.value="";}}); document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
+document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
   window.addEventListener("scroll", () => { const h = $("#header"); if (h) h.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24); }, { passive: true });
@@ -2830,7 +2456,7 @@ function boot() {
   window.addEventListener("error", (e) => { const v = $("#view"); if (v && !v.innerHTML.trim()) fail(e.message); });
   try { init(); } catch (e) { fail(e && e.message || e); }
 }
-if (TEST) window.__sluurm = { parseList, mapSite, rawFix, applyCatalog, viewList, SHA, Auth, Lib, Follow, state, ITEMS, parse, html, viewHome, viewList, viewItem, viewLibrary, viewProxy, viewSearch, viewAuth, viewWelcome, trendItems, versionsFor, headerHTML, bellHTML, tabsHTML };
+if (TEST) window.__sluurm = { parseList, mapSite, rawFix, applyCatalog, viewList, SHA, Auth, Lib, Follow, state, ITEMS, parse, html, viewHome, viewList, viewItem, viewLibrary, viewSearch, viewAuth, viewWelcome, trendItems, versionsFor, headerHTML, bellHTML, tabsHTML };
 else window.addEventListener("load", boot);
 })();
 </script>
