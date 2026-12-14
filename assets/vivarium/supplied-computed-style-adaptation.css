@@ -46,13 +46,6 @@
   overflow:visible;
   color:currentColor;
 }
-#header a.ccb9e-module__45KE7q__link svg path,
-#header .sluurm-bar-button svg path,
-#header .sluurm-tools svg path{
-  fill:currentColor;
-  stroke:currentColor;
-}
-
 /* Feature artwork is responsive rather than fixed to the inspected desktop
    pixel dimensions. The original carousel controls its visibility/opacity. */
 #view .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__slide{
@@ -109,11 +102,6 @@
   padding:0;
   overflow:visible;
 }
-#view span.c751e-module__O-1r8G__wrap svg path{
-  fill:currentColor;
-  stroke:currentColor;
-}
-
 @media(max-width:760px){
   #header a.ccb9e-module__45KE7q__link{
     min-height:38px;
