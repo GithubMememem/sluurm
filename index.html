@@ -1867,7 +1867,7 @@ function viewGameDetail(it) {
   const rail=(label,target,icon)=>'<button type="button" data-act="game-detail-scroll" data-target="'+target+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'<span>'+label+'</span></button>';
   return '<section class="game-detail-page" style="--game-hue:'+hueOf(it)+'">'+
     '<aside class="game-detail-rail" aria-label="Game page navigation"><a class="game-detail-rail-back" href="#/games" aria-label="Back to games" title="Back to games">'+ic("left")+'</a>'+
-    rail("Overview","game-overview","home")+(relatedItems.length?rail("Similar","game-related","grid"):"")+(it.media?rail("Media","game-media","image"):"")+rail("Details","game-details","info")+(it.versions&&it.versions.length?rail("Versions","game-versions","layers"):"")+'</aside>'+
+    rail("Overview","game-overview","home")+(relatedItems.length?rail("Similar","game-related","grid"):"")+(it.media?rail("Media","game-media","info"):"")+rail("Details","game-details","info")+(it.versions&&it.versions.length?rail("Versions","game-versions","info"):"")+'</aside>'+
     '<div class="game-detail-main"><div class="game-detail-hero"><div class="game-detail-art">'+art(it,"wide")+'</div><div class="game-detail-shade"></div>'+
     '<div class="game-detail-copy"><span class="game-detail-overline">SLUURM / GAME</span><h1 class="game-detail-title">'+esc(it.title)+'</h1>'+
     '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':"")+'</div>'+
@@ -2086,7 +2086,8 @@ function onClick(e) {
     case "game-detail-scroll": {
       const target = $("#" + t.dataset.target);
       if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
-      $(".game-detail-tabs button").forEach(button => button.classList.toggle("active", button === t));
+      $(".game-detail-tabs button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
+      $(".game-detail-rail button").forEach(button => button.classList.toggle("active", button.dataset.target === t.dataset.target));
       break;
     }
     case "game-cloud-sync": {
