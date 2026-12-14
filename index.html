@@ -2016,8 +2016,9 @@ function loadProfilePicture(file) {
       const canvas=document.createElement("canvas"),size=256;canvas.width=size;canvas.height=size;
       const ctx=canvas.getContext("2d"),scale=Math.max(size/image.width,size/image.height),w=image.width*scale,h=image.height*scale;
       ctx.drawImage(image,(size-w)/2,(size-h)/2,w,h);
-      let data=canvas.toDataURL("image/jpeg",.78);
-      if(data.length>175000)data=canvas.toDataURL("image/jpeg",.62);
+      let data=canvas.toDataURL("image/jpeg",.72);
+      if(data.length>65000){const small=document.createElement("canvas");small.width=small.height=192;small.getContext("2d").drawImage(canvas,0,0,192,192);data=small.toDataURL("image/jpeg",.62);}
+      if(data.length>65000){toast("That picture is too detailed to upload. Try a smaller image.");return;}
       state.profileAvatar=data;
       const preview=$("#profile-avatar-preview");if(preview)preview.innerHTML=avatarHTML({displayName:Auth.user(),avatar:data},"account-avatar");
       const status=$("#profile-save-status");if(status)status.textContent="Picture ready. Save your profile to publish it.";
