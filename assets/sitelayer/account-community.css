@@ -1,0 +1,86 @@
+/* Sluurm account, profile, tour and community screens */
+#view .account-page,#view .community-page,#view .public-profile-page,#view .tour-page{padding-top:112px!important}
+.account-kicker{display:block;margin-bottom:8px;color:var(--text-faint,rgba(255,255,255,.45));font-size:9px;font-weight:750;letter-spacing:.18em}
+.account-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.7fr);gap:16px;align-items:start}
+.account-panel{min-width:0;padding:22px;border:1px solid rgba(255,255,255,.105);border-radius:18px;background:rgba(15,17,17,.68);backdrop-filter:blur(22px) saturate(1.25);box-shadow:0 16px 48px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)}
+.account-panel-head,.community-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.account-panel-head>div>span,.community-chat-head>div>span,.account-stat-panel>span,.account-links-panel>span,.account-safety-panel>span{display:block;margin-bottom:6px;color:rgba(255,255,255,.43);font-size:9px;font-weight:750;letter-spacing:.16em}
+.account-panel-head h2,.community-chat-head h2{margin:0;color:#fff;font-size:18px;font-weight:650;letter-spacing:-.035em}
+.account-text-link{color:rgba(255,255,255,.68);font-size:11px}.account-text-link:hover{color:#fff}
+.profile-edit-top{display:flex;align-items:center;gap:18px;margin:4px 0 25px;padding:16px;border:1px solid rgba(255,255,255,.085);border-radius:14px;background:rgba(255,255,255,.025)}
+#profile-avatar-preview{flex:0 0 auto}
+.account-avatar{display:grid;width:88px;height:88px;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.17);border-radius:50%;background:linear-gradient(145deg,#303636,#171a1a);color:#fff;font-size:27px}
+.account-avatar img,.sluurm-account-avatar img,.community-avatar img,.community-user-avatar img,.public-profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.profile-edit-top>div:last-child{display:grid;justify-items:start;gap:6px}.profile-edit-top>div:last-child>b{font-size:14px;font-weight:650}
+.profile-edit-top p{margin:0;color:var(--text-muted);font-size:11px}.profile-edit-top small{color:rgba(255,255,255,.4);font-size:10px}
+.account-upload{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font-size:11px;font-weight:600;cursor:pointer}
+.account-upload:hover{background:rgba(255,255,255,.13)}
+.profile-edit-panel>.field{margin-top:16px}
+.account-bio-input{height:100px!important;min-height:100px!important;padding:12px 13px!important;resize:vertical!important;line-height:1.5!important}
+.account-char-count{color:rgba(255,255,255,.4);font-size:10px}
+.account-save-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;padding-top:17px;border-top:1px solid rgba(255,255,255,.09)}
+.account-save-row>span{color:var(--text-muted);font-size:11px;line-height:1.5}.account-save-row .btn{min-height:38px;font-size:11px}
+.account-side{display:grid;gap:13px}
+.account-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.account-stat-grid>div{display:grid;gap:5px;padding:13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03)}
+.account-stat-grid b{font-size:23px;font-weight:650;letter-spacing:-.04em}.account-stat-grid small{color:var(--text-muted);font-size:10px}
+.account-stat-panel>a{color:rgba(255,255,255,.72);font-size:11px}
+.account-links-panel{display:grid;gap:4px}.account-links-panel>span,.account-safety-panel>span{margin-bottom:8px}
+.account-links-panel>a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 10px;border-radius:9px;color:rgba(255,255,255,.8);font-size:12px}
+.account-links-panel>a:hover{background:rgba(255,255,255,.06);color:#fff}.account-links-panel i{color:rgba(255,255,255,.42);font-style:normal}
+.account-safety-panel p{margin:0;color:var(--text-muted);font-size:11px;line-height:1.7}
+.public-profile-page>.back{margin-bottom:22px}
+.public-profile-loading{display:grid;justify-items:center;gap:13px;padding:50px 20px;color:var(--text-muted);font-size:12px}
+.profile-skeleton{width:100px;height:100px;border-radius:50%;background:linear-gradient(110deg,#ffffff08 8%,#ffffff16 18%,#ffffff08 33%);background-size:200% 100%;animation:profileShimmer 1.5s linear infinite}
+@keyframes profileShimmer{to{background-position-x:-200%}}
+.public-profile-card{display:flex;flex-direction:column;align-items:center;width:min(600px,100%);margin:0 auto;padding:42px 30px;text-align:center}
+.public-profile-avatar{display:grid;width:116px;height:116px;place-items:center;overflow:hidden;margin-bottom:20px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:linear-gradient(145deg,#303636,#171a1a);font-size:34px}
+.public-profile-card .account-kicker{margin-bottom:8px}.public-profile-card h1{margin:0;font-size:34px;font-weight:650;letter-spacing:-.05em}
+.public-profile-handle{margin:7px 0 0;color:var(--text-muted);font-size:12px}
+.public-profile-bio{max-width:420px;min-height:24px;margin:20px 0;color:rgba(255,255,255,.76);font-size:13px;line-height:1.7;white-space:pre-wrap}
+.public-profile-actions{display:flex;justify-content:center;margin-top:10px}
+.community-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.7fr);gap:15px;align-items:start}
+.community-chat-panel{display:flex;flex-direction:column;min-height:620px;padding:19px}
+.community-chat-head{margin-bottom:15px}.community-live{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.52);font-size:10px}
+.community-live i{width:7px;height:7px;border-radius:50%;background:#76c995;box-shadow:0 0 12px #76c99566}
+.community-messages{display:flex;flex:1;flex-direction:column;gap:2px;min-height:380px;max-height:58vh;overflow-y:auto;padding:8px 4px 16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.community-loading,.community-empty{display:grid;flex:1;place-items:center;min-height:180px;padding:25px;color:var(--text-muted);font-size:12px;text-align:center}
+.community-message{display:flex;align-items:flex-start;gap:11px;padding:12px 9px;border-radius:12px;transition:background .15s}
+.community-message:hover{background:rgba(255,255,255,.035)}.community-message-avatar{flex:0 0 auto}
+.community-avatar{display:grid;width:36px;height:36px;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:#242828;color:#fff;font-size:12px}
+.community-message-body{min-width:0;flex:1}.community-message-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px}
+.community-message-meta>a{color:#fff;font-size:12px;font-weight:650}.community-message-meta>span,.community-message-meta>time{color:rgba(255,255,255,.4);font-size:10px}
+.community-message-body>p{margin:5px 0 0;color:rgba(255,255,255,.82);font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.community-message-tools{display:flex;gap:3px;opacity:.55}.community-message-tools button{padding:5px 6px;border:0;border-radius:6px;background:transparent;color:rgba(255,255,255,.55);font-size:9px}
+.community-message-tools button:hover{background:rgba(255,255,255,.08);color:#fff}
+.community-chat-compose{display:flex;align-items:flex-end;gap:9px;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.community-chat-compose textarea{flex:1;min-width:0;min-height:48px;max-height:120px;padding:13px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important;color:#fff!important;font-size:12px!important;line-height:1.5!important;resize:vertical!important}
+.community-chat-compose .btn{min-height:44px;padding:0 18px;font-size:11px}.community-chat-compose button:disabled{opacity:.5;cursor:wait}
+.community-note{display:block;margin-top:10px;color:rgba(255,255,255,.4);font-size:10px;line-height:1.55}
+.community-people-panel{position:sticky;top:92px;padding:19px}
+.community-user-search{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04)}
+.community-user-search>span{color:rgba(255,255,255,.5);font-size:18px}.community-user-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:11px}
+.community-user-results{display:grid;gap:4px;max-height:340px;overflow:auto;margin-top:12px}.community-user-results>p{padding:14px 4px;color:var(--text-muted);font-size:11px}
+.community-user{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px}.community-user:hover{background:rgba(255,255,255,.055)}
+.community-user-avatar{display:grid;width:34px;height:34px;flex:0 0 auto;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:#242828;font-size:11px}
+.community-user>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}.community-user b{overflow:hidden;color:#fff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.community-user small{color:var(--text-muted);font-size:10px}.community-user>i{color:rgba(255,255,255,.4);font-size:12px;font-style:normal}
+.community-safety{margin-top:20px;padding:13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025)}
+.community-safety b{font-size:11px;font-weight:650}.community-safety p{margin:6px 0 0;color:var(--text-muted);font-size:10px;line-height:1.65}
+.tour-wrap{width:min(720px,100%);margin:0 auto}.tour-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tour-skip{border:0;background:transparent;color:var(--text-muted);font-size:11px}.tour-skip:hover{color:#fff}
+.tour-card{position:relative;padding:clamp(25px,5vw,48px);border:1px solid rgba(255,255,255,.13);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.tour-progress{display:flex;gap:6px;margin-bottom:38px}.tour-progress i{height:3px;flex:1;border-radius:9px;background:rgba(255,255,255,.12)}.tour-progress i.done{background:rgba(255,255,255,.85)}
+.tour-eyebrow{color:rgba(255,255,255,.5);font-size:9px;font-weight:750;letter-spacing:.18em}
+.tour-step-count{position:absolute;top:88px;right:clamp(25px,5vw,48px);color:rgba(255,255,255,.42);font-size:10px}
+.tour-card h1{max-width:540px;margin:18px 0 12px;font-size:clamp(30px,5vw,46px);font-weight:650;line-height:1.08;letter-spacing:-.055em}
+.tour-card>p{max-width:510px;margin:0;color:rgba(255,255,255,.68);font-size:13px;line-height:1.75}
+.tour-target{display:grid;gap:6px;margin-top:30px;padding:17px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(0,0,0,.16)}
+.tour-target>span{color:rgba(255,255,255,.42);font-size:9px;font-weight:750;letter-spacing:.16em}.tour-target>b{font-size:14px;font-weight:650}
+.tour-target>small{color:var(--text-muted);font-size:11px;line-height:1.6}
+.tour-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}.tour-controls .btn{min-height:40px;font-size:11px}
+.tour-foot{margin-top:14px;color:rgba(255,255,255,.4);font-size:10px;text-align:center}
+#header .sluurm-account-avatar{overflow:hidden}
+@media(max-width:850px){.account-layout,.community-layout{grid-template-columns:1fr}.community-people-panel{position:static}.account-side{grid-template-columns:repeat(2,minmax(0,1fr))}.account-safety-panel{grid-column:1/-1}}
+@media(max-width:600px){#view .account-page,#view .community-page,#view .public-profile-page,#view .tour-page{padding:92px 15px 42px!important}.account-panel{padding:16px;border-radius:15px}.account-side{grid-template-columns:1fr}.account-safety-panel{grid-column:auto}.profile-edit-top{align-items:flex-start;padding:12px;gap:13px}.account-avatar{width:72px;height:72px}.account-save-row{align-items:flex-start;flex-direction:column}.account-save-row .btn{width:100%}.community-chat-panel{min-height:560px;padding:13px}.community-messages{max-height:55vh;min-height:330px}.community-message{gap:8px;padding:10px 4px}.community-avatar{width:31px;height:31px}.community-message-tools{flex-direction:column}.community-chat-compose{align-items:stretch;flex-direction:column}.community-chat-compose .btn{width:100%}.tour-card{padding:25px 20px}.tour-step-count{top:77px;right:20px}.public-profile-card{padding:30px 18px}.public-profile-card h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.profile-skeleton{animation:none}}
