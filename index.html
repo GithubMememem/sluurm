@@ -1712,7 +1712,7 @@ const libBtn = (it) => '<button data-act="lib" data-id="' + it.id + '" aria-labe
 /* ---------- views ---------- */
 function viewWelcome() {
   return '<section class="center"><img class="logo-big" src="' + assets().logo + '" alt="Sluurm Launcher" draggable="false"><div class="col"><a class="btn btn-light" href="#/signup">' + ic("userplus") + "<span>Sign up</span></a>" +
-    '<a class="btn btn-glass" href="#/login">' + ic("login") + "<span>Log in</span></a></div><a class="link" href="#/tour">Take a quick tour</a></section>";
+    '<a class="btn btn-glass" href="#/login">' + ic("login") + "<span>Log in</span></a></div>" + '<a class="link" href="#/tour">Take a quick tour</a></section>';
 }
 function field(id, label, type, ac, ph, extra) {
   const eye = type === "password" ? '<button type="button" class="pw-toggle" data-act="pw" data-id="' + id + '" aria-label="Show password">' + ic("eye") + "</button>" : "";
