@@ -1165,6 +1165,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 </style>
 <link rel="stylesheet" href="assets/vivarium/sluurm-reference-adaptation.css">
 <link rel="stylesheet" href="assets/sitelayer/game-info-vivarium.css">
+<link rel="stylesheet" href="assets/sitelayer/account-community.css">
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1927,9 +1928,9 @@ function headerHTML(user) {
  '<input class="s-in" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"></label><div class="s-res" hidden></div>'+
  '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
  '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true">'+ic("user")+'</button>'+
- '<div class="pop sluurm-account-pop"><div class="sluurm-account-top"><span class="sluurm-account-avatar">'+ic("user")+'</span><span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
- (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/library">'+ic("user")+'<span>Account</span></a>')+
- '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a>'+
+ '<div class="pop sluurm-account-pop"><div class="sluurm-account-top">'+avatarHTML(state.accountProfile||{username:user||"Guest",displayName:user||"Guest"},"sluurm-account-avatar")+'<span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
+ (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/account">'+ic("user")+'<span>Account & profile</span></a><a href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a><a href="#/community">'+ic("message")+'<span>Community chat</span></a>')+
+ '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a><a href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
  (user?'<div class="sluurm-account-divider"></div><button data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
 }
@@ -1959,6 +1960,10 @@ function parse() {
 function viewBlank() { return '<section class="blank" aria-hidden="true"></section>'; }
 function html(r) {
   switch (r.name) {
+    case "account": return viewAccount();
+    case "profile": return viewPublicProfile(r.arg);
+    case "community": return viewCommunity();
+    case "tour": return viewTour();
     case "welcome": return viewWelcome();
     case "login": case "signup": return viewAuth(r.name);
     case "home": return viewHome();
@@ -2037,6 +2042,7 @@ function route() {
   // Match Vivarium's public-first browsing: the catalog and home page work without an account.
   // Sluurm accounts remain available for library sync, follows and saved preferences.
   if (user && authPage) { go("#/", true); return; }
+  if (["account","community","tour"].includes(r.name) && !user) { go("#/login", true); return; }
   if (r.name === "item") { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
   paint(true);
 }
@@ -2117,6 +2123,14 @@ function onClick(e) {
     case "usermenu": { const w = t.closest(".has-pop"), was = w.classList.contains("open"); closePops(); if (!was) w.classList.add("open"); break; }
     case "logout": Auth.logout(); state.headerFor = null; closePops(); go("#/"); toast("Logged out"); break;
     case "submit": doSubmit(t.closest("[data-auth]")); break;
+    case "account-save": saveAccountProfile(); break;
+    case "tour-next": if((state.tourStep||0)<TOUR_STEPS.length-1){state.tourStep=(state.tourStep||0)+1;paint(false);}else finishTour(); break;
+    case "tour-back": state.tourStep=Math.max(0,(state.tourStep||0)-1);paint(false);break;
+    case "tour-skip": finishTour();break;
+    case "chat-send": sendCommunityMessage();break;
+    case "chat-refresh": loadCommunity(true);break;
+    case "chat-report": reportCommunityMessage(id);break;
+    case "chat-block": blockCommunityUser(t.dataset.username);break;
     case "pw": { const i = $("#" + id), show = i.type === "password"; i.type = show ? "text" : "password"; t.innerHTML = ic(show ? "eyeoff" : "eye"); t.setAttribute("aria-label", show ? "Hide password" : "Show password"); break; }
   }
 }
@@ -2139,6 +2153,7 @@ function onInput(e) {
 function onKey(e) {
   const t = e.target;
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
+  if (t.id === "community-message" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCommunityMessage(); return; }
   if (t.matches && t.matches(".s-in")) {
     if (e.key === "Enter" && t.value.trim()) { hideSearch(); go("#/search/" + encodeURIComponent(t.value.trim())); t.blur(); }
     else if (e.key === "Escape") { hideSearch(); t.blur(); }
@@ -2160,7 +2175,9 @@ async function doSubmit(box) {
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span class="label">' + (mode === "login" ? "Logging in..." : "Creating account...") + "</span>"; }
     const body = { username: u.value, password: p.value };
     const name = mode === "login" ? await Auth.login(body) : await Auth.signup(body);
-    state.headerFor = null; go("#/"); toast("Welcome, " + name);
+    state.headerFor = null;
+    let tourDone=false;try{tourDone=localStorage.getItem("sluurm_tour_done_v1")==="1";}catch{}
+    go(tourDone?"#/":"#/tour"); toast("Welcome, " + name);
   } catch (err) {
     note(err && err.message ? err.message : "That didn't work. Try again.");
     if (btn) { btn.disabled = false; btn.innerHTML = idle; }
@@ -2570,6 +2587,7 @@ function init() {
     localStorage.removeItem("sluurm.proxy.history.v1");
   } catch {}
   document.addEventListener("click", onClick);
+  document.addEventListener("change", e => { if(e.target && e.target.id==="profile-picture") loadProfilePicture(e.target.files&&e.target.files[0]); });
   window.addEventListener("pagehide", () => {
     const frame=$("#sluurm-game-player iframe");
     if(frame){try{frame.contentWindow.postMessage({type:"sluurm:save-now"},new URL(CFG.backendUrl).origin);}catch{}}
