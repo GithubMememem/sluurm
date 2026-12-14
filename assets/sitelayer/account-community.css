@@ -298,3 +298,6 @@
 @media(prefers-reduced-motion:reduce){
   .community-dock,.community-user-card{animation:none!important}
 }
+
+.community-user-card-actions .community-user-card-signin{grid-column:1/-1;min-height:34px!important;background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid rgba(255,255,255,.10)!important}
+.community-user-card-actions .community-user-card-signin:hover{background:rgba(255,255,255,.13)!important}
