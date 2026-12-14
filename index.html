@@ -1973,7 +1973,7 @@ function viewAccount() {
   '<section class="account-panel account-safety-panel"><span>COMMUNITY CONTROLS</span><p>Chat is public. You can report messages and block accounts. Never post private contact details.</p></section></aside></div></section>';
 }
 function viewPublicProfile(username) {
-  return '<section class="page public-profile-page"><a class="back" href="#/community">← Community</a><div id="public-profile-content" class="public-profile-loading"><div class="profile-skeleton"></div><span>Loading profile…</span></div></section>';
+  return '<section class="page public-profile-page"><div class="public-profile-back"><a class="back" href="#/community">← Community</a></div><div id="public-profile-content" class="public-profile-loading"><div class="profile-skeleton"></div><span>Loading profile…</span></div></section>';
 }
 const TOUR_STEPS = [
   {eyebrow:"WELCOME TO SLUURM",title:"Your games, all in one place.",body:"Sluurm brings your game library and web apps together in one clean launcher.",target:"Home",detail:"Start here to pick up where you left off and find something new."},
@@ -2038,7 +2038,9 @@ async function loadPublicProfile(username) {
   try{
     const response=await fetch(CFG.backendUrl+COMMUNITY_API+"/profile/"+encodeURIComponent(username),{cache:"no-store"}); const result=await response.json().catch(()=>({})); if(!response.ok)throw new Error(result.error||"That profile could not be found.");
     const p=result.profile;
-    box.innerHTML='<section class="account-panel public-profile-card">'+avatarHTML(p,"public-profile-avatar")+'<span class="account-kicker">SLUURM MEMBER</span><h1>'+esc(p.displayName||p.username)+'</h1><p class="public-profile-handle">@'+esc(p.username)+'</p><p class="public-profile-bio">'+esc(p.bio||"No bio yet.")+'</p><div class="public-profile-actions">'+(p.username===Auth.user()?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<a class="discover-surprise" href="#/community">Open community</a>')+'</div></section>';
+    const joined=formatJoinedAt(p.joinedAt);
+    const followed=followedCommunityUsers().includes(String(p.username).toLowerCase());
+    box.innerHTML='<div class="public-profile-cover" aria-hidden="true"></div><section class="account-panel public-profile-card">'+avatarHTML(p,"public-profile-avatar")+'<span class="account-kicker">SLUURM MEMBER</span><h1>'+esc(p.displayName||p.username)+'</h1><p class="public-profile-handle">@'+esc(p.username)+'</p><span class="public-profile-joined">'+esc(joined)+'</span><p class="public-profile-bio">'+esc(p.bio||"No bio yet.")+'</p><div class="public-profile-actions">'+(String(p.username).toLowerCase()===String(Auth.user()||"").toLowerCase()?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<button class="btn btn-light" data-act="chat-user-follow" data-username="'+esc(p.username)+'">'+(followed?"Following":"Follow")+'</button>')+'<a class="public-profile-more" href="#/community" aria-label="Open community">Community</a></div></section>';
   }catch(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
 }
 function finishTour() {
@@ -2050,6 +2052,7 @@ function finishTour() {
 function viewCommunity() {
   return '<section class="page community-page"><div class="page-head"><div><span class="account-kicker">SLUURM COMMUNITY</span><h1>Community</h1><p class="muted">A shared room to talk about games and what you’re playing.</p></div><button class="discover-surprise" data-act="chat-refresh">Refresh chat</button></div>'+
   '<div class="community-layout"><section class="account-panel community-chat-panel"><div class="community-chat-head"><div><span>PUBLIC ROOM</span><h2>The lobby</h2></div><span class="community-live"><i></i> Live updates</span></div>'+
+  '<div class="community-channel-tabs">'+[['all','All'],['general','General'],['games','Games'],['help','Help']].map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="'+(state.communityChannel===t[0]?'active':'')+'">'+t[1]+'</button>').join('')+'</div>'+
   '<div id="community-messages" class="community-messages" aria-live="polite"><div class="community-loading">Loading the lobby…</div></div>'+
   '<div class="community-chat-compose"><textarea id="community-message" maxlength="500" rows="2" placeholder="Write a message… (Enter to send, Shift + Enter for a new line)"></textarea><button class="btn btn-light" data-act="chat-send">Send</button></div>'+
   '<small class="community-note">Keep it friendly. Don’t share your phone number, email, location, or other private details. Messages are public.</small></section>'+
