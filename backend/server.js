@@ -511,11 +511,11 @@ function publicProfile(user) {
 }
 function validAvatar(value) {
   if (value === '') return true;
-  if (typeof value !== 'string' || value.length > 180000) return false;
+  if (typeof value !== 'string' || value.length > 70000) return false;
   const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
   if (!match) return false;
   const bytes = Buffer.from(match[2], 'base64');
-  if (!bytes.length || bytes.length > 128 * 1024) return false;
+  if (!bytes.length || bytes.length > 48 * 1024) return false;
   if (match[1] === 'png') return bytes.length > 8 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
   if (match[1] === 'jpeg') return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[bytes.length-2] === 0xff && bytes[bytes.length-1] === 0xd9;
   return bytes.length > 12 && bytes.toString('ascii',0,4) === 'RIFF' && bytes.toString('ascii',8,12) === 'WEBP';
