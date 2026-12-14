@@ -301,3 +301,23 @@
 
 .community-user-card-actions .community-user-card-signin{grid-column:1/-1;min-height:34px!important;background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid rgba(255,255,255,.10)!important}
 .community-user-card-actions .community-user-card-signin:hover{background:rgba(255,255,255,.13)!important}
+
+
+/* Keep message actions quiet until a row is interacted with, as in the reference. */
+.community-dock-messages{overscroll-behavior:contain;touch-action:pan-y}
+.community-dock-messages .community-message-tools{
+  opacity:0!important;pointer-events:none!important;
+  transition:opacity .16s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .community-dock-messages .community-message:hover .community-message-tools,
+  .community-dock-messages .community-message:focus-within .community-message-tools{
+    opacity:1!important;pointer-events:auto!important;
+  }
+}
+@media(hover:none),(pointer:coarse){
+  .community-dock-messages .community-message-tools{
+    opacity:.82!important;pointer-events:auto!important;
+  }
+}
+.community-dock-live b{font-size:9px;font-weight:650;letter-spacing:.01em;color:rgba(255,255,255,.68)}
