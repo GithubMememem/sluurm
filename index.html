@@ -1043,6 +1043,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
 <link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-vivarium-controls-5">
+<link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261215-home-match-1">
 
 </head>
 <body>
@@ -1655,8 +1656,8 @@ function viewHome() {
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
-  const continueItems = recentPlays.length ? recentPlays : games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,8);
-  let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems.map(continuePlayedCard).join(""), "Play a game and it will appear here.");
+  const continueItems = recentPlays.length ? recentPlays.map(continuePlayedCard).join("") : games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,8).map(wideCard).join("");
+  let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
   const picks = recommendedGames();
   if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Worth a try", "#/games"), picks.map(wideCard).join(""), "");
   rows += trendingRow("r1");
