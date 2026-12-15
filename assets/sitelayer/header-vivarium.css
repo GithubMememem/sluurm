@@ -1,60 +1,22 @@
 
 /* Sluurm header repair — uses the supplied Vivarium header/search rules. */
 
-/* The search trigger intentionally follows the Vivarium [role="search"] > button
-   structure so the original ccb9e header CSS applies to the real control. */
-#header .ccb9e-module__45KE7q__tools [role="search"]{
+/* The search trigger uses Vivarium's original z99cf/z74f4/zc01a/zc8e1
+   component classes from the captured live header. Only available width is
+   constrained for Sluurm's extra controls; source CSS owns its visual styling. */
+#header .z99cf-module__{
   position:relative!important;
   display:block!important;
-  flex:0 0 auto!important;
-  width:auto!important;
+  flex:0 1 220px!important;
+  width:220px!important;
   min-width:0!important;
   margin:0 6px 0 0!important;
   overflow:visible!important;
 }
-#header .ccb9e-module__45KE7q__tools [role="search"]>.sluurm-search-trigger{
-  width:200px!important;
-  height:40px!important;
-  padding:0 14px!important;
-  display:flex!important;
-  flex-direction:row-reverse!important;
-  justify-content:flex-end!important;
-  align-items:center!important;
-  gap:10px!important;
-  border:0!important;
-  border-radius:20px!important;
-  background:var(--v-over,rgba(255,255,255,.07))!important;
-  box-shadow:none!important;
-  color:var(--text-dim,rgba(255,255,255,.65))!important;
-  -webkit-backdrop-filter:var(--v-blur,blur(18px))!important;
-  backdrop-filter:var(--v-blur,blur(18px))!important;
-  font:500 15px/1 var(--font-body,Geist,Arial,sans-serif)!important;
-  white-space:nowrap!important;
+#header .z99cf-module__>.z74f4-module__{
+  width:100%!important;
+  min-width:0!important;
   cursor:pointer!important;
-  transition:background .25s ease,color .2s ease!important;
-}
-#header .ccb9e-module__45KE7q__tools [role="search"]>.sluurm-search-trigger:hover{
-  background:var(--v-raise-hi,rgba(255,255,255,.12))!important;
-  color:#fff!important;
-}
-#header .ccb9e-module__45KE7q__tools [role="search"]>.sluurm-search-trigger>span{
-  display:inline-flex!important;
-  align-items:center!important;
-  width:auto!important;
-  height:auto!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-  color:inherit!important;
-  font:inherit!important;
-}
-#header .sluurm-search-trigger>svg,
-#header .sluurm-search-trigger>.ic{
-  display:block!important;
-  flex:0 0 20px!important;
-  width:20px!important;
-  height:20px!important;
 }
 #header .sluurm-search-panel{
   position:absolute!important;
@@ -407,9 +369,10 @@
   color:#fff!important;
 }
 @media(max-width:900px){
-  #header .ccb9e-module__45KE7q__tools [role="search"]>.sluurm-search-trigger{width:40px!important;height:40px!important;justify-content:center!important;padding:0!important;border-radius:50%!important}
-  #header .ccb9e-module__45KE7q__tools [role="search"]>.sluurm-search-trigger>span{display:none!important}
-  #header .sluurm-search-trigger>svg,#header .sluurm-search-trigger>.ic{width:20px!important;height:20px!important}
+  #header .z99cf-module__{flex:0 0 40px!important;width:40px!important;margin-right:2px!important}
+  #header .z99cf-module__>.z74f4-module__{width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:50%!important}
+  #header .z99cf-module__ .zc01a-module__{display:none!important}
+  #header .z99cf-module__ .zc8e1-module__{width:40px!important;height:40px!important;border-left:0!important}
 }
 @media(max-width:760px){
   #header .sluurm-search-panel{right:-48px!important;width:min(350px,calc(100vw - 20px))!important}
