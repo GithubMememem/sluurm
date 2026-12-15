@@ -1,14 +1,3 @@
-/* Sluurm typography bridge.
-   The Geist face below is embedded by the exact Vivarium reference CSS
-   extracted from commit 33403b8, so it loads same-origin without CORS. */
-:root{
-  --font-body:"Geist",Arial,sans-serif;
-  --font-label:"Geist",Arial,sans-serif;
-}
-html,body,button,input,select,textarea,#__next,#__next *,
-#header,#header *,#view,#view *,
-#community-dock-root,#community-dock-root *,
-#community-popover-root,#community-popover-root *{
-  font-family:var(--font-body)!important;
-  font-synthesis:none;
-}
+/* Typography is defined by the original Vivarium CSS modules loaded before this file.
+   Intentionally do not redefine --font-body, --font-label, or apply a global
+   font-family override here. Sluurm keeps its existing site typography. */
