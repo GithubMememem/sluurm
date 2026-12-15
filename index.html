@@ -2102,8 +2102,8 @@ function renderCommunityDock() {
   if(!state.chatDockOpen)return;
   if(root.dataset.mounted!=="1"||root.dataset.user!==user){
     const tabs=[["all","All"],["general","General"],["games","Games"],["help","Help"]];
-    root.innerHTML='<button class="community-dock-scrim" data-act="chat-close" aria-label="Close community chat"></button>'+
-      '<aside class="community-dock" role="dialog" aria-modal="false" aria-label="Sluurm community chat">'+
+    root.innerHTML='' +
+      '<aside class="community-dock c6996-module__OeWuga__panel" role="dialog" aria-modal="false" aria-label="Sluurm community chat">'+
       '<div class="community-dock-head"><div><span class="community-dock-live"><i></i><b id="community-online-count">Checking readers…</b></span><h2>The lobby</h2></div>'+
       '<div class="community-dock-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">↻</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">×</button></div></div>'+
       '<div class="community-dock-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="'+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
