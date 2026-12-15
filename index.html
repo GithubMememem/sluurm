@@ -2172,22 +2172,18 @@ function bellHTML() {
 /* ---------- router ---------- */
 const PUBLIC = ["welcome", "login", "signup"];
 let cur = "";
-/* The home route uses Vivarium's original stylesheet stack without Sluurm overrides.
-   Other Sluurm routes keep their existing page-specific styles. */
+/* Keep the complete Sluurm layout/runtime stylesheet stack active.
+   The homepage already uses Vivarium's original hero, navigation, search,
+   card and shelf classes; disabling the base stylesheets leaves it blank. */
 function applyVisualStyles(routeName) {
-  const isHome = routeName === "home";
-  document.documentElement.classList.toggle("sluurm-vivarium-home", isHome);
-  document.body.classList.toggle("sluurm-vivarium-home", isHome);
-  document.querySelectorAll('style[id^="sluurm-"]').forEach((style) => {
-    style.disabled = isHome;
-  });
-  document.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
-    const href = link.getAttribute("href") || "";
-    if (!href.includes("assets/vivarium/")) link.disabled = isHome;
+  document.documentElement.classList.remove("sluurm-vivarium-home");
+  document.body.classList.remove("sluurm-vivarium-home");
+  document.querySelectorAll('style[id^="sluurm-"], link[rel="stylesheet"]').forEach((style) => {
+    style.disabled = false;
   });
   ["atmos", "grain", "lights"].forEach((id) => {
     const layer = document.getElementById(id);
-    if (layer) layer.hidden = isHome;
+    if (layer) layer.hidden = false;
   });
 }
 /* in-page navigation: does not depend on hashchange firing, so it also works inside sandboxed previews */
