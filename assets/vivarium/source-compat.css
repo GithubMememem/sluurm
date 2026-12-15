@@ -1,31 +1,9 @@
 /* Sluurm typography bridge.
-   Use the original Vivarium NS Sans font files bundled with this project.
-   Relative URLs keep the files same-origin on GitHub Pages and avoid the
-   cross-origin font restriction from vivarium.st. */
-@font-face{
-  font-family:"NS Sans";
-  src:url("fonts/NS-Sans-Light.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 399;
-  font-display:swap;
-}
-@font-face{
-  font-family:"NS Sans";
-  src:url("fonts/NS-Sans-Medium.woff2") format("woff2");
-  font-style:normal;
-  font-weight:400 599;
-  font-display:swap;
-}
-@font-face{
-  font-family:"NS Sans";
-  src:url("fonts/NS-Sans-Bold.woff2") format("woff2");
-  font-style:normal;
-  font-weight:600 900;
-  font-display:swap;
-}
+   The Geist face below is embedded by the exact Vivarium reference CSS
+   extracted from commit 33403b8, so it loads same-origin without CORS. */
 :root{
-  --font-body:"NS Sans",Arial,sans-serif;
-  --font-label:"NS Sans",Arial,sans-serif;
+  --font-body:"Geist",Arial,sans-serif;
+  --font-label:"Geist",Arial,sans-serif;
 }
 html,body,button,input,select,textarea,#__next,#__next *,
 #header,#header *,#view,#view *,
