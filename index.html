@@ -1559,7 +1559,7 @@ function dd(id, opts, val, pill) {
 
 const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.backdrop || it.cover, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span></span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></a>';
 const posterCard = wideCard;
-const appCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame cc60c-module__3gaoCG__framePoster"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "poster") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.cover || it.backdrop, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span><span class="cc60c-module__3gaoCG__posterInfo"><span class="cc60c-module__3gaoCG__posterName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__sub">App' + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></span></a>';
+const appCard = wideCard;
 
 function secHead(title, viewAll) {
   return '<div class="cc60c-module__3gaoCG__head"><h2>' + title + '</h2><span class="cc60c-module__3gaoCG__headEnd">' +
