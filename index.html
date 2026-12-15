@@ -2472,10 +2472,13 @@ function onClick(e) {
     case "search-open": { const panel=$("#sluurm-search-panel"); if(panel&&!panel.hidden)closeHeaderSearch();else openHeaderSearch(); break; }
     case "search-close": closeHeaderSearch(); break;
     case "chat-toggle": {
-      closePops(); state.chatDockOpen=!state.chatDockOpen; renderCommunityDock();
+      closePops();
+      state.chatDockOpen = !state.chatDockOpen;
+      renderCommunityDock();
       clearTimeout(communityPollTimer);
-      if(state.chatDockOpen)loadCommunity(true).then(scheduleCommunityPoll);
-      else 
+      if (state.chatDockOpen) {
+        loadCommunity(true).then(scheduleCommunityPoll);
+      }
       break;
     }
     case "chat-close": {
