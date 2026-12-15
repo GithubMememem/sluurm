@@ -171,10 +171,15 @@
   top:calc(var(--bar-h,76px) + 8px)!important;
   right:16px!important;
   left:auto!important;
-  max-width:calc(100vw - 24px)!important;
+  height:auto!important;
+  min-height:0!important;
   max-height:calc(100dvh - 96px)!important;
+  max-width:calc(100vw - 24px)!important;
   overflow:auto!important;
   box-sizing:border-box!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
 }
 #header .sluurm-tools .sluurm-pop-wrap.open>.pop{display:flex!important}
 #header .sluurm-tools .sluurm-pop-wrap:not(.sluurm-profile-wrap)>.pop{
@@ -186,6 +191,23 @@
   width:244px!important;
   min-width:244px!important;
 }
+
+/* Restore the content width lost when these source components are mounted
+   inside the fixed top-bar tools island. Keep all source typography and paint. */
+#header .sluurm-profile-wrap>.sluurm-account-pop>*{
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+}
+#header .sluurm-profile-wrap>.sluurm-account-pop>.c3531-module__jbLzUW__menuHead,
+#header .sluurm-profile-wrap>.sluurm-account-pop>.c3531-module__jbLzUW__menuItem{
+  display:flex!important;
+  align-items:center!important;
+  flex-direction:row!important;
+}
+
 @media(max-width:900px){
   #header .z99cf-module__{flex:0 0 40px!important;width:40px!important;margin-right:2px!important}
   #header .z99cf-module__>.z74f4-module__{width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:50%!important}
