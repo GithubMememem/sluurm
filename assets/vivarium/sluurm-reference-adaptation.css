@@ -13,38 +13,8 @@
   --sluurm-v-base:.3s;
 }
 
-/* Vivarium's translucent island treatment, mapped to Sluurm's own controls. */
-#header .ccb9e-module__45KE7q__links,
-#header .sluurm-tools,
-#header .sluurm-brand,
-#view .sluurm-browser-tabs,
-#view .sluurm-browser-toolbar,
-#view .sluurm-game-player-bar,
-#view .game-detail-secondary,
-#view .game-detail-icon,
-#view .game-detail-utility,
-#view .game-detail-save-card{
-  -webkit-backdrop-filter:var(--sluurm-v-blur);
-  backdrop-filter:var(--sluurm-v-blur);
-}
-#header .ccb9e-module__45KE7q__links::before,
-#header .sluurm-tools::before,
-#header .sluurm-brand::before{
-  background:var(--sluurm-v-surface)!important;
-  -webkit-backdrop-filter:var(--sluurm-v-blur);
-  backdrop-filter:var(--sluurm-v-blur);
-  box-shadow:var(--sluurm-v-ring);
-  border-radius:999px;
-}
-#header .sluurm-tools button,
-#header .sluurm-tools a{
-  transition:background var(--sluurm-v-fast) var(--sluurm-v-ease),transform var(--sluurm-v-fast) var(--sluurm-v-ease),color var(--sluurm-v-fast);
-}
-#header .sluurm-tools button:hover,
-#header .sluurm-tools a:hover{
-  background:var(--sluurm-v-raised-hover);
-}
-
+/* Header, search and account controls are styled by the exact source
+   component CSS imported from Vivarium CSS Reference commit 33403b8. */
 
 /* Browser controls borrow Vivarium's quiet glass surfaces without changing
    the browser layout or making the proxy leave the Sluurm page. */
