@@ -26,18 +26,20 @@ body.app:has(.sluurm-vivarium-home){background:#08090b!important}
 .home-shelves .sec-head{display:flex;align-items:center;gap:12px;min-width:0}
 .home-shelves .sec-title{margin:0;font-size:22px;font-weight:650;letter-spacing:-.025em}
 .home-shelves .sec-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
-.home-shelves .row-scroll{--cols:4.15;--gap:16px;--room:0px;display:flex;gap:16px;padding:12px 0 18px;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+/* Keep Sluurm's established card dimensions; use Vivarium's component styling without shrinking the cards. */
+.home-shelves .row-scroll{display:flex;gap:16px;padding:12px 2px 18px;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .home-shelves .row-scroll::-webkit-scrollbar{display:none}
-.home-shelves .row-scroll>.card,.home-shelves .row-scroll>.sluurm-continue-item{flex:0 0 calc((100% - 48px)/4);min-width:0;scroll-snap-align:start}
+.home-shelves .row-scroll>.card.wide{flex:0 0 280px;width:280px;min-width:280px;scroll-snap-align:start}
+.home-shelves .row-scroll>.sluurm-continue-item{flex:0 0 280px;width:280px;min-width:280px;scroll-snap-align:start}
+.home-shelves .row-scroll>.app-tile{flex:0 0 360px;width:360px;min-width:360px}
 .home-shelves .cc60c-module__3gaoCG__tile{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}
-.home-shelves .cc60c-module__3gaoCG__frame{display:block;position:relative;aspect-ratio:16/9;overflow:visible}
-.home-shelves .cc60c-module__3gaoCG__framePoster{aspect-ratio:2/3}
-.home-shelves .cc60c-module__3gaoCG__clip{position:absolute;inset:0;display:block;overflow:hidden;border-radius:15px;background:#17171a}
 .home-shelves .cc60c-module__3gaoCG__clip .art,.home-shelves .cc60c-module__3gaoCG__clip .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .home-shelves .cc60c-module__3gaoCG__clip .art-img{z-index:1}
-.home-shelves .cc60c-module__3gaoCG__tileName{display:block;margin-top:11px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home-shelves .cc60c-module__3gaoCG__tileSub{display:block;margin-top:3px;color:var(--text-dim);font-size:13px}
 .home-shelves .cc60c-module__3gaoCG__bigPlay{z-index:3}
+@media(max-width:900px){
+ .home-shelves .row-scroll>.card.wide,.home-shelves .row-scroll>.sluurm-continue-item{flex-basis:230px;width:230px;min-width:230px}
+ .home-shelves .row-scroll>.app-tile{flex-basis:min(84vw,330px);width:min(84vw,330px);min-width:min(84vw,330px)}
+}
 .home-shelves .sluurm-continue-item{position:relative;display:block}
 .home-shelves .sluurm-continue-item>.card{width:100%}
 .home-shelves .sluurm-continue-remove{position:absolute;right:8px;top:8px;z-index:5}
