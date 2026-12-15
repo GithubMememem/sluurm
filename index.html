@@ -1738,7 +1738,8 @@ function discoverFilteredItems() {
   const query = String(state.q.discover || "").trim().toLowerCase();
   const genre = String(state.dd["discover.genre"] || "all").toLowerCase();
   return ITEMS.filter(item => {
-    if (!item || item.type !== "game") return false;
+    if (!item || item.type !== "game" || !String(item.title || "").trim()) return false;
+    if (/^\d{8,}$/.test(String(item.title).trim())) return false;
     const genres = Array.isArray(item.genres) ? item.genres.map(value => String(value).toLowerCase()) : [];
     if (!genres.some(value => safeGenres.has(value))) return false;
     if (blocked.test([item.title,item.desc,...genres].join(" "))) return false;
@@ -2732,7 +2733,8 @@ function parseList(text) {
   if (!Array.isArray(arr)) throw new Error("Catalog response format was not recognized");
   const seen = Object.create(null), out = [];
   arr.forEach((g) => {
-    if (!g || !g.title) return;
+    if (!g || !String(g.title || "").trim()) return;
+    if (/^\d{8,}$/.test(String(g.title).trim())) return;
     const it = mapSite(g);
     if (seen[it.id]) return;
     seen[it.id] = 1;
@@ -2786,7 +2788,15 @@ function builtInGames() {
 }
 function applyCatalog(list) {
   const restrictedCatalogTerms = /\b(gun|firearm|rifle|pistol|shotgun|sniper|weapon|weapons|knife|knives|sword|blade|taser|pepper spray|mace|grenade|bomb|explosive|ammunition|crossbow|archery|archer|casino|poker|slots|betting|sportsbook|roulette|blackjack|gambling|cocaine|meth|marijuana|cannabis|alcohol|beer|wine|vodka|nicotine|vape|cigarette)\b/i;
-  const visibleList = list.filter(item => item.type !== "game" || !restrictedCatalogTerms.test([item.title,item.desc,item.provider,...(item.genres||[])].join(" ")));
+  const visibleList = list.filter(item => {
+    if (!item || !String(item.title || "").trim()) return false;
+    const title = String(item.title).trim();
+    if (/^\d{8,}$/.test(title)) return false;
+    const details = [title,item.desc,item.provider,...(Array.isArray(item.genres) ? item.genres : [])].join(" ");
+    if (item.type === "game" && restrictedCatalogTerms.test(details)) return false;
+    if (item.type === "app" && /\b(proxy|unblock(?:ed|er)?|bypass)\b/i.test(details)) return false;
+    return item.type === "game" || item.type === "app";
+  });
   const normalizedList = visibleList.map(item => ({ ...item, raw: rawFix(item.raw || ""), url: rawFix(item.url || ""), cover: rawFix(item.cover || ""), backdrop: rawFix(item.backdrop || "") }));
   const merged = normalizedList.concat(builtInGames().filter(game => !normalizedList.some(item => item.id === game.id)));
   ITEMS.length = 0; merged.forEach((i) => ITEMS.push(i));
