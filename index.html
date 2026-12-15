@@ -1726,6 +1726,42 @@ function viewHistory(){
   (list.length?'<div class="grid history-grid">'+list.map(continuePlayedCard).join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
 }
 
+const DISCOVER_GENRES = [
+  {v:"all",label:"All categories"},
+  {v:"puzzle",label:"Puzzle"},
+  {v:"casual",label:"Casual"},
+  {v:"board",label:"Board"},
+  {v:"sports",label:"Sports"},
+  {v:"racing",label:"Racing"},
+  {v:"word & quiz",label:"Word & quiz"},
+  {v:"arcade",label:"Arcade"},
+  {v:"platformer",label:"Platformer"}
+];
+function discoverFilteredItems() {
+  const safeGenres = new Set(DISCOVER_GENRES.slice(1).map(option => option.v));
+  const blocked = /\\b(shooter|gun|weapon|war|battle|fight|combat|sniper|archer|bomb|blast|shoot|kill|zombie|blood|knife|sword|rifle|pistol|demon|devil|enemy|laser|kaiju|attack|defense|horde|assassin|soldier|tank|casino|gambling|betting|poker|slot|roulette|drug|alcohol|vape|cigarette)\\b/i;
+  const query = String(state.q.discover || "").trim().toLowerCase();
+  const genre = String(state.dd["discover.genre"] || "all").toLowerCase();
+  return ITEMS.filter(item => {
+    if (!item || item.type !== "game") return false;
+    const genres = Array.isArray(item.genres) ? item.genres.map(value => String(value).toLowerCase()) : [];
+    if (!genres.some(value => safeGenres.has(value))) return false;
+    if (blocked.test([item.title,item.desc,...genres].join(" "))) return false;
+    if (genre !== "all" && !genres.includes(genre)) return false;
+    if (query && ![item.title,item.desc,...genres].join(" ").toLowerCase().includes(query)) return false;
+    return true;
+  }).sort((a,b)=>(b.rating||0)-(a.rating||0)||String(a.title).localeCompare(String(b.title)));
+}
+function viewDiscover() {
+  const list = discoverFilteredItems();
+  const count = list.length + (list.length === 1 ? " title" : " titles");
+  return '<section class="page discover-page"><div class="discover-heading"><div><span>FIND SOMETHING NEW</span><h1>Discover</h1><p>Browse a selection of games by title or category.</p></div><button type="button" class="discover-surprise" data-act="discover-random">' + ic("shuffle","sm") + ' Surprise me</button></div>' +
+    '<div class="discover-filterbar"><label class="discover-search">' + ic("search","sm") + '<input id="discover-search" type="search" value="' + esc(state.q.discover || "") + '" placeholder="Search titles" autocomplete="off"></label>' +
+    dd("discover.genre",DISCOVER_GENRES,state.dd["discover.genre"] || "all") + '</div>' +
+    '<div class="discover-results-head"><h2>Explore games</h2><span id="discover-count">' + count + '</span></div>' +
+    '<div id="discover-results" class="discover-results">' + gridOf(list,"No titles match those filters.") + '</div></section>';
+}
+
 function versionsFor(it) {
   const ch = state.dd["ver.channel"] || "all", q = (state.q.ver || "").trim().toLowerCase();
   return (it.versions || []).filter((v) => (ch === "all" || v.channel === ch) && (!q || (v.v + " " + v.title + " " + v.notes).toLowerCase().indexOf(q) > -1));
@@ -2142,7 +2178,12 @@ function parse() {
   let arg = ""; try { arg = decodeURIComponent(h.slice(1).join("/")); } catch (e) { arg = h.slice(1).join("/"); }
   return { name: h[0] || "home", arg };
 }
-function viewBlank() { return '<section class="blank" aria-hidden="true"></section>'; }
+function viewBlank() {
+  return '<section class="page music-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Music</h1><p class="muted">Music is not available in this version yet.</p></div></div><div class="empty"><h2>Nothing to play here yet.</h2><p>The music section has not been connected.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
+}
+function viewProxyUnavailable() {
+  return '<section class="page proxy-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Proxy</h1><p class="muted">This workspace is not connected in this version.</p></div></div><div class="empty"><h2>Proxy workspace unavailable</h2><p>This page was not fully implemented, so it cannot open websites here.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
+}
 function html(r) {
   switch (r.name) {
     case "account": return viewAccount();
@@ -2157,6 +2198,7 @@ function html(r) {
     case "library": return viewLibrary();
     case "history": return viewHistory();
     case "discover": return viewDiscover();
+    case "proxy": return viewProxyUnavailable();
     case "search": return viewSearch(r.arg);
     case "item": return viewItem(r.arg);
     default: return '<section class="page"><div class="empty">Page not found.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
@@ -2221,7 +2263,6 @@ function paint(reset) {
     if (state.chatDockOpen) { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); }
     else clearTimeout(communityPollTimer);
     if (user && !state.profileLoaded && r.name !== "account") loadAccountProfile();
-    if (r.name === "proxy") { loadProxyHosts().catch(() => {}); renderProxyTabs(); const savedTabs=readProxyTabs(); if(savedTabs[activeProxyTab]?.url) launchProxy(savedTabs[activeProxyTab].url); }
     $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
     $("#view").innerHTML = '<section class="page"><div class="empty">This page hit a snag.<br><small>' + esc(e && e.message || e) + '</small><br><a class="btn btn-light" href="#/">Back home</a></div></section>';
