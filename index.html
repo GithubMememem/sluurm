@@ -139,6 +139,7 @@ img{max-width:100%}
 <link rel="stylesheet" href="assets/vivarium/c692053a2e3c1.css">
 <link rel="stylesheet" href="assets/vivarium/source-compat.css">
 
+<!-- Native Vivarium component classes are used directly by heroHTML, rowSection, and posterCard. The Sluurm overrides that reshaped these components have been removed. -->
 <!-- Original Vivarium stylesheet modules from the supplied authorized archive -->
 <style id="sluurm-vivarium-integration">
 
@@ -168,33 +169,7 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 
 
 
-<style id="sluurm-card-sizing">
-/* Match the compact landscape cards used by the Games grid. Keep Vivarium's
-   horizontal shelves, spacing, image treatment and hover animation. */
-@media (min-width: 1201px) {
-  .cc60c-module__3gaoCG__root { --side: 0px; }
-  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track {
-    --cols: 5.2;
-    --gap: 16px;
-    --room: 24px;
-  }
-  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track > * {
-    width: clamp(245px, calc((100vw - 200px) / 5), 260px) !important;
-    flex: 0 0 clamp(245px, calc((100vw - 200px) / 5), 260px) !important;
-  }
-}
-@media (min-width: 601px) and (max-width: 1200px) {
-  .cc60c-module__3gaoCG__root { --side: 0px; }
-  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track {
-    --cols: 2.7;
-    --gap: 14px;
-  }
-  .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track > * {
-    width: clamp(205px, 30vw, 235px) !important;
-    flex: 0 0 clamp(205px, 30vw, 235px) !important;
-  }
-}
-</style>
+<!-- Native Vivarium shelf sizing is kept intact; no Sluurm card-width overrides. -->
 
 <style id="sluurm-browser-refresh">
 .proxy-page{width:min(1180px,100%);padding-top:116px}
@@ -402,36 +377,20 @@ html,body,button,input,select,textarea,#__next,#__next *,#community-dock-root,#c
 :root{--ease:cubic-bezier(.22,1,.36,1);--ease-out:var(--ease);--t-press:.12s;--t-fast:.2s;--t-base:.3s;--t-slow:.45s;--t-lazy:.6s;--spring-island:.75s var(--ease);--spring-quick:.35s var(--ease);--spring-pop:.56s var(--ease)}
 /* Motion follows Vivarium's short, eased page arrivals and restrained card lift. */
 #view{animation:pageArrive var(--t-slow) cubic-bezier(.25,.1,.25,1) both}
-#view .cc60c-module__3gaoCG__row{animation:riseIn .52s var(--ease) both}
-#view .cc60c-module__3gaoCG__row:nth-of-type(2){animation-delay:.035s}
-#view .cc60c-module__3gaoCG__row:nth-of-type(3){animation-delay:.07s}
-#view .cc60c-module__3gaoCG__row:nth-of-type(4){animation-delay:.105s}
-#view .cc60c-module__3gaoCG__row:nth-of-type(5){animation-delay:.14s}
-#view .cc60c-module__3gaoCG__row:nth-of-type(6){animation-delay:.175s}
-#view .cc60c-module__3gaoCG__panel{animation:riseIn .62s var(--ease) both}
-#view .cc60c-module__3gaoCG__featureCopy{transition:opacity .35s var(--ease),transform .45s var(--ease)}
-#view .cc60c-module__3gaoCG__head{transition:opacity var(--t-base) ease}
-#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{will-change:transform}
-@media(prefers-reduced-motion:reduce){#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{will-change:auto}}
-#view .cc60c-module__3gaoCG__tile{transition:transform var(--t-base) var(--ease),opacity var(--t-fast) ease,filter var(--t-fast) ease}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{overflow:hidden}
-#view .cc60c-module__3gaoCG__tile img{transition:transform .65s var(--ease),filter .35s ease}
-#view .cc60c-module__3gaoCG__tile:hover{transform:translateY(-3px)}
-#view .cc60c-module__3gaoCG__tile:hover img{transform:scale(1.035)}
+@media(prefers-reduced-motion:reduce){}
 #view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:transform var(--t-base) var(--ease),background var(--t-fast) ease,border-color var(--t-fast) ease,color var(--t-fast) ease,box-shadow var(--t-base) var(--ease)}
 #view .btn:active,.sluurm-browser-tool:active,.sluurm-browser-nav button:active{transform:scale(.97)}
 #view .page-head h1,.detail-layout,.detail-section{animation:riseIn .55s var(--ease) both}
 #view .detail-art{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
 #view .detail-art:hover{transform:translateY(-2px);box-shadow:0 32px 90px #0009}
-#view .cc60c-module__3gaoCG__track{scroll-behavior:smooth}
 .sluurm-game-player{animation:sluurmPlayerIn .32s var(--ease) both}
 .sluurm-game-player-bar{animation:sluurmBarIn .38s var(--ease) both}
 .sluurm-game-player-stage{animation:sluurmStageIn .42s var(--ease) both}
 @keyframes sluurmPlayerIn{from{opacity:0}to{opacity:1}}
 @keyframes sluurmBarIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 @keyframes sluurmStageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(hover:none){#view .cc60c-module__3gaoCG__tile:hover,#view .detail-art:hover{transform:none}#view .cc60c-module__3gaoCG__tile:hover img{transform:none}}
-@media(prefers-reduced-motion:reduce){#view,#view .cc60c-module__3gaoCG__row,#view .page-head h1,#view .detail-layout,#view .detail-section,.sluurm-game-player,.sluurm-game-player-bar,.sluurm-game-player-stage{animation:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img,#view .btn,.sluurm-browser-shell,.proxy-tab,.sluurm-browser-tool,.sluurm-browser-nav button,.sluurm-game-player-actions button{transition:none!important}#view .cc60c-module__3gaoCG__track{scroll-behavior:auto}}
+@media(hover:none){}
+@media(prefers-reduced-motion:reduce){}
 </style>
 
 <style id="sluurm-natural-pass">
@@ -500,93 +459,18 @@ html,body,button,input,select,textarea,#__next,#__next *,#community-dock-root,#c
 #view:has(#proxy-workspace) .sluurm-browser-tabs .proxy-tab.is-active{background:rgba(255,255,255,.085)!important;border:1px solid rgba(255,255,255,.1)!important}
 @media(max-width:900px){#view:has(#proxy-workspace){padding-top:88px!important}#view:has(#proxy-workspace) .userscript-panel{top:192px!important}}
 @media(max-width:600px){#view:has(#proxy-workspace){padding-top:94px!important}#view:has(#proxy-workspace) .sluurm-browser-tabs{padding-inline:7px!important}#view:has(#proxy-workspace) .sluurm-browser-toolbar{padding-inline:7px!important;gap:5px!important}#view:has(#proxy-workspace) .sluurm-browser-nav{gap:0!important}#view:has(#proxy-workspace) .sluurm-browser-nav button{width:27px!important}#view:has(#proxy-workspace) .sluurm-browser-tool{width:28px!important}#view:has(#proxy-workspace) .sluurm-newtab-content h1{font-size:29px!important}#view:has(#proxy-workspace) .sluurm-newtab-search{height:55px!important;padding-left:17px!important}#view:has(#proxy-workspace) .sluurm-newtab-search button{width:39px!important;height:39px!important}}
-#view .sluurm-feature-shell{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:520px!important;height:min(78vh,780px)!important;max-height:780px!important;border-radius:var(--radius-panel,16px)!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;transform:scale(1.015);transition:transform 8s cubic-bezier(.22,1,.36,1),filter .6s ease!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__ready{transform:scale(1.065)!important;filter:saturate(1.08) brightness(.86)!important}
-
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{z-index:2!important;bottom:23%!important;left:clamp(24px,4.4vw,72px)!important;right:auto!important;width:min(620px,57%)!important;max-width:620px!important;gap:0!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureName{font-size:clamp(34px,4.3vw,58px)!important;line-height:1.04!important;letter-spacing:-.045em!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__text{max-width:540px!important;margin:15px 0 22px!important;font-size:14px!important;line-height:1.72!important;color:rgba(255,255,255,.78)!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__acts{display:flex!important;align-items:center!important;gap:12px!important;margin-top:22px!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:176px!important;min-height:48px!important;padding:0 25px!important;border-radius:999px!important;font-size:13px!important;font-weight:650!important;flex:0 0 auto!important;transition:transform .25s var(--ease),filter .2s ease!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm:hover{transform:translateY(-2px)!important;filter:brightness(1.08)}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__duo{flex:0 0 auto!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__segs{z-index:3!important}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{position:absolute!important;inset:0!important;isolation:isolate!important;overflow:hidden!important}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;transition:transform .7s var(--ease),filter .45s ease!important}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02) 42%,rgba(0,0,0,.32) 100%);backdrop-filter:blur(.35px)}
-#view .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip>img{transform:scale(1.055)!important;filter:brightness(1.06) saturate(1.08)}
-#view .cc60c-module__3gaoCG__tile{transition:transform .32s var(--ease),filter .3s ease!important}
-#view .cc60c-module__3gaoCG__tile:hover{transform:translateY(-4px)!important}
 @keyframes proxyShellIn{from{opacity:.7;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes proxyNewTabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes proxyLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes proxyTabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(max-width:768px){#view .sluurm-feature-shell{height:72svh!important;min-height:440px!important;border-radius:12px!important}#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{left:20px!important;right:20px!important;bottom:17%!important;width:auto!important;max-width:none!important}#view .sluurm-feature-shell .cc60c-module__3gaoCG__text{font-size:12px!important;margin:12px 0 17px!important}#view .sluurm-feature-shell .cc60c-module__3gaoCG__acts{margin-top:16px!important;gap:9px!important}#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm{min-width:154px!important;min-height:44px!important;padding:0 18px!important}}
-@media(prefers-reduced-motion:reduce){#view:has(#proxy-workspace) .sluurm-browser-shell,#view:has(#proxy-workspace) .sluurm-newtab-content,#view:has(#proxy-workspace) .sluurm-newtab-logo,#view .sluurm-feature-shell .cc60c-module__3gaoCG__art{animation:none!important;transition:none!important;transform:none!important}#view .cc60c-module__3gaoCG__tile,#view .cc60c-module__3gaoCG__tile img{transition:none!important}}
+@media(max-width:768px){}
+@media(prefers-reduced-motion:reduce){}
 </style>
 
 <style id="sluurm-vivarium-discovery-restore">
-#view .sluurm-home-hero{
- position:relative!important;z-index:0!important;
- width:100vw!important;max-width:none!important;
- margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
- overflow:visible!important;isolation:isolate!important
-}
-#view .sluurm-home-ambient{
- z-index:0!important;width:100vw!important;
- height:max(1100px,calc(100svh + 520px))!important;
- pointer-events:none!important;overflow:hidden!important
-}
-#view .sluurm-home-ambient span{
- filter:blur(9px) saturate(1.45)!important;opacity:.42!important;
- background-size:cover!important;background-position:center 35%!important;
- transform:scale(10)!important
-}
-#view .sluurm-feature-shell{
- position:relative!important;z-index:1!important;
- width:100%!important;height:calc(100svh - var(--page-top,118px))!important;
- min-height:500px!important;max-height:none!important;
- margin:0!important;border-radius:0!important;overflow:hidden!important
-}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__art{
- object-fit:cover!important;object-position:center!important;
- width:100%!important;height:100%!important;max-width:none!important;
- transition:opacity .9s ease,transform 10s var(--glide),filter .7s ease!important
-}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__ready{
- opacity:1!important;transform:scale(1.04)!important;filter:saturate(1.05) brightness(.88)!important
-}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{z-index:3!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__acts{gap:14px!important;margin-top:22px!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__playSm{
- min-width:176px!important;min-height:52px!important;padding:0 25px!important;flex:0 0 auto!important
-}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__frame{position:relative!important;display:block!important;aspect-ratio:16/9!important}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{
- position:absolute!important;inset:0!important;isolation:isolate!important;overflow:hidden!important
-}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__fill{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important
-}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- max-width:none!important;object-fit:cover!important;object-position:center!important;
- opacity:1!important;transition:opacity .3s ease,transform .65s var(--ease)!important
-}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img.sluurm-image-failed{opacity:0!important}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip:after{
- content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
- background:linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.32) 100%);
- backdrop-filter:blur(.25px)
-}
 @media(max-width:768px){
- #view .sluurm-feature-shell{height:calc(100svh - var(--page-top,100px))!important;min-height:460px!important}
- #view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{left:20px!important;right:20px!important;bottom:17%!important;width:auto!important}
 }
 @media(prefers-reduced-motion:reduce){
- #view .sluurm-home-ambient span,#view .sluurm-feature-shell .cc60c-module__3gaoCG__art,
- #view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip>img{transition:none!important}
 }
 
 /* Shared interface polish */
@@ -770,19 +654,8 @@ html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-fami
 
 </style>
 <style id="sluurm-layout-and-proxy-v2">
-/* Contained feature banner; discovery shelves now begin after a normal-height card. */
-#view .sluurm-home-hero{position:relative!important;width:100%!important;max-width:1500px!important;margin:0 auto!important;padding:0!important;overflow:visible!important;isolation:isolate!important}
-#view .sluurm-home-ambient{position:absolute!important;z-index:0!important;top:-42px!important;left:0!important;right:0!important;width:100%!important;height:720px!important;max-height:calc(100svh + 140px)!important;overflow:hidden!important;pointer-events:none!important}
-#view .sluurm-home-ambient span{transform:scale(1.18)!important;filter:blur(30px) saturate(1.22)!important;opacity:.19!important;background-size:cover!important;background-position:center 35%!important}
-#view .sluurm-feature-shell{position:relative!important;z-index:1!important;width:100%!important;height:clamp(410px,49vw,560px)!important;min-height:410px!important;max-height:560px!important;margin:0!important;overflow:hidden!important;border-radius:24px!important;clip-path:inset(0 round 24px)!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__art{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{left:clamp(24px,3.3vw,46px)!important;right:auto!important;bottom:38px!important;width:min(620px,54%)!important}
-#view .sluurm-feature-shell .cc60c-module__3gaoCG__acts{gap:12px!important;margin-top:18px!important}
 #view .sluurm-home-actions{margin:16px 0 24px!important}
 @media(max-width:768px){
- #view .sluurm-home-hero{padding-inline:0!important}
- #view .sluurm-feature-shell{height:min(64svh,480px)!important;min-height:380px!important;max-height:480px!important;border-radius:18px!important;clip-path:inset(0 round 18px)!important}
- #view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{left:20px!important;right:20px!important;bottom:22px!important;width:auto!important}
 }
 /* Proxy workspace: style the actual browser-* markup. */
 #header{z-index:220!important}
