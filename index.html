@@ -1734,7 +1734,7 @@ const DISCOVER_GENRES = [
 ];
 function discoverFilteredItems() {
   const safeGenres = new Set(DISCOVER_GENRES.slice(1).map(option => option.v));
-  const blocked = /\\b(shooter|gun|weapon|war|battle|fight|combat|sniper|archer|bow|crossbow|slingshot|spear|sword|axe|bomb|blast|shoot|kill|zombie|blood|knife|rifle|pistol|demon|devil|enemy|laser|kaiju|attack|defense|horde|assassin|soldier|tank|casino|gambling|betting|poker|slot|roulette|drug|alcohol|vape|cigarette)\\b/i;
+  const blocked = /\b(shooter|gun|weapon|war|battle|fight|combat|sniper|archer|bow|crossbow|slingshot|spear|sword|axe|bomb|blast|shoot|kill|zombie|blood|knife|rifle|pistol|demon|devil|enemy|laser|kaiju|attack|defense|horde|assassin|soldier|tank|casino|gambling|betting|poker|slot|roulette|drug|alcohol|vape|cigarette)\b/i;
   const query = String(state.q.discover || "").trim().toLowerCase();
   const genre = String(state.dd["discover.genre"] || "all").toLowerCase();
   return ITEMS.filter(item => {
