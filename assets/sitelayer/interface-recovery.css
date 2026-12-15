@@ -140,3 +140,10 @@ html,body,button,input,select,textarea,#__next,#__next *,
   #header .sluurm-search-panel{left:auto!important;right:-46px!important;width:min(360px,calc(100vw - 20px))!important}
   .sluurm-continue-item{width:clamp(205px,70vw,270px)!important;flex-basis:clamp(205px,70vw,270px)!important}
 }
+
+/* Original computed styles give the account avatar a translucent white fill. */
+#header .c3531-module__jbLzUW__avatar.c3531-module__jbLzUW__avatarPlain{
+  background-color:rgba(255,255,255,.16)!important;
+}
+/* The Vivarium notification badge is a grid; respect the native hidden state. */
+#header #pip[hidden]{display:none!important}
