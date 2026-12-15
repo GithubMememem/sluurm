@@ -801,3 +801,27 @@ button,input,textarea,select{}
     width:min(82vw,320px)!important;
   }
 }
+
+/* Home page Apps & services shelf: prevent the general .wide card rule
+   from collapsing app tiles to the movie-card width. */
+#view .home-shelves .row-scroll > article.app-tile.card.wide{
+  flex:0 0 360px!important;
+  width:360px!important;
+  min-width:360px!important;
+  max-width:360px!important;
+}
+#view .home-shelves .row-scroll > article.app-tile.card.wide .app-cover,
+#view .home-shelves .row-scroll > article.app-tile.card.wide .card-art{
+  width:100%!important;
+}
+#view .home-shelves .row-scroll > article.app-tile.card.wide .card-art{
+  aspect-ratio:16/9!important;
+}
+@media(max-width:700px){
+  #view .home-shelves .row-scroll > article.app-tile.card.wide{
+    flex:0 0 min(84vw,330px)!important;
+    width:min(84vw,330px)!important;
+    min-width:min(84vw,330px)!important;
+    max-width:min(84vw,330px)!important;
+  }
+}
