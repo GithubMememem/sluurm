@@ -134,15 +134,18 @@
   padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
   cursor:default!important;pointer-events:auto!important;
 }
-.community-dock{
-  position:fixed!important;top:88px!important;right:20px!important;z-index:2!important;
-  display:flex!important;flex-direction:column!important;width:min(390px,calc(100vw - 28px))!important;
-  height:min(700px,calc(100dvh - 106px))!important;min-height:360px!important;max-height:calc(100dvh - 100px)!important;
-  padding:0!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.14)!important;
-  border-radius:21px!important;background:rgba(13,17,16,.95)!important;color:#fff!important;
-  -webkit-backdrop-filter:blur(28px) saturate(135%)!important;backdrop-filter:blur(28px) saturate(135%)!important;
-  box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055)!important;
-  pointer-events:auto!important;animation:communityDockIn .24s cubic-bezier(.22,1,.36,1) both;
+.community-dock.c6996-module__OeWuga__panel{
+  position:fixed!important;top:calc(var(--bar-h,76px) + 8px)!important;right:20px!important;left:auto!important;
+  z-index:950!important;display:flex!important;flex-direction:column!important;
+  width:min(400px,calc(100vw - 24px))!important;
+  height:min(860px,calc(100dvh - var(--bar-h,76px) - 24px))!important;
+  min-height:320px!important;max-height:calc(100dvh - var(--bar-h,76px) - 16px)!important;
+  padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.13)!important;border-radius:22px!important;
+  background:rgba(18,20,20,.88)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(24px) saturate(135%)!important;backdrop-filter:blur(24px) saturate(135%)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)!important;pointer-events:auto!important;
+  animation:communityDockIn .22s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes communityDockIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 .community-dock-head{
@@ -321,3 +324,18 @@
   }
 }
 .community-dock-live b{font-size:9px;font-weight:650;letter-spacing:.01em;color:rgba(255,255,255,.68)}
+
+
+/* Chat uses Vivarium's anchored chat-panel dimensions; no page-covering scrim. */
+#community-dock-root{position:fixed!important;inset:0!important;z-index:940!important;pointer-events:none!important}
+#community-dock-root[hidden]{display:none!important}
+.community-dock.c6996-module__OeWuga__panel{pointer-events:auto!important}
+.community-dock-scrim{display:none!important}
+@media(max-width:768px){
+  .community-dock.c6996-module__OeWuga__panel{
+    top:calc(var(--bar-h,76px) + 6px)!important;right:10px!important;
+    width:min(400px,calc(100vw - 20px))!important;
+    height:min(760px,calc(100dvh - var(--bar-h,76px) - 14px))!important;
+    max-height:calc(100dvh - var(--bar-h,76px) - 12px)!important;border-radius:20px!important;
+  }
+}
