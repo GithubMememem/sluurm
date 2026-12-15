@@ -135,3 +135,72 @@
 @media(prefers-reduced-motion:reduce){
  #view .game-detail-page *,#view .game-detail-page *:before,#view .game-detail-page *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Source-first title detail: Sluurm content mapped onto Vivarium's captured
+   c52ce/cc60c component structure. The original module CSS owns the visual
+   treatment; these rules only preserve Sluurm-specific layout and cloud saves. */
+#view .game-detail-page{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  color:#fff;
+  font-family:var(--sluurm-font,var(--font-body,Arial,sans-serif))!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__hero{
+  margin-inline:var(--pad,clamp(16px,4vw,56px))!important;
+}
+#view .game-detail-page .game-detail-meta{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px 14px!important;
+  color:var(--text-dim)!important;
+  font-size:13px!important;
+}
+#view .game-detail-page .game-detail-provider{color:var(--text-muted)!important;font-size:13px!important}
+#view .game-detail-page .game-detail-cloud-row{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin-top:2px!important;
+  color:var(--text-muted)!important;
+  font-size:12px!important;
+}
+#view .game-detail-page .game-detail-cloud-dot{
+  width:7px!important;height:7px!important;flex:0 0 7px!important;
+  border-radius:50%!important;background:#8ccf9c!important;
+  box-shadow:0 0 0 3px rgba(140,207,156,.12)!important;
+}
+#view .game-detail-page .game-detail-cloud-row button{
+  padding:0!important;border:0!important;background:transparent!important;
+  color:#fff!important;font:550 12px/1.3 var(--sluurm-font,var(--font-body,Arial,sans-serif))!important;
+  text-decoration:underline!important;text-underline-offset:3px!important;
+}
+#view .game-detail-page .cc60c-module__3gaoCG__duo .cc60c-module__3gaoCG__round{
+  width:50px!important;height:50px!important;min-width:50px!important;
+  border:0!important;
+}
+#view .game-detail-page .cc60c-module__3gaoCG__duo .cc60c-module__3gaoCG__round.on{
+  background:var(--solid-hi)!important;color:#fff!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs{
+  scroll-margin-top:calc(var(--bar-h,64px) + 18px);
+}
+#view .game-detail-page .game-detail-section{
+  scroll-margin-top:calc(var(--bar-h,64px) + 28px)!important;
+}
+#view .game-detail-page .game-detail-section-heading h2{font-family:var(--sluurm-font,var(--font-body,Arial,sans-serif))!important}
+#view .game-detail-page .cc60c-module__3gaoCG__row{margin-top:0!important}
+#view .game-detail-page .cc60c-module__3gaoCG__track{min-width:0!important}
+@media(max-width:768px){
+  #view .game-detail-page .c52ce-module__yOwrXG__hero{margin-inline:12px!important}
+  #view .game-detail-page .game-detail-cloud-row{justify-content:center!important}
+  #view .game-detail-page .game-detail-content{padding-inline:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #view .game-detail-page .c52ce-module__yOwrXG__paneOn{animation:none!important}
+}
