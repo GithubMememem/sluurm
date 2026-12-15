@@ -3005,7 +3005,8 @@ function boot() {
   try { init(); } catch (e) { fail(e && e.message || e); }
 }
 if (TEST) window.__sluurm = { parseList, mapSite, rawFix, applyCatalog, viewList, SHA, Auth, Lib, Follow, state, ITEMS, parse, html, viewHome, viewList, viewItem, viewLibrary, viewSearch, viewAuth, viewWelcome, trendItems, versionsFor, headerHTML, bellHTML, tabsHTML };
-else window.addEventListener("load", boot);
+else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+else boot();
 })();
 </script>
 
