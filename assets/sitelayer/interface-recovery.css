@@ -186,3 +186,10 @@ html,body,button,input,select,textarea,#__next,#__next *,
 #header .cbd05-module__tSTqsq__emptyText{max-width:240px!important;color:rgba(255,255,255,.48)!important;font:400 10px/1.6 var(--sluurm-font)!important}
 #header,#header *,#view,#view *,#community-dock-root,#community-dock-root *,#community-popover-root,#community-popover-root *{font-family:var(--sluurm-font)!important}
 @media(max-width:760px){#header .pop.cbd05-module__tSTqsq__menu{right:55px!important;width:min(420px,calc(100vw - 18px))!important}}
+
+/* App cards use the same landscape proportions and sizing as game cards. */
+#view .cc60c-module__3gaoCG__track:has(.sluurm-app-card){--cols:3.15!important}
+#view .sluurm-app-card .cc60c-module__3gaoCG__frame{aspect-ratio:16/9!important}
+#view .sluurm-app-card .cc60c-module__3gaoCG__tileName{margin-top:12px!important}
+@media(max-width:900px){#view .cc60c-module__3gaoCG__track:has(.sluurm-app-card){--cols:2.4!important}}
+@media(max-width:600px){#view .cc60c-module__3gaoCG__track:has(.sluurm-app-card){--cols:1.35!important}}
