@@ -339,3 +339,68 @@
     max-height:calc(100dvh - var(--bar-h,76px) - 12px)!important;border-radius:20px!important;
   }
 }
+
+/* December 14 reference pass: compact chat, quieter account screen, practical tour. */
+#view .account-page{width:min(900px,calc(100% - 36px))!important;margin:0 auto!important;padding-bottom:72px!important}
+#view .account-page>.page-head{align-items:flex-end!important;margin-bottom:22px!important}
+#view .account-page>.profile-edit-panel{width:min(760px,100%)!important;margin:0 auto!important;padding:26px!important;border-radius:13px!important;background:rgba(13,15,15,.68)!important;box-shadow:none!important}
+#view .account-page .account-panel-head{margin-bottom:19px!important;padding-bottom:15px!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+#view .account-page .account-panel-head h2{font-size:17px!important;letter-spacing:-.025em!important}
+#view .account-page .profile-edit-top{margin:0 0 22px!important;padding:0 0 21px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:transparent!important}
+#view .account-page .account-avatar{width:76px!important;height:76px!important}
+#view .account-page .profile-edit-panel>.field{max-width:620px!important;margin-top:18px!important}
+#view .account-page .field>label{display:block!important;margin-bottom:7px!important;color:rgba(255,255,255,.7)!important;font-size:11px!important;font-weight:600!important}
+#view .account-page .field .input{width:100%!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important;background:rgba(255,255,255,.045)!important;font:400 13px/1.45 var(--font-body,"Geist",system-ui,sans-serif)!important}
+#view .account-page .account-save-row{max-width:620px!important;margin-top:23px!important;padding-top:17px!important}
+#view .account-page .account-save-row .btn{min-width:122px!important;border-radius:8px!important}
+#view .public-profile-page .public-profile-cover{height:min(50vh,390px)!important;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(3,5,4,.46) 68%,rgba(3,5,4,.94))!important}
+#view .public-profile-card{width:min(540px,100%)!important;border-radius:13px!important;background:rgba(9,11,10,.91)!important;box-shadow:0 20px 70px rgba(0,0,0,.3)!important}
+#view .public-profile-avatar{border-width:5px!important}
+#view .public-profile-card .account-kicker{display:none!important}
+#view .public-profile-more{cursor:pointer!important;font:600 11px/1 var(--font-body,"Geist",system-ui,sans-serif)!important}
+#view .tour-wrap{width:min(680px,100%)!important}
+#view .tour-card{position:relative!important;border-radius:13px!important;background:rgba(12,14,13,.84)!important;box-shadow:0 20px 60px rgba(0,0,0,.24)!important}
+#view .tour-instructions{display:grid!important;gap:8px!important;margin-top:22px!important;padding:17px 18px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:9px!important;background:rgba(255,255,255,.035)!important}
+#view .tour-instructions>span{color:rgba(255,255,255,.48)!important;font-size:9px!important;font-weight:750!important;letter-spacing:.15em!important}
+#view .tour-instructions>p{margin:0!important;color:rgba(255,255,255,.86)!important;font-size:12px!important;line-height:1.75!important}
+#view .tour-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#view .tour-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:0 16px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:8px!important;background:rgba(255,255,255,.075)!important;color:#fff!important;font:600 11px/1 var(--font-body,"Geist",system-ui,sans-serif)!important;text-decoration:none!important;cursor:pointer!important}
+#view .tour-action:hover{background:rgba(255,255,255,.14)!important}
+#view .search-page{padding-top:112px!important}
+#view .search-page-field{display:flex!important;align-items:center!important;gap:11px!important;width:min(580px,100%)!important;height:46px!important;margin:3px 0 25px!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important;background:rgba(255,255,255,.045)!important;color:rgba(255,255,255,.65)!important}
+#view .search-page-field svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#view .search-page-field input{flex:1 1 auto!important;min-width:0!important;height:100%!important;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;font:400 13px/1.4 var(--font-body,"Geist",system-ui,sans-serif)!important}
+#view .search-page-field input::placeholder{color:rgba(255,255,255,.42)!important}
+.community-dock.c6996-module__OeWuga__panel{width:min(394px,calc(100vw - 24px))!important;border-radius:16px!important;background:rgba(17,19,19,.94)!important;box-shadow:0 20px 56px rgba(0,0,0,.42)!important}
+.community-dock-head{min-height:52px!important;padding:13px 15px 9px!important;border-bottom:0!important}
+.community-dock-live{gap:7px!important;font-size:11px!important;letter-spacing:0!important}
+.community-dock-live i{width:6px!important;height:6px!important}
+.community-dock-live b{font-size:11px!important;font-weight:550!important;color:rgba(255,255,255,.78)!important}
+.community-dock-head-actions{gap:8px!important}
+.community-dock-head-actions button{width:28px!important;height:28px!important;background:transparent!important;font-size:19px!important}
+.community-dock-tabs{gap:20px!important;padding:0 16px!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+.community-dock-tabs button{min-height:39px!important;font-size:11px!important;font-weight:550!important}
+.community-dock-pinned{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important;min-height:39px!important;margin:0 13px 5px!important;padding:0 9px!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:7px!important;background:rgba(255,255,255,.055)!important}
+.community-dock-pin{flex:0 0 auto!important;color:rgba(255,255,255,.55)!important;font-size:14px!important}
+.community-dock-pinned>span:nth-child(2){display:grid!important;flex:1 1 auto!important;min-width:0!important;gap:2px!important}
+.community-dock-pinned b{overflow:hidden!important;color:rgba(255,255,255,.82)!important;font-size:10px!important;font-weight:600!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.community-dock-pinned small{overflow:hidden!important;color:rgba(255,255,255,.48)!important;font-size:9px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.community-dock-pinned>button{flex:0 0 auto!important;width:21px!important;height:24px!important;background:transparent!important;color:rgba(255,255,255,.48)!important;font-size:15px!important}
+.community-dock-messages{gap:0!important;padding:4px 9px 10px!important}
+.community-dock-messages .community-message{gap:9px!important;padding:9px 6px!important;border-radius:8px!important}
+.community-dock-messages .community-avatar{width:31px!important;height:31px!important}
+.community-dock-messages .community-message-body>p{margin-top:3px!important;font-size:12px!important;line-height:1.48!important}
+.community-dock-messages .community-message-meta>button{font-size:11px!important}
+.community-dock-messages .community-message-meta>span,.community-dock-messages .community-message-meta>time{font-size:9px!important}
+.community-dock-compose{margin:0 13px!important;padding:9px 0 3px!important}
+.community-dock-compose textarea{min-height:40px!important;max-height:90px!important;border-radius:9px!important;background:rgba(255,255,255,.06)!important}
+.community-dock-compose button{flex-basis:36px!important;width:36px!important;height:36px!important}
+.community-dock-note{margin:3px 15px 10px!important}
+.community-dock-guest{display:block!important;margin:0 13px 13px!important;padding:0!important;border:0!important;background:transparent!important}
+.community-dock-guest .btn{width:100%!important;min-height:40px!important;margin:0!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:9px!important;background:rgba(255,255,255,.075)!important;color:rgba(255,255,255,.84)!important;font-size:11px!important}
+@media(max-width:760px){
+  #view .account-page{width:calc(100% - 28px)!important}
+  #view .account-page>.profile-edit-panel{padding:19px!important}
+  #view .account-page .profile-edit-top{align-items:flex-start!important}
+  #view .tour-controls{flex-wrap:wrap!important}
+}
