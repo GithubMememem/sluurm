@@ -89,42 +89,8 @@
 
 /* Vivarium-style live chat drawer, profile popovers and responsive community layout. */
 #header,#header .sluurm-tools,#header .sluurm-pop-wrap{overflow:visible!important}
-#header .sluurm-profile-wrap{
-  position:relative!important;display:flex!important;flex:0 0 40px!important;
-  width:40px!important;min-width:40px!important;overflow:visible!important;
-}
-#header .sluurm-profile-wrap>.sluurm-account-pop{
-  display:none!important;position:fixed!important;top:84px!important;right:20px!important;left:auto!important;
-  z-index:520!important;width:256px!important;min-width:256px!important;max-width:calc(100vw - 24px)!important;
-  max-height:calc(100dvh - 104px)!important;overflow:auto!important;box-sizing:border-box!important;
-  flex-direction:column!important;align-items:stretch!important;gap:2px!important;
-  padding:10px!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:17px!important;
-  background:rgba(19,22,22,.96)!important;color:#fff!important;
-  -webkit-backdrop-filter:blur(28px) saturate(145%)!important;backdrop-filter:blur(28px) saturate(145%)!important;
-  box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  white-space:normal!important;
-}
-#header .sluurm-profile-wrap.open>.sluurm-account-pop{display:flex!important}
-#header .sluurm-profile-wrap>.sluurm-account-pop>a,
-#header .sluurm-profile-wrap>.sluurm-account-pop>button{
-  display:flex!important;position:relative!important;flex:0 0 auto!important;align-items:center!important;
-  justify-content:flex-start!important;gap:11px!important;width:100%!important;min-width:0!important;
-  min-height:40px!important;height:auto!important;margin:0!important;padding:0 11px!important;
-  border:0!important;border-radius:10px!important;background:transparent!important;
-  color:rgba(255,255,255,.9)!important;font:500 12px/1.35 var(--font-body,"Geist",system-ui,sans-serif)!important;
-  text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow:visible!important;
-}
-#header .sluurm-profile-wrap>.sluurm-account-pop>a:hover,
-#header .sluurm-profile-wrap>.sluurm-account-pop>button:hover{background:rgba(255,255,255,.09)!important}
-#header .sluurm-profile-wrap>.sluurm-account-pop>a svg,
-#header .sluurm-profile-wrap>.sluurm-account-pop>button svg{display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important}
-#header .sluurm-profile-wrap>.sluurm-account-pop>a span,
-#header .sluurm-profile-wrap>.sluurm-account-pop>button span{display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;overflow-wrap:normal!important;white-space:normal!important}
-#header .sluurm-profile-wrap .sluurm-account-top{display:flex!important;align-items:center!important;gap:11px!important;padding:7px 8px 12px!important}
-#header .sluurm-profile-wrap .sluurm-account-top>span:last-child{display:grid!important;flex:1 1 auto!important;min-width:0!important;gap:3px!important}
-#header .sluurm-profile-wrap .sluurm-account-top b{font-size:13px!important;line-height:1.3!important}
-#header .sluurm-profile-wrap .sluurm-account-top small{font-size:10px!important;line-height:1.3!important;color:rgba(255,255,255,.55)!important}
-#header .sluurm-profile-wrap .sluurm-account-divider{display:block!important;flex:0 0 1px!important;width:auto!important;height:1px!important;margin:6px 4px!important;background:rgba(255,255,255,.11)!important}
+
+/* Account menu visuals are supplied by the exact c3531 Vivarium component CSS. */
 
 /* Global drawer layer lives independently from the app's page layout. */
 #community-dock-root{position:fixed!important;inset:0!important;z-index:450!important;pointer-events:none!important}
