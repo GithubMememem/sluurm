@@ -1,0 +1,142 @@
+
+/* Small Sluurm adapters around the supplied Vivarium components.
+   Search button, notification bell and account menu visuals come from the
+   original vendored Vivarium CSS modules, not a local redesign. */
+
+:root{--sluurm-font:var(--font-body,"Geist",Arial,sans-serif)}
+html,body,button,input,select,textarea,#__next,#__next *,
+#header,#header *,#view,#view *,
+#community-dock-root,#community-dock-root *,
+#community-popover-root,#community-popover-root *{
+  font-family:var(--sluurm-font)!important;
+}
+
+/* Search: preserve the original Vivarium trigger CSS and only position its
+   functional result panel underneath the trigger. */
+#header .sluurm-vivarium-search{position:relative!important;overflow:visible!important}
+#header .sluurm-search-panel{
+  position:absolute!important;z-index:990!important;top:calc(100% + 8px)!important;
+  left:0!important;right:auto!important;width:min(360px,calc(100vw - 24px))!important;
+  max-height:min(70vh,620px)!important;padding:10px!important;box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;
+  background:var(--v-glass,rgba(18,20,20,.94))!important;
+  -webkit-backdrop-filter:var(--v-blur,blur(22px))!important;
+  backdrop-filter:var(--v-blur,blur(22px))!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.42)!important;
+}
+#header .sluurm-search-panel[hidden]{display:none!important}
+#header .sluurm-search-field{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  width:100%!important;height:42px!important;min-width:0!important;padding:0 11px!important;
+  border:1px solid rgba(255,255,255,.10)!important;border-radius:14px!important;
+  background:var(--v-fill,rgba(255,255,255,.065))!important;
+}
+#header .sluurm-search-field>.ic{width:18px!important;height:18px!important;flex:0 0 18px!important;color:var(--text-muted)!important}
+#header .sluurm-search-field input.s-in{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;height:100%!important;
+  padding:0!important;border:0!important;outline:0!important;background:transparent!important;
+  color:var(--text,#fff)!important;font:500 13px/1.4 var(--sluurm-font)!important;box-shadow:none!important;
+}
+#header .sluurm-search-field input.s-in::placeholder{color:var(--text-muted)!important}
+#header .sluurm-search-field>button{
+  display:grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;
+  color:var(--text-muted)!important;font-size:18px!important;
+}
+#header .sluurm-search-panel>.s-res{
+  position:static!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;
+  max-height:min(48vh,420px)!important;margin-top:8px!important;padding:2px!important;overflow:auto!important;
+  border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;
+}
+#header .sluurm-search-panel>.s-res[hidden]{display:none!important}
+#header .sluurm-search-panel .s-item{font-family:var(--sluurm-font)!important}
+
+/* Keep the Vivarium menu classes visible as the flex panels they are designed
+   to be; the old generic .pop display:block rule flattened their layouts. */
+#header .has-pop{position:relative!important;overflow:visible!important}
+#header .has-pop:not(.open)>.pop{display:none!important}
+#header .has-pop.open>.pop{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#header .pop.cbd05-module__tSTqsq__menu{
+  position:fixed!important;top:calc(var(--bar-h,76px) + 8px)!important;
+  right:68px!important;left:auto!important;width:min(480px,94vw)!important;max-width:94vw!important;
+  height:min(632px,calc(100dvh - var(--bar-h,76px) - 24px))!important;max-height:calc(100dvh - var(--bar-h,76px) - 24px)!important;
+  padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+  background:var(--v-glass,rgba(18,20,20,.95))!important;
+  -webkit-backdrop-filter:var(--v-blur,blur(24px))!important;backdrop-filter:var(--v-blur,blur(24px))!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)!important;
+}
+#header .pop.cbd05-module__tSTqsq__menu .cbd05-module__tSTqsq__list{
+  min-height:160px!important;max-height:calc(100dvh - 170px)!important;overflow:auto!important;
+}
+#header .pop.c3531-module__jbLzUW__menu{
+  position:fixed!important;top:calc(var(--bar-h,76px) + 8px)!important;
+  right:16px!important;left:auto!important;width:244px!important;min-width:244px!important;
+  max-width:calc(100vw - 24px)!important;height:auto!important;max-height:calc(100dvh - var(--bar-h,76px) - 24px)!important;
+  padding:8px!important;overflow:auto!important;box-sizing:border-box!important;
+  background:var(--v-menu,rgba(18,20,20,.96))!important;
+  -webkit-backdrop-filter:var(--v-blur,blur(24px))!important;backdrop-filter:var(--v-blur,blur(24px))!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.42)!important;
+}
+#header .c3531-module__jbLzUW__menuItem{
+  display:flex!important;align-items:center!important;gap:11px!important;
+  width:100%!important;min-height:38px!important;padding:0 10px!important;border-radius:9px!important;
+  font:500 12px/1.35 var(--sluurm-font)!important;text-align:left!important;
+}
+#header .c3531-module__jbLzUW__menuItem svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
+#header .c3531-module__jbLzUW__menuItem span{display:block!important;min-width:0!important;white-space:normal!important}
+#header .c3531-module__jbLzUW__menuDivide{display:block!important;flex:0 0 1px!important}
+#header .c3531-module__jbLzUW__menuHead{display:flex!important;align-items:center!important;gap:10px!important}
+
+/* 40px Vivarium account/chat controls; the icon artwork and surrounding
+   hover states continue to come from the original source module selectors. */
+#header .sluurm-community-shortcut.c6996-module__OeWuga__btn{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;margin:0!important;padding:0!important;border-radius:50%!important;
+}
+#header .sluurm-community-shortcut .c6996-module__OeWuga__ico{display:grid!important;place-items:center!important}
+#header .sluurm-community-shortcut svg{width:20px!important;height:20px!important}
+#header .sluurm-pop-wrap.cbd05-module__tSTqsq__wrap{display:flex!important;align-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;overflow:visible!important}
+#header .sluurm-pop-wrap.c3531-module__jbLzUW__account{display:flex!important;align-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;overflow:visible!important}
+#header .c3531-module__jbLzUW__avatar.c3531-module__jbLzUW__avatarPlain{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;border-radius:50%!important;background:var(--v-over,rgba(255,255,255,.12))!important;
+}
+#header .c3531-module__jbLzUW__avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+
+/* Remove controls stay quiet until the card is hovered, like Vivarium's row actions. */
+.sluurm-continue-item,.sluurm-library-item{position:relative!important;min-width:0!important}
+.sluurm-continue-item{width:clamp(220px,22vw,324px)!important;flex:0 0 clamp(220px,22vw,324px)!important}
+.sluurm-continue-item>.cc60c-module__3gaoCG__tile,
+.sluurm-library-item>.cc60c-module__3gaoCG__tile{display:block!important;width:100%!important}
+.sluurm-continue-remove,.sluurm-library-remove{
+  position:absolute!important;z-index:8!important;top:9px!important;right:9px!important;
+  display:grid!important;place-items:center!important;width:29px!important;height:29px!important;
+  padding:0!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:50%!important;
+  background:rgba(12,14,14,.78)!important;color:#fff!important;font:500 18px/1 var(--sluurm-font)!important;
+  opacity:0!important;pointer-events:none!important;backdrop-filter:blur(12px)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .sluurm-continue-item:hover .sluurm-continue-remove,
+  .sluurm-library-item:hover .sluurm-library-remove,
+  .sluurm-continue-remove:focus-visible,.sluurm-library-remove:focus-visible{
+    opacity:1!important;pointer-events:auto!important;
+  }
+}
+@media(hover:none),(pointer:coarse){
+  .sluurm-continue-remove,.sluurm-library-remove{opacity:1!important;pointer-events:auto!important}
+}
+.library-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))!important;gap:20px!important}
+.library-section-head{display:flex;align-items:center;gap:10px;margin:25px 0 14px}
+.library-section-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.025em}
+.library-section-head>span{color:var(--text-muted);font-size:11px}
+.library-empty{display:grid;justify-items:start;gap:8px}
+.library-empty h2{margin:0;font-size:18px}.library-empty p{margin:0 0 8px;color:var(--text-muted);font-size:12px}
+@media(max-width:760px){
+  #header .pop.cbd05-module__tSTqsq__menu{right:56px!important;width:min(480px,calc(100vw - 20px))!important}
+  #header .pop.c3531-module__jbLzUW__menu{right:8px!important}
+  #header .sluurm-search-panel{left:auto!important;right:-46px!important;width:min(360px,calc(100vw - 20px))!important}
+  .sluurm-continue-item{width:clamp(205px,70vw,270px)!important;flex-basis:clamp(205px,70vw,270px)!important}
+}
