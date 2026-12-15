@@ -1,11 +1,31 @@
 /* Sluurm typography bridge.
-   The original Vivarium font host blocks cross-origin font requests from GitHub Pages.
-   Geist is served by Google's CORS-enabled font CDN so every Sluurm surface uses one
-   reliable family without opening the site's proxy allowlist. */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap");
+   Use the original Vivarium NS Sans font files bundled with this project.
+   Relative URLs keep the files same-origin on GitHub Pages and avoid the
+   cross-origin font restriction from vivarium.st. */
+@font-face{
+  font-family:"NS Sans";
+  src:url("fonts/NS-Sans-Light.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 399;
+  font-display:swap;
+}
+@font-face{
+  font-family:"NS Sans";
+  src:url("fonts/NS-Sans-Medium.woff2") format("woff2");
+  font-style:normal;
+  font-weight:400 599;
+  font-display:swap;
+}
+@font-face{
+  font-family:"NS Sans";
+  src:url("fonts/NS-Sans-Bold.woff2") format("woff2");
+  font-style:normal;
+  font-weight:600 900;
+  font-display:swap;
+}
 :root{
-  --font-body:"Geist",Arial,sans-serif;
-  --font-label:"Geist",Arial,sans-serif;
+  --font-body:"NS Sans",Arial,sans-serif;
+  --font-label:"NS Sans",Arial,sans-serif;
 }
 html,body,button,input,select,textarea,#__next,#__next *,
 #header,#header *,#view,#view *,
