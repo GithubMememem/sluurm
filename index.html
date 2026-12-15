@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="mood" data-look="default" data-nav="frame">
+<html lang="en" data-theme="mood" data-look="default" data-nav="frame" data-swirl="1" data-vt="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -137,6 +137,7 @@ img{max-width:100%}
 <link rel="stylesheet" href="assets/vivarium/ccf35b186ca8d.css">
 <link rel="stylesheet" href="assets/vivarium/c15bae02811c0.css">
 <link rel="stylesheet" href="assets/vivarium/c692053a2e3c1.css">
+<link rel="stylesheet" href="assets/vivarium/vivarium-reference-assets.css?v=20261215-33403b8">
 <link rel="stylesheet" href="assets/vivarium/vivarium-reference-01-core-header.css?v=20261215-33403b8">
 <link rel="stylesheet" href="assets/vivarium/vivarium-reference-02-search-cards.css?v=20261215-33403b8">
 <link rel="stylesheet" href="assets/vivarium/vivarium-reference-03-details-menus.css?v=20261215-33403b8">
@@ -1863,9 +1864,9 @@ function headerHTML(user) {
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>'+
  '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><div class="z99cf-module__ sluurm-vivarium-search" role="search" aria-label="Search"><button type="button" class="z74f4-module__ barGlass sluurm-search-trigger" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span class="zc01a-module__">Search</span><span class="zc8e1-module__"><span class="c751e-module__O-1r8G__wrap">'+ic("search")+'</span></span></button><div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
- '<button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button>'+
- '<div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><button type="button" class="cbd05-module__tSTqsq__bell sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button><div class="pop cbd05-module__tSTqsq__menu" id="bell-pop"></div></div>'+
- '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true" aria-expanded="false">'+accountAvatar+'</button>'+
+ '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button></span>'+
+ '<span class="c3531-module__jbLzUW__bellSlot"><div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><span class="c751e-module__O-1r8G__wrap"><button type="button" class="cbd05-module__tSTqsq__bell iconCircle" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button></span><div class="pop cbd05-module__tSTqsq__menu" id="bell-pop"></div></div></span>'+
+ '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap"><button type="button" class="c3531-module__jbLzUW__avatar barShade" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
  '<div class="pop c3531-module__jbLzUW__menu sluurm-account-pop">'+
  '<a class="c3531-module__jbLzUW__menuHead" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
  (!user?'<a class="c3531-module__jbLzUW__menuItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem" href="#/account">'+ic("user")+'<span>Account & profile</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a>')+
