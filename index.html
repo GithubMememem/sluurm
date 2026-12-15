@@ -2172,6 +2172,24 @@ function bellHTML() {
 /* ---------- router ---------- */
 const PUBLIC = ["welcome", "login", "signup"];
 let cur = "";
+/* The home route uses Vivarium's original stylesheet stack without Sluurm overrides.
+   Other Sluurm routes keep their existing page-specific styles. */
+function applyVisualStyles(routeName) {
+  const isHome = routeName === "home";
+  document.documentElement.classList.toggle("sluurm-vivarium-home", isHome);
+  document.body.classList.toggle("sluurm-vivarium-home", isHome);
+  document.querySelectorAll('style[id^="sluurm-"]').forEach((style) => {
+    style.disabled = isHome;
+  });
+  document.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href.includes("assets/vivarium/")) link.disabled = isHome;
+  });
+  ["atmos", "grain", "lights"].forEach((id) => {
+    const layer = document.getElementById(id);
+    if (layer) layer.hidden = isHome;
+  });
+}
 /* in-page navigation: does not depend on hashchange firing, so it also works inside sandboxed previews */
 function go(h, replace) {
   cur = h;
@@ -2257,6 +2275,7 @@ function chrome(user, r) {
 }
 function paint(reset) {
   const r = parse(), user = Auth.user();
+  applyVisualStyles(r.name);
   stopHero();
   try {
     $("#view").innerHTML = html(r);
