@@ -189,3 +189,12 @@ html,body,button,input,select,textarea,#__next,#__next *,
 
 /* App cards keep Vivarium's native row sizing and 16:9 frame.
    The source stylesheet already handles desktop, tablet, and mobile columns. */
+
+
+/* The home feed has no Vivarium sidebar column. Its original width formula
+   subtracts the sidebar anyway, shrinking every home-feed card. */
+@media(min-width:1201px){
+  #view .sluurm-home-feed .cc60c-module__3gaoCG__flow .cc60c-module__3gaoCG__track>*{
+    width:calc((100cqw - 40px - (var(--cols) - 1)*var(--gap))/var(--cols))!important;
+  }
+}
