@@ -70,3 +70,20 @@ body.app:has(.sluurm-vivarium-home){background:#08090b!important}
  .home-shelves .row-scroll>.card,.home-shelves .row-scroll>.sluurm-continue-item{flex-basis:78vw}
  .home-shelves .sec-title{font-size:20px}
 }
+
+/* All homepage artwork is portrait-oriented; preserve the existing card width. */
+.home-shelves .cc60c-module__3gaoCG__frame,
+.home-shelves .cc60c-module__3gaoCG__framePoster{aspect-ratio:2/3!important}
+.home-shelves .row-scroll>.card.wide,
+.home-shelves .row-scroll>.sluurm-continue-item{width:280px;max-width:280px}
+.home-shelves .row-scroll>.app-tile{width:280px;max-width:280px}
+#view .home-shelves .row-scroll>article.app-tile.card.wide .app-cover,
+#view .home-shelves .row-scroll>article.app-tile.card.wide .card-art{width:100%;aspect-ratio:2/3!important}
+#view .home-shelves .row-scroll>article.app-tile.card.wide .card-art{height:auto;min-height:0}
+.home-shelves .app-tile .app-cover{width:100%;display:block}
+.home-shelves .app-tile .app-cover .card-art{aspect-ratio:2/3!important}
+@media(max-width:900px){
+ .home-shelves .row-scroll>.card.wide,
+ .home-shelves .row-scroll>.sluurm-continue-item,
+ .home-shelves .row-scroll>.app-tile{width:100%;max-width:none}
+}
