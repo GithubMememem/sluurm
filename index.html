@@ -145,13 +145,9 @@ img{max-width:100%}
 /* Small adapters for Sluurm controls that are not part of Vivarium's original header markup. */
 html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 #header .sluurm-brand-image{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain}
-#header .sluurm-search{display:flex;align-items:center;gap:9px;width:190px;height:40px;padding:0 13px;border-radius:22px;background:rgba(255,255,255,.075);color:var(--text,#fff)}
-#header .sluurm-search .s-in{width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:500 13px var(--font-body,Geist,Arial,sans-serif)}
-#header .sluurm-search .s-in::placeholder{color:var(--text-muted,rgba(255,255,255,.56))}
-#header .sluurm-bar-button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.075);color:var(--text,#fff)}
 #header .sluurm-auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:22px;color:var(--text,#fff);font-size:12px;font-weight:650}
 #header .sluurm-auth-primary{background:rgba(255,255,255,.12)}
-@media(max-width:760px){#header .sluurm-search{width:40px;justify-content:center;padding:0}#header .sluurm-search .s-in{width:0;min-width:0}#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
+@media(max-width:760px){#header .sluurm-brand-image{width:30px;height:30px;flex-basis:30px}}
 
 
 
@@ -389,7 +385,7 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 </style>
 <style id="sluurm-final-polish">
 :root{--sluurm-font:var(--font-body,"Geist",Arial,sans-serif)}
-html,body,button,input,select,textarea,#header,#header *,#view,#view *{font-family:var(--sluurm-font)!important}
+html,body,button,input,select,textarea,#__next,#__next *,#community-dock-root,#community-dock-root *,#community-popover-root,#community-popover-root *{font-family:var(--sluurm-font)!important}
 #view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(16px,2.1vw,34px)!important;box-sizing:border-box}
 #view .cc60c-module__3gaoCG__root{--side:0px!important;width:100%!important;max-width:none!important}
 #view .cc60c-module__3gaoCG__flow,#view .cc60c-module__3gaoCG__main{width:100%!important;max-width:none!important;min-width:0}
@@ -1167,7 +1163,8 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/sitelayer/game-info-vivarium.css">
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261214-chat-3">
 <link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
-<link rel="stylesheet" href="assets/sitelayer/header-vivarium.css?v=2">
+<link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=1">
+
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -2257,9 +2254,12 @@ async function searchCommunityUsers(query) {
 
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
-  const n = notes();
-  if (!n.length) return '<div class="pop-title">Updates</div><div class="pop-empty">Tap the bell on any game or app to follow it. New versions show up here.</div>';
-  return '<div class="pop-title">Updates</div>' + n.slice(0, 6).map((it) => '<a class="note" href="#/item/' + it.id + '"><b>' + esc(it.title) + "</b><small>v" + esc(it.version) + " &middot; " + esc(fmtDate(it.updated)) + "</small></a>").join("");
+  const updates=notes();
+  const head='<div class="cbd05-module__tSTqsq__menuHead"><b class="cbd05-module__tSTqsq__title">Updates</b></div>';
+  if(!updates.length){
+    return head+'<div class="cbd05-module__tSTqsq__list"><div class="cbd05-module__tSTqsq__empty"><span class="cbd05-module__tSTqsq__emptyIcon">'+ic("bell")+'</span><b class="cbd05-module__tSTqsq__emptyTitle">No updates yet</b><span class="cbd05-module__tSTqsq__emptyText">Follow a game or app to see new version updates here.</span></div></div>';
+  }
+  return head+'<div class="cbd05-module__tSTqsq__list">'+updates.slice(0,8).map(it=>'<div class="cbd05-module__tSTqsq__row"><a class="cbd05-module__tSTqsq__hit" href="#/item/'+it.id+'"><span class="cbd05-module__tSTqsq__thumb">'+imageMarkup(it.cover||it.backdrop,"","lazy","")+'</span><span class="cbd05-module__tSTqsq__content"><b class="cbd05-module__tSTqsq__name">'+esc(it.title)+'</b><small class="cbd05-module__tSTqsq__meta">v'+esc(it.version||"Latest")+' · '+esc(fmtDate(it.updated))+'</small></span></a></div>').join("")+'</div>';
 }
 
 /* ---------- router ---------- */
@@ -2339,7 +2339,7 @@ function chrome(user, r) {
   $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
   const ind = $(".sluurm-nav-ind"), on = $(".ccb9e-module__45KE7q__linkOn");
   if (ind) { if (on) { ind.style.setProperty("--markX", on.offsetLeft + "px"); ind.style.setProperty("--markW", on.offsetWidth + "px"); ind.style.opacity = "1"; } else ind.style.opacity = "0"; }
-  $("#pip").hidden = !notes().length;
+  const unread=notes().length;const pip=$("#pip");if(pip){pip.hidden=!unread;pip.textContent=unread>9?"9+":String(unread);}
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
   renderCommunityDock();
 }
@@ -2380,7 +2380,7 @@ function route() {
 let toastT;
 function toast(m) { const t = $("#toast"); if (!t) return; t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 const closeDD = () => $$(".dd.open").forEach((d) => d.classList.remove("open"));
-const closePops = () => $(".has-pop.open").forEach((d) => { d.classList.remove("open"); const button=$("button",d); if(button)button.setAttribute("aria-expanded","false"); });
+const closePops = () => $$(".has-pop.open").forEach((d) => { d.classList.remove("open"); const button=$("button",d); if(button)button.setAttribute("aria-expanded","false"); });
 function hideSearch() { const s = $(".s-res"); if (s) s.hidden = true; }
 function openHeaderSearch() {
   const wrap=$(".sluurm-vivarium-search"), panel=$("#sluurm-search-panel"), input=$(".s-in",wrap);
