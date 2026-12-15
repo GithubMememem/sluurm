@@ -707,3 +707,72 @@ button,input,textarea,select{}
 @media(max-width:900px){#header{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:0 18px}#header .nav{display:none}#header .hactions{gap:7px}#header .search-box{width:clamp(125px,25vw,200px)}#header .search-box:focus-within{width:clamp(150px,32vw,230px)}}
 @media(max-width:600px){#header{height:66px;padding:0 12px;grid-template-columns:auto minmax(0,1fr)}#header .brand{font-size:20px;gap:7px}#header .brand img{height:29px}#header .hactions{gap:5px}#header .search-box{height:38px;width:min(33vw,145px);padding:0 10px;gap:7px}#header .search-box:focus-within{width:min(43vw,185px)}#header .icon-btn{width:36px;height:36px}#header .icon-btn .ic{width:17px;height:17px}#header .hbtn{font-size:10px;padding:0 10px;height:34px}#header .s-res{right:-90px;width:min(355px,calc(100vw - 24px))}#header .updates-pop{right:-43px;width:min(346px,calc(100vw - 24px))}#header .account-pop{right:0;width:248px}.chat-drawer{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:11px}.profile-page{padding:90px 14px 45px}.profile-cover{height:235px}.profile-card{display:block;margin-top:72px;padding:22px 19px 22px}.profile-avatar{margin:-62px 0 17px;width:76px;height:76px}.profile-identity h1{font-size:22px}.account-page{padding:92px 14px 40px}.account-heading{align-items:flex-start}.account-panel{padding:18px 16px}.account-save-row,.tour-panel-link{align-items:flex-start;flex-direction:column}.account-save-row .btn,.tour-panel-link .btn{width:100%}.tour-card{bottom:18px;padding:15px 15px 13px}.tour-controls button{height:31px}}
 @media(prefers-reduced-motion:reduce){.chat-drawer,.chat-scrim{animation:none!important}.tour-cutout{transition:none!important}}
+
+
+/* Card title repair: keep the supplied typeface and let names wrap cleanly. */
+#view .home-shelves .row-scroll .card.wide,
+#view .page .grid .card.wide,
+#view .row-scroll .card.wide{
+  min-width:0;
+}
+#view .card.wide > .wide-title{
+  display:-webkit-box;
+  min-width:0;
+  max-width:100%;
+  margin:10px 0 0;
+  overflow:hidden;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-overflow:clip;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-height:1.35;
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+#view .card.wide > .wide-sub{
+  display:block;
+  min-width:0;
+  margin-top:4px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  line-height:1.35;
+}
+#view .app-tile .app-tile-foot{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+#view .app-tile .app-tile-info{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+#view .app-tile .app-tile-info > .wide-title{
+  display:-webkit-box;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  overflow:hidden;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-overflow:clip;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-height:1.35;
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+@media(max-width:520px){
+  #view .card.wide > .wide-title,
+  #view .app-tile .app-tile-info > .wide-title{
+    font-size:13px;
+    line-height:1.35;
+  }
+}
