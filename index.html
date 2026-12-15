@@ -2822,7 +2822,7 @@ function applyCatalog(list) {
     return item.type === "game" || item.type === "app";
   });
   const normalizedList = visibleList.map(item => ({ ...item, raw: rawFix(item.raw || ""), url: rawFix(item.url || ""), cover: rawFix(item.cover || ""), backdrop: rawFix(item.backdrop || "") }));
-  const merged = normalizedList.concat(builtInGames().filter(game => !normalizedList.some(item => item.id === game.id)), builtInApps().filter(app => !normalizedList.some(item => item.id === app.id)));
+  const merged = normalizedList.concat(builtInGames().filter(game => !normalizedList.some(item => item.id === game.id)), builtInApps().filter(app => !normalizedList.some(item => item.id === app.id || (item.type === "app" && String(item.title).trim().toLowerCase() === app.title.toLowerCase()))));
   ITEMS.length = 0; merged.forEach((i) => ITEMS.push(i));
   Object.keys(BY_ID).forEach((k) => { delete BY_ID[k]; }); ITEMS.forEach((i) => { BY_ID[i.id] = i; });
   refreshYearOptions();
