@@ -1042,7 +1042,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261215-source-account-5">
 <link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
-<link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-source-cards-2">
+<link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-source-cards-3">
 
 </head>
 <body>
@@ -1532,7 +1532,11 @@ const Lib = listOps("library"), Follow = listOps("follows");
 
 /* ---------- art ---------- */
 const hueOf = (it) => (typeof it.hue === "number" ? it.hue : 150);
-function artBg() { return "background:#151515"; }
+function artBg(it, k) {
+  const h = hueOf(it), h2 = (h + 48) % 360;
+  if (k === "poster") return "background:radial-gradient(120% 75% at 85% 8%,hsl(" + h + " 72% 36% / .95),transparent 62%),radial-gradient(85% 65% at 8% 100%,hsl(" + h2 + " 60% 24% / .9),transparent 70%),linear-gradient(165deg,hsl(" + h + " 45% 13%),hsl(" + h + " 40% 5%))";
+  return "background:radial-gradient(70% 110% at 78% 30%,hsl(" + h + " 70% 34% / .95),transparent 66%),radial-gradient(60% 90% at 12% 90%,hsl(" + h2 + " 60% 22% / .85),transparent 70%),linear-gradient(120deg,hsl(" + h + " 42% 11%),hsl(" + h + " 38% 5%))";
+}
 const mono = (it) => esc(it.title.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
 function art(it, k, shift) {
   const x = shift ? Object.assign({}, it, { hue: (hueOf(it) + shift) % 360 }) : it;
