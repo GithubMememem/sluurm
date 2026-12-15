@@ -1776,7 +1776,7 @@ function viewHome() {
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
   let rows = recentPlays.length
-    ? rowSection(secHead("Continue playing", "#/games"), recentPlays.map(wideCard).join(""), "")
+    ? rowSection(secHead("Continue playing", "#/games"), recentPlays.map(continuePlayedCard).join(""), "")
     : "";
   const picks = recommendedGames();
   if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Worth a try", "#/games"), picks.map(wideCard).join(""), "");
@@ -1827,11 +1827,35 @@ function viewList(type, genre) {
   return '<section class="page"><div class="rows">' + rows + "</div></section>";
 }
 
+function viewLibrary() {
+  const saved=Lib.get().map(id=>BY_ID[id]).filter(Boolean);
+  const games=saved.filter(item=>item.type==="game").sort((a,b)=>a.title.localeCompare(b.title));
+  const apps=saved.filter(item=>item.type==="app").sort((a,b)=>a.title.localeCompare(b.title));
+  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
+  return '<section class="page library-page"><div class="page-head"><div><span class="account-kicker">YOUR COLLECTION</span><h1>Library</h1><p class="muted">'+saved.length+' saved '+(saved.length===1?'title':'titles')+'</p></div></div>'+
+    (saved.length?'<section class="library-section"><div class="library-section-head"><h2>Games</h2><span>'+games.length+'</span></div>'+(games.length?'<div class="grid library-grid">'+cards(games)+'</div>':'<div class="empty">No saved games yet.</div>')+
+    '<div class="library-section-head"><h2>Apps & services</h2><span>'+apps.length+'</span></div>'+(apps.length?'<div class="grid library-grid">'+cards(apps)+'</div>':'<div class="empty">No saved apps yet.</div>')+'</section>':
+    '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
+}
+function continuePlayedCard(item) {
+  return '<div class="sluurm-continue-item">'+wideCard(item)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
+}
+function removeRecentPlayed(id) {
+  const key=String(id||"");
+  try {
+    const local=JSON.parse(localStorage.getItem(RECENT_PLAY_KEY)||"[]");
+    localStorage.setItem(RECENT_PLAY_KEY,JSON.stringify((Array.isArray(local)?local:[]).filter(value=>value!==key)));
+  } catch {}
+  if(Auth.user()){
+    Auth.mutate(account=>{account.history=Array.isArray(account.history)?account.history.filter(value=>value!==key):[];});
+    Auth.flush().catch(error=>console.warn("Sluurm history remove:",error.message));
+  }
+}
 function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean),user=Auth.user(),account=Auth.account();
  const syncLabel=user?(account?.lastSyncedAt?"Last synced "+new Date(account.lastSyncedAt).toLocaleString():"Signed in · ready to sync"):"Sign in on each device to share game history and cloud saves.";
  return '<section class="page history-page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+esc(syncLabel)+'</p></div><div class="history-actions">'+(user?'<button class="discover-surprise" data-act="sync-history">Sync now</button>':'<a class="discover-surprise" href="#/login">Sign in to sync</a>')+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div></div>'+
-  gridOf(list,"Games you play will appear here. Sign in with the same account on your other devices to sync this list.")+'</section>';
+  (list.length?'<div class="grid history-grid">'+list.map(continuePlayedCard).join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
 }
 
 function versionsFor(it) {
@@ -1926,19 +1950,24 @@ const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
  const accountLabel=user?"@"+user:"Guest";
+ const profile=state.accountProfile||{username:user||"Guest",displayName:user||"Guest"};
+ const accountAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':ic("user");
+ const menuAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<b>'+esc((profile.displayName||profile.username||"G").slice(0,1).toUpperCase())+'</b>';
  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>Sluurm</span></a>'+
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>'+
  '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><div class="sluurm-vivarium-search" role="search" aria-label="Search">'+
  '<button type="button" class="sluurm-search-trigger" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span>Search</span>'+ic("search")+'</button>'+
  '<div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
- '<button type="button" class="sluurm-quick-icon sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><circle cx="8.5" cy="11.5" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r=".7" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r=".7" fill="currentColor" stroke="none"/></svg></button>'+
- '<div class="has-pop sluurm-pop-wrap"><button class="sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">'+ic("bell")+'<i class="pip" id="pip" hidden></i></button><div class="pop" id="bell-pop"></div></div>'+
- '<div class="has-pop sluurm-pop-wrap sluurm-profile-wrap"><button class="sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true" aria-expanded="false">'+ic("user")+'</button>'+
- '<div class="pop sluurm-account-pop"><div class="sluurm-account-top">'+avatarHTML(state.accountProfile||{username:user||"Guest",displayName:user||"Guest"},"sluurm-account-avatar")+'<span><b>'+esc(accountLabel)+'</b><small>'+(user?"Your account":"Not signed in")+'</small></span></div>'+
- (!user?'<a href="#/login">'+ic("login")+'<span>Sign in / Create account</span></a>':'<a href="#/account">'+ic("user")+'<span>Account & profile</span></a><a href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a><a href="#/community">'+ic("globe")+'<span>Community chat</span></a>')+
- '<div class="sluurm-account-divider"></div><a href="#/library">'+ic("mark")+'<span>Lists</span></a><a href="#/history">'+ic("cal")+'<span>History</span></a><a href="#/discover">'+ic("search")+'<span>Discover</span></a><a href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
- (user?'<div class="sluurm-account-divider"></div><button data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
+ '<button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button>'+
+ '<div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><button type="button" class="cbd05-module__tSTqsq__bell sluurm-bar-button barGlass" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button><div class="pop cbd05-module__tSTqsq__menu" id="bell-pop"></div></div>'+
+ '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain sluurm-bar-button barGlass" data-act="usermenu" aria-label="Account" aria-haspopup="true" aria-expanded="false">'+accountAvatar+'</button>'+
+ '<div class="pop c3531-module__jbLzUW__menu sluurm-account-pop">'+
+ '<a class="c3531-module__jbLzUW__menuHead" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
+ (!user?'<a class="c3531-module__jbLzUW__menuItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem" href="#/account">'+ic("user")+'<span>Account & profile</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a>')+
+ '<span class="c3531-module__jbLzUW__menuDivide"></span>'+
+ '<a class="c3531-module__jbLzUW__menuItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/history">'+ic("cal")+'<span>History</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/discover">'+ic("search")+'<span>Discover</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/tour">'+ic("info")+'<span>Site tour</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/community">'+ic("globe")+'<span>Community chat</span></a>'+
+ (user?'<span class="c3531-module__jbLzUW__menuDivide"></span><button class="c3531-module__jbLzUW__menuItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
 }
 
@@ -2375,6 +2404,10 @@ function openLink(url, title, what) { if (url) window.open(url, "_blank", "noope
 
 function onClick(e) {
   const el = e.target;
+  if(state.chatDockOpen&&!el.closest(".community-dock")&&!el.closest(".sluurm-community-shortcut")){
+    state.chatDockOpen=false;renderCommunityDock();clearTimeout(communityPollTimer);
+    if(parse().name==="community")scheduleCommunityPoll();
+  }
   const memberCard=$("#community-user-card");
   if(memberCard&&!el.closest("#community-user-card")&&!el.closest('[data-act="chat-user-card"]'))memberCard.remove();
   if (!el.closest(".dd")) closeDD();
@@ -2393,6 +2426,13 @@ function onClick(e) {
       const list = discoverFilteredItems();
       if (list.length) go("#/item/" + list[Math.floor(Math.random() * list.length)].id);
       else toast("No titles match those filters.");
+      break;
+    }
+    case "history-remove": {
+      if(!id)return;
+      removeRecentPlayed(id);
+      paint(false);
+      toast("Removed from Continue Playing");
       break;
     }
     case "history-clear": {
