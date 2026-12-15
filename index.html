@@ -1776,7 +1776,7 @@ function viewGameDetail(it) {
     '<div class="game-detail-cloud-row"><span class="game-detail-cloud-dot"></span><span>'+esc(savedLabel)+'</span><button type="button" data-act="game-cloud-sync" data-id="'+it.id+'">'+(signedIn?"Sync save":"Enable cloud saves")+'</button></div></div></section>'+
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Game information">'+tabs+
     '<i class="c52ce-module__yOwrXG__ink" aria-hidden="true" style="opacity:1;transform:translateX(14px);width:82px"></i></nav>'+
-    '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody">'+
+    '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
     '<section class="game-detail-section game-detail-overview-card" id="game-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>'+
     '<p class="game-detail-about">'+esc(it.desc||"Explore this title and launch it from Sluurm.")+'</p>'+
     '<div class="game-detail-save-card"><div><span class="game-detail-save-label">CLOUD SAVE</span><b>'+(signedIn?(cloud?"Progress stored on your account":"Ready for your first checkpoint"):"Sign in to keep progress across devices")+'</b><small>'+(signedIn?"Sluurm checks this game’s browser save data while you play.":"Your game history and supported save data follow your Sluurm account.")+'</small></div><button type="button" data-act="game-cloud-sync" data-id="'+it.id+'">'+(signedIn?"Sync now":"Sign in")+'</button></div></section>'+
