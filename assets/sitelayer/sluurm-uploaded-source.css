@@ -776,3 +776,28 @@ button,input,textarea,select{}
     line-height:1.35;
   }
 }
+
+/* App shelf sizing: keep app cards at a readable landscape size. */
+#view .app-tile,
+#view .row-scroll > .app-tile,
+#view .apps-page .row-scroll > .app-tile{
+  flex:0 0 clamp(300px,26vw,360px)!important;
+  width:clamp(300px,26vw,360px)!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .app-tile .app-cover,
+#view .app-tile .card-art{
+  width:100%!important;
+}
+#view .app-tile .card-art{
+  aspect-ratio:16/9!important;
+}
+@media(max-width:700px){
+  #view .app-tile,
+  #view .row-scroll > .app-tile,
+  #view .apps-page .row-scroll > .app-tile{
+    flex:0 0 min(82vw,320px)!important;
+    width:min(82vw,320px)!important;
+  }
+}
