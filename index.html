@@ -1042,6 +1042,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261215-source-account-5">
 <link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
+<link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-file-source-1">
 
 </head>
 <body>
@@ -1564,16 +1565,16 @@ function dd(id, opts, val, pill) {
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
 
-const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.backdrop || it.cover, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span></span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></a>';
+const wideCard = (it) => '<a class="cc60c-module__3gaoCG__tile card wide" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame card-art app-cover"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.backdrop || it.cover, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span></span><span class="cc60c-module__3gaoCG__tileName wide-title">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub wide-sub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></a>';
 const posterCard = wideCard;
-const appCard = (it) => '<a class="cc60c-module__3gaoCG__tile sluurm-app-card" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.backdrop || it.cover, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span></span><span class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub">App' + (it.year ? ' · ' + esc(it.year) : '') + '</span></a>';
+const appCard = (it) => '<a class="cc60c-module__3gaoCG__tile sluurm-app-card card app-tile" href="#/item/' + it.id + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame card-art app-cover"><span class="cc60c-module__3gaoCG__clip"><span class="cc60c-module__3gaoCG__fill" style="' + artBg(it, "wide") + '"><span class="mono">' + mono(it) + '</span></span>' + imageMarkup(it.backdrop || it.cover, "z6f7c-module__ z64bb-module__", "lazy", "") + '</span></span><span class="cc60c-module__3gaoCG__tileName wide-title">' + esc(it.title) + '</span><span class="cc60c-module__3gaoCG__tileSub wide-sub">App' + (it.year ? ' · ' + esc(it.year) : '') + '</span></a>';
 
 function secHead(title, viewAll) {
   return '<div class="cc60c-module__3gaoCG__head"><h2>' + title + '</h2><span class="cc60c-module__3gaoCG__headEnd">' +
     (viewAll ? '<a class="cc60c-module__3gaoCG__see" href="' + viewAll + '">View More ' + ic("right", "sm") + '</a>' : '') +
     '<button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="cc60c-module__3gaoCG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + '</button></span></div>';
 }
-const rowSection = (head, cards, none) => '<section class="cc60c-module__3gaoCG__row" data-row>' + head + '<div class="cc60c-module__3gaoCG__track cc60c-module__3gaoCG__fadeR">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
+const rowSection = (head, cards, none) => '<section class="cc60c-module__3gaoCG__row" data-row>' + head + '<div class="cc60c-module__3gaoCG__track cc60c-module__3gaoCG__fadeR row-scroll">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
 const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + '</div>' : '<div class="empty">' + none + '</div>');
 
 function metaLine(it, full) {
@@ -1617,13 +1618,13 @@ function heroHTML(feat) {
     '></span></div>';
   const art = items.map((it, i) => {
     const src = it.backdrop || it.cover;
-    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
+    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide slide-bg" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
     if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
     return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
   }).join("");
   const copies = items.map((it, i) =>
-    '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
-    '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span></a>' +
+    '<div class="cc60c-module__3gaoCG__featureCopy slide-body' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
+    '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName hero-h">' + esc(it.title) + '</span></a>' +
     metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button>' +
     '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div>'
@@ -1631,7 +1632,7 @@ function heroHTML(feat) {
   const segments = items.map((it, i) =>
     '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
-  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero">' + ambient + '<h1 class="srOnly">Sluurm</h1>' +
+  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero hero">' + ambient + '<h1 class="srOnly">Sluurm</h1>' +
     '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-shell">' +
     art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section></div>';
 }
@@ -1666,8 +1667,8 @@ function viewHome() {
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(wideCard).join(""), "");
   });
   const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page sluurm-home-feed"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' +
-    heroHTML(featured) + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></section></div></div></div>';
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page sluurm-home-feed home-shelves"><div class="z3f10-module__"><h1 class="srOnly">Sluurm</h1>' +
+    heroHTML(featured) + '<section class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main rows">' + rows + '</div></section></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
@@ -1839,8 +1840,8 @@ function viewItem(id) {
     '<a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
     '<div class="detail-layout"><div class="detail-visual"><div class="detail-art' + (it.type === "app" ? " is-app" : "") + '">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
     (it.media ? '<a class="detail-media" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("info", "sm") + ' View media</a>' : '') +
-    '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
-    (it.desc ? '<p class="desc">' + esc(it.desc) + '</p>' : '') + '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
+    '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title detail-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
+    (it.desc ? '<p class="desc detail-desc">' + esc(it.desc) + '</p>' : '') + '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
     '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
     '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
     '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
@@ -1860,19 +1861,19 @@ function headerHTML(user) {
  const profile=state.accountProfile||{username:user||"Guest",displayName:user||"Guest"};
  const accountAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':ic("user");
  const menuAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<b>'+esc((profile.displayName||profile.username||"G").slice(0,1).toUpperCase())+'</b>';
- return '<a class="ccb9e-module__45KE7q__brand sluurm-brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>Sluurm</span></a>'+
- '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
+ return '<a class="ccb9e-module__45KE7q__brand sluurm-brand brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>Sluurm</span></a>'+
+ '<nav class="ccb9e-module__45KE7q__links nav" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '<i class="ccb9e-module__45KE7q__ink sluurm-nav-ind" aria-hidden="true"></i></nav>'+
- '<div class="ccb9e-module__45KE7q__tools sluurm-tools"><div class="z99cf-module__ sluurm-vivarium-search" role="search" aria-label="Search"><button type="button" class="z74f4-module__ barGlass sluurm-search-trigger" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span class="zc01a-module__">Search</span><span class="zc8e1-module__"><span class="c751e-module__O-1r8G__wrap">'+ic("search")+'</span></span></button><div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
- '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button></span>'+
- '<span class="c3531-module__jbLzUW__bellSlot"><div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><span class="c751e-module__O-1r8G__wrap"><button type="button" class="cbd05-module__tSTqsq__bell iconCircle" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button></span><div class="pop cbd05-module__tSTqsq__menu" id="bell-pop"></div></div></span>'+
- '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap"><button type="button" class="c3531-module__jbLzUW__avatar barShade" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
- '<div class="pop c3531-module__jbLzUW__menu sluurm-account-pop">'+
- '<a class="c3531-module__jbLzUW__menuHead" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
+ '<div class="ccb9e-module__45KE7q__tools sluurm-tools hactions"><div class="z99cf-module__ sluurm-vivarium-search search" role="search" aria-label="Search"><button type="button" class="z74f4-module__ barGlass sluurm-search-trigger search-box" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span class="zc01a-module__">Search</span><span class="zc8e1-module__"><span class="c751e-module__O-1r8G__wrap">'+ic("search")+'</span></span></button><div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
+ '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut icon-btn" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button></span>'+
+ '<span class="c3531-module__jbLzUW__bellSlot"><div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><span class="c751e-module__O-1r8G__wrap"><button type="button" class="cbd05-module__tSTqsq__bell iconCircle icon-btn" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button></span><div class="pop cbd05-module__tSTqsq__menu updates-pop" id="bell-pop"></div></div></span>'+
+ '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap account-pop-wrap"><button type="button" class="c3531-module__jbLzUW__avatar barShade icon-btn account-trigger" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false"><span class="account-avatar-mini">'+accountAvatar+'</span></button>'+
+ '<div class="pop c3531-module__jbLzUW__menu sluurm-account-pop account-pop">'+
+ '<a class="c3531-module__jbLzUW__menuHead account-pop-head" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar account-avatar-large">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
  (!user?'<a class="c3531-module__jbLzUW__menuItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem" href="#/account">'+ic("user")+'<span>Account & profile</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a>')+
- '<span class="c3531-module__jbLzUW__menuDivide"></span>'+
+ '<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span>'+
  '<a class="c3531-module__jbLzUW__menuItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/history">'+ic("cal")+'<span>History</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/discover">'+ic("search")+'<span>Discover</span></a><a class="c3531-module__jbLzUW__menuItem" href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
- (user?'<span class="c3531-module__jbLzUW__menuDivide"></span><button class="c3531-module__jbLzUW__menuItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
+ (user?'<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span><button class="c3531-module__jbLzUW__menuItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
 }
 
@@ -2000,15 +2001,16 @@ function renderCommunityDock() {
   if(root.dataset.mounted!=="1"||root.dataset.user!==user){
     const tabs=[["all","All"],["games","Games"],["help","Help"]];
     root.innerHTML=
-      '<aside class="community-dock c6996-module__OeWuga__panel" role="dialog" aria-modal="false" aria-label="Sluurm chat">'+
-      '<div class="community-dock-head"><span class="community-dock-live"><i></i><b class="community-online-count" id="community-online-count">Checking readers…</b></span>'+
-      '<div class="community-dock-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">↻</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">×</button></div></div>'+
-      '<div class="community-dock-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="'+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
-      '<div class="community-dock-pinned" id="community-dock-pinned"><span class="community-dock-pin">⌖</span><span><b>Welcome to Sluurm chat</b><small>Keep it friendly. Never share private details.</small></span><button type="button" data-act="chat-pin-dismiss" aria-label="Dismiss pinned notice">×</button></div>'+
-      '<div class="community-dock-messages" id="community-dock-messages" aria-live="polite"><div class="community-loading">Loading chat…</div></div>'+
+      '<div class="community-dock-scrim chat-scrim" data-act="chat-close" aria-hidden="true"></div>'+
+      '<aside class="community-dock c6996-module__OeWuga__panel chat-drawer" role="dialog" aria-modal="false" aria-label="Sluurm chat">'+
+      '<div class="community-dock-head chat-head"><span class="community-dock-live chat-head-title"><i></i><b class="community-online-count" id="community-online-count">Checking readers…</b></span>'+
+      '<div class="community-dock-head-actions chat-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">↻</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">×</button></div></div>'+
+      '<div class="community-dock-tabs chat-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="chat-tab '+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
+      '<div class="community-dock-pinned chat-pinned" id="community-dock-pinned"><span class="community-dock-pin">⌖</span><span><b>Welcome to Sluurm chat</b><small>Keep it friendly. Never share private details.</small></span><button type="button" data-act="chat-pin-dismiss" aria-label="Dismiss pinned notice">×</button></div>'+
+      '<div class="community-dock-messages chat-feed" id="community-dock-messages" aria-live="polite"><div class="community-loading chat-empty">Loading chat…</div></div>'+
       (user==="guest"
-        ? '<div class="community-dock-guest"><a class="btn btn-light" href="#/login">Sign in</a></div>'
-        : '<div class="community-dock-compose"><textarea id="community-dock-message" maxlength="500" rows="1" placeholder="Message…" aria-label="Message the lobby"></textarea><button data-act="chat-send" aria-label="Send message">↑</button></div><p class="community-dock-note">Public chat · Keep personal details private.</p>')+
+        ? '<div class="community-dock-guest chat-composer"><a class="btn btn-light" href="#/login">Sign in</a></div>'
+        : '<div class="community-dock-compose chat-composer"><textarea id="community-dock-message" class="chat-input" maxlength="500" rows="1" placeholder="Message…" aria-label="Message the lobby"></textarea><button class="chat-send" data-act="chat-send" aria-label="Send message">↑</button></div><p class="community-dock-note chat-composer-note">Public chat · Keep personal details private.</p>')+
       '</aside><div id="community-user-card-host"></div>';
     root.dataset.mounted="1";root.dataset.user=user;
   }
@@ -2088,9 +2090,9 @@ function communityMessageHTML(m) {
   const date=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
   const username=String(m.username||"");
   const own=username.toLowerCase()===String(Auth.user()||"").toLowerCase();
-  return '<article class="community-message" data-message-id="'+Number(m.id)+'">'+
-    '<button type="button" class="community-message-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
-    '<div class="community-message-body"><div class="community-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
+  return '<article class="community-message chat-message" data-message-id="'+Number(m.id)+'">'+
+    '<button type="button" class="community-message-avatar chat-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
+    '<div class="community-message-body chat-message-body"><div class="community-message-meta chat-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
     (Auth.user()&&!own?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>':"")+'</article>';
 }
 function scheduleCommunityPoll() {
@@ -2101,7 +2103,7 @@ function scheduleCommunityPoll() {
 async function loadCommunity(initial=true) {
   const boxes=[$("#community-messages"),$("#community-dock-messages")].filter(Boolean);
   if(!boxes.length)return;
-  if(initial){state.communityLastId=0;boxes.forEach(box=>box.innerHTML='<div class="community-loading">Loading the lobby…</div>');}
+  if(initial){state.communityLastId=0;boxes.forEach(box=>box.innerHTML='<div class="community-loading chat-empty">Loading the lobby…</div>');}
   try{
     const channel=state.communityChannel||"all";
     const token=accountToken();
@@ -2110,12 +2112,12 @@ async function loadCommunity(initial=true) {
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||"Could not load the community chat.");
     const messages=result.messages||[];
-    if(initial)boxes.forEach(box=>box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty">It’s quiet in here. Start the conversation.</div>');
+    if(initial)boxes.forEach(box=>box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty chat-empty">It’s quiet in here. Start the conversation.</div>');
     else if(messages.length)boxes.forEach(box=>{const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",messages.map(communityMessageHTML).join(""));});
     messages.forEach(m=>{state.communityLastId=Math.max(state.communityLastId||0,Number(m.id)||0);});
     if(initial)boxes.forEach(box=>box.scrollTop=box.scrollHeight);
     else if(messages.length)boxes.forEach(box=>{if(box.scrollHeight-box.scrollTop-box.clientHeight<100)box.scrollTop=box.scrollHeight;});
-  }catch(error){if(initial)boxes.forEach(box=>box.innerHTML='<div class="community-empty">'+esc(error.message)+'</div>');}
+  }catch(error){if(initial)boxes.forEach(box=>box.innerHTML='<div class="community-empty chat-empty">'+esc(error.message)+'</div>');}
 }
 async function sendCommunityMessage() {
   const input=state.chatDockOpen?$("#community-dock-message"):$("#community-message");
@@ -2157,11 +2159,11 @@ async function searchCommunityUsers(query) {
 function tabsHTML() { return NAV.map((n) => '<a class="tab-link" href="' + n[2] + '" data-nav="' + n[0] + '">' + ic(n[3]) + "<span>" + n[1] + "</span></a>").join(""); }
 function bellHTML() {
   const updates=notes();
-  const head='<div class="cbd05-module__tSTqsq__menuHead"><b class="cbd05-module__tSTqsq__title">Updates</b></div>';
+  const head='<div class="cbd05-module__tSTqsq__menuHead updates-heading"><div><b class="cbd05-module__tSTqsq__title">Updates</b><small>Titles you follow</small></div><span class="updates-count">'+updates.length+'</span></div>';
   if(!updates.length){
-    return head+'<div class="cbd05-module__tSTqsq__list"><div class="cbd05-module__tSTqsq__empty"><span class="cbd05-module__tSTqsq__emptyIcon">'+ic("bell")+'</span><b class="cbd05-module__tSTqsq__emptyTitle">No updates yet</b><span class="cbd05-module__tSTqsq__emptyText">Follow a game or app to see new version updates here.</span></div></div>';
+    return head+'<div class="cbd05-module__tSTqsq__list updates-list"><div class="cbd05-module__tSTqsq__empty updates-empty"><span class="cbd05-module__tSTqsq__emptyIcon updates-empty-icon">'+ic("bell")+'</span><b class="cbd05-module__tSTqsq__emptyTitle">No updates yet</b><p class="cbd05-module__tSTqsq__emptyText">Follow a game or app to see new versions here.</p></div></div>';
   }
-  return head+'<div class="cbd05-module__tSTqsq__list">'+updates.slice(0,8).map(it=>'<div class="cbd05-module__tSTqsq__row"><a class="cbd05-module__tSTqsq__hit" href="#/item/'+it.id+'"><span class="cbd05-module__tSTqsq__thumb">'+imageMarkup(it.cover||it.backdrop,"","lazy","")+'</span><span class="cbd05-module__tSTqsq__content"><b class="cbd05-module__tSTqsq__name">'+esc(it.title)+'</b><small class="cbd05-module__tSTqsq__meta">v'+esc(it.version||"Latest")+' · '+esc(fmtDate(it.updated))+'</small></span></a></div>').join("")+'</div>';
+  return head+'<div class="cbd05-module__tSTqsq__list updates-list">'+updates.slice(0,8).map(it=>'<div class="cbd05-module__tSTqsq__row"><a class="cbd05-module__tSTqsq__hit note" href="#/item/'+it.id+'"><span class="cbd05-module__tSTqsq__thumb">'+imageMarkup(it.cover||it.backdrop,"","lazy","")+'</span><span class="cbd05-module__tSTqsq__content note-copy"><b class="cbd05-module__tSTqsq__name">'+esc(it.title)+'</b><small class="cbd05-module__tSTqsq__meta">v'+esc(it.version||"Latest")+' · '+esc(fmtDate(it.updated))+'</small></span></a></div>').join("")+'</div>';
 }
 
 /* ---------- router ---------- */
