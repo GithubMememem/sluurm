@@ -152,6 +152,7 @@ img{max-width:100%}
 
 /* Small adapters for Sluurm controls that are not part of Vivarium's original header markup. */
 html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
+.inherited-css{color:#fff;cursor:progress;font-family:Geist,"NS Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;line-height:23.2px;-webkit-user-drag:none;text-decoration:none}
 #header .sluurm-brand-image{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain}
 #header .sluurm-auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:22px;color:var(--text,#fff);font-size:12px;font-weight:650}
 #header .sluurm-auth-primary{background:rgba(255,255,255,.12)}
@@ -1043,7 +1044,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
 <link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-vivarium-controls-5">
-<link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261215-home-match-1">
+<!-- Removed the Sluurm-only layout overrides so the captured Vivarium component CSS controls the homepage. -->
 
 </head>
 <body>
@@ -1570,8 +1571,8 @@ function dd(id, opts, val, pill) {
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
 
-const wideCard = (it) => '<a class="card wide cc60c-module__3gaoCG__tile" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"><span class="cc60c-module__3gaoCG__frame cc60c-module__3gaoCG__framePoster"><span class="cc60c-module__3gaoCG__clip">' + art(it, "poster") + '<span class="cc60c-module__3gaoCG__posterInfo"><b class="cc60c-module__3gaoCG__posterName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__sub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></span></span></a>';
-const posterCard = wideCard;
+const wideCard = (it) => '<article class="card wide cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></article>';
+const posterCard = (it) => '<article class="card wide cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame cc60c-module__3gaoCG__framePoster"><span class="cc60c-module__3gaoCG__clip">' + art(it, "poster") + '<span class="cc60c-module__3gaoCG__posterInfo"><b class="cc60c-module__3gaoCG__posterName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__sub">' + esc(kindOf(it)) + (it.year ? ' · ' + esc(it.year) : '') + '</span></span></span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span></article>';
 const appCard = (it) => '<article class="card wide app-tile"><button class="app-cover" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '"><div class="card-art">' + art(it, "wide") + '<span class="app-cover-action">' + ic("play") + ' Open</span></div></button><div class="app-tile-foot"><div class="app-tile-info"><a class="wide-title" href="#/item/' + esc(it.id) + '">' + esc(it.title) + '</a><div class="app-tile-type">App &amp; service</div></div><button class="app-open" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + '<span>Open</span></button></div></article>';
 
 function secHead(title, viewAll) {
