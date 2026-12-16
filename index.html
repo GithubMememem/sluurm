@@ -1658,9 +1658,9 @@ function viewHome() {
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
   const continueItems = recentPlays.length ? recentPlays.map(continuePlayedCard).join("") : games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,8).map(wideCard).join("");
   let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
-  const picks = recommendedGames();
-  if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Worth a try", "#/games"), picks.map(wideCard).join(""), "");
   rows += trendingRow("r1");
+  const picks = recommendedGames();
+  if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(wideCard).join(""), "");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(wideCard).join(""), "Updated games and apps will appear here.");
   const appShelf = apps.slice().sort(byUpdated).slice(0, 30);
   rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(appCard).join(""), "Apps and services will appear here.");
