@@ -1,0 +1,80 @@
+/* ============================================================
+   Sluurm — Vivarium-style rectangular cards (final layer)
+   Vivarium's native card is a 16:9 landscape rectangle with a
+   16px rounded media clip and a soft hover lift. This sheet makes
+   every card on the site use that geometry so no shelf mixes
+   portrait posters with landscape tiles. Loaded last on purpose.
+   ============================================================ */
+
+/* ---- All cards are 16:9 rectangles -------------------------------- */
+.cc60c-module__3gaoCG__frame,
+.cc60c-module__3gaoCG__framePoster,
+.app-tile .card-art,
+.app-cover .card-art,
+.card-art {
+  aspect-ratio: 16 / 9 !important;
+}
+
+/* ---- Vivarium's native rounded media clip ------------------------- */
+.cc60c-module__3gaoCG__clip {
+  clip-path: inset(0 round 16px) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* ---- Tiles size themselves to the rectangle ----------------------- */
+.app-tile.card.wide,
+.app-tile.card {
+  height: auto !important;
+  min-height: 0;
+}
+
+/* ---- Keep the title overlay inside the shorter frame --------------- */
+.cc60c-module__3gaoCG__posterInfo {
+  padding-top: 44px;
+}
+
+/* ---- Clean, even shelf spacing ------------------------------------- */
+.cc60c-module__3gaoCG__row {
+  gap: 14px;
+}
+
+.cc60c-module__3gaoCG__row > article,
+.cc60c-module__3gaoCG__row > .app-tile {
+  margin: 0;
+}
+
+/* ---- Vivarium hover lift on every card ----------------------------- */
+.cc60c-module__3gaoCG__frame,
+.cc60c-module__3gaoCG__framePoster {
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.app-tile:hover .cc60c-module__3gaoCG__frame,
+.app-tile:hover .cc60c-module__3gaoCG__framePoster,
+.app-tile:hover .card-art {
+  transform: translateY(-4px) scale(1.035);
+}
+
+/* ---- Fallback media art: letterboxed dark tile -------------------- */
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Search/detail/library grids use the same rectangle ----------- */
+#view .grid .card-art,
+.search-results .card-art,
+.lib-grid .card-art {
+  aspect-ratio: 16 / 9 !important;
+}
+
+/* ---- Reduce visual noise: one consistent focus ring --------------- */
+.cc60c-module__3gaoCG__clip:focus-visible,
+.app-tile:focus-visible .cc60c-module__3gaoCG__clip {
+  outline: 2px solid var(--text, #fff);
+  outline-offset: -2px;
+}
