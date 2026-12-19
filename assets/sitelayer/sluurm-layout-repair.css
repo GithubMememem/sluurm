@@ -1,0 +1,86 @@
+/* Sluurm layout repair layer.
+   Keep the supplied Vivarium component CSS as the source of typography,
+   card appearance, and control styling. This file only repairs layout flow. */
+
+#view { min-width: 0; width: 100%; }
+#view .sluurm-vivarium-home { min-width: 0; width: 100%; overflow: clip; }
+#view .sluurm-home-hero { position: relative; min-width: 0; }
+#view .home-shelves {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px clamp(18px, 4vw, 56px) 64px;
+}
+#view .home-shelves .rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3vw, 38px);
+  width: 100%;
+  min-width: 0;
+}
+#view .home-shelves .row { display: block; width: 100%; min-width: 0; }
+#view .home-shelves .sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+#view .home-shelves .sec-title { min-width: 0; }
+#view .home-shelves .sec-tools { margin-left: auto; flex: 0 0 auto; }
+#view .home-shelves .row-scroll {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 18px;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.22) transparent;
+}
+#view .home-shelves .row-scroll > * { flex: 0 0 auto; min-width: 0; }
+#view .home-shelves .cc60c-module__3gaoCG__tile { display: block; }
+#view .home-shelves .cc60c-module__3gaoCG__frame,
+#view .home-shelves .cc60c-module__3gaoCG__framePoster { position: relative; display: block; }
+#view .home-shelves .cc60c-module__3gaoCG__clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+}
+#view .home-shelves .cc60c-module__3gaoCG__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+#view .home-shelves .cc60c-module__3gaoCG__art,
+#view .home-shelves .cc60c-module__3gaoCG__art-img,
+#view .home-shelves .art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#view .home-shelves .cc60c-module__3gaoCG__headEnd { display: flex; align-items: center; gap: 8px; }
+#view .home-shelves .cc60c-module__3gaoCG__arrow:disabled { opacity: .35; cursor: default; }
+#view .home-shelves .cc60c-module__3gaoCG__tileName,
+#view .home-shelves .cc60c-module__3gaoCG__tileSub { display: block; min-width: 0; }
+
+@media (max-width: 760px) {
+  #view .home-shelves { padding-inline: 16px; padding-bottom: 44px; }
+  #view .home-shelves .rows { gap: 25px; }
+  #view .home-shelves .row-scroll { gap: 12px; }
+  #view .home-shelves .sec-title { font-size: 18px; }
+  #view .home-shelves .sec-tools .viewall { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view .home-shelves * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
