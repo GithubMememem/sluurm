@@ -275,7 +275,7 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 #header .sluurm-brand{gap:9px;min-width:0}#header .sluurm-brand-image{width:36px;height:36px;flex:0 0 36px}#header .sluurm-brand span{font-weight:750;letter-spacing:-.035em;white-space:nowrap}
 #header .ccb9e-module__45KE7q__links{justify-self:center;min-width:0}#header .ccb9e-module__45KE7q__link{white-space:nowrap}#header .sluurm-tools{min-width:0;justify-self:end}
 #view{width:100%;min-width:0}#view .pageFade{width:100%;min-width:0}#view .c7b6f-module__sR0ihW__page{width:100%;max-width:1540px;margin-inline:auto;padding-inline:clamp(18px,4vw,58px);box-sizing:border-box}
-#view .cc60c-module__3gaoCG__root{--side:0px;width:100%;max-width:none;margin-inline:auto}#view .cc60c-module__3gaoCG__flow,#view .cc60c-module__3gaoCG__main{width:100%;min-width:0;max-width:none}
+
 #view .apps-page{width:100%;max-width:1540px;margin-inline:auto;padding-inline:clamp(18px,4vw,58px)}#view .apps-page .cc60c-module__3gaoCG__track{width:100%;min-width:0}#tabs{display:none!important}
 @media(max-width:900px){#header.ccb9e-module__45KE7q__bar{grid-template-columns:auto minmax(0,1fr)!important;gap:10px!important;padding-inline:18px!important}#header .ccb9e-module__45KE7q__links{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto}#header .sluurm-tools{grid-column:2;grid-row:1}#header .sluurm-search{width:40px!important;justify-content:center;padding:0!important}#header .sluurm-search .s-in{width:0!important;min-width:0!important}}
 @media(max-width:600px){#header.ccb9e-module__45KE7q__bar{height:auto!important;min-height:72px;padding-top:8px!important;padding-bottom:8px!important}#header .ccb9e-module__45KE7q__link{padding:8px 9px!important;font-size:11px!important}#header .ccb9e-module__45KE7q__linkIcon svg{width:16px;height:16px}#view .c7b6f-module__sR0ihW__page,#view .apps-page{padding-inline:16px}}
@@ -370,8 +370,8 @@ html,body{font-family:var(--font-body,"Geist",Arial,sans-serif)}
 :root{--sluurm-font:var(--font-body,"Geist",Arial,sans-serif)}
 html,body,button,input,select,textarea,#__next,#__next *,#community-dock-root,#community-dock-root *,#community-popover-root,#community-popover-root *{font-family:var(--sluurm-font)!important}
 #view .c7b6f-module__sR0ihW__page,#view .apps-page,#view .page,#view .detail-page{width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(16px,2.1vw,34px)!important;box-sizing:border-box}
-#view .cc60c-module__3gaoCG__root{--side:0px!important;width:100%!important;max-width:none!important}
-#view .cc60c-module__3gaoCG__flow,#view .cc60c-module__3gaoCG__main{width:100%!important;max-width:none!important;min-width:0}
+
+
 .sluurm-home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 22px;padding:0 2px}
 .sluurm-home-actions span{color:var(--text-muted,rgba(255,255,255,.58));font-size:12px}
 .sluurm-home-actions button,.sluurm-home-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid #ffffff1d;border-radius:999px;background:#ffffff08;color:#eee;font-size:11px;font-weight:650}
@@ -975,24 +975,6 @@ body:has(#proxy-workspace){overflow:hidden!important}
 }
 </style>
 
-<style id="sluurm-home-feed-refresh">
-#view .c7b6f-module__sR0ihW__page.sluurm-home-feed{
-  padding-top:calc(var(--bar-h,64px) + 20px)!important;
-}
-#view .sluurm-home-feed .cc60c-module__3gaoCG__flow,
-#view .sluurm-home-feed .cc60c-module__3gaoCG__main{
-  margin-top:0!important;padding-top:0!important;
-}
-/* Keep all Sluurm headings on the existing interface typeface. */
-#view .page-head h1,
-#view .discover-heading h1,
-#view .d-title,
-#view .auth-panel h1,
-#view .detail-section .ver-head h2,
-#view .detail-related .sec-title{
-  font-family:var(--sluurm-font,"Geist",Arial,sans-serif)!important;
-}
-</style>
 <style id="sluurm-game-detail-cloud-refresh">
 #view .game-detail-hero{height:min(72svh,690px)!important;min-height:540px!important;padding:116px clamp(24px,4.2vw,64px) 88px!important;align-items:center!important;background:#090a0a!important}
 #view .game-detail-art>.art-img{object-fit:cover!important;object-position:center 38%!important;opacity:.95!important;filter:saturate(.92) brightness(.78)!important}
@@ -1037,15 +1019,11 @@ body:has(#proxy-workspace){overflow:hidden!important}
 #view .history-actions{display:flex!important;align-items:center!important;gap:8px!important}
 @media(max-width:760px){#view .game-detail-hero{height:min(78svh,700px)!important;min-height:610px!important;padding:104px 20px 90px!important;align-items:center!important}#view .game-detail-copy{width:100%!important}#view .game-detail-title{font-size:clamp(38px,9vw,56px)!important}#view .game-detail-tabs{left:20px!important;right:20px!important;gap:22px!important}#view .game-detail-save-card{align-items:flex-start!important;flex-direction:column!important}#view .sluurm-cloud-save-status{display:none!important}}
 </style>
-<link rel="stylesheet" href="assets/vivarium/sluurm-reference-adaptation.css">
 <link rel="stylesheet" href="assets/sitelayer/header-vivarium.css?v=20261215-source-menus-5">
 <link rel="stylesheet" href="assets/sitelayer/game-info-vivarium.css">
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261215-source-account-5">
-<link rel="stylesheet" href="assets/vivarium/supplied-computed-style-adaptation.css?v=2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
 <link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-vivarium-controls-5">
-<link rel="stylesheet" href="assets/sitelayer/sluurm-layout-repair.css?v=20261218-catalog-layout-1">
-<link rel="stylesheet" href="assets/vivarium/vivarium-home-system.css?v=20261219-rectangles-1">
 <!-- Removed the Sluurm-only layout overrides so the captured Vivarium component CSS controls the homepage. -->
 
 </head>
@@ -1575,7 +1553,7 @@ function dd(id, opts, val, pill) {
 
 const wideCard = (it) => '<article class="card wide cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "game" : "app") + ' . 2026</span></article>';
 const posterCard = (it) => wideCard(it);
-const appCard = (it) => '<article class="card wide app-tile"><button class="app-cover" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '"><div class="card-art">' + art(it, "wide") + '<span class="app-cover-action">' + ic("play") + ' Open</span></div></button><div class="app-tile-foot"><div class="app-tile-info"><a class="wide-title cc60c-module__3gaoCG__tileName" href="#/item/' + esc(it.id) + '">' + esc(it.title) + '</a><span class="cc60c-module__3gaoCG__tileSub">app . 2026</span></div><button class="app-open" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + '<span>Open</span></button></div></article>';
+const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">app . 2026</span></article>';
 
 function secHead(title, viewAll) {
   return '<div class="sec-head cc60c-module__3gaoCG__head"><h2 class="sec-title">' + title + '</h2><div class="sec-tools cc60c-module__3gaoCG__headEnd">' +
@@ -1584,6 +1562,7 @@ function secHead(title, viewAll) {
 }
 const rowSection = (head, cards, none) => '<section class="row cc60c-module__3gaoCG__row" data-row>' + head + '<div class="row-scroll cc60c-module__3gaoCG__track">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
 const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + '</div>' : '<div class="empty">' + none + '</div>');
+const vivariumPage = (content) => '<div class="cc60c-module__3gaoCG__root"><div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + content + '</main></div></div></div>';
 
 function metaLine(it, full) {
   const b = [];
@@ -1640,9 +1619,9 @@ function heroHTML(feat) {
   const segments = items.map((it, i) =>
     '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
-  return '<div class="cc60c-module__3gaoCG__root sluurm-home-hero hero">' + ambient + '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-shell">' +
-    art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section></div>';
+  return ambient + '<h1 class="srOnly">Sluurm</h1>' +
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-shell sluurm-home-hero hero">' +
+    art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -1674,7 +1653,7 @@ function viewHome() {
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(posterCard).join(""), "");
   });
   const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home">' + heroHTML(featured) + '<section class="home-shelves"><div class="rows">' + rows + '</div></section></div>';
+  return '<div class="pageFade sluurm-vivarium-home"><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
@@ -1690,12 +1669,12 @@ function viewList(type, genre) {
   const byTitle = (a, b) => a.title.localeCompare(b.title);
   if (genre) {
     const list = all.filter((i) => (i.genres || []).indexOf(genre) > -1).sort(byTitle);
-    return '<section class="page"><div class="page-head"><div><a class="viewall back" href="#/games">' + ic("left", "sm") + " Games</a><h1>" + esc(genre) + '</h1><p class="muted">' + list.length + " title" + (list.length === 1 ? "" : "s") + "</p></div></div>" + gridOf(list, "Nothing here.") + "</section>";
+    return vivariumPage('<section class="page"><div class="page-head"><div><a class="viewall back" href="#/games">' + ic("left", "sm") + " Games</a><h1>" + esc(genre) + '</h1><p class="muted">' + list.length + " title" + (list.length === 1 ? "" : "s") + "</p></div></div>" + rowSection(secHead(esc(genre), null), list.map(wideCard).join(""), "Nothing here.") + "</section>");
   }
   if (type === "app") {
     const sortedApps = all.slice().sort(byTitle);
-    return '<section class="page apps-page"><div class="page-head"><div><h1>Apps</h1><p class="muted">' + all.length + " apps and services</p></div></div>" +
-      rowSection(secHead("All Apps", null), sortedApps.map(appCard).join(""), "Nothing here yet.") + "</section>";
+    return vivariumPage('<section class="page apps-page"><div class="page-head"><div><h1>Apps</h1><p class="muted">' + all.length + " apps and services</p></div></div>" +
+      rowSection(secHead("All Apps", null), sortedApps.map(appCard).join(""), "Nothing here yet.") + "</section>");
   }
   const key = state.dd["games.time"] || "all", counts = {};
   all.forEach((i) => (i.genres || []).forEach((g) => { counts[g] = (counts[g] || 0) + 1; }));
@@ -1706,7 +1685,7 @@ function viewList(type, genre) {
   Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).forEach((g) => {
     rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).map(wideCard).join(""), "");
   });
-  return '<section class="page"><div class="rows">' + rows + "</div></section>";
+  return vivariumPage('<section class="page"><div class="rows">' + rows + "</div></section>");
 }
 
 function viewLibrary() {
