@@ -1028,15 +1028,20 @@ body:has(#proxy-workspace){overflow:hidden!important}
 
 
 <style id="sluurm-vivarium-snow-and-hitbox">
-/* Keep the original Vivarium 16:9 tile geometry in charge. */
+/* Use the supplied Vivarium tile component geometry without Sluurm's poster overrides. */
 #view .cc60c-module__3gaoCG__track>.cc60c-module__3gaoCG__tile{flex:0 0 calc((100% - (var(--cols,4.15) - 1)*var(--gap,16px))/var(--cols,4.15));min-width:0}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__frame{width:100%;aspect-ratio:16/9}
-#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{inset:0}
-#view .sluurm-home-hero{pointer-events:none}
-#view .sluurm-home-hero a,#view .sluurm-home-hero button{pointer-events:auto}
-/* Vivarium's seasonal snow layer classes, with a light falling-snow pass. */
-.c5972-module__aNAOAq__snow{z-index:var(--z-bar,50);pointer-events:none;position:fixed;inset:0;overflow:hidden}
-.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-120% 0 0;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__frame{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius-content,16px)}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip img{display:block;width:100%;height:100%;object-fit:cover}
+/* The ambient artwork and hero decoration must never form a click-blocking layer over shelves. */
+#view .sluurm-home-ambient,#view .sluurm-feature-shell:before,#view .sluurm-feature-shell:after{pointer-events:none!important}
+#view .sluurm-feature-shell{isolation:isolate}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__art{pointer-events:none}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy{pointer-events:none}
+#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy a,#view .sluurm-feature-shell .cc60c-module__3gaoCG__featureCopy button{pointer-events:auto}
+/* Vivarium seasonal snow component layer. */
+.c5972-module__aNAOAq__snow{z-index:9998;pointer-events:none!important;user-select:none;position:fixed;inset:0;overflow:hidden}
+.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-110% 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}
 .c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}
 @keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}
 @media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
@@ -1568,7 +1573,7 @@ function dd(id, opts, val, pill) {
 
 const wideCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "Game" : "App") + ' . 2026</span></article>';
 const posterCard = (it) => wideCard(it);
-const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">app . 2026</span></article>';
+const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">App · 2026</span></article>';
 
 function secHead(title, viewAll) {
   return '<div class="sec-head cc60c-module__3gaoCG__head"><h2 class="sec-title">' + title + '</h2><div class="sec-tools cc60c-module__3gaoCG__headEnd">' +
