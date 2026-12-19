@@ -1608,10 +1608,6 @@ function viewAuth(mode) {
 function heroHTML(feat) {
   if (!feat.length) return "";
   const items = feat.slice(0, 5);
-  const ambientSource = items[0].backdrop || items[0].cover || "";
-  const ambient = '<div class="cc60c-module__3gaoCG__ambient sluurm-home-ambient" aria-hidden="true"><span' +
-    (ambientSource ? ' style="background-image:url(&quot;' + esc(ambientSource) + '&quot;)"' : '') +
-    '></span></div>';
   const art = items.map((it, i) => {
     const src = it.backdrop || it.cover;
     const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide slide-bg" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
@@ -1629,7 +1625,7 @@ function heroHTML(feat) {
     '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
   return '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide c1e89c8e38-module__xSB5mG__spot sluurm-feature-shell sluurm-home-hero hero">' +
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide">' +
     art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section>';
 }
 function trendItems(p) {
