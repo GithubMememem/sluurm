@@ -1,0 +1,31 @@
+/* Vivarium home system — applied consistently to Sluurm's catalog and app pages.
+   Geometry and type values are taken from the vendored Vivarium home-page CSS. */
+:root{
+  --font-body:"Geist","NS Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --page-max:1600px; --page-pad:clamp(16px,5%,80px); --card-land:240px;
+  --radius-hair:3px; --radius-xs:6px; --radius-sm:10px; --radius-md:12px;
+  --radius:16px; --radius-lg:22px; --radius-content:12px;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:16px;
+  --fs-xl:18px; --fs-2xl:20px; --fs-3xl:24px;
+}
+#view{min-width:0;color:var(--text,#fff);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+#view :is(.page,.search-page,.library-page,.history-page,.community-page,.account-page){font-family:var(--font-body)}
+#view :is(.page-head h1,h1.page-title){font-family:var(--font-body);font-size:clamp(28px,3vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.04em}
+#view :is(.page-head h2,.library-section-head h2){font-family:var(--font-body);font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+#view .page-head h3{font-family:var(--font-body);font-size:20px;line-height:1.25;font-weight:600}
+/* Vivarium's standard home tile is 16:9; no 2:3 poster exceptions. */
+#view .cc60c-module__3gaoCG__frame,#view .cc60c-module__3gaoCG__framePoster,
+#view .card-art,#view .app-tile .card-art,#view .ver-thumb{
+  aspect-ratio:16/9!important;height:auto;min-height:0;border-radius:16px;overflow:hidden
+}
+#view .cc60c-module__3gaoCG__frame,#view .cc60c-module__3gaoCG__framePoster{position:relative;display:block;width:100%}
+#view .cc60c-module__3gaoCG__clip{position:absolute;inset:0;display:block;overflow:hidden;border-radius:16px;clip-path:inset(0 round 16px)}
+#view .cc60c-module__3gaoCG__fill,#view .cc60c-module__3gaoCG__frame .art-img,
+#view .card-art .art-img,#view .ver-thumb img{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center
+}
+#view .cc60c-module__3gaoCG__tileName{margin-top:12px;font-family:var(--font-body);font-size:16px;font-weight:600;line-height:1.35}
+#view .cc60c-module__3gaoCG__tileSub{margin-top:3px;font-family:var(--font-body);font-size:14px;line-height:1.4}
+#view .s-thumb{position:relative;flex:0 0 64px;width:64px;height:36px;aspect-ratio:16/9;overflow:hidden;border-radius:8px}
+#view .s-thumb .art,#view .s-thumb .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){#view :is(.page-head h1,h1.page-title){font-size:28px}#view .cc60c-module__3gaoCG__tileName{font-size:15px}}
