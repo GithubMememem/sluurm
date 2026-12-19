@@ -1034,8 +1034,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 .c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}
 @keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}
 @media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
-</style>
-<link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261219-cards-nohero-logo"></head>
+</style><link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261219-restored-hero-and-scoped-cards"></head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
 <div id="__next">
@@ -1561,38 +1560,19 @@ function dd(id, opts, val, pill) {
 }
 
 function titleLogo(it) {
-  const key=String(it.title||"").trim().toLowerCase();
-  const logos={
-    "netflix":"https://vivarium.st/services/netflix.svg",
-    "prime video":"https://vivarium.st/services/prime-video.png",
-    "disney+":"https://vivarium.st/services/disneyplus.svg",
-    "disney plus":"https://vivarium.st/services/disneyplus.svg",
-    "hbo max":"https://vivarium.st/services/hbo-max.png",
-    "max":"https://vivarium.st/services/hbo-max.png",
-    "hulu":"https://vivarium.st/services/hulu.svg",
-    "apple tv+":"https://vivarium.st/services/apple-tv.png",
-    "paramount+":"https://vivarium.st/services/paramount.svg",
-    "peacock":"https://vivarium.st/services/386.svg",
-    "crunchyroll":"https://vivarium.st/services/283.svg",
-    "starz":"https://vivarium.st/services/starz.svg",
-    "amc+":"https://vivarium.st/services/amcplus.png",
-    "mgm+":"https://vivarium.st/services/34.svg",
-    "tubi":"https://vivarium.st/services/tubi.svg",
-    "roku channel":"https://vivarium.st/services/roku.png",
-    "shudder":"https://vivarium.st/services/shudder.png",
-    "britbox":"https://vivarium.st/services/britbox.svg",
-    "mubi":"https://vivarium.st/services/mubi.svg",
-    "cat connection":"https://cdn4.kongcdn.com/game_icons/0048/4938/Sans-titre-2.jpg?i10c=img.resize(width:250)"
-  };
-  return it.logo || it.logoUrl || it.icon || logos[key] || "";
+  // Use only explicit catalogue-provided logo assets; never guess remote image URLs.
+  const candidates = [it.logo, it.logoUrl, it.titleLogo, it.brandLogo, it.icon];
+  return candidates.find(value => typeof value === "string" && /^https?:\/\//i.test(value)) || "";
 }
-function cardTitle(it) {
-  const logo=titleLogo(it);
-  return '<span class="sluurm-card-title">'+(logo?'<img class="sluurm-title-logo" src="'+esc(logo)+'" alt="'+esc(it.title)+'" loading="lazy" onerror="this.remove();this.nextElementSibling.hidden=false"><span class="sluurm-title-fallback" hidden>'+esc(it.title)+'</span>':'<span class="sluurm-title-fallback">'+esc(it.title)+'</span>')+'</span>';
+function cardTitle(it, useLogo) {
+  const logo = useLogo ? titleLogo(it) : "";
+  if (!logo) return '<b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b>';
+  return '<span class="sluurm-card-title"><img class="sluurm-title-logo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" onerror="this.remove();this.nextElementSibling.hidden=false"><b class="cc60c-module__3gaoCG__tileName sluurm-title-fallback" hidden>' + esc(it.title) + '</b></span>';
 }
-const wideCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it) + '<span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "Game" : "App") + ' · ' + esc(it.year||"2026") + '</span></article>';
-const posterCard = (it) => wideCard(it);
-const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span>' + cardTitle(it) + '<span class="cc60c-module__3gaoCG__tileSub">App · ' + esc(it.year||"2026") + '</span></article>';
+const cardYear = (it, label) => esc(label || (it.type === "game" ? "Game" : "App")) + (it.year ? ' · ' + esc(it.year) : "");
+const wideCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it) + '</span></article>';
+const posterCard = (it, useLogo) => wideCard(it, !!useLogo);
+const appCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it, "App") + '</span></article>';
 
 function secHead(title, viewAll) {
   return '<div class="sec-head cc60c-module__3gaoCG__head"><h2 class="sec-title">' + title + '</h2><div class="sec-tools cc60c-module__3gaoCG__headEnd">' +
@@ -1600,8 +1580,8 @@ function secHead(title, viewAll) {
     '<button class="arrow cc60c-module__3gaoCG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="arrow cc60c-module__3gaoCG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + '</button></div></div>';
 }
 const rowSection = (head, cards, none) => '<section class="row cc60c-module__3gaoCG__row" data-row>' + head + '<div class="row-scroll cc60c-module__3gaoCG__track">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
-const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(posterCard).join("") + '</div>' : '<div class="empty">' + none + '</div>');
-const vivariumPage = (content) => '<div class="cc60c-module__3gaoCG__root"><div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + content + '</main></div></div></div>';
+const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(item => posterCard(item, true)).join("") + '</div>' : '<div class="empty">' + none + '</div>');
+const vivariumPage = (content) => '<div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + content + '</main></div></div></div>';
 
 function metaLine(it, full) {
   const b = [];
@@ -1664,7 +1644,7 @@ function trendItems(p) {
 }
 function trendingRow(p) {
   const t = state.dd[p + ".type"];
-  return rowSection(secHead("Trending " + dd(p + ".type", typeOpts, t) + dd(p + ".year", yearOpts, state.dd[p + ".year"]), t === "game" ? "#/games" : "#/apps"), trendItems(p).map(posterCard).join(""), "Nothing here yet.");
+  return rowSection(secHead("Trending " + dd(p + ".type", typeOpts, t) + dd(p + ".year", yearOpts, state.dd[p + ".year"]), t === "game" ? "#/games" : "#/apps"), trendItems(p).map(item => posterCard(item, true)).join(""), "Nothing here yet.");
 }
 function sidebar() { return ""; }
 
@@ -1673,20 +1653,21 @@ function viewHome() {
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
-  const continueItems = recentPlays.length ? recentPlays.map(continuePlayedCard).join("") : "";
+  const continueItems = recentPlays.length ? recentPlays.map(item => continuePlayedCard(item, true)).join("") : "";
   let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
   rows += trendingRow("r1");
   const picks = recommendedGames();
-  if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(wideCard).join(""), "");
-  rows += rowSection(secHead("Recently updated", "#/games"), recent.map(wideCard).join(""), "Updated games and apps will appear here.");
+  if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
+  rows += rowSection(secHead("Recently updated", "#/games"), recent.map(item => wideCard(item, true)).join(""), "Updated games and apps will appear here.");
   const appShelf = apps.slice().sort(byUpdated).slice(0, 30);
-  rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(appCard).join(""), "Apps and services will appear here.");
+  rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.");
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
   Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(posterCard).join(""), "");
   });
+  const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
   return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root"><div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
 }
 
@@ -1726,13 +1707,13 @@ function viewLibrary() {
   const saved=Lib.get().map(id=>BY_ID[id]).filter(Boolean);
   const games=saved.filter(item=>item.type==="game").sort((a,b)=>a.title.localeCompare(b.title));
   const apps=saved.filter(item=>item.type==="app").sort((a,b)=>a.title.localeCompare(b.title));
-  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
+  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item, !!useLogo)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
   return '<section class="page library-page"><div class="page-head"><div><span class="account-kicker">YOUR COLLECTION</span><h1>Library</h1><p class="muted">'+saved.length+' saved '+(saved.length===1?'title':'titles')+'</p></div></div>'+
     (saved.length?'<section class="library-section"><div class="library-section-head"><h2>Games</h2><span>'+games.length+'</span></div>'+(games.length?'<div class="grid library-grid">'+cards(games)+'</div>':'<div class="empty">No saved games yet.</div>')+
     '<div class="library-section-head"><h2>Apps & services</h2><span>'+apps.length+'</span></div>'+(apps.length?'<div class="grid library-grid">'+cards(apps)+'</div>':'<div class="empty">No saved apps yet.</div>')+'</section>':
     '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
 }
-function continuePlayedCard(item) {
+function continuePlayedCard(item, useLogo) {
   return '<div class="sluurm-continue-item">'+wideCard(item)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
 }
 function removeRecentPlayed(id) {
@@ -2219,9 +2200,6 @@ function parse() {
 function viewBlank() {
   return '<section class="page music-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Music</h1><p class="muted">Music is not available in this version yet.</p></div></div><div class="empty"><h2>Nothing to play here yet.</h2><p>The music section has not been connected.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
 }
-function viewProxyUnavailable() {
-  return '<section class="page proxy-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Proxy</h1><p class="muted">This workspace is not connected in this version.</p></div></div><div class="empty"><h2>Proxy workspace unavailable</h2><p>This page was not fully implemented, so it cannot open websites here.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
-}
 function html(r) {
   switch (r.name) {
     case "account": return viewAccount();
@@ -2236,7 +2214,6 @@ function html(r) {
     case "library": return viewLibrary();
     case "history": return viewHistory();
     case "discover": return viewDiscover();
-    case "proxy": return viewProxyUnavailable();
     case "search": return viewSearch(r.arg);
     case "item": return viewItem(r.arg);
     default: return '<section class="page"><div class="empty">Page not found.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
