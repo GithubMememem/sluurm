@@ -660,9 +660,14 @@ function dd(id, opts, val, pill) {
 }
 
 function titleLogo(it) {
-  // Use only explicit catalogue-provided logo assets; never guess remote image URLs.
+  // Prefer explicit logo metadata. Built-in apps use their actual app icon/cover.
   const candidates = [it.logo, it.logoUrl, it.titleLogo, it.brandLogo, it.icon];
-  return candidates.find(value => typeof value === "string" && /^https?:\/\//i.test(value)) || "";
+  const explicit = candidates.find(value => typeof value === "string" && /^https?:\/\//i.test(value));
+  if (explicit) return explicit;
+  const cover = typeof it.cover === "string" && /^https?:\/\//i.test(it.cover) ? it.cover : "";
+  if (it.type === "app") return cover;
+  // Some game catalogue entries already point to a real logo/icon asset.
+  return /(?:logo|wordmark|icon)/i.test(cover) ? cover : "";
 }
 function cardTitle(it, useLogo) {
   const logo = useLogo ? titleLogo(it) : "";
