@@ -1026,6 +1026,21 @@ body:has(#proxy-workspace){overflow:hidden!important}
 <link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-vivarium-controls-5">
 <!-- Removed the Sluurm-only layout overrides so the captured Vivarium component CSS controls the homepage. -->
 
+
+<style id="sluurm-vivarium-snow-and-hitbox">
+/* Keep the original Vivarium 16:9 tile geometry in charge. */
+#view .cc60c-module__3gaoCG__track>.cc60c-module__3gaoCG__tile{flex:0 0 calc((100% - (var(--cols,4.15) - 1)*var(--gap,16px))/var(--cols,4.15));min-width:0}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__frame{width:100%;aspect-ratio:16/9}
+#view .cc60c-module__3gaoCG__tile .cc60c-module__3gaoCG__clip{inset:0}
+#view .sluurm-home-hero{pointer-events:none}
+#view .sluurm-home-hero a,#view .sluurm-home-hero button{pointer-events:auto}
+/* Vivarium's seasonal snow layer classes, with a light falling-snow pass. */
+.c5972-module__aNAOAq__snow{z-index:var(--z-bar,50);pointer-events:none;position:fixed;inset:0;overflow:hidden}
+.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-120% 0 0;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}
+.c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}
+@keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}
+@media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1551,7 +1566,7 @@ function dd(id, opts, val, pill) {
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
 
-const wideCard = (it) => '<article class="card wide cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "game" : "app") + ' . 2026</span></article>';
+const wideCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "Game" : "App") + ' . 2026</span></article>';
 const posterCard = (it) => wideCard(it);
 const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">app . 2026</span></article>';
 
