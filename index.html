@@ -1035,7 +1035,7 @@ body:has(#proxy-workspace){overflow:hidden!important}
 @keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}
 @media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
 </style>
-</head>
+<link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261219-cards-nohero-logo"></head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
 <div id="__next">
@@ -1560,9 +1560,39 @@ function dd(id, opts, val, pill) {
     opts.map((o) => '<button role="option" data-act="pick" data-id="' + esc(id) + '" data-v="' + esc(o.v) + '"' + (String(o.v) === String(cur.v) ? ' class="on"' : "") + ">" + esc(o.label) + "</button>").join("") + "</div></span>";
 }
 
-const wideCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "Game" : "App") + ' · 2026</span></article>';
+function titleLogo(it) {
+  const key=String(it.title||"").trim().toLowerCase();
+  const logos={
+    "netflix":"https://vivarium.st/services/netflix.svg",
+    "prime video":"https://vivarium.st/services/prime-video.png",
+    "disney+":"https://vivarium.st/services/disneyplus.svg",
+    "disney plus":"https://vivarium.st/services/disneyplus.svg",
+    "hbo max":"https://vivarium.st/services/hbo-max.png",
+    "max":"https://vivarium.st/services/hbo-max.png",
+    "hulu":"https://vivarium.st/services/hulu.svg",
+    "apple tv+":"https://vivarium.st/services/apple-tv.png",
+    "paramount+":"https://vivarium.st/services/paramount.svg",
+    "peacock":"https://vivarium.st/services/386.svg",
+    "crunchyroll":"https://vivarium.st/services/283.svg",
+    "starz":"https://vivarium.st/services/starz.svg",
+    "amc+":"https://vivarium.st/services/amcplus.png",
+    "mgm+":"https://vivarium.st/services/34.svg",
+    "tubi":"https://vivarium.st/services/tubi.svg",
+    "roku channel":"https://vivarium.st/services/roku.png",
+    "shudder":"https://vivarium.st/services/shudder.png",
+    "britbox":"https://vivarium.st/services/britbox.svg",
+    "mubi":"https://vivarium.st/services/mubi.svg",
+    "cat connection":"https://cdn4.kongcdn.com/game_icons/0048/4938/Sans-titre-2.jpg?i10c=img.resize(width:250)"
+  };
+  return it.logo || it.logoUrl || it.icon || logos[key] || "";
+}
+function cardTitle(it) {
+  const logo=titleLogo(it);
+  return '<span class="sluurm-card-title">'+(logo?'<img class="sluurm-title-logo" src="'+esc(logo)+'" alt="'+esc(it.title)+'" loading="lazy" onerror="this.remove();this.nextElementSibling.hidden=false"><span class="sluurm-title-fallback" hidden>'+esc(it.title)+'</span>':'<span class="sluurm-title-fallback">'+esc(it.title)+'</span>')+'</span>';
+}
+const wideCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it) + '<span class="cc60c-module__3gaoCG__tileSub">' + (it.type === "game" ? "Game" : "App") + ' · ' + esc(it.year||"2026") + '</span></article>';
 const posterCard = (it) => wideCard(it);
-const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span><b class="cc60c-module__3gaoCG__tileName">' + esc(it.title) + '</b><span class="cc60c-module__3gaoCG__tileSub">App · 2026</span></article>';
+const appCard = (it) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span>' + cardTitle(it) + '<span class="cc60c-module__3gaoCG__tileSub">App · ' + esc(it.year||"2026") + '</span></article>';
 
 function secHead(title, viewAll) {
   return '<div class="sec-head cc60c-module__3gaoCG__head"><h2 class="sec-title">' + title + '</h2><div class="sec-tools cc60c-module__3gaoCG__headEnd">' +
@@ -1657,8 +1687,7 @@ function viewHome() {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(posterCard).join(""), "");
   });
-  const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
+  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root"><div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
