@@ -1658,7 +1658,7 @@ function viewHome() {
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
-  const continueItems = recentPlays.length ? recentPlays.map(continuePlayedCard).join("") : games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,8).map(wideCard).join("");
+  const continueItems = recentPlays.length ? recentPlays.map(continuePlayedCard).join("") : "";
   let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
   rows += trendingRow("r1");
   const picks = recommendedGames();
@@ -1703,7 +1703,7 @@ function viewList(type, genre) {
   const picks = recommendedGames();
   if (picks.length) rows += rowSection(secHead("Recommended", null), picks.map(wideCard).join(""), "");
   Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).forEach((g) => {
-    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).slice(0, 30).map(wideCard).join(""), "");
+    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).map(wideCard).join(""), "");
   });
   return '<section class="page"><div class="rows">' + rows + "</div></section>";
 }
