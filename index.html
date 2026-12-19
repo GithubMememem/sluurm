@@ -2858,15 +2858,40 @@ function applyCatalog(list) {
 const repaintable = () => PUBLIC.indexOf(parse().name) < 0;
 async function bootCatalog() {
   const cached = ls.get("sluurm_catalog_v1", null);
-  if (cached && cached.length && !ITEMS.length) { applyCatalog(cached); state.loading = false; if (repaintable()) paint(false); }
-  try {
-    const res = await fetch(CFG.catalogUrl, { cache: "no-cache" });
-    if (!res.ok) throw new Error("http " + res.status);
-    const list = parseList(await res.text());
-    if (!list.length) throw new Error("empty");
-    applyCatalog(list); ls.set("sluurm_catalog_v1", list); state.loadError = false;
-    console.info("Sluurm catalog loaded:", list.length, "items");
-  } catch (e) { if (!ITEMS.length) state.loadError = true; }
+  if (cached && cached.length && !ITEMS.length) {
+    applyCatalog(cached);
+    state.loading = false;
+    if (repaintable()) paint(false);
+  }
+
+  const sources = [
+    { name: "Sluurm backend", url: CFG.catalogUrl },
+    { name: "bundled catalog", url: new URL("./assets/data/catalog.json", window.location.href).href }
+  ];
+  let lastError = null;
+  for (const source of sources) {
+    try {
+      const res = await fetch(source.url, { cache: source.name === "bundled catalog" ? "force-cache" : "no-cache" });
+      if (!res.ok) throw new Error(source.name + " returned HTTP " + res.status);
+      const list = parseList(await res.text());
+      if (!list.length) throw new Error(source.name + " returned an empty catalog");
+      applyCatalog(list);
+      ls.set("sluurm_catalog_v1", list);
+      state.loadError = false;
+      console.info("Sluurm catalog loaded from " + source.name + ":", list.length, "items");
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      console.warn("Sluurm catalog source failed:", source.name, error);
+    }
+  }
+
+  if (lastError && !ITEMS.length) {
+    applyCatalog(builtInGames().concat(builtInApps()));
+    state.loadError = true;
+    console.error("Sluurm is showing its built-in catalog fallback:", lastError);
+  }
   state.loading = false;
   if (repaintable()) paint(false);
 }
