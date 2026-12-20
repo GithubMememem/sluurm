@@ -292,13 +292,6 @@
 #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
   flex:0 0 calc((100% - 4 * 14px)/5)!important;min-width:0!important;
 }
-#view .grid{
-  display:grid!important;width:100%!important;max-width:none!important;
-  grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important;
-  gap:22px 16px!important;
-}
-#view .grid > .cc60c-module__3gaoCG__tile{width:100%!important;min-width:0!important}
-#view .cc60c-module__3gaoCG__tileName{display:block!important;max-width:100%!important}
 @media(max-width:900px){
  #view .game-detail-page > .c52ce-module__yOwrXG__hero{min-height:450px!important;height:70svh!important}
  #view .game-detail-page .c52ce-module__yOwrXG__heroCopy{width:100%!important}
