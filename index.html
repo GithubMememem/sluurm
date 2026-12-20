@@ -638,11 +638,11 @@ function art(it, k, shift) {
 
 /* ---------- state ---------- */
 const state = { dd: {}, q: { ver: "", discover: "" }, hero: 0, heroTimer: null, headerFor: null, loading: true, loadError: false, chatDockOpen: false, communityChannel: "all", communityLastId: 0, chatUserCard: null };
-let YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
+let YEARS = Array.from(new Set(ITEMS.map((i) => i.year).filter((year) => year !== null && year !== "" && Number.isFinite(Number(year))))).sort((a, b) => Number(b) - Number(a));
 const typeOpts = [{ v: "game", label: "Games" }, { v: "app", label: "Apps" }];
 const yearOpts = [{ v: "all", label: "All time" }];
 function refreshYearOptions() {
-  YEARS = Array.from(new Set(ITEMS.map((i) => i.year))).sort((a, b) => b - a);
+  YEARS = Array.from(new Set(ITEMS.map((i) => i.year).filter((year) => year !== null && year !== "" && Number.isFinite(Number(year))))).sort((a, b) => Number(b) - Number(a));
   yearOpts.splice(1, yearOpts.length - 1, ...YEARS.map((y) => ({ v: String(y), label: String(y) })));
   ["r1.year", "r2.year"].forEach((key) => {
     if (!yearOpts.some((o) => String(o.v) === String(state.dd[key]))) state.dd[key] = "all";
