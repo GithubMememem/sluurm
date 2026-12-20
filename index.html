@@ -134,7 +134,8 @@
 
 
 <style id="sluurm-vivarium-snow-and-hitbox">.c5972-module__aNAOAq__snow{z-index:9998;pointer-events:none!important;user-select:none;position:fixed;inset:0;overflow:hidden}.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-110% 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}.c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}@keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}@media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
-</style><link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261219-vivarium-native-sizing-3"></head>
+</style><link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261219-vivarium-native-sizing-3"><link rel="stylesheet" href="assets/sitelayer/site-wide-vivarium-fix.css?v=20261219-site-rebuild-1">
+</head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
 <div id="__next">
@@ -675,7 +676,7 @@ function cardTitle(it) {
 }
 const cardYear = (it, label) => esc(label || (it.type === "game" ? "Game" : "App")) + (it.year ? ' · ' + esc(it.year) : "");
 const wideCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it) + '</span></article>';
-const posterCard = (it, useLogo) => wideCard(it, !!useLogo);
+const posterCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile sluurm-poster-tile"><span class="cc60c-module__3gaoCG__frame cc60c-module__3gaoCG__framePoster"><span class="cc60c-module__3gaoCG__clip">' + art(it, "poster") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it) + '</span></article>';
 const appCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a><button type="button" class="cc60c-module__3gaoCG__bigPlay" data-act="play" data-id="' + esc(it.id) + '" aria-label="Open ' + esc(it.title) + '">' + ic("play") + '</button></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it, "App") + '</span></article>';
 
 function secHead(title, viewAll) {
@@ -748,7 +749,7 @@ function trendItems(p) {
 }
 function trendingRow(p) {
   const t = state.dd[p + ".type"];
-  return rowSection(secHead("Trending " + dd(p + ".type", typeOpts, t) + dd(p + ".year", yearOpts, state.dd[p + ".year"]), t === "game" ? "#/games" : "#/apps"), trendItems(p).map(item => posterCard(item, true)).join(""), "Nothing here yet.");
+  return rowSection(secHead("Trending " + dd(p + ".type", typeOpts, t) + dd(p + ".year", yearOpts, state.dd[p + ".year"]), t === "game" ? "#/games" : "#/apps"), trendItems(p).map(item => wideCard(item, true)).join(""), "Nothing here yet.");
 }
 function sidebar() { return ""; }
 
@@ -783,35 +784,22 @@ function skeleton(title) {
 }
 const failView = (title) => '<section class="page"><div class="page-head"><div><h1>' + esc(title) + '</h1></div></div><div class="empty">Couldn\'t load the list.<br>Check your connection and try again.<br><button class="btn btn-light" data-act="reload">Try again</button></div></section>';
 function viewList(type, genre) {
-  const label = type === "game" ? "Games" : "Apps", all = ITEMS.filter((i) => i.type === type);
-  if (!all.length) return state.loading ? skeleton(label) : state.loadError ? failView(label) : '<section class="page"><div class="empty">Nothing here yet.</div></section>';
-  const byTitle = (a, b) => a.title.localeCompare(b.title);
-  if (genre) {
-    const list = all.filter((i) => (i.genres || []).indexOf(genre) > -1).sort(byTitle);
-    return vivariumPage('<section class="page"><div class="page-head"><div><a class="viewall back" href="#/games">' + ic("left", "sm") + " Games</a><h1>" + esc(genre) + '</h1><p class="muted">' + list.length + " title" + (list.length === 1 ? "" : "s") + "</p></div></div>" + rowSection(secHead(esc(genre), null), list.map(item => wideCard(item, true)).join(""), "Nothing here.") + "</section>");
-  }
-  if (type === "app") {
-    const sortedApps = all.slice().sort(byTitle);
-    return vivariumPage('<section class="page apps-page"><div class="page-head"><div><h1>Apps</h1><p class="muted">' + all.length + " apps and services</p></div></div>" +
-      rowSection(secHead("All Apps", null), sortedApps.map(item => appCard(item, true)).join(""), "Nothing here yet.") + "</section>");
-  }
-  const key = state.dd["games.time"] || "all", counts = {};
-  all.forEach((i) => (i.genres || []).forEach((g) => { counts[g] = (counts[g] || 0) + 1; }));
-  const newest = all.filter((i) => inRange(i, key)).sort(byUpdated).slice(0, 40);
-  let rows = rowSection(secHead("New on Sluurm " + dd("games.time", timeOpts, key), "#/games"), newest.map(item => wideCard(item, true)).join(""), "Nothing added in that range.");
-  const picks = recommendedGames();
-  if (picks.length) rows += rowSection(secHead("Recommended", null), picks.map(item => wideCard(item, true)).join(""), "");
-  Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).forEach((g) => {
-    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).map(item => wideCard(item, true)).join(""), "");
-  });
-  return vivariumPage('<section class="page"><div class="rows">' + rows + "</div></section>");
+  const label = type === "game" ? "Games" : "Apps";
+  const all = ITEMS.filter(item => item && item.type === type).slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+  if (!all.length) return state.loading ? skeleton(label) : state.loadError ? failView(label) : '<section class="page catalog-page"><div class="empty">Nothing here yet.</div></section>';
+  const list = genre ? all.filter(item => (item.genres || []).includes(genre)) : all;
+  const heading = genre ? esc(genre) : label;
+  const back = genre ? '<a class="viewall back" href="#/games">' + ic("left","sm") + ' All games</a>' : '';
+  const genres = type === "game" ? [...new Set(all.flatMap(item => item.genres || []))].sort((a,b)=>a.localeCompare(b)) : [];
+  const genreNav = !genre && genres.length ? '<nav class="catalog-genre-nav" aria-label="Game genres">' + genres.map(value => '<a href="#/games/' + encodeURIComponent(value) + '">' + esc(value) + '</a>').join('') + '</nav>' : '';
+  return '<section class="page catalog-page"><div class="page-head"><div>' + back + '<span class="account-kicker">SLUURM / CATALOG</span><h1>' + heading + '</h1><p class="muted">' + list.length + (type === "game" ? ' games' : ' apps and services') + '</p></div></div>' + genreNav + gridOf(list, 'Nothing matches this category.') + '</section>';
 }
 
 function viewLibrary() {
   const saved=Lib.get().map(id=>BY_ID[id]).filter(Boolean);
   const games=saved.filter(item=>item.type==="game").sort((a,b)=>a.title.localeCompare(b.title));
   const apps=saved.filter(item=>item.type==="app").sort((a,b)=>a.title.localeCompare(b.title));
-  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item, true)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
+  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+posterCard(item, true)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
   return '<section class="page library-page"><div class="page-head"><div><span class="account-kicker">YOUR COLLECTION</span><h1>Library</h1><p class="muted">'+saved.length+' saved '+(saved.length===1?'title':'titles')+'</p></div></div>'+
     (saved.length?'<section class="library-section"><div class="library-section-head"><h2>Games</h2><span>'+games.length+'</span></div>'+(games.length?'<div class="grid library-grid">'+cards(games)+'</div>':'<div class="empty">No saved games yet.</div>')+
     '<div class="library-section-head"><h2>Apps & services</h2><span>'+apps.length+'</span></div>'+(apps.length?'<div class="grid library-grid">'+cards(apps)+'</div>':'<div class="empty">No saved apps yet.</div>')+'</section>':
@@ -835,7 +823,7 @@ function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean),user=Auth.user(),account=Auth.account();
  const syncLabel=user?(account?.lastSyncedAt?"Last synced "+new Date(account.lastSyncedAt).toLocaleString():"Signed in · ready to sync"):"Sign in on each device to share game history and cloud saves.";
  return '<section class="page history-page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+esc(syncLabel)+'</p></div><div class="history-actions">'+(user?'<button class="discover-surprise tour-back" data-act="sync-history">Sync now</button>':'<a class="discover-surprise" href="#/login">Sign in to sync</a>')+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div></div>'+
-  (list.length?'<div class="grid history-grid">'+list.map(item => continuePlayedCard(item, true)).join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
+  (list.length?'<div class="grid history-grid">'+list.map(item => '<div class="sluurm-continue-item">'+posterCard(item,true)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>').join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
 }
 
 const DISCOVER_GENRES = [
@@ -930,31 +918,31 @@ function viewGameDetail(it) {
     (it.versions&&it.versions.length?'<section class="game-detail-section game-detail-versions-card" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':"")+
     '</div></div></section></section>';
 }
+function viewAppDetail(it) {
+  const following=Follow.has(it.id),saved=Lib.has(it.id),relatedItems=related(it).slice(0,12),titleImage=titleLogo(it);
+  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(row=>row[1]);
+  const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
+  const versions=(it.versions||[]).length?'<section class="game-detail-section" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div></div><div class="ver-tools">'+dd("ver.channel",[{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}],state.dd["ver.channel"],true)+'<label class="vsearch">'+ic("search")+'<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="'+esc(state.q.ver)+'"></label></div><div id="ver-list">'+versionsHTML(it)+'</div></section>':'';
+  const heroArt=imageMarkup(it.backdrop||it.cover,"cc60c-module__3gaoCG__art cc60c-module__3gaoCG__ready c52ce-module__yOwrXG__tallArt","eager","");
+  const iconAction=(label,action,icon,on)=>'<button type="button" class="cc60c-module__3gaoCG__round'+(on?' on':'')+'" data-act="'+action+'" data-id="'+esc(it.id)+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'</button>';
+  return '<section class="cc60c-module__3gaoCG__root game-detail-page app-detail-page" style="--game-hue:'+hueOf(it)+'">'+
+    '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
+    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="c52ce-module__yOwrXG__name game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
+    '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
+    (it.desc?'<p class="c52ce-module__yOwrXG__overview">'+esc(it.desc)+'</p>':'')+
+    '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+esc(it.id)+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
+    '<span class="cc60c-module__3gaoCG__duo">'+iconAction(saved?"Remove from library":"Add to library","lib",saved?"check":"plus",saved)+'<i></i>'+iconAction(following?"Unfollow updates":"Follow updates","follow","bell",following)+'<i></i>'+iconAction("Share","share","share",false)+'</span></div></div></section>'+
+    '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Application information">'+tab("Overview","app-overview",true)+tab("Details","app-details",false)+(versions?tab("Versions","game-versions",false):"")+'</nav>'+
+    '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
+    '<section class="game-detail-section" id="app-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this app</h2></div></div><p class="game-detail-about">'+esc(it.desc||"Explore this app or service from Sluurm.")+'</p></section>'+
+    '<section class="game-detail-section" id="app-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="game-detail-facts">'+facts.map(row=>'<div><span>'+esc(row[0])+'</span><b>'+esc(row[1])+'</b></div>').join('')+'</div></section>'+
+    versions+'</div></div></section>'+
+    (relatedItems.length?'<section class="game-detail-related" id="game-related">'+rowSection(secHead("More apps",null),relatedItems.map(item=>wideCard(item,true)).join(""),"No related apps yet.")+'</section>':'')+'</section>';
+}
 function viewItem(id) {
   const it = BY_ID[id];
   if (!it) return state.loading ? skeleton("") : '<section class="page"><div class="empty">That title isn\'t here.<br><a class="btn btn-light" href="#/">Back home</a></div></section>';
-  if (it.type === "game") return viewGameDetail(it);
-  const following = Follow.has(it.id), vers = it.versions || [];
-  const typeLabel = it.type === "game" ? "GAME" : "APP";
-  const versions = vers.length ? '<section class="versions detail-section"><div class="ver-head"><div><span class="detail-kicker">RELEASES</span><h2>Versions</h2></div><span class="count" id="ver-count">' + vers.length + '</span></div><div class="ver-tools">' +
-    dd("ver.channel", [{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}], state.dd["ver.channel"], true) +
-    '<label class="vsearch">' + ic("search") + '<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="' + esc(state.q.ver) + '"></label></div><div id="ver-list">' + versionsHTML(it) + '</div></section>' : "";
-  const relatedItems = related(it).slice(0, 12);
-  return '<section class="detail-page"><div class="detail-wrap">' +
-    '<a class="detail-back" href="#/' + (it.type === "game" ? "games" : "apps") + '">' + ic("left", "sm") + '<span>Back to ' + (it.type === "game" ? "games" : "apps") + '</span></a>' +
-    '<div class="detail-layout"><div class="detail-visual"><div class="detail-art' + (it.type === "app" ? " is-app" : "") + '">' + art(it, "wide") + '<div class="detail-art-shade"></div><span class="detail-type">' + typeLabel + '</span></div>' +
-    (it.media ? '<a class="detail-media" href="' + esc(it.media) + '" target="_blank" rel="noopener noreferrer">' + ic("info", "sm") + ' View media</a>' : '') +
-    '</div><div class="detail-copy"><span class="detail-kicker">SLUURM / ' + typeLabel + '</span><h1 class="d-title detail-title">' + esc(it.title) + '</h1>' + metaLine(it, true) +
-    (it.desc ? '<p class="desc detail-desc">' + esc(it.desc) + '</p>' : '') + '<div class="detail-actions"><button class="btn btn-light" data-act="play" data-id="' + it.id + '">' + ic("play") + '<span>' + verb(it) + '</span></button>' +
-    '<button class="detail-icon ' + (following ? "on" : "") + '" data-act="follow" data-id="' + it.id + '" aria-label="' + (following ? "Unfollow updates" : "Follow updates") + '">' + ic("bell") + '</button>' +
-    '<button class="detail-icon" data-act="share" aria-label="Share">' + ic("share") + '</button><button class="detail-icon" data-act="lib" data-id="' + it.id + '" aria-label="' + (Lib.has(it.id) ? "Remove from library" : "Add to library") + '">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div>' +
-    '<div class="detail-facts"><div><span>TYPE</span><b>' + (it.type === "game" ? "Game" : "Application") + '</b></div>' +
-    (it.year ? '<div><span>YEAR</span><b>' + esc(it.year) + '</b></div>' : '') +
-    (it.version ? '<div><span>VERSION</span><b>' + esc(it.version) + '</b></div>' : '') +
-    (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
-    (it.provider ? '<div><span>PROVIDER</span><b>' + esc(it.provider) + '</b></div>' : '') +
-    (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
-    (relatedItems.length ? '<section class="detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps"), null), relatedItems.map(item => wideCard(item, true)).join(""), "No related items yet.") + '</section>' : '');
+  return it.type === "game" ? viewGameDetail(it) : viewAppDetail(it);
 }
 
 /* ---------- header ---------- */
@@ -1301,6 +1289,9 @@ function parse() {
   let arg = ""; try { arg = decodeURIComponent(h.slice(1).join("/")); } catch (e) { arg = h.slice(1).join("/"); }
   return { name: h[0] || "home", arg };
 }
+function viewCommunity() {
+  return '<section class="page community-page"><div class="page-head"><div><span class="account-kicker">SLUURM / COMMUNITY</span><h1>Community</h1><p class="muted">Join the public lobby, talk about games and get help from other Sluurm members.</p></div></div><section class="community-page-panel"><div><span class="community-live-dot"></span><b>Community chat</b><p>Choose a channel and join the conversation. Keep private information out of public chat.</p></div><button type="button" class="btn btn-light" data-act="chat-toggle">Open chat</button></section></section>';
+}
 function viewBlank() {
   return '<section class="page music-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Music</h1><p class="muted">Music is not available in this version yet.</p></div></div><div class="empty"><h2>Nothing to play here yet.</h2><p>The music section has not been connected.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
 }
@@ -1313,6 +1304,7 @@ function html(r) {
     case "login": case "signup": return viewAuth(r.name);
     case "home": return viewHome();
     case "music": return viewBlank();
+    case "community": return viewCommunity();
     case "games": return viewList("game", r.arg);
     case "apps": return viewList("app");
     case "library": return viewLibrary();
@@ -1372,6 +1364,7 @@ function paint(reset) {
   stopHero();
   try {
     $("#view").innerHTML = html(r);
+    if (r.name !== "welcome" && r.name !== "login" && r.name !== "signup" && !$("#view > .c5972-module__aNAOAq__snow")) { const snow=document.createElement("div"); snow.className="c5972-module__aNAOAq__snow"; snow.setAttribute("aria-hidden","true"); $("#view").prepend(snow); }
     chrome(user, r);
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
@@ -1393,7 +1386,6 @@ function route() {
   // Match Vivarium's public-first browsing: the catalog and home page work without an account.
   // Sluurm accounts remain available for library sync, follows and saved preferences.
   if (user && authPage) { go("#/", true); return; }
-  if (r.name === "community") { go("#/", true); return; }
   if (r.name === "account" && !user) { go("#/login", true); return; }
   if (r.name === "item") { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
   paint(true);
