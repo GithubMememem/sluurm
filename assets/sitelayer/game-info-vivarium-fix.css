@@ -1,0 +1,62 @@
+/* Game information page: remove the obsolete two-column rail layout.
+   Current markup has only the hero and tabbed content as direct children. */
+#view .game-detail-page{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:14px 0 48px!important;
+  overflow:visible!important;
+}
+#view .game-detail-page>.c52ce-module__yOwrXG__hero,
+#view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
+  padding-left:clamp(18px,3vw,48px)!important;
+  padding-right:clamp(18px,3vw,48px)!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__pane,
+#view .game-detail-page .c52ce-module__yOwrXG__panelBody,
+#view .game-detail-page .game-detail-section,
+#view .game-detail-page .game-detail-related,
+#view .game-detail-page .cc60c-module__3gaoCG__row,
+#view .game-detail-page .cc60c-module__3gaoCG__track{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .game-detail-page .cc60c-module__3gaoCG__track{
+  display:flex!important;
+  overflow-x:auto!important;
+  gap:14px!important;
+}
+#view .game-detail-page .game-detail-title-image{
+  display:block!important;
+  width:100%!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,640px)!important;
+  max-height:clamp(72px,10vw,140px)!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+@media(max-width:680px){
+  #view .game-detail-page{padding-top:8px!important}
+  #view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
+    padding-left:14px!important;padding-right:14px!important;
+  }
+}
