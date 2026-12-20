@@ -664,6 +664,8 @@ function titleLogo(it) {
   const candidates = [it.logo, it.logoUrl, it.titleLogo, it.brandLogo, it.icon];
   const explicit = candidates.find(value => typeof value === "string" && /^https?:\/\//i.test(value));
   if (explicit) return explicit;
+  // Minecraft catalogue entries use trailer artwork as their cover, not a wordmark.
+  if (/^minecraft\b/i.test(it.title || "")) return "https://commons.wikimedia.org/wiki/Special:FilePath/Minecraft_Logo-en.svg";
   const cover = typeof it.cover === "string" && /^https?:\/\//i.test(it.cover) ? it.cover : "";
   if (it.type === "app") return cover;
   // Some game catalogue entries already point to a real logo/icon asset.
