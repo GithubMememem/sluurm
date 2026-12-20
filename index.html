@@ -892,7 +892,7 @@ function viewGameDetail(it) {
   const iconAction=(label,action,icon,on)=>'<button type="button" class="cc60c-module__3gaoCG__round'+(on?' on':'')+'" data-act="'+action+'" data-id="'+it.id+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'</button>';
   return '<section class="cc60c-module__3gaoCG__root game-detail-page" style="--game-hue:'+hueOf(it)+'">'+
     '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
-    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="c52ce-module__yOwrXG__name game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
+    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
     '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':"")+'</div>'+
     (it.desc?'<p class="c52ce-module__yOwrXG__overview">'+esc(it.desc)+'</p>':"")+
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+it.id+'">'+ic("play")+'<span>'+(cloud?"Continue playing":"Play")+'</span></button>'+
@@ -921,7 +921,7 @@ function viewAppDetail(it) {
   const iconAction=(label,action,icon,on)=>'<button type="button" class="cc60c-module__3gaoCG__round'+(on?' on':'')+'" data-act="'+action+'" data-id="'+esc(it.id)+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'</button>';
   return '<section class="cc60c-module__3gaoCG__root game-detail-page app-detail-page" style="--game-hue:'+hueOf(it)+'">'+
     '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
-    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="c52ce-module__yOwrXG__name game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
+    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
     '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
     (it.desc?'<p class="c52ce-module__yOwrXG__overview">'+esc(it.desc)+'</p>':'')+
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+esc(it.id)+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
