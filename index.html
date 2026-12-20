@@ -789,21 +789,21 @@ function viewList(type, genre) {
   const byTitle = (a, b) => a.title.localeCompare(b.title);
   if (genre) {
     const list = all.filter((i) => (i.genres || []).indexOf(genre) > -1).sort(byTitle);
-    return vivariumPage('<section class="page"><div class="page-head"><div><a class="viewall back" href="#/games">' + ic("left", "sm") + " Games</a><h1>" + esc(genre) + '</h1><p class="muted">' + list.length + " title" + (list.length === 1 ? "" : "s") + "</p></div></div>" + rowSection(secHead(esc(genre), null), list.map(wideCard).join(""), "Nothing here.") + "</section>");
+    return vivariumPage('<section class="page"><div class="page-head"><div><a class="viewall back" href="#/games">' + ic("left", "sm") + " Games</a><h1>" + esc(genre) + '</h1><p class="muted">' + list.length + " title" + (list.length === 1 ? "" : "s") + "</p></div></div>" + rowSection(secHead(esc(genre), null), list.map(item => wideCard(item, true)).join(""), "Nothing here.") + "</section>");
   }
   if (type === "app") {
     const sortedApps = all.slice().sort(byTitle);
     return vivariumPage('<section class="page apps-page"><div class="page-head"><div><h1>Apps</h1><p class="muted">' + all.length + " apps and services</p></div></div>" +
-      rowSection(secHead("All Apps", null), sortedApps.map(appCard).join(""), "Nothing here yet.") + "</section>");
+      rowSection(secHead("All Apps", null), sortedApps.map(item => appCard(item, true)).join(""), "Nothing here yet.") + "</section>");
   }
   const key = state.dd["games.time"] || "all", counts = {};
   all.forEach((i) => (i.genres || []).forEach((g) => { counts[g] = (counts[g] || 0) + 1; }));
   const newest = all.filter((i) => inRange(i, key)).sort(byUpdated).slice(0, 40);
-  let rows = rowSection(secHead("New on Sluurm " + dd("games.time", timeOpts, key), "#/games"), newest.map(wideCard).join(""), "Nothing added in that range.");
+  let rows = rowSection(secHead("New on Sluurm " + dd("games.time", timeOpts, key), "#/games"), newest.map(item => wideCard(item, true)).join(""), "Nothing added in that range.");
   const picks = recommendedGames();
-  if (picks.length) rows += rowSection(secHead("Recommended", null), picks.map(wideCard).join(""), "");
+  if (picks.length) rows += rowSection(secHead("Recommended", null), picks.map(item => wideCard(item, true)).join(""), "");
   Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).forEach((g) => {
-    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).map(wideCard).join(""), "");
+    rows += rowSection(secHead(esc(g), "#/games/" + encodeURIComponent(g)), all.filter((i) => (i.genres || []).indexOf(g) > -1).sort(byTitle).map(item => wideCard(item, true)).join(""), "");
   });
   return vivariumPage('<section class="page"><div class="rows">' + rows + "</div></section>");
 }
@@ -812,14 +812,14 @@ function viewLibrary() {
   const saved=Lib.get().map(id=>BY_ID[id]).filter(Boolean);
   const games=saved.filter(item=>item.type==="game").sort((a,b)=>a.title.localeCompare(b.title));
   const apps=saved.filter(item=>item.type==="app").sort((a,b)=>a.title.localeCompare(b.title));
-  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item, !!useLogo)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
+  const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+wideCard(item, true)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
   return '<section class="page library-page"><div class="page-head"><div><span class="account-kicker">YOUR COLLECTION</span><h1>Library</h1><p class="muted">'+saved.length+' saved '+(saved.length===1?'title':'titles')+'</p></div></div>'+
     (saved.length?'<section class="library-section"><div class="library-section-head"><h2>Games</h2><span>'+games.length+'</span></div>'+(games.length?'<div class="grid library-grid">'+cards(games)+'</div>':'<div class="empty">No saved games yet.</div>')+
     '<div class="library-section-head"><h2>Apps & services</h2><span>'+apps.length+'</span></div>'+(apps.length?'<div class="grid library-grid">'+cards(apps)+'</div>':'<div class="empty">No saved apps yet.</div>')+'</section>':
     '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
 }
 function continuePlayedCard(item, useLogo) {
-  return '<div class="sluurm-continue-item">'+wideCard(item, !!useLogo)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
+  return '<div class="sluurm-continue-item">'+wideCard(item, true)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
 }
 function removeRecentPlayed(id) {
   const key=String(id||"");
@@ -836,7 +836,7 @@ function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean),user=Auth.user(),account=Auth.account();
  const syncLabel=user?(account?.lastSyncedAt?"Last synced "+new Date(account.lastSyncedAt).toLocaleString():"Signed in · ready to sync"):"Sign in on each device to share game history and cloud saves.";
  return '<section class="page history-page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+esc(syncLabel)+'</p></div><div class="history-actions">'+(user?'<button class="discover-surprise tour-back" data-act="sync-history">Sync now</button>':'<a class="discover-surprise" href="#/login">Sign in to sync</a>')+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div></div>'+
-  (list.length?'<div class="grid history-grid">'+list.map(continuePlayedCard).join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
+  (list.length?'<div class="grid history-grid">'+list.map(item => continuePlayedCard(item, true)).join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
 }
 
 const DISCOVER_GENRES = [
@@ -925,7 +925,7 @@ function viewGameDetail(it) {
     '<section class="game-detail-section game-detail-overview-card" id="game-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>'+
     '<p class="game-detail-about">'+esc(it.desc||"Explore this title and launch it from Sluurm.")+'</p>'+
     '<div class="game-detail-save-card"><div><span class="game-detail-save-label">CLOUD SAVE</span><b>'+(signedIn?(cloud?"Progress stored on your account":"Ready for your first checkpoint"):"Sign in to keep progress across devices")+'</b><small>'+(signedIn?"Sluurm checks this game’s browser save data while you play.":"Your game history and supported save data follow your Sluurm account.")+'</small></div><button type="button" data-act="game-cloud-sync" data-id="'+it.id+'">'+(signedIn?"Sync now":"Sign in")+'</button></div></section>'+
-    (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(wideCard).join(""),"No similar games yet.")+'</section>':"")+
+    (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(item => wideCard(item, true)).join(""),"No similar games yet.")+'</section>':"")+
     (it.media?'<section class="game-detail-section" id="game-media"><div class="game-detail-section-heading"><div><span>MEDIA</span><h2>Game media</h2></div></div><a href="'+esc(it.media)+'" target="_blank" rel="noopener noreferrer" class="game-detail-media-link">'+ic("play")+'<span>Open trailer or screenshots</span>'+ic("right","sm")+'</a></section>':"")+
     '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></section>'+
     (it.versions&&it.versions.length?'<section class="game-detail-section game-detail-versions-card" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':"")+
@@ -955,7 +955,7 @@ function viewItem(id) {
     (it.platform ? '<div><span>PLATFORM</span><b>' + esc(it.platform) + '</b></div>' : '') +
     (it.provider ? '<div><span>PROVIDER</span><b>' + esc(it.provider) + '</b></div>' : '') +
     (it.size ? '<div><span>SIZE</span><b>' + esc(it.size) + '</b></div>' : '') + '</div></div></div>' + versions + '</div></section>' +
-    (relatedItems.length ? '<section class="detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps"), null), relatedItems.map(wideCard).join(""), "No related items yet.") + '</section>' : '');
+    (relatedItems.length ? '<section class="detail-related">' + rowSection(secHead("More " + (it.type === "game" ? "games" : "apps"), null), relatedItems.map(item => wideCard(item, true)).join(""), "No related items yet.") + '</section>' : '');
 }
 
 /* ---------- header ---------- */
