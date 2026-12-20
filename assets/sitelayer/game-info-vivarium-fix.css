@@ -60,3 +60,161 @@
     padding-left:14px!important;padding-right:14px!important;
   }
 }
+
+
+/* Sluurm game detail: authoritative layout reset.
+   The detail root is itself the cc60c root; there is no nested root/sidebar. */
+#view > .game-detail-page,
+#view .game-detail-page{
+  display:block!important;
+  position:relative!important;
+  float:none!important;
+  clear:both!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 0 48px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  column-gap:0!important;
+  row-gap:0!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+#view .game-detail-page::before,
+#view .game-detail-page::after{
+  content:none!important;
+  display:none!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero,
+#view .game-detail-page > .c52ce-module__yOwrXG__tabbed{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  float:none!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero{
+  min-height:clamp(440px,62vw,700px)!important;
+  height:min(74svh,760px)!important;
+  border-radius:0 0 22px 22px!important;
+  overflow:hidden!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__tabbed{
+  padding:0!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs{
+  width:100%!important;
+  max-width:none!important;
+  padding-left:clamp(18px,3.2vw,52px)!important;
+  padding-right:clamp(18px,3.2vw,52px)!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__pane,
+#view .game-detail-page .c52ce-module__yOwrXG__paneOn,
+#view .game-detail-page .c52ce-module__yOwrXG__panelBody,
+#view .game-detail-page .game-detail-content{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding-left:clamp(18px,3.2vw,52px)!important;
+  padding-right:clamp(18px,3.2vw,52px)!important;
+}
+#view .game-detail-page .game-detail-content{
+  padding-top:10px!important;
+  padding-bottom:64px!important;
+}
+#view .game-detail-page .game-detail-section{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#view .game-detail-page .game-detail-related{
+  grid-column:auto!important;
+}
+#view .game-detail-page .game-detail-related > .row,
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__row,
+#view .game-detail-page .game-detail-related .row-scroll,
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .game-detail-page .game-detail-related .row-scroll,
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding-right:clamp(18px,3.2vw,52px)!important;
+  scrollbar-width:thin!important;
+}
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
+  flex:0 0 calc((100% - 4 * 14px) / 5)!important;
+  min-width:0!important;
+}
+#view .game-detail-page .game-detail-title-image{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 15px!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,640px)!important;
+  max-height:clamp(70px,10vw,142px)!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+@media(max-width:900px){
+  #view .game-detail-page > .c52ce-module__yOwrXG__hero{
+    height:68svh!important;min-height:420px!important;
+  }
+  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
+    flex-basis:calc((100% - 2 * 12px) / 3)!important;
+  }
+}
+@media(max-width:600px){
+  #view .game-detail-page{padding-bottom:30px!important}
+  #view .game-detail-page > .c52ce-module__yOwrXG__hero{
+    height:68svh!important;min-height:390px!important;border-radius:0 0 16px 16px!important;
+  }
+  #view .game-detail-page .c52ce-module__yOwrXG__tabs,
+  #view .game-detail-page .c52ce-module__yOwrXG__pane,
+  #view .game-detail-page .c52ce-module__yOwrXG__paneOn,
+  #view .game-detail-page .c52ce-module__yOwrXG__panelBody,
+  #view .game-detail-page .game-detail-content{
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
+    flex-basis:calc((100% - 12px) / 2)!important;
+  }
+  #view .game-detail-page .game-detail-title-logo{max-height:90px!important}
+}
+/* Non-game detail pages: remove any obsolete fixed side rail too. */
+#view .detail-page,
+#view .detail-page .detail-wrap,
+#view .detail-page .detail-layout,
+#view .detail-related,
+#view .detail-related .row,
+#view .detail-related .row-scroll{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .detail-page{display:block!important;grid-template-columns:none!important;margin:0!important;padding:0 0 48px!important}
+#view .detail-related{padding-left:clamp(16px,3vw,48px)!important;padding-right:0!important}
+#view .detail-related .row-scroll{overflow-x:auto!important}
