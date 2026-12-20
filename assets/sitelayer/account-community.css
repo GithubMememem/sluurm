@@ -370,3 +370,27 @@
   #view .account-page .profile-edit-top{align-items:flex-start!important}
   #view .tour-controls{flex-wrap:wrap!important}
 }
+
+
+/* Cleanup: remove empty decorative pseudo-elements that create ghost panels. */
+#view .account-page::before,
+#view .account-page::after,
+#view .account-page .profile-edit-panel::before,
+#view .account-page .profile-edit-panel::after,
+#view .account-page .profile-edit-top::before,
+#view .account-page .profile-edit-top::after{
+  content:none!important;
+  display:none!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+
+/* Chat header: clear hierarchy without changing the drawer or message dimensions. */
+.community-dock-head{align-items:center!important}
+.chat-head-info{display:grid!important;gap:4px!important;min-width:0!important}
+.chat-head-title{display:flex!important;align-items:center!important;gap:10px!important}
+.chat-head-title h2{margin:0!important}
+.chat-head-info>p{margin:0!important;color:rgba(255,255,255,.43)!important;font-size:10px!important;line-height:1.4!important}
+.community-dock-live{white-space:nowrap!important}
+.community-dock-messages .community-message{min-width:0!important}
+.community-dock-messages .community-message-body>p{overflow-wrap:anywhere!important}
