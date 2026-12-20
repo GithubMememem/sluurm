@@ -660,16 +660,14 @@ function dd(id, opts, val, pill) {
 }
 
 function titleLogo(it) {
-  // Prefer explicit logo metadata. Built-in apps use their actual app icon/cover.
-  const candidates = [it.logo, it.logoUrl, it.titleLogo, it.brandLogo, it.icon];
-  const explicit = candidates.find(value => typeof value === "string" && /^https?:\/\//i.test(value));
-  if (explicit) return explicit;
-  // Minecraft catalogue entries use trailer artwork as their cover, not a wordmark.
-  if (/^minecraft\b/i.test(it.title || "")) return "https://commons.wikimedia.org/wiki/Special:FilePath/Minecraft_Logo-en.svg";
-  const cover = typeof it.cover === "string" && /^https?:\/\//i.test(it.cover) ? it.cover : "";
-  if (it.type === "app") return cover;
-  // Some game catalogue entries already point to a real logo/icon asset.
-  return /(?:logo|wordmark|icon)/i.test(cover) ? cover : "";
+  // Detail-page title art must be a dedicated transparent wordmark/logo.
+  // Never substitute poster artwork, screenshots, or square app icons.
+  const candidates = [it.titleLogo, it.title_logo, it.wordmark, it.logo, it.logoUrl, it.brandLogo];
+  return candidates.find(value =>
+    typeof value === "string" &&
+    /^https?:\/\//i.test(value) &&
+    !/(?:poster|backdrop|screenshot|cover-art)/i.test(value)
+  ) || "";
 }
 function cardTitle(it, useLogo) {
   const logo = useLogo ? titleLogo(it) : "";
