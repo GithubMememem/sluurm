@@ -52,3 +52,17 @@ html[data-sluurm-theme="snow"] #view .appearance-side a,html[data-sluurm-theme="
 html[data-sluurm-theme="snow"] #view .appearance-theme-name,html[data-sluurm-theme="snow"] #view .appearance-heading h1,html[data-sluurm-theme="snow"] #view .appearance-section h2{color:#15191d}
 @media(max-width:820px){#view .appearance-layout{grid-template-columns:1fr;gap:18px}#view .appearance-side{position:static;display:flex;gap:4px;overflow-x:auto}#view .appearance-side h2{display:none}#view .appearance-side a{white-space:nowrap}#view .appearance-themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){#view .appearance-page{padding:92px 16px 48px}#view .appearance-section{padding:16px}#view .appearance-themes{grid-template-columns:repeat(2,minmax(0,1fr))}#view .sluurm-top-card{padding-left:22px}#view .sluurm-top-rank{font-size:42px}}
+
+/* Theme and TV mode are applied without changing the site's Geist typography. */
+html[data-sluurm-theme] body.app:has(.sluurm-vivarium-home),
+html[data-sluurm-theme] .sluurm-vivarium-home{background:var(--bg)!important;color:var(--text)!important}
+html[data-sluurm-theme="galaxy"] .sluurm-vivarium-home{background:radial-gradient(ellipse at 75% 0%,rgba(95,64,160,.16),transparent 45%),#090817!important}
+html[data-sluurm-theme="topography"] .sluurm-vivarium-home{background:radial-gradient(ellipse at 15% 15%,rgba(66,129,110,.13),transparent 45%),#101719!important}
+html[data-sluurm-theme="sinya"] .sluurm-vivarium-home{background:radial-gradient(ellipse at 78% 8%,rgba(108,153,129,.12),transparent 45%),#090b0b!important}
+html[data-sluurm-theme="youtube"] .sluurm-vivarium-home{background:radial-gradient(ellipse at 80% 0%,rgba(220,35,35,.13),transparent 40%),#0b0b0b!important}
+body.sluurm-tv-mode #view .appearance-page{width:min(1680px,100%);font-size:1.08rem}
+body.sluurm-tv-mode #view .appearance-theme{padding:10px}
+body.sluurm-tv-mode #view .appearance-theme-name{font-size:13px}
+body.sluurm-tv-mode #view .cc60c-module__3gaoCG__head h2{font-size:26px!important}
+body.sluurm-tv-mode #view .cc60c-module__3gaoCG__tileName{font-size:18px!important}
+body.sluurm-tv-mode #view .cc60c-module__3gaoCG__track{--gap:22px}
