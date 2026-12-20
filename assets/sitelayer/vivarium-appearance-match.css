@@ -1,0 +1,54 @@
+/* Vivarium-inspired Sluurm Appearance settings + home shelves */
+#view .appearance-page{width:min(1440px,100%);margin:0 auto;padding:112px clamp(20px,3.5vw,52px) 72px}
+#view .appearance-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}
+#view .appearance-side{position:sticky;top:100px;padding:10px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(18,19,22,.62);backdrop-filter:blur(22px)}
+#view .appearance-side h2{margin:8px 10px 14px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.42)}
+#view .appearance-side a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:rgba(255,255,255,.65);font-size:13px}
+#view .appearance-side a.active,#view .appearance-side a:hover{background:rgba(255,255,255,.09);color:#fff}
+#view .appearance-main{min-width:0}
+#view .appearance-heading{margin-bottom:28px}
+#view .appearance-heading h1{margin:0;font:650 clamp(30px,4vw,42px)/1.1 var(--font-body,"Geist",sans-serif);letter-spacing:-.045em}
+#view .appearance-heading p{margin:9px 0 0;color:rgba(255,255,255,.55);font-size:13px}
+#view .appearance-section{margin:0 0 30px;padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));backdrop-filter:blur(22px)}
+#view .appearance-section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+#view .appearance-section h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.02em}
+#view .appearance-section p{margin:6px 0 0;color:rgba(255,255,255,.5);font-size:12px;line-height:1.55}
+#view .appearance-themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#view .appearance-theme{min-width:0;padding:7px;border:1px solid rgba(255,255,255,.11);border-radius:13px;background:rgba(255,255,255,.035);text-align:left;transition:border-color .18s,background .18s,transform .18s}
+#view .appearance-theme:hover{transform:translateY(-2px);background:rgba(255,255,255,.075)}
+#view .appearance-theme[aria-pressed=true]{border-color:rgba(255,255,255,.78);background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+#view .appearance-swatch{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--swatch)}
+#view .appearance-swatch:before{content:"";position:absolute;inset:18% 12% 18% 12%;border:1px solid rgba(255,255,255,.18);border-radius:6px;background:linear-gradient(110deg,rgba(255,255,255,.18),rgba(255,255,255,.025))}
+#view .appearance-swatch:after{content:"";position:absolute;left:19%;right:19%;bottom:30%;height:3px;border-radius:4px;background:var(--swatch-accent)}
+#view .appearance-theme-name{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 2px 2px;font-size:11px;font-weight:600}
+#view .appearance-theme-name .check{opacity:0;color:#fff}
+#view .appearance-theme[aria-pressed=true] .check{opacity:1}
+#view .appearance-option{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid rgba(255,255,255,.09)}
+#view .appearance-option:first-of-type{border-top:0}
+#view .appearance-option b{display:block;font-size:13px;font-weight:600}
+#view .appearance-option small{display:block;margin-top:4px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.5}
+#view .appearance-switch{position:relative;width:42px;height:24px;flex:0 0 42px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.1)}
+#view .appearance-switch:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s}
+#view .appearance-switch[aria-pressed=true]{background:#e8e8e8}
+#view .appearance-switch[aria-pressed=true]:after{transform:translateX(18px);background:#111}
+#view .appearance-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#view .appearance-current{color:rgba(255,255,255,.48);font-size:11px}
+#view .sluurm-top-card{position:relative;min-width:0;padding-left:30px}
+#view .sluurm-top-rank{position:absolute;left:-2px;bottom:4px;z-index:4;color:rgba(255,255,255,.9);font-size:clamp(38px,5vw,66px);font-weight:750;line-height:.9;letter-spacing:-.08em;text-shadow:0 2px 14px #000}
+#view .sluurm-top-card .cc60c-module__3gaoCG__tile{min-width:0}
+html[data-sluurm-theme="onyx"],html[data-sluurm-theme="midnight"]{--bg:#050608;--text:#f5f5f5}
+html[data-sluurm-theme="ash"]{--bg:#17191c;--text:#f4f4f4}
+html[data-sluurm-theme="mood"]{--bg:#08090b;--text:#f5f5f5}
+html[data-sluurm-theme="galaxy"]{--bg:#090817;--text:#f5f2ff}
+html[data-sluurm-theme="snow"]{--bg:#e9edf0;--text:#15191d;color-scheme:light}
+html[data-sluurm-theme="silk"]{--bg:#171514;--text:#f6f0e9}
+html[data-sluurm-theme="topography"]{--bg:#101719;--text:#f2f6f5}
+html[data-sluurm-theme="lightrays"]{--bg:#0c1117;--text:#f4f7fa}
+html[data-sluurm-theme="sinya"]{--bg:#090b0b;--text:#f4f6f5}
+html[data-sluurm-theme="youtube"]{--bg:#0b0b0b;--text:#fff}
+html[data-sluurm-theme="snow"] body.app,html[data-sluurm-theme="snow"] #view{background:#e9edf0!important;color:#15191d}
+html[data-sluurm-theme="snow"] #view .appearance-section,html[data-sluurm-theme="snow"] #view .appearance-side{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.1)}
+html[data-sluurm-theme="snow"] #view .appearance-side a,html[data-sluurm-theme="snow"] #view .appearance-section p{color:rgba(0,0,0,.62)}
+html[data-sluurm-theme="snow"] #view .appearance-theme-name,html[data-sluurm-theme="snow"] #view .appearance-heading h1,html[data-sluurm-theme="snow"] #view .appearance-section h2{color:#15191d}
+@media(max-width:820px){#view .appearance-layout{grid-template-columns:1fr;gap:18px}#view .appearance-side{position:static;display:flex;gap:4px;overflow-x:auto}#view .appearance-side h2{display:none}#view .appearance-side a{white-space:nowrap}#view .appearance-themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){#view .appearance-page{padding:92px 16px 48px}#view .appearance-section{padding:16px}#view .appearance-themes{grid-template-columns:repeat(2,minmax(0,1fr))}#view .sluurm-top-card{padding-left:22px}#view .sluurm-top-rank{font-size:42px}}
