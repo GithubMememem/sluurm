@@ -1,0 +1,50 @@
+/* Sluurm final UI repair layer — intentionally loaded last. */
+:root{--sluurm-page-gutter:clamp(18px,3vw,48px)}
+#view{min-width:0;overflow-x:clip!important}
+#view .public-profile-page{box-sizing:border-box!important;display:flex!important;position:relative!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:calc(100svh - 76px)!important;margin:0!important;padding:116px 20px 72px!important;overflow:hidden!important}
+#view .public-profile-page>.public-profile-back{position:absolute!important;top:28px!important;left:var(--sluurm-page-gutter)!important;z-index:4!important;margin:0!important}
+#view .public-profile-page>.public-profile-cover{position:absolute!important;inset:0 0 auto!important;z-index:0!important;width:100%!important;height:min(48vh,380px)!important;margin:0!important;pointer-events:none!important;background:radial-gradient(ellipse at 50% 0%,rgba(210,220,220,.12),transparent 65%),linear-gradient(180deg,rgba(8,10,12,.05),rgba(8,10,12,.72) 78%,#08090b 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#view #public-profile-content{position:relative!important;z-index:2!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+#view #public-profile-content.public-profile-loading{display:grid!important;justify-items:center!important;gap:13px!important;padding:50px 20px!important}
+#view .public-profile-card,#view .public-profile-page .profile-card{box-sizing:border-box!important;position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;width:min(560px,100%)!important;min-width:0!important;max-width:560px!important;margin:36px auto 0!important;padding:0 34px 30px!important;border:1px solid rgba(255,255,255,.11)!important;border-radius:22px!important;background:rgba(15,17,19,.88)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012))!important;box-shadow:0 22px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.045)!important;-webkit-backdrop-filter:blur(26px) saturate(125%)!important;backdrop-filter:blur(26px) saturate(125%)!important;text-align:center!important;overflow:visible!important}
+#view .public-profile-card>.public-profile-avatar,#view .public-profile-card>.profile-avatar{box-sizing:border-box!important;display:grid!important;place-items:center!important;position:relative!important;width:112px!important;height:112px!important;min-width:112px!important;max-width:112px!important;flex:0 0 112px!important;margin:-56px 0 18px!important;padding:0!important;overflow:hidden!important;border:5px solid #17191b!important;border-radius:50%!important;background:#26292b!important;box-shadow:0 8px 30px rgba(0,0,0,.38)!important}
+#view .public-profile-card>.public-profile-avatar img,#view .public-profile-card>.profile-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:50%!important}
+#view .public-profile-card .profile-copy{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#view .public-profile-card .account-kicker{display:block!important;margin:0 0 9px!important;color:rgba(255,255,255,.48)!important;font-size:9px!important;font-weight:700!important;letter-spacing:.17em!important}
+#view .public-profile-card .profile-identity{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;min-width:0!important}
+#view .public-profile-card .profile-identity h1{margin:0!important;color:#fff!important;font:650 clamp(26px,4vw,36px)/1.08 var(--font-body,"Geist",system-ui,sans-serif)!important;letter-spacing:-.045em!important;overflow-wrap:anywhere!important}
+#view .public-profile-card .public-profile-handle{display:block!important;margin:0!important;color:rgba(255,255,255,.48)!important;font:400 12px/1.5 var(--font-body,"Geist",system-ui,sans-serif)!important}
+#view .public-profile-card .public-profile-joined{display:block!important;margin:17px 0 0!important;color:rgba(255,255,255,.48)!important;font:400 10px/1.5 var(--font-body,"Geist",system-ui,sans-serif)!important}
+#view .public-profile-card .public-profile-bio{display:block!important;width:min(430px,100%)!important;min-height:0!important;margin:15px 0 4px!important;color:rgba(255,255,255,.78)!important;font:400 13px/1.7 var(--font-body,"Geist",system-ui,sans-serif)!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+#view .public-profile-card .public-profile-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:9px!important;width:100%!important;margin:17px 0 0!important}
+#view .public-profile-card .public-profile-actions .btn,#view .public-profile-card .public-profile-more{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:112px!important;min-height:40px!important;margin:0!important;padding:0 17px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;font:600 11px/1 var(--font-body,"Geist",system-ui,sans-serif)!important;text-decoration:none!important;white-space:nowrap!important}
+#view .public-profile-card .public-profile-actions .btn{background:#f1f1f1!important;color:#111!important}
+#view .public-profile-card .public-profile-more{background:rgba(255,255,255,.055)!important;color:#fff!important}
+#view .public-profile-card::before,#view .public-profile-card::after,#view .public-profile-card .profile-copy::before,#view .public-profile-card .profile-copy::after{content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important}
+#view .account-page .profile-edit-panel{box-sizing:border-box!important;width:min(760px,100%)!important;max-width:760px!important;margin:0 auto!important}
+#view .account-page .profile-edit-top{display:flex!important;align-items:center!important;gap:20px!important;min-width:0!important}
+#view .account-page #profile-avatar-preview{flex:0 0 auto!important}
+#view .account-page .profile-edit-top>div:last-of-type{min-width:0!important}
+#view .account-page .profile-edit-top p{margin:6px 0 10px!important;line-height:1.6!important}
+#view .account-page .profile-edit-panel .field{width:100%!important;max-width:620px!important}
+#view .game-detail-page .game-detail-title-image,
+#view .game-detail-page h1.game-detail-title-image,
+#view .game-detail-page .heroCopy .game-detail-title-image,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy .game-detail-title-image{box-sizing:content-box!important;display:block!important;position:relative!important;isolation:auto!important;width:max-content!important;max-width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0 0 7px!important;padding:0!important;overflow:visible!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;filter:none!important;clip-path:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;line-height:0!important}
+#view .game-detail-page .game-detail-title-image::before,
+#view .game-detail-page .game-detail-title-image::after,
+#view .game-detail-page .heroCopy .game-detail-title-image::before,
+#view .game-detail-page .heroCopy .game-detail-title-image::after{content:none!important;display:none!important;width:0!important;height:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#view .game-detail-page .game-detail-title-logo{display:block!important;position:static!important;width:auto!important;height:auto!important;max-width:min(440px,90vw)!important;max-height:clamp(62px,9vw,120px)!important;margin:0!important;padding:0!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 12px rgba(0,0,0,.28))!important}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::before,#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::after{content:none!important;display:none!important}
+@media(max-width:640px){
+ #view .public-profile-page{min-height:calc(100svh - 66px)!important;padding:105px 15px 48px!important}
+ #view .public-profile-page>.public-profile-back{top:18px!important;left:15px!important}
+ #view .public-profile-card,#view .public-profile-page .profile-card{width:min(100%,520px)!important;margin-top:35px!important;padding:0 20px 24px!important;border-radius:18px!important}
+ #view .public-profile-card>.public-profile-avatar,#view .public-profile-card>.profile-avatar{width:94px!important;height:94px!important;min-width:94px!important;max-width:94px!important;flex-basis:94px!important;margin-top:-47px!important}
+ #view .public-profile-card .profile-identity h1{font-size:29px!important}
+ #view .account-page .profile-edit-top{align-items:flex-start!important;gap:13px!important}
+ #view .account-page .account-avatar{width:68px!important;height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){#view .public-profile-card *{transition:none!important;animation:none!important}}
