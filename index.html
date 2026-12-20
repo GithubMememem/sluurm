@@ -112,6 +112,7 @@
 
 <style id="sluurm-vivarium-snow-and-hitbox">.c5972-module__aNAOAq__snow{z-index:9998;pointer-events:none!important;user-select:none;position:fixed;inset:0;overflow:hidden}.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-110% 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}.c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}@keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}@media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
 </style><link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261220-restore-landscape-cards-5">
+<link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-vivarium-appearance-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
 </head>
 <body>
@@ -749,6 +750,8 @@ function viewHome() {
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
   const continueItems = recentPlays.length ? recentPlays.map(item => continuePlayedCard(item, true)).join("") : "";
   let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
+  const topGames = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,10);
+  rows += rowSection(secHead("Top 10 games", "#/games"), topGames.map((item,i)=>'<div class="sluurm-top-card"><span class="sluurm-top-rank">'+String(i+1).padStart(2,"0")+'</span>'+wideCard(item,true)+'</div>').join(""), "Games will appear here.");
   rows += trendingRow("r1");
   const picks = recommendedGames();
   if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
@@ -959,7 +962,7 @@ function headerHTML(user) {
  '<a class="c3531-module__jbLzUW__menuHead account-pop-head" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar'+(user?'':' c3531-module__jbLzUW__menuAvatarGuest')+' account-avatar-large">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
  (!user?'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/account">'+ic("user")+'<span>Account & profile</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a>')+
  '<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span>'+
- '<a class="c3531-module__jbLzUW__menuItem popItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/history">'+ic("cal")+'<span>History</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/discover">'+ic("search")+'<span>Discover</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
+ '<a class="c3531-module__jbLzUW__menuItem popItem" href="#/settings">'+ic("sun")+'<span>Appearance</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/history">'+ic("cal")+'<span>History</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/discover">'+ic("search")+'<span>Discover</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
  (user?'<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span><button class="c3531-module__jbLzUW__menuItem popItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
 }
@@ -1285,6 +1288,19 @@ function parse() {
   let arg = ""; try { arg = decodeURIComponent(h.slice(1).join("/")); } catch (e) { arg = h.slice(1).join("/"); }
   return { name: h[0] || "home", arg };
 }
+
+const SLUURM_THEMES = [
+ ["dark","Dark","linear-gradient(135deg,#090a0c,#292d32)","#e9edf0"],["onyx","Onyx","linear-gradient(135deg,#030405,#17191d)","#9da7b5"],["ash","Ash","linear-gradient(135deg,#25282d,#555b63)","#c5cbd1"],["midnight","Midnight","linear-gradient(135deg,#05070d,#18233c)","#829bff"],["mood","Mood","linear-gradient(135deg,#111315,#343b3b)","#b6d3c9"],["galaxy","Galaxy","linear-gradient(135deg,#100b26,#38275b)","#bd9bff"],["topography","Topography","linear-gradient(135deg,#0d1c1b,#31504a)","#a3d5c5"],["snow","Snow","linear-gradient(135deg,#dce4e9,#f8fafb)","#667d8d"],["silk","Silk","linear-gradient(135deg,#241f1b,#65584c)","#d9c4a8"],["lightrays","Light rays","linear-gradient(135deg,#101a25,#354b62)","#a8d5ff"],["sinya","Sinya","linear-gradient(135deg,#070c0b,#27332e)","#b3d4c2"],["youtube","YouTube","linear-gradient(135deg,#090909,#2a1111)","#ff3030"]
+];
+function appearancePrefs(){return ls.get("sluurm_appearance_v1",{theme:"mood",seasonal:true,tv:false})||{theme:"mood",seasonal:true,tv:false};}
+function applyAppearance(){const p=appearancePrefs(),valid=SLUURM_THEMES.some(t=>t[0]===p.theme)?p.theme:"mood";document.documentElement.dataset.sluurmTheme=valid;document.body.classList.toggle("sluurm-tv-mode",!!p.tv);const snow=document.querySelector(".c5972-module__aNAOAq__snow");if(snow)snow.hidden=p.seasonal===false;}
+function viewAppearance(){
+ const p=appearancePrefs();
+ const themes=SLUURM_THEMES.map(t=>'<button type="button" class="appearance-theme" data-act="appearance-theme" data-theme="'+t[0]+'" aria-pressed="'+(p.theme===t[0]?'true':'false')+'"><span class="appearance-swatch" style="--swatch:'+t[2]+';--swatch-accent:'+t[3]+'"></span><span class="appearance-theme-name">'+t[1]+'<span class="check">'+ic("check","sm")+'</span></span></button>').join("");
+ const option=(name,desc,key)=>'<div class="appearance-option"><span><b>'+name+'</b><small>'+desc+'</small></span><button type="button" class="appearance-switch" data-act="appearance-toggle" data-pref="'+key+'" aria-label="'+name+'" aria-pressed="'+(p[key]?'true':'false')+'"></button></div>';
+ return '<section class="appearance-page"><div class="appearance-layout"><aside class="appearance-side"><h2>SETTINGS</h2><a href="#/account">'+ic("user","sm")+' Profile</a><a class="active" href="#/settings">'+ic("sun","sm")+' Appearance</a><a href="#/">'+ic("home","sm")+' Home</a></aside><div class="appearance-main"><header class="appearance-heading"><span class="account-kicker">SLUURM / SETTINGS</span><h1>Appearance</h1><p>Choose the look and feel of your Sluurm experience.</p></header><section class="appearance-section"><div class="appearance-topline"><div><h2>Theme</h2><p>Pick a theme for the whole site. Your choice is saved on this device.</p></div><span class="appearance-current">'+(SLUURM_THEMES.find(t=>t[0]===p.theme)?.[1]||"Mood")+'</span></div><div class="appearance-themes">'+themes+'</div></section><section class="appearance-section"><div class="appearance-section-head"><div><h2>Display options</h2><p>Adjust small details across Sluurm.</p></div></div>'+option("Seasonal decorations","Show the ambient seasonal effects across the site.","seasonal")+option("TV mode","Use larger controls and more space for couch-distance viewing.","tv")+'</section></div></div></section>';
+}
+
 function viewCommunity() {
   return '<section class="page community-page"><div class="page-head"><div><span class="account-kicker">SLUURM / COMMUNITY</span><h1>Community</h1><p class="muted">Join the public lobby, talk about games and get help from other Sluurm members.</p></div></div><section class="community-page-panel"><div><span class="community-live-dot"></span><b>Community chat</b><p>Choose a channel and join the conversation. Keep private information out of public chat.</p></div><button type="button" class="btn btn-light" data-act="chat-toggle">Open chat</button></section></section>';
 }
@@ -1294,6 +1310,7 @@ function viewBlank() {
 function html(r) {
   switch (r.name) {
     case "account": return viewAccount();
+    case "settings": return viewAppearance();
     case "profile": return viewPublicProfile(r.arg);
     case "tour": return viewTour();
     case "welcome": return viewWelcome();
@@ -1358,6 +1375,7 @@ function paint(reset) {
   stopHero();
   try {
     $("#view").innerHTML = html(r);
+    applyAppearance();
     chrome(user, r);
     document.title = "Sluurm Launcher";
     if (reset) window.scrollTo(0, 0);
@@ -1430,6 +1448,8 @@ function onClick(e) {
     case "pick": state.dd[id] = t.dataset.v; closeDD(); if (id === "ver.channel") { const c = BY_ID[parse().arg]; $("#ver-list").innerHTML = versionsHTML(c); $(".dd.pill .dd-btn").firstChild.nodeValue = t.textContent; } else paint(false); break;
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
+    case "appearance-theme": { const p=appearancePrefs(); p.theme=t.dataset.theme; ls.set("sluurm_appearance_v1",p); applyAppearance(); paint(false); break; }
+    case "appearance-toggle": { const p=appearancePrefs(), key=t.dataset.pref; p[key]=!p[key]; ls.set("sluurm_appearance_v1",p); applyAppearance(); paint(false); break; }
     case "discover-random": {
       const list = discoverFilteredItems();
       if (list.length) go("#/item/" + list[Math.floor(Math.random() * list.length)].id);
