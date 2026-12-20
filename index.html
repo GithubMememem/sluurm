@@ -686,7 +686,7 @@ function secHead(title, viewAll) {
 }
 const rowSection = (head, cards, none) => '<section class="row cc60c-module__3gaoCG__row" data-row>' + head + '<div class="row-scroll cc60c-module__3gaoCG__track">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
 const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(item => posterCard(item, true)).join("") + '</div>' : '<div class="empty">' + none + '</div>');
-const vivariumPage = (content) => '<div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + content + '</main></div></div></div>';
+const vivariumPage = (content) => '<div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + content + '</main></div></div></div>';
 
 function metaLine(it, full) {
   const b = [];
@@ -773,7 +773,7 @@ function viewHome() {
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
   });
   const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home"><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>';
+  return '<div class="pageFade sluurm-vivarium-home"><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
