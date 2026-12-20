@@ -275,3 +275,91 @@
     max-height:104px!important;
   }
 }
+
+
+/* Final detail-hero correction: the vendored Vivarium stylesheet assigns
+   the title h1 a 150px logo-slot min-height. Sluurm renders the logo inside
+   that h1, so remove the wrapper box itself rather than styling only its
+   border. Keep the actual logo image and hero overlay intact. */
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .game-detail-title-image,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .c52ce-module__yOwrXG__name{
+  display:contents!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+  filter:none!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .game-detail-title-image::before,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .game-detail-title-image::after,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .c52ce-module__yOwrXG__name::before,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy > .c52ce-module__yOwrXG__name::after{
+  content:none!important;
+  display:none!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  position:relative!important;
+  z-index:3!important;
+  display:block!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-width:min(440px,90%)!important;
+  max-height:130px!important;
+  object-fit:contain!important;
+  object-position:left bottom!important;
+  margin:0 0 4px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero.cc60c-module__3gaoCG__panel{
+  clip-path:none!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero.cc60c-module__3gaoCG__panel::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(3,4,5,.18) 0%,rgba(3,4,5,0) 28%,rgba(3,4,5,.35) 72%,rgba(3,4,5,.88) 100%),linear-gradient(90deg,rgba(3,4,5,.58) 0%,rgba(3,4,5,.18) 48%,transparent 76%)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero .cc60c-module__3gaoCG__art{
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{
+  z-index:3!important;
+}
+@media(max-width:768px){
+  #view .game-detail-page .game-detail-title-logo{
+    max-width:min(300px,90%)!important;
+    max-height:104px!important;
+  }
+}
