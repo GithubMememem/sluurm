@@ -309,3 +309,31 @@
  #view .game-detail-page .game-detail-content{padding:10px 14px 40px!important}
  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:calc((100% - 12px)/2)!important}
 }
+
+
+/* Game information title: no generated frame, background or pseudo-box around the title. */
+#view .game-detail-page .game-detail-title-image,
+#view .game-detail-page .c52ce-module__yOwrXG__name{
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#view .game-detail-page .game-detail-title-image::before,
+#view .game-detail-page .game-detail-title-image::after,
+#view .game-detail-page .c52ce-module__yOwrXG__name::before,
+#view .game-detail-page .c52ce-module__yOwrXG__name::after,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::before,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::after{
+  content:none!important;
+  display:none!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
