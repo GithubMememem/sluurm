@@ -770,10 +770,10 @@ function viewHome() {
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
   Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
     const list = games.filter((item) => (item.genres || []).includes(genre));
-    rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(posterCard).join(""), "");
+    rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => posterCard(item, true)).join(""), "");
   });
   const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root"><div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
+  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
@@ -819,7 +819,7 @@ function viewLibrary() {
     '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
 }
 function continuePlayedCard(item, useLogo) {
-  return '<div class="sluurm-continue-item">'+wideCard(item)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
+  return '<div class="sluurm-continue-item">'+wideCard(item, !!useLogo)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
 }
 function removeRecentPlayed(id) {
   const key=String(id||"");
@@ -1812,7 +1812,7 @@ function mapSite(g) {
   const url = g.webUrl || raw || (app ? officialApps[g.title] : "");
   const provider = g.provider || (raw ? "Web" : url ? String(url).split("/")[2].replace("www.", "") : "Sluurm");
   const cover = rawFix(g.image || "");
-  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: +added.slice(0, 4) || 2026, genres: [genre], updated: added, cover, backdrop: cover, raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
+  return { id: slug(g.title) + "-" + g.id, type: app ? "app" : "game", title: String(g.title), year: Number(added.slice(0, 4)) || null, genres: [genre], updated: added, cover, backdrop: cover, raw, url, provider, hue: hashHue(String(g.title)), desc: "" };
 }
 function parseList(text) {
   const source = String(text || "").trim();
