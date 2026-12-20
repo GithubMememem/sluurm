@@ -114,3 +114,17 @@ body.app:has(.sluurm-vivarium-home){background:#08090b!important}
  .sluurm-vivarium-home .sluurm-title-logo{max-height:31px}
  .sluurm-vivarium-home .cc60c-module__3gaoCG__tileName{font-size:15px}
 }
+
+
+/* Dedicated title marks: preserve the poster/card dimensions and reserve only
+   the same caption row already used by the homepage shelf cards. */
+#view .sluurm-card-title{
+  display:flex;align-items:center;justify-content:flex-start;min-width:0;
+  height:46px;margin-top:9px;overflow:hidden;
+}
+#view .sluurm-title-logo{
+  display:block;width:auto;height:auto;max-width:min(78%,230px);max-height:36px;
+  object-fit:contain;object-position:left center;
+}
+#view .sluurm-card-title .sluurm-title-fallback{margin-top:0!important}
+#view .sluurm-title-fallback[hidden]{display:none!important}

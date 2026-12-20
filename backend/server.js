@@ -282,6 +282,8 @@ const validUsername = name =>
   typeof name === 'string' && /^[a-zA-Z0-9_ -]{1,32}$/.test(name.trim());
 const validPassword = password =>
   typeof password === 'string' && password.length >= 1 && password.length <= 200;
+const validNewPassword = password =>
+  typeof password === 'string' && password.length >= 8 && password.length <= 200;
 
 app.get('/', (_req, res) => {
   res.type('html').send(`<!doctype html>
@@ -312,9 +314,9 @@ app.post('/api/auth/signup', async (req, res) => {
       error: 'Username must be 1–32 characters and use letters, numbers, spaces, _ or -.'
     });
   }
-  if (!validPassword(password)) {
+  if (!validNewPassword(password)) {
     return res.status(400).json({
-      error: 'Password must be between 1 and 200 characters.'
+      error: 'Password must be between 8 and 200 characters.'
     });
   }
 
@@ -485,11 +487,21 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
       return result;
     };
     const clearHistory = req.body?.clearHistory === true;
+    const removedHistory = new Set(
+      Array.isArray(req.body?.removeHistory)
+        ? req.body.removeHistory.filter(id => typeof id === 'string' && /^[a-zA-Z0-9._-]{1,160}$/.test(id))
+        : []
+    );
+    const history = clearHistory ? [] : mergeList(
+      incoming.history.filter(id => !removedHistory.has(id)),
+      existing.history.filter(id => !removedHistory.has(id)),
+      100
+    );
     const data = {
       // Library and follows retain replacement semantics so removals stay removed.
       library: incoming.library,
       follows: incoming.follows,
-      history: clearHistory ? [] : mergeList(incoming.history, existing.history, 100),
+      history,
       gameSaves: mergeGameSaves(incoming.gameSaves, existing.gameSaves)
     };
     saveAccountData.run(req.accountUser.id, JSON.stringify(data));
@@ -542,7 +554,7 @@ app.put('/api/profile/me', requireAccountToken, (req, res) => {
   const bio = typeof req.body?.bio === 'string' ? req.body.bio.trim().slice(0,160) : '';
   const avatar = typeof req.body?.avatar === 'string' ? req.body.avatar : '';
   if (displayName.length > 32 || bio.length > 160 || !validAvatar(avatar)) {
-    return res.status(400).json({ error:'Use a display name up to 32 characters, bio up to 160 characters, and PNG, JPEG, or WebP picture under 128 KB.' });
+    return res.status(400).json({ error:'Use a display name up to 32 characters, bio up to 160 characters, and PNG, JPEG, or WebP picture under 48 KB.' });
   }
   saveProfile.run(req.accountUser.id, displayName, bio, avatar);
   return res.json({ profile:publicProfile(findPublicUser.get(req.accountUser.username)), saved:true });

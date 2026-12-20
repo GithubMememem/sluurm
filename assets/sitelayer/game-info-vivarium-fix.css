@@ -1,92 +1,38 @@
-/* Game information page: remove the obsolete two-column rail layout.
-   Current markup has only the hero and tabbed content as direct children. */
-#view .game-detail-page{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:0!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:14px 0 48px!important;
-  overflow:visible!important;
-}
-#view .game-detail-page>.c52ce-module__yOwrXG__hero,
-#view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
-  display:block!important;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin-left:0!important;
-  margin-right:0!important;
-}
-#view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
-  padding-left:clamp(18px,3vw,48px)!important;
-  padding-right:clamp(18px,3vw,48px)!important;
-}
-#view .game-detail-page .c52ce-module__yOwrXG__pane,
-#view .game-detail-page .c52ce-module__yOwrXG__panelBody,
-#view .game-detail-page .game-detail-section,
-#view .game-detail-page .game-detail-related,
-#view .game-detail-page .cc60c-module__3gaoCG__row,
-#view .game-detail-page .cc60c-module__3gaoCG__track{
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-}
-#view .game-detail-page .cc60c-module__3gaoCG__track{
-  display:flex!important;
-  overflow-x:auto!important;
-  gap:14px!important;
-}
-#view .game-detail-page .game-detail-title-image{
-  display:block!important;
-  width:100%!important;
-}
-#view .game-detail-page .game-detail-title-logo{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:min(100%,640px)!important;
-  max-height:clamp(72px,10vw,140px)!important;
-  object-fit:contain!important;
-  object-position:left center!important;
-}
-@media(max-width:680px){
-  #view .game-detail-page{padding-top:8px!important}
-  #view .game-detail-page>.c52ce-module__yOwrXG__tabbed{
-    padding-left:14px!important;padding-right:14px!important;
-  }
-}
-
-
-/* Sluurm game detail: authoritative layout reset.
-   The detail root is itself the cc60c root; there is no nested root/sidebar. */
+/* Game and app detail pages — one source of truth for layout and title frames. */
 #view > .game-detail-page,
 #view .game-detail-page{
   display:block!important;
   position:relative!important;
+  box-sizing:border-box!important;
   float:none!important;
   clear:both!important;
-  box-sizing:border-box!important;
   width:100%!important;
   max-width:none!important;
   min-width:0!important;
   margin:0!important;
-  padding:0 0 48px!important;
+  padding:0 0 56px!important;
   grid-template-columns:none!important;
   grid-template-rows:none!important;
-  column-gap:0!important;
-  row-gap:0!important;
   gap:0!important;
   overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
 }
 #view .game-detail-page::before,
-#view .game-detail-page::after{
+#view .game-detail-page::after,
+#view .game-detail-page > .c52ce-module__yOwrXG__hero::before,
+#view .game-detail-page > .c52ce-module__yOwrXG__hero::after,
+#view .game-detail-page .game-detail-title-image::before,
+#view .game-detail-page .game-detail-title-image::after,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::before,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::after{
   content:none!important;
   display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
 }
 #view .game-detail-page > .c52ce-module__yOwrXG__hero,
 #view .game-detail-page > .c52ce-module__yOwrXG__tabbed{
@@ -100,17 +46,81 @@
   margin:0!important;
 }
 #view .game-detail-page > .c52ce-module__yOwrXG__hero{
-  min-height:clamp(440px,62vw,700px)!important;
-  height:min(74svh,760px)!important;
-  border-radius:0 0 22px 22px!important;
+  isolation:isolate!important;
+  height:min(76svh,760px)!important;
+  min-height:520px!important;
+  padding:clamp(110px,14vh,150px) clamp(24px,4vw,60px) 90px!important;
   overflow:hidden!important;
+  border:0!important;
+  border-radius:0 0 22px 22px!important;
+  outline:0!important;
+  box-shadow:none!important;
 }
-#view .game-detail-page > .c52ce-module__yOwrXG__tabbed{
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{
+  position:relative!important;
+  z-index:3!important;
+  display:block!important;
+  width:min(740px,78%)!important;
+  max-width:740px!important;
+  min-width:0!important;
+  margin:0!important;
   padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
 }
-#view .game-detail-page .c52ce-module__yOwrXG__tabs{
+#view .game-detail-page .game-detail-title-image,
+#view .game-detail-page .c52ce-module__yOwrXG__name{
+  display:block!important;
+  position:relative!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 0 16px!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  display:block!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,640px)!important;
+  max-height:clamp(68px,10vw,136px)!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 14px rgba(0,0,0,.22))!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__tabbed,
+#view .game-detail-page .c52ce-module__yOwrXG__tabs,
+#view .game-detail-page .c52ce-module__yOwrXG__pane,
+#view .game-detail-page .c52ce-module__yOwrXG__paneOn,
+#view .game-detail-page .c52ce-module__yOwrXG__panelBody,
+#view .game-detail-page .game-detail-content,
+#view .game-detail-page .game-detail-section,
+#view .game-detail-page .game-detail-related{
+  box-sizing:border-box!important;
   width:100%!important;
   max-width:none!important;
+  min-width:0!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__tabbed{padding:0!important}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs{
   padding-left:clamp(18px,3.2vw,52px)!important;
   padding-right:clamp(18px,3.2vw,52px)!important;
 }
@@ -119,31 +129,17 @@
 #view .game-detail-page .c52ce-module__yOwrXG__panelBody,
 #view .game-detail-page .game-detail-content{
   display:block!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
   margin:0!important;
-  padding-left:clamp(18px,3.2vw,52px)!important;
-  padding-right:clamp(18px,3.2vw,52px)!important;
 }
-#view .game-detail-page .game-detail-content{
-  padding-top:10px!important;
-  padding-bottom:64px!important;
-}
-#view .game-detail-page .game-detail-section{
+#view .game-detail-page .game-detail-content{padding:12px clamp(18px,3.2vw,52px) 64px!important}
+#view .game-detail-page .game-detail-section{display:block!important;margin:0!important}
+#view .game-detail-page .game-detail-related > .row,
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__row{
   display:block!important;
   width:100%!important;
   max-width:none!important;
   min-width:0!important;
-  margin:0!important;
-  box-sizing:border-box!important;
 }
-#view .game-detail-page .game-detail-related{
-  grid-column:auto!important;
-}
-#view .game-detail-page .game-detail-related > .row,
-#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__row,
 #view .game-detail-page .game-detail-related .row-scroll,
 #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{
   display:flex!important;
@@ -151,59 +147,17 @@
   width:100%!important;
   max-width:none!important;
   min-width:0!important;
-}
-#view .game-detail-page .game-detail-related .row-scroll,
-#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{
+  gap:14px!important;
   overflow-x:auto!important;
   overflow-y:hidden!important;
   padding-right:clamp(18px,3.2vw,52px)!important;
   scrollbar-width:thin!important;
 }
 #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
-  flex:0 0 calc((100% - 4 * 14px) / 5)!important;
+  flex:0 0 calc((100% - 4 * 14px)/5)!important;
   min-width:0!important;
 }
-#view .game-detail-page .game-detail-title-image{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  margin:0 0 15px!important;
-}
-#view .game-detail-page .game-detail-title-logo{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:min(100%,640px)!important;
-  max-height:clamp(70px,10vw,142px)!important;
-  object-fit:contain!important;
-  object-position:left center!important;
-}
-@media(max-width:900px){
-  #view .game-detail-page > .c52ce-module__yOwrXG__hero{
-    height:68svh!important;min-height:420px!important;
-  }
-  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
-    flex-basis:calc((100% - 2 * 12px) / 3)!important;
-  }
-}
-@media(max-width:600px){
-  #view .game-detail-page{padding-bottom:30px!important}
-  #view .game-detail-page > .c52ce-module__yOwrXG__hero{
-    height:68svh!important;min-height:390px!important;border-radius:0 0 16px 16px!important;
-  }
-  #view .game-detail-page .c52ce-module__yOwrXG__tabs,
-  #view .game-detail-page .c52ce-module__yOwrXG__pane,
-  #view .game-detail-page .c52ce-module__yOwrXG__paneOn,
-  #view .game-detail-page .c52ce-module__yOwrXG__panelBody,
-  #view .game-detail-page .game-detail-content{
-    padding-left:14px!important;padding-right:14px!important;
-  }
-  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
-    flex-basis:calc((100% - 12px) / 2)!important;
-  }
-  #view .game-detail-page .game-detail-title-logo{max-height:90px!important}
-}
-/* Non-game detail pages: remove any obsolete fixed side rail too. */
+/* Legacy detail-page shells are kept full width while the app migrates routes. */
 #view .detail-page,
 #view .detail-page .detail-wrap,
 #view .detail-page .detail-layout,
@@ -218,115 +172,24 @@
 #view .detail-page{display:block!important;grid-template-columns:none!important;margin:0!important;padding:0 0 48px!important}
 #view .detail-related{padding-left:clamp(16px,3vw,48px)!important;padding-right:0!important}
 #view .detail-related .row-scroll{overflow-x:auto!important}
-
-
-/* Dedicated game/app wordmarks only: keep the logo canvas genuinely transparent. */
-#view .game-detail-page .game-detail-title-logo{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:min(100%,640px)!important;
-  max-height:clamp(72px,10vw,140px)!important;
-  object-fit:contain!important;
-  object-position:left center!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  filter:drop-shadow(0 2px 14px rgba(0,0,0,.22))!important;
-}
-
-
-/* HARD REFRESH — detail page structure and ghost-box removal */
-#view > .game-detail-page,
-#view .game-detail-page{
-  display:block!important;position:relative!important;float:none!important;
-  width:100%!important;max-width:none!important;min-width:0!important;
-  margin:0!important;padding:0 0 56px!important;overflow:visible!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-}
-#view .game-detail-page > .c52ce-module__yOwrXG__hero{
-  display:block!important;position:relative!important;isolation:isolate!important;
-  box-sizing:border-box!important;width:100%!important;max-width:none!important;
-  min-width:0!important;height:min(76svh,760px)!important;min-height:520px!important;
-  margin:0!important;padding:clamp(110px,14vh,150px) clamp(24px,4vw,60px) 90px!important;
-  overflow:hidden!important;border:0!important;border-radius:0 0 22px 22px!important;
-  outline:0!important;box-shadow:none!important;
-}
-#view .game-detail-page > .c52ce-module__yOwrXG__hero::before,
-#view .game-detail-page > .c52ce-module__yOwrXG__hero::after,
-#view .game-detail-page .game-detail-title-image::before,
-#view .game-detail-page .game-detail-title-image::after,
-#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::before,
-#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::after{
-  content:none!important;display:none!important;box-shadow:none!important;
-}
-#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{
-  position:relative!important;z-index:3!important;display:block!important;
-  width:min(740px,78%)!important;max-width:740px!important;min-width:0!important;
-  margin:0!important;padding:0!important;background:transparent!important;
-  border:0!important;border-radius:0!important;outline:0!important;
-  box-shadow:none!important;backdrop-filter:none!important;
-}
-#view .game-detail-page .game-detail-title-image,
-#view .game-detail-page .c52ce-module__yOwrXG__name{
-  display:block!important;position:relative!important;width:max-content!important;
-  max-width:100%!important;min-height:0!important;height:auto!important;
-  margin:0 0 16px!important;padding:0!important;background:transparent!important;
-  border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
-  overflow:visible!important;
-}
-#view .game-detail-page .game-detail-title-logo{
-  display:block!important;position:static!important;width:auto!important;height:auto!important;
-  max-width:min(100%,640px)!important;max-height:clamp(68px,10vw,136px)!important;
-  object-fit:contain!important;object-position:left center!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-  outline:0!important;box-shadow:none!important;
-}
-#view .game-detail-page .c52ce-module__yOwrXG__tabbed,
-#view .game-detail-page .c52ce-module__yOwrXG__tabs,
-#view .game-detail-page .game-detail-content,
-#view .game-detail-page .game-detail-section{
-  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
-}
-#view .game-detail-page .game-detail-content{padding:12px clamp(18px,3.2vw,52px) 64px!important}
-#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{
-  flex:0 0 calc((100% - 4 * 14px)/5)!important;min-width:0!important;
-}
 @media(max-width:900px){
- #view .game-detail-page > .c52ce-module__yOwrXG__hero{min-height:450px!important;height:70svh!important}
- #view .game-detail-page .c52ce-module__yOwrXG__heroCopy{width:100%!important}
- #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:calc((100% - 2 * 12px)/3)!important}
+  #view .game-detail-page > .c52ce-module__yOwrXG__hero{min-height:450px!important;height:70svh!important}
+  #view .game-detail-page .c52ce-module__yOwrXG__heroCopy{width:100%!important}
+  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:calc((100% - 2 * 12px)/3)!important}
 }
 @media(max-width:600px){
- #view .game-detail-page > .c52ce-module__yOwrXG__hero{min-height:400px!important;height:68svh!important;padding:100px 16px 82px!important}
- #view .game-detail-page .game-detail-content{padding:10px 14px 40px!important}
- #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:calc((100% - 12px)/2)!important}
-}
-
-
-/* Game information title: no generated frame, background or pseudo-box around the title. */
-#view .game-detail-page .game-detail-title-image,
-#view .game-detail-page .c52ce-module__yOwrXG__name{
-  width:auto!important;
-  min-width:0!important;
-  max-width:100%!important;
-  background:transparent!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-}
-#view .game-detail-page .game-detail-title-image::before,
-#view .game-detail-page .game-detail-title-image::after,
-#view .game-detail-page .c52ce-module__yOwrXG__name::before,
-#view .game-detail-page .c52ce-module__yOwrXG__name::after,
-#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::before,
-#view .game-detail-page .c52ce-module__yOwrXG__heroCopy::after{
-  content:none!important;
-  display:none!important;
-}
-#view .game-detail-page .game-detail-title-logo{
-  background:transparent!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
+  #view .game-detail-page{padding-bottom:30px!important}
+  #view .game-detail-page > .c52ce-module__yOwrXG__hero{
+    min-height:400px!important;height:68svh!important;padding:100px 16px 82px!important;
+    border-radius:0 0 16px 16px!important;
+  }
+  #view .game-detail-page .c52ce-module__yOwrXG__tabs,
+  #view .game-detail-page .c52ce-module__yOwrXG__pane,
+  #view .game-detail-page .c52ce-module__yOwrXG__paneOn,
+  #view .game-detail-page .c52ce-module__yOwrXG__panelBody,
+  #view .game-detail-page .game-detail-content{
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  #view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:calc((100% - 12px)/2)!important}
+  #view .game-detail-page .game-detail-title-logo{max-height:90px!important}
 }
