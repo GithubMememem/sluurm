@@ -204,3 +204,75 @@
 @media(prefers-reduced-motion:reduce){
   #view .game-detail-page .c52ce-module__yOwrXG__paneOn{animation:none!important}
 }
+
+
+/* Current game-detail markup uses the c52ce hero/pane structure.
+   The old rail/main grid expected two children that no longer exist;
+   that stale first grid column was the empty rectangle. */
+#view .game-detail-page{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+#view .game-detail-page>.cc60c-module__3gaoCG__root{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__hero,
+#view .game-detail-page .c52ce-module__yOwrXG__tabbed{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .game-detail-page .game-detail-title-image{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 15px!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,640px)!important;
+  max-height:clamp(76px,11vw,150px)!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  filter:drop-shadow(0 3px 18px rgba(0,0,0,.32))!important;
+}
+#view .game-detail-page .game-detail-content{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:clamp(20px,3.5vw,52px)!important;
+  padding-right:clamp(20px,3.5vw,52px)!important;
+}
+#view .game-detail-page .game-detail-related,
+#view .game-detail-page .game-detail-versions-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__row,
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+@media(max-width:680px){
+  #view .game-detail-page .game-detail-content{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  #view .game-detail-page .game-detail-title-logo{
+    max-height:clamp(64px,17vw,104px)!important;
+  }
+}
