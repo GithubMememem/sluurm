@@ -819,7 +819,7 @@ function viewLibrary() {
     '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
 }
 function continuePlayedCard(item, useLogo) {
-  return '<div class="sluurm-continue-item">'+wideCard(item, true)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
+  return '<div class="sluurm-continue-item">'+wideCard(item, !!useLogo)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>';
 }
 function removeRecentPlayed(id) {
   const key=String(id||"");
