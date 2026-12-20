@@ -770,7 +770,7 @@ function viewHome() {
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
   Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
     const list = games.filter((item) => (item.genres || []).includes(genre));
-    rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => posterCard(item, true)).join(""), "");
+    rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
   });
   const featured = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
   return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><main class="cc60c-module__3gaoCG__main">' + rows + '</main></div></div></div></div>';
