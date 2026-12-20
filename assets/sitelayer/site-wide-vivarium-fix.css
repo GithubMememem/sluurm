@@ -1,0 +1,55 @@
+/* Site-wide Sluurm layout repair; loaded after vendored Vivarium modules and legacy overrides. */
+:root{--sluurm-page-gutter:clamp(18px,3vw,48px)}
+html,body{min-height:100%;background:#08090b!important}
+body.app{background:#08090b!important;color:#f5f5f6}
+#view{display:block!important;width:100%;max-width:none!important;min-height:calc(100svh - var(--bar-h,76px));overflow-x:clip!important}
+#view>.page,#view>section.page,#view .page,#view .detail-page,#view .catalog-page{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(22px,3vw,44px) var(--sluurm-page-gutter) 64px!important}
+#view .page-head{width:100%;max-width:none;margin:0 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+#view .page-head h1{margin:4px 0 6px;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.045em}
+#view .page-head p{margin:0}
+#view .catalog-genre-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+#view .catalog-genre-nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.78);font-size:12px;text-decoration:none;transition:background .2s ease,color .2s ease}
+#view .catalog-genre-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+#view .grid,#view .discover-results>.grid,#view #search-page-results>.grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))!important;align-items:start;gap:26px 18px!important;width:100%!important;max-width:none!important;margin:0!important}
+#view .grid>.cc60c-module__3gaoCG__tile,#view .sluurm-library-item,#view .sluurm-continue-item{width:100%;min-width:0;max-width:none}
+#view .sluurm-poster-tile .cc60c-module__3gaoCG__framePoster{display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;overflow:visible!important}
+#view .sluurm-poster-tile .cc60c-module__3gaoCG__clip{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;border-radius:16px!important;background:#17171a}
+#view .sluurm-poster-tile .art,#view .sluurm-poster-tile .art-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#view .sluurm-poster-tile .cc60c-module__3gaoCG__tileName{display:block!important;white-space:normal!important;overflow:hidden;text-overflow:ellipsis;line-height:1.35;margin-top:11px!important}
+#view .sluurm-poster-tile .cc60c-module__3gaoCG__tileSub{display:block;margin-top:4px!important;font-size:12px!important;color:rgba(255,255,255,.55)!important}
+#view .sluurm-library-item,#view .sluurm-continue-item{position:relative;min-width:0}
+#view .sluurm-library-item>.cc60c-module__3gaoCG__tile,#view .sluurm-continue-item>.cc60c-module__3gaoCG__tile{width:100%!important}
+#view .sluurm-library-remove,#view .sluurm-continue-remove{position:absolute;right:8px;top:8px;z-index:8}
+#view .discover-results,#view #search-page-results{width:100%;max-width:none}
+#view .search-page-field,#view .discover-filterbar{max-width:none;width:100%}
+#view .sluurm-vivarium-home{width:100%;max-width:none;overflow:hidden;background:#08090b}
+#view .sluurm-vivarium-home .cc60c-module__3gaoCG__main{width:100%;max-width:none!important;padding-inline:var(--sluurm-page-gutter)!important}
+#view .sluurm-vivarium-home .cc60c-module__3gaoCG__track{--cols:3.55;--gap:18px;--room:var(--sluurm-page-gutter);width:auto!important;max-width:none!important}
+#view .sluurm-vivarium-home .cc60c-module__3gaoCG__tileName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .sluurm-vivarium-home .cc60c-module__3gaoCG__feature{max-width:none}
+#view .game-detail-page{display:block!important;position:relative!important;isolation:isolate;float:none!important;clear:both!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 0 64px!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#view .game-detail-page>.cc60c-module__3gaoCG__panel,#view .game-detail-page>.c52ce-module__yOwrXG__hero{display:block!important;position:relative!important;isolation:isolate!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;float:none!important;height:clamp(560px,82svh,900px)!important;min-height:540px!important;margin:0!important;padding:clamp(110px,14vh,150px) var(--sluurm-page-gutter) 90px!important;overflow:hidden!important;clip-path:none!important;-webkit-clip-path:none!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+#view .game-detail-page>.cc60c-module__3gaoCG__panel::before,#view .game-detail-page>.cc60c-module__3gaoCG__panel::after,#view .game-detail-page>.c52ce-module__yOwrXG__hero::before,#view .game-detail-page>.c52ce-module__yOwrXG__hero::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{position:relative!important;z-index:3!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;width:min(680px,70%)!important;max-width:680px!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#view .game-detail-page .game-detail-title-image,#view .game-detail-page .c52ce-module__yOwrXG__name{display:block!important;position:relative!important;width:max-content!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0 0 8px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;overflow:visible!important}
+#view .game-detail-page .game-detail-title-logo{display:block!important;position:static!important;width:auto!important;height:auto!important;max-width:min(100%,520px)!important;max-height:clamp(68px,10vw,132px)!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important}
+#view .game-detail-page .c52ce-module__yOwrXG__overview{max-width:620px!important;line-height:1.55}
+#view .game-detail-page .game-detail-meta{display:flex;flex-wrap:wrap;gap:8px 14px}
+#view .game-detail-page .c52ce-module__yOwrXG__tabbed,#view .game-detail-page .c52ce-module__yOwrXG__tabs,#view .game-detail-page .c52ce-module__yOwrXG__pane,#view .game-detail-page .c52ce-module__yOwrXG__paneOn,#view .game-detail-page .c52ce-module__yOwrXG__panelBody,#view .game-detail-page .game-detail-content,#view .game-detail-page .game-detail-section{box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin-inline:0!important}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs{padding-inline:var(--sluurm-page-gutter)!important}
+#view .game-detail-page .game-detail-content{padding:18px var(--sluurm-page-gutter) 64px!important}
+#view .game-detail-page .game-detail-section{margin:0 0 34px!important}
+#view .game-detail-page .game-detail-related{width:100%;max-width:none;padding-left:var(--sluurm-page-gutter)}
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__track{display:flex!important;overflow-x:auto!important;width:100%!important}
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex:0 0 clamp(220px,24vw,340px)!important;min-width:0!important}
+#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__frame{aspect-ratio:16/9!important}
+#view .community-page-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.035)}
+#view .community-page-panel p{max-width:620px;margin:8px 0 0;color:rgba(255,255,255,.62)}
+#view .community-live-dot{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#70c58a;box-shadow:0 0 12px #70c58a66}
+#view .music-page .empty{max-width:620px;margin-inline:auto}
+#view .c5972-module__aNAOAq__snow{z-index:20;pointer-events:none!important}
+#view .c5972-module__aNAOAq__snow:before,#view .c5972-module__aNAOAq__snow:after{opacity:.22}
+@media(min-width:1600px){#view .grid,#view .discover-results>.grid,#view #search-page-results>.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))!important}}
+@media(max-width:900px){#view .grid,#view .discover-results>.grid,#view #search-page-results>.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))!important;gap:22px 14px!important}#view .game-detail-page>.cc60c-module__3gaoCG__panel,#view .game-detail-page>.c52ce-module__yOwrXG__hero{height:clamp(520px,72svh,720px)!important;min-height:500px!important}#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{width:min(100%,640px)!important}#view .community-page-panel{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){:root{--sluurm-page-gutter:15px}#view>.page,#view>section.page,#view .page,#view .detail-page,#view .catalog-page{padding-top:20px!important;padding-bottom:44px!important}#view .grid,#view .discover-results>.grid,#view #search-page-results>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}#view .game-detail-page>.cc60c-module__3gaoCG__panel,#view .game-detail-page>.c52ce-module__yOwrXG__hero{height:clamp(480px,70svh,640px)!important;min-height:460px!important;padding:100px 15px 72px!important}#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{width:100%!important}#view .game-detail-page .game-detail-title-logo{max-height:88px!important}#view .game-detail-page .game-detail-content{padding:14px 15px 42px!important}#view .game-detail-page .game-detail-related{padding-left:15px}#view .game-detail-page .game-detail-related .cc60c-module__3gaoCG__tile{flex-basis:72vw!important}}
+@media(prefers-reduced-motion:reduce){#view *,#view *::before,#view *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
