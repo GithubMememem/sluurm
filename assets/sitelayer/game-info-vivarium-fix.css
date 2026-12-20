@@ -363,3 +363,37 @@
     max-height:104px!important;
   }
 }
+
+
+/* The detail title is now a plain semantic h1, without Vivarium's generated
+   __name class. Keep it as a real, zero-chrome heading rather than contents. */
+#view .game-detail-page .heroCopy .game-detail-title-image,
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy .game-detail-title-image{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 0 4px!important;
+  padding:0!important;
+  color:inherit!important;
+  font:inherit!important;
+  line-height:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  clip-path:none!important;
+  overflow:visible!important;
+}
+#view .game-detail-page .game-detail-title-image::before,
+#view .game-detail-page .game-detail-title-image::after{
+  content:none!important;
+  display:none!important;
+}
