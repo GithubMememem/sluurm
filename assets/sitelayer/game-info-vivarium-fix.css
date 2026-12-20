@@ -218,3 +218,19 @@
 #view .detail-page{display:block!important;grid-template-columns:none!important;margin:0!important;padding:0 0 48px!important}
 #view .detail-related{padding-left:clamp(16px,3vw,48px)!important;padding-right:0!important}
 #view .detail-related .row-scroll{overflow-x:auto!important}
+
+
+/* Dedicated game/app wordmarks only: keep the logo canvas genuinely transparent. */
+#view .game-detail-page .game-detail-title-logo{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(100%,640px)!important;
+  max-height:clamp(72px,10vw,140px)!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 14px rgba(0,0,0,.22))!important;
+}
