@@ -113,6 +113,20 @@
 
 <link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-exact-home-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
+<style id="sluurm-browse-layout">
+/* Browse shelves use landscape artwork, not the movie-poster aspect ratio. */
+.sluurm-browse{padding:clamp(24px,4vw,64px) var(--pad,32px) 56px;max-width:none;min-width:0}
+.sluurm-browse-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 24px}
+.sluurm-browse-head h1{font-size:32px;line-height:1.15;font-weight:700;margin:0 0 6px}
+.sluurm-browse-head p{margin:0;color:#aaa;font-size:14px}
+.sluurm-browse-genres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 24px;padding:2px 0 8px}
+.sluurm-browse-genres a{flex:none;color:#ddd;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none}
+.sluurm-browse-genres a.active{background:#eee;color:#111}
+.sluurm-browse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:24px 16px;align-items:start}
+.sluurm-browse-grid .cc60c-module__3gaoCG__tile{min-width:0;width:100%;max-width:none}
+.sluurm-browse-grid .cc60c-module__3gaoCG__frame{width:100%;aspect-ratio:16/9}
+@media(max-width:600px){.sluurm-browse{padding:20px 16px 40px}.sluurm-browse-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -809,15 +823,17 @@ function skeleton(title) {
 }
 const failView = (title) => '<section class="page"><div class="page-head"><div><h1>' + esc(title) + '</h1></div></div><div class="empty">Couldn\'t load the list.<br>Check your connection and try again.<br><button class="btn btn-light" data-act="reload">Try again</button></div></section>';
 function viewList(type, genre) {
-  const label = type === "game" ? "Games" : "Apps";
-  const all = ITEMS.filter(item => item && item.type === type).slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
-  if (!all.length) return state.loading ? skeleton(label) : state.loadError ? failView(label) : '<section class="page catalog-page"><div class="empty">Nothing here yet.</div></section>';
-  const list = genre ? all.filter(item => (item.genres || []).includes(genre)) : all;
-  const heading = genre ? esc(genre) : label;
-  const back = genre ? '<a class="viewall back" href="#/games">' + ic("left","sm") + ' All games</a>' : '';
-  const genres = type === "game" ? [...new Set(all.flatMap(item => item.genres || []))].sort((a,b)=>a.localeCompare(b)) : [];
-  const genreNav = !genre && genres.length ? '<nav class="catalog-genre-nav" aria-label="Game genres">' + genres.map(value => '<a href="#/games/' + encodeURIComponent(value) + '">' + esc(value) + '</a>').join('') + '</nav>' : '';
-  return '<section class="page catalog-page"><div class="page-head"><div>' + back + '<span class="account-kicker">SLUURM / CATALOG</span><h1>' + heading + '</h1><p class="muted">' + list.length + (type === "game" ? ' games' : ' apps and services') + '</p></div></div>' + genreNav + gridOf(list, 'Nothing matches this category.') + '</section>';
+  const label=type==="game"?"Games":"Apps";
+  const all=ITEMS.filter(item=>item&&item.type===type).slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+  if(!all.length)return state.loading?skeleton(label):state.loadError?failView(label):'<section class="page"><div class="empty">Nothing here yet.</div></section>';
+  const list=genre?all.filter(item=>(item.genres||[]).includes(genre)):all;
+  const genres=[...new Set(all.flatMap(item=>item.genres||[]))].sort((a,b)=>a.localeCompare(b));
+  const heading=genre||label;
+  const base=type==="game"?"#/games":"#/apps";
+  const links='<a class="'+(!genre?'active':'')+'" href="'+base+'">All '+label.toLowerCase()+'</a>'+(type==="game"?genres.map(g=>'<a class="'+(genre===g?'active':'')+'" href="#/games/'+encodeURIComponent(g)+'">'+esc(g)+'</a>').join(""):"");
+  return '<section class="page catalog-page sluurm-browse"><header class="sluurm-browse-head"><div><h1>'+esc(heading)+'</h1><p>'+list.length+' '+(type==="game"?"games":"apps and services")+'</p></div></header>'+
+    '<nav class="sluurm-browse-genres" aria-label="Browse categories">'+links+'</nav>'+
+    '<div class="sluurm-browse-grid">'+(list.length?list.map(item=>wideCard(item,true)).join(""):'<div class="empty">Nothing matches this category.</div>')+'</div></section>';
 }
 
 function viewLibrary() {
