@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="mood" data-look="default" data-nav="frame" data-swirl="1" data-vt="1">
+<html lang="en" data-look="default" data-nav="frame" data-swirl="1" data-vt="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1289,16 +1289,12 @@ function parse() {
   return { name: h[0] || "home", arg };
 }
 
-const SLUURM_THEMES = [
- ["dark","Dark","linear-gradient(135deg,#090a0c,#292d32)","#e9edf0"],["onyx","Onyx","linear-gradient(135deg,#030405,#17191d)","#9da7b5"],["ash","Ash","linear-gradient(135deg,#25282d,#555b63)","#c5cbd1"],["midnight","Midnight","linear-gradient(135deg,#05070d,#18233c)","#829bff"],["mood","Mood","linear-gradient(135deg,#111315,#343b3b)","#b6d3c9"],["galaxy","Galaxy","linear-gradient(135deg,#100b26,#38275b)","#bd9bff"],["topography","Topography","linear-gradient(135deg,#0d1c1b,#31504a)","#a3d5c5"],["snow","Snow","linear-gradient(135deg,#dce4e9,#f8fafb)","#667d8d"],["silk","Silk","linear-gradient(135deg,#241f1b,#65584c)","#d9c4a8"],["lightrays","Light rays","linear-gradient(135deg,#101a25,#354b62)","#a8d5ff"],["sinya","Sinya","linear-gradient(135deg,#070c0b,#27332e)","#b3d4c2"],["youtube","YouTube","linear-gradient(135deg,#090909,#2a1111)","#ff3030"]
-];
-function appearancePrefs(){return ls.get("sluurm_appearance_v1",{theme:"mood",seasonal:true,tv:false})||{theme:"mood",seasonal:true,tv:false};}
-function applyAppearance(){const p=appearancePrefs(),valid=SLUURM_THEMES.some(t=>t[0]===p.theme)?p.theme:"mood";document.documentElement.dataset.sluurmTheme=valid;document.body.classList.toggle("sluurm-tv-mode",!!p.tv);const snow=document.querySelector(".c5972-module__aNAOAq__snow");if(snow)snow.hidden=p.seasonal===false;}
+function appearancePrefs(){return ls.get("sluurm_appearance_v1",{seasonal:true,tv:false})||{seasonal:true,tv:false};}
+function applyAppearance(){const p=appearancePrefs();document.documentElement.removeAttribute("data-sluurm-theme");document.body.classList.toggle("sluurm-tv-mode",!!p.tv);const snow=document.querySelector(".c5972-module__aNAOAq__snow");if(snow)snow.hidden=p.seasonal===false;}
 function viewAppearance(){
  const p=appearancePrefs();
- const themes=SLUURM_THEMES.map(t=>'<button type="button" class="appearance-theme" data-act="appearance-theme" data-theme="'+t[0]+'" aria-pressed="'+(p.theme===t[0]?'true':'false')+'"><span class="appearance-swatch" style="--swatch:'+t[2]+';--swatch-accent:'+t[3]+'"></span><span class="appearance-theme-name">'+t[1]+'<span class="check">'+ic("check","sm")+'</span></span></button>').join("");
  const option=(name,desc,key)=>'<div class="appearance-option"><span><b>'+name+'</b><small>'+desc+'</small></span><button type="button" class="appearance-switch" data-act="appearance-toggle" data-pref="'+key+'" aria-label="'+name+'" aria-pressed="'+(p[key]?'true':'false')+'"></button></div>';
- return '<section class="appearance-page"><div class="appearance-layout"><aside class="appearance-side"><h2>SETTINGS</h2><a href="#/account">'+ic("user","sm")+' Profile</a><a class="active" href="#/settings">'+ic("sun","sm")+' Appearance</a><a href="#/">'+ic("home","sm")+' Home</a></aside><div class="appearance-main"><header class="appearance-heading"><span class="account-kicker">SLUURM / SETTINGS</span><h1>Appearance</h1><p>Choose the look and feel of your Sluurm experience.</p></header><section class="appearance-section"><div class="appearance-topline"><div><h2>Theme</h2><p>Pick a theme for the whole site. Your choice is saved on this device.</p></div><span class="appearance-current">'+(SLUURM_THEMES.find(t=>t[0]===p.theme)?.[1]||"Mood")+'</span></div><div class="appearance-themes">'+themes+'</div></section><section class="appearance-section"><div class="appearance-section-head"><div><h2>Display options</h2><p>Adjust small details across Sluurm.</p></div></div>'+option("Seasonal decorations","Show the ambient seasonal effects across the site.","seasonal")+option("TV mode","Use larger controls and more space for couch-distance viewing.","tv")+'</section></div></div></section>';
+ return '<section class="appearance-page"><div class="appearance-layout"><aside class="appearance-side"><h2>SETTINGS</h2><a href="#/account">'+ic("user","sm")+' Profile</a><a class="active" href="#/settings">'+ic("sliders","sm")+' Display</a><a href="#/">'+ic("home","sm")+' Home</a></aside><div class="appearance-main"><header class="appearance-heading"><span class="account-kicker">SLUURM / SETTINGS</span><h1>Display</h1><p>Control a few display preferences for Sluurm.</p></header><section class="appearance-section"><div class="appearance-section-head"><div><h2>Display options</h2><p>Adjust small details across Sluurm.</p></div></div>'+option("Seasonal effects","Show the subtle ambient seasonal animation across the site.","seasonal")+option("TV mode","Use larger controls and more space for couch-distance viewing.","tv")+'</section></div></div></section>';
 }
 
 function viewCommunity() {
@@ -1448,7 +1444,6 @@ function onClick(e) {
     case "pick": state.dd[id] = t.dataset.v; closeDD(); if (id === "ver.channel") { const c = BY_ID[parse().arg]; $("#ver-list").innerHTML = versionsHTML(c); $(".dd.pill .dd-btn").firstChild.nodeValue = t.textContent; } else paint(false); break;
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
     case "hero": setHero(+t.dataset.i); break;
-    case "appearance-theme": { const p=appearancePrefs(); p.theme=t.dataset.theme; ls.set("sluurm_appearance_v1",p); applyAppearance(); paint(false); break; }
     case "appearance-toggle": { const p=appearancePrefs(), key=t.dataset.pref; p[key]=!p[key]; ls.set("sluurm_appearance_v1",p); applyAppearance(); paint(false); break; }
     case "discover-random": {
       const list = discoverFilteredItems();
