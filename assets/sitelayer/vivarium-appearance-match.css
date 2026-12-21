@@ -34,13 +34,3 @@ body.sluurm-tv-mode #view .cc60c-module__3gaoCG__head h2{font-size:26px!importan
 body.sluurm-tv-mode #view .cc60c-module__3gaoCG__tileName{font-size:18px!important}
 body.sluurm-tv-mode #view .cc60c-module__3gaoCG__track{--gap:22px}
 
-/* Keep the normal wide card format for games and apps. Only explicit poster
-   cards use the vertical movie/TV artwork ratio. */
-.sluurm-vivarium-home .cc60c-module__3gaoCG__track .cc60c-module__3gaoCG__frame{aspect-ratio:16/9!important}
-.sluurm-vivarium-home .cc60c-module__3gaoCG__track .cc60c-module__3gaoCG__framePoster,
-.sluurm-vivarium-home .cc60c-module__3gaoCG__track .sluurm-poster-tile .cc60c-module__3gaoCG__frame{aspect-ratio:2/3!important}
-.sluurm-vivarium-home .cc60c-module__3gaoCG__clip{transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease}
-.sluurm-vivarium-home .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.36)}
-.sluurm-vivarium-home .cc60c-module__3gaoCG__art-img{transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .4s ease}
-.sluurm-vivarium-home .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__art-img{transform:scale(1.035)}
-@media(prefers-reduced-motion:reduce){.sluurm-vivarium-home .cc60c-module__3gaoCG__clip,.sluurm-vivarium-home .cc60c-module__3gaoCG__art-img{transition:none!important}.sluurm-vivarium-home .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__art-img{transform:none!important}}
