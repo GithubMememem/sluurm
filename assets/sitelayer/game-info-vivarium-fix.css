@@ -396,3 +396,49 @@
   content:none!important;
   display:none!important;
 }
+
+
+/* December 20 repair: remove the transparent full-hero overlay that was
+   reading as an empty rectangle. Keep contrast on the artwork itself. */
+#view .game-detail-page > .c52ce-module__yOwrXG__hero.cc60c-module__3gaoCG__panel::after{
+  content:none!important;
+  display:none!important;
+}
+#view .game-detail-page > .c52ce-module__yOwrXG__hero .cc60c-module__3gaoCG__art-img{
+  filter:brightness(.76) saturate(.94)!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy,
+#view .game-detail-page .game-detail-title-image{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+#view .game-detail-page .game-detail-title-image{
+  width:max-content!important;
+  max-width:100%!important;
+  min-height:0!important;
+  padding:0!important;
+}
+#view .game-detail-page .game-detail-title-image::before,
+#view .game-detail-page .game-detail-title-image::after{
+  content:none!important;
+  display:none!important;
+}
+#view .game-detail-page .game-detail-related{scroll-margin-top:88px!important}
+#view .sluurm-vivarium-home .row-scroll>p.muted{
+  display:flex!important;align-items:center!important;min-height:76px!important;width:100%!important;
+  padding:16px 18px!important;border:1px solid rgba(255,255,255,.075)!important;
+  border-radius:12px!important;background:rgba(255,255,255,.025)!important;
+  color:rgba(255,255,255,.48)!important;font-size:12px!important;
+}
+.sluurm-home-footer{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;
+  width:100%!important;padding:28px clamp(18px,4vw,56px) 34px!important;
+  border-top:1px solid rgba(255,255,255,.075)!important;color:rgba(255,255,255,.48)!important;font-size:11px!important;
+}
+.sluurm-home-footer>a:first-child{color:rgba(255,255,255,.88)!important;font-weight:700!important}
+.sluurm-home-footer a:hover{color:#fff!important}
+.sluurm-home-footer-note{margin-left:auto!important;color:rgba(255,255,255,.35)!important}
+@media(max-width:600px){.sluurm-home-footer{padding:24px 16px!important}.sluurm-home-footer-note{width:100%;margin-left:0!important}}
