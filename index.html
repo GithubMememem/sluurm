@@ -127,6 +127,13 @@
 .sluurm-browse-grid .cc60c-module__3gaoCG__frame{width:100%;aspect-ratio:16/9}
 @media(max-width:600px){.sluurm-browse{padding:20px 16px 40px}.sluurm-browse-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}}
 </style>
+<style id="sluurm-detail-layout">
+.sluurm-detail-info{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px 24px;align-items:start}
+.sluurm-detail-cover{width:140px;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#171717}
+.sluurm-detail-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.sluurm-detail-info .game-detail-facts{min-width:0}
+@media(max-width:768px){.sluurm-detail-info{grid-template-columns:96px minmax(0,1fr);gap:12px}.sluurm-detail-cover{width:96px}.sluurm-detail-info .game-detail-facts{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -954,12 +961,12 @@ function viewGameDetail(it) {
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Game information">'+tabs+
     '<i class="c52ce-module__yOwrXG__ink" aria-hidden="true" style="opacity:1;transform:translateX(14px);width:82px"></i></nav>'+
     '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
-    '<section class="game-detail-section game-detail-overview-card" id="game-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this game</h2></div></div>'+
+    '<section class="game-detail-section game-detail-overview-card" id="game-overview"><div class="game-detail-section-heading"><div><h2>About this game</h2></div></div>'+
     '<p class="game-detail-about">'+esc(it.desc||"Explore this title and launch it from Sluurm.")+'</p>'+
     '<div class="game-detail-save-card"><div><span class="game-detail-save-label">CLOUD SAVE</span><b>'+(signedIn?(cloud?"Progress stored on your account":"Ready for your first checkpoint"):"Sign in to keep progress across devices")+'</b><small>'+(signedIn?"Sluurm checks this game’s browser save data while you play.":"Your game history and supported save data follow your Sluurm account.")+'</small></div><button type="button" data-act="game-cloud-sync" data-id="'+it.id+'">'+(signedIn?"Sync now":"Sign in")+'</button></div></section>'+
     (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(item => wideCard(item, true)).join(""),"No similar games yet.")+'</section>':"")+
     (it.media?'<section class="game-detail-section" id="game-media"><div class="game-detail-section-heading"><div><span>MEDIA</span><h2>Game media</h2></div></div><a href="'+esc(it.media)+'" target="_blank" rel="noopener noreferrer" class="game-detail-media-link">'+ic("play")+'<span>Open trailer or screenshots</span>'+ic("right","sm")+'</a></section>':"")+
-    '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></section>'+
+    '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="sluurm-detail-info"><div class="sluurm-detail-cover">'+imageMarkup(it.cover||it.backdrop,"","lazy","")+'</div><div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></div></section>'+
     (it.versions&&it.versions.length?'<section class="game-detail-section game-detail-versions-card" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':"")+
     '</div></div></section></section>';
 }
