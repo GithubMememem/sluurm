@@ -1,0 +1,114 @@
+/* Final Vivarium-aligned Library, profile and typography layer.
+   Uses Sluurm's existing data, cards and Vivarium production stylesheet. */
+:root{
+  --font-body:"Geist",Arial,sans-serif!important;
+  --font-label:"Geist",Arial,sans-serif!important;
+  --sluurm-font:"Geist",Arial,sans-serif;
+}
+html,body,button,input,select,textarea,#header,#header *,#view,#view *,
+#community-dock-root,#community-dock-root *,#community-popover-root,#community-popover-root *{
+  font-family:"Geist",Arial,sans-serif!important;
+}
+#view h1,#view h2,#view h3,#view .page-head h1,#view .page-head h2,
+#view .profile-identity h1,#view .library-section-head h2,
+#view .cc60c-module__3gaoCG__featureName{
+  font-family:"Geist",Arial,sans-serif!important;
+  font-synthesis:none;
+}
+/* Library: editorial collection header and spacious title shelves. */
+#view .library-page{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:calc(var(--bar-h,76px) + 34px) clamp(18px,3vw,48px) 72px!important;
+}
+#view .library-page>.page-head{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  gap:22px!important;margin:0 0 34px!important;padding:0 0 24px!important;
+  border-bottom:1px solid rgba(255,255,255,.105)!important;
+}
+#view .library-page>.page-head .account-kicker{
+  display:block!important;margin:0 0 10px!important;color:rgba(255,255,255,.43)!important;
+  font-size:10px!important;font-weight:650!important;letter-spacing:.17em!important;
+}
+#view .library-page>.page-head h1{
+  margin:0!important;color:#fff!important;font-size:clamp(34px,4.2vw,52px)!important;
+  font-weight:650!important;line-height:1!important;letter-spacing:-.06em!important;
+}
+#view .library-page>.page-head p{margin:12px 0 0!important;color:rgba(255,255,255,.5)!important;font-size:13px!important}
+#view .library-page .library-section{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:30px!important}
+#view .library-page .library-section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;margin:0 0 15px!important;padding:0 0 12px!important;
+  border-bottom:1px solid rgba(255,255,255,.09)!important;
+}
+#view .library-page .library-section-head h2{
+  margin:0!important;color:#f5f5f5!important;font-size:18px!important;
+  font-weight:620!important;letter-spacing:-.035em!important;
+}
+#view .library-page .library-section-head>span{
+  display:grid!important;place-items:center!important;min-width:27px!important;height:27px!important;
+  padding:0 8px!important;border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:999px!important;background:rgba(255,255,255,.045)!important;
+  color:rgba(255,255,255,.66)!important;font-size:11px!important;font-variant-numeric:tabular-nums!important;
+}
+#view .library-page .library-grid{
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))!important;
+  align-items:start!important;gap:22px 16px!important;width:100%!important;margin:0!important;
+}
+#view .library-page .library-grid>*{min-width:0!important;width:100%!important;max-width:none!important}
+#view .library-page .sluurm-library-item{position:relative!important;min-width:0!important;width:100%!important}
+#view .library-page .sluurm-library-item .cc60c-module__3gaoCG__tile{
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+#view .library-page .sluurm-library-remove{
+  position:absolute!important;z-index:8!important;top:9px!important;right:9px!important;
+  display:grid!important;place-items:center!important;width:30px!important;height:30px!important;
+  border:1px solid rgba(255,255,255,.17)!important;border-radius:50%!important;
+  background:rgba(8,8,8,.68)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  opacity:0!important;transition:opacity .18s ease,background .18s ease!important;
+}
+#view .library-page .sluurm-library-item:hover .sluurm-library-remove,
+#view .library-page .sluurm-library-remove:focus-visible{opacity:1!important}
+#view .library-page .sluurm-library-remove:hover{background:#f03000!important}
+#view .library-page .library-empty{
+  display:grid!important;justify-items:center!important;gap:10px!important;
+  width:min(620px,100%)!important;margin:72px auto 0!important;padding:54px 26px!important;
+  border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important;
+  text-align:center!important;-webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
+}
+#view .library-page .library-empty h2{margin:0!important;font-size:22px!important;letter-spacing:-.04em!important}
+#view .library-page .library-empty p{max-width:400px!important;margin:0 0 10px!important;color:rgba(255,255,255,.55)!important;font-size:13px!important;line-height:1.65!important}
+/* Public profiles: retain the existing profile data/actions, refine the Vivarium-style card. */
+#view .public-profile-page{
+  min-height:calc(100svh - var(--bar-h,76px))!important;
+  padding-top:calc(var(--bar-h,76px) + 54px)!important;
+}
+#view .public-profile-page>.public-profile-cover{
+  height:min(52vh,430px)!important;
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(225,235,235,.16),transparent 62%),
+    linear-gradient(180deg,rgba(8,8,8,.08),rgba(8,8,8,.34) 55%,#080808 100%)!important;
+}
+#view .public-profile-card{
+  border-color:rgba(255,255,255,.13)!important;
+  background:linear-gradient(155deg,rgba(25,27,29,.94),rgba(11,12,13,.91))!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#view .public-profile-card .profile-identity h1{
+  font-family:"Geist",Arial,sans-serif!important;font-weight:650!important;
+  font-size:clamp(28px,4vw,38px)!important;letter-spacing:-.055em!important;
+}
+#view .public-profile-card .public-profile-handle,
+#view .public-profile-card .public-profile-joined,
+#view .public-profile-card .public-profile-bio,
+#view .public-profile-card .public-profile-actions button,
+#view .public-profile-card .public-profile-actions a{
+  font-family:"Geist",Arial,sans-serif!important;
+}
+@media(max-width:700px){
+  #view .library-page{padding:calc(var(--bar-h,66px) + 22px) 16px 48px!important}
+  #view .library-page>.page-head{margin-bottom:25px!important;padding-bottom:18px!important}
+  #view .library-page .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 10px!important}
+  #view .library-page .sluurm-library-remove{opacity:1!important;width:28px!important;height:28px!important}
+}
