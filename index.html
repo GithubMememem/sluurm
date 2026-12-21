@@ -134,6 +134,22 @@
 .sluurm-detail-info .game-detail-facts{min-width:0}
 @media(max-width:768px){.sluurm-detail-info{grid-template-columns:96px minmax(0,1fr);gap:12px}.sluurm-detail-cover{width:96px}.sluurm-detail-info .game-detail-facts{grid-column:1/-1}}
 </style>
+<style id="sluurm-detail-repair">
+/* Keep the existing Geist typography and shared theme. */
+.game-detail-page {min-width:0;max-width:100%;overflow:visible}
+.game-detail-page .c52ce-module__yOwrXG__hero {position:relative;isolation:isolate;overflow:hidden;min-height:clamp(360px,43vw,580px);display:flex;align-items:flex-end}
+.game-detail-page .c52ce-module__yOwrXG__tallArt {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.game-detail-page .c52ce-module__yOwrXG__hero::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,9,12,.94),rgba(8,9,12,.58) 48%,rgba(8,9,12,.12)),linear-gradient(0deg,#101116,transparent 75%)}
+.game-detail-page .c52ce-module__yOwrXG__heroCopy {position:relative;width:min(100%,720px);padding:clamp(20px,4vw,52px);box-sizing:border-box}
+.game-detail-page .game-detail-title-image {font-size:clamp(32px,5vw,64px);line-height:1.08;overflow-wrap:anywhere}
+.game-detail-page .game-detail-title-logo {max-width:100%;max-height:120px;object-fit:contain}
+.game-detail-page .c52ce-module__yOwrXG__ink {display:none}
+.game-detail-page .c52ce-module__yOwrXG__tabs {display:flex;overflow-x:auto;gap:12px;position:relative}
+.game-detail-page .c52ce-module__yOwrXG__tab {flex:0 0 auto}
+.game-detail-page .game-detail-content {min-width:0;overflow-wrap:anywhere}
+.game-detail-page .game-detail-section {scroll-margin-top:100px}
+@media(max-width:600px){.game-detail-page .c52ce-module__yOwrXG__hero {min-height:380px}.game-detail-page .c52ce-module__yOwrXG__heroCopy {padding:20px}.game-detail-page .cc60c-module__3gaoCG__acts {flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -783,7 +799,7 @@ function viewHome() {
   if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(item => wideCard(item, true)).join(""), "Updated games and apps will appear here.");
   const appShelf = apps.slice().sort(byUpdated).slice(0, 30);
-  rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.");
+  rows = rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.") + rows;
 
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
