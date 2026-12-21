@@ -110,9 +110,8 @@
 <!-- Removed the Sluurm-only layout overrides so the captured Vivarium component CSS controls the homepage. -->
 
 
-<style id="sluurm-vivarium-snow-and-hitbox">.c5972-module__aNAOAq__snow{z-index:9998;pointer-events:none!important;user-select:none;position:fixed;inset:0;overflow:hidden}.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{content:"";position:absolute;inset:-110% 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 24px 36px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 112px 84px,#fff 98%,transparent),radial-gradient(2px 2px at 190px 145px,#fff 98%,transparent),radial-gradient(1px 1px at 270px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 340px 118px,#fff 98%,transparent);background-size:390px 220px;opacity:.58;animation:sluurm-viv-snow-fall 18s linear infinite}.c5972-module__aNAOAq__snow:after{background-size:510px 280px;opacity:.32;animation-duration:27s;animation-delay:-11s}@keyframes sluurm-viv-snow-fall{to{transform:translate3d(35px,110vh,0)}}@media(prefers-reduced-motion:reduce){.c5972-module__aNAOAq__snow:before,.c5972-module__aNAOAq__snow:after{animation:none}}
-</style><link rel="stylesheet" href="assets/sitelayer/vivarium-home-match.css?v=20261220-vivarium-poster-rails-6">
-<link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-display-cleanup-2">
+
+<link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-exact-home-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
 </head>
 <body>
@@ -673,7 +672,7 @@ const appCard = (it, useLogo) => {
 
 function secHead(title, viewAll) {
   return '<div class="sec-head cc60c-module__3gaoCG__head"><h2 class="sec-title">' + title + '</h2><div class="sec-tools cc60c-module__3gaoCG__headEnd">' +
-    (viewAll ? '<a class="viewall cc60c-module__3gaoCG__see" href="' + viewAll + '">View more ' + ic("right", "sm") + '</a>' : '') +
+    (viewAll ? '<a class="viewall cc60c-module__3gaoCG__see" href="' + viewAll + '">View all ' + ic("right", "sm") + '</a>' : '') +
     '<button class="arrow cc60c-module__3gaoCG__arrow" data-act="row" data-dir="-1" aria-label="Scroll left" disabled>' + ic("left") + '</button><button class="arrow cc60c-module__3gaoCG__arrow" data-act="row" data-dir="1" aria-label="Scroll right">' + ic("right") + '</button></div></div>';
 }
 const rowSection = (head, cards, none) => '<section class="row cc60c-module__3gaoCG__row" data-row>' + head + '<div class="row-scroll cc60c-module__3gaoCG__track">' + (cards || '<p class="muted">' + none + '</p>') + '</div></section>';
@@ -716,22 +715,26 @@ function heroHTML(feat) {
   const items = feat.slice(0, 5);
   const art = items.map((it, i) => {
     const src = it.backdrop || it.cover;
-    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide slide-bg" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
+    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
     if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
     return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
   }).join("");
-  const copies = items.map((it, i) =>
-    '<div class="cc60c-module__3gaoCG__featureCopy slide-body' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
-    '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + it.id + '"><span class="cc60c-module__3gaoCG__featureName hero-h">' + esc(it.title) + '</span></a>' +
-    metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
-    '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + it.id + '">' + ic("play") + ' ' + verb(it) + '</button>' +
-    '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + it.id + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + it.id + '" aria-label="Details">' + ic("info") + '</a></span></div></div>'
-  ).join("");
+  const copies = items.map((it, i) => {
+    const logo = titleLogo(it);
+    const title = logo
+      ? '<img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">'
+      : '<span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span>';
+    return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
+      '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + esc(it.id) + '">' + title + '</a>' +
+      metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
+      '<div class="cc60c-module__3gaoCG__acts" style="position:relative"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>' +
+      '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + esc(it.id) + '" aria-label="Details">' + ic("info") + '</a></span></div></div>';
+  }).join("");
   const segments = items.map((it, i) =>
     '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
   return '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide">' +
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide" aria-label="Featured games">' +
     art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section>';
 }
 function trendItems(p) {
@@ -748,26 +751,54 @@ function viewHome() {
   const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
-  const continueItems = recentPlays.length ? recentPlays.map(item => continuePlayedCard(item, true)).join("") : "";
-  let rows = rowSection(secHead("Continue Playing", "#/history"), continueItems, "Play a game and it will appear here.");
   const topGames = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,10);
-  rows += rowSection(secHead("Top 10 games", "#/games"), topGames.map((item,i)=>'<div class="sluurm-top-card"><span class="sluurm-top-rank">'+String(i+1).padStart(2,"0")+'</span>'+wideCard(item,true)+'</div>').join(""), "Games will appear here.");
+
+  let rows = "";
+  if (recentPlays.length) {
+    rows += rowSection(secHead("Continue Playing", "#/history"), recentPlays.map(item => continuePlayedCard(item, true)).join(""), "");
+  }
   rows += trendingRow("r1");
   const picks = recommendedGames();
   if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(item => wideCard(item, true)).join(""), "Updated games and apps will appear here.");
   const appShelf = apps.slice().sort(byUpdated).slice(0, 30);
   rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.");
+
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
-  Object.keys(genreCounts).filter(genre => genreCounts[genre] >= 3).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
-    const list = games.filter((item) => (item.genres || []).includes(genre));
-    rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
-  });
+  Object.keys(genreCounts).filter(genre => genreCounts[genre] >= 3)
+    .sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b))
+    .forEach((genre) => {
+      const list = games.filter((item) => (item.genres || []).includes(genre));
+      rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
+    });
+
   const markedFeatured = games.filter(item => item.featured === true);
   const featured = (markedFeatured.length ? markedFeatured : games)
     .slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div><footer class="sluurm-home-footer"><a href="#/">Sluurm</a><span>·</span><a href="#/games">Games</a><span>·</span><a href="#/apps">Apps</a><span>·</span><a href="#/library">Library</a><span class="sluurm-home-footer-note">A place for the things you play.</span></footer></div>';
+
+  const quickLinks = [
+    { href: "#/library", title: "My Library", detail: Lib.items().length + " saved items", mark: "＋" },
+    { href: "#/history", title: "Continue Playing", detail: recentPlays.length ? recentPlays.length + " recently played" : "Your recent games", mark: "↗" },
+    { href: "#/apps", title: "Apps & services", detail: apps.length + " available", mark: "⌘" }
+  ];
+  const quickBox = '<section class="cc60c-module__3gaoCG__box"><div class="cc60c-module__3gaoCG__boxHead"><h3>Your Sluurm</h3></div><ol class="cc60c-module__3gaoCG__entries">' +
+    quickLinks.map(link => '<li><a class="cc60c-module__3gaoCG__ranked" href="' + link.href + '"><span class="cc60c-module__3gaoCG__numeral">' + link.mark + '</span><span class="cc60c-module__3gaoCG__entryText"><span class="cc60c-module__3gaoCG__entryName">' + link.title + '</span><span class="cc60c-module__3gaoCG__sub"><span>' + link.detail + '</span></span></span></a></li>').join("") +
+    '</ol></section>';
+
+  const topBox = '<section class="cc60c-module__3gaoCG__box"><div class="cc60c-module__3gaoCG__boxHead"><h3>Top 10 games</h3><a class="cc60c-module__3gaoCG__see" href="#/games">View all ' + ic("right", "sm") + '</a></div><ol class="cc60c-module__3gaoCG__entries">' +
+    topGames.map((item, i) => {
+      const src = mediaCandidates(item.cover || item.backdrop)[0] || "";
+      const bg = src ? ' style="background-image:url(&quot;' + esc(src) + '&quot;)"' : "";
+      return '<li><a class="cc60c-module__3gaoCG__ranked' + (i === 0 ? ' cc60c-module__3gaoCG__rankedTop' : '') + '" href="#/item/' + esc(item.id) + '"><span class="cc60c-module__3gaoCG__rankBg"' + bg + '></span><span class="cc60c-module__3gaoCG__numeral">' + (i + 1) + '</span><span class="cc60c-module__3gaoCG__entryText"><span class="cc60c-module__3gaoCG__entryName">' + esc(item.title) + '</span><span class="cc60c-module__3gaoCG__sub">' + (item.rating ? '<span class="cc60c-module__3gaoCG__gold">' + ic("star", "sm") + rate(item) + '</span>' : '') + '<span>' + esc(item.year || "Game") + '</span><span>' + esc((item.genres || ["Game"])[0]) + '</span></span></span></a></li>';
+    }).join("") +
+    '</ol></section>';
+
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
+    heroHTML(featured) +
+    '<div class="cc60c-module__3gaoCG__body cc60c-module__3gaoCG__flow"><aside class="cc60c-module__3gaoCG__side">' + quickBox + topBox + '</aside>' +
+    '<div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>' +
+    '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2026 Sluurm</p></footer></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
