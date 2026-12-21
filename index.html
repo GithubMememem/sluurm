@@ -685,7 +685,6 @@ function refreshYearOptions() {
 }
 Object.assign(state.dd, { "r1.type": "game", "r1.year": "all", "r2.type": "app", "r2.year": "all", "ver.channel": "all", "home.popular": "all" });
 refreshYearOptions();
-const HERO_MS = 8000;
 
 /* ---------- small components ---------- */
 function dd(id, opts, val, pill) {
@@ -1428,7 +1427,7 @@ function setHero(i) {
   });
   segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
   clearTimeout(state.heroTimer);
-  if (copies.length > 1) state.heroTimer = setTimeout(() => setHero(i + 1), HERO_MS);
+  state.heroTimer = null;
 }
 function updateArrows(sc) {
   const w = sc.closest("[data-row]"); if (!w) return;
