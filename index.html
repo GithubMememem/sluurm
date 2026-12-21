@@ -778,7 +778,7 @@ function viewHome() {
     .slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
 
   const quickLinks = [
-    { href: "#/library", title: "My Library", detail: Lib.items().length + " saved items", mark: "＋" },
+    { href: "#/library", title: "My Library", detail: Lib.get().length + " saved items", mark: "＋" },
     { href: "#/history", title: "Continue Playing", detail: recentPlays.length ? recentPlays.length + " recently played" : "Your recent games", mark: "↗" },
     { href: "#/apps", title: "Apps & services", detail: apps.length + " available", mark: "⌘" }
   ];
