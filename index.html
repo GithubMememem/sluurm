@@ -103,7 +103,7 @@
 </style>
 <link rel="stylesheet" href="assets/vivarium/current-production.css?v=20261220-oPabGreI1WjPKVN1gmMyk">
 <link rel="stylesheet" href="assets/sitelayer/header-vivarium.css?v=20261215-source-menus-5">
-<link rel="stylesheet" href="assets/sitelayer/game-info-vivarium-fix.css?v=20261220-sitewide-pass-4">
+<link rel="stylesheet" href="assets/sitelayer/game-info-vivarium-fix.css?v=20261220-invisible-box-and-detail-fix-1">
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261219-chat-account-cleanup-2">
 <link rel="stylesheet" href="assets/sitelayer/interface-recovery.css?v=20261215-source-notifications-6">
 <link rel="stylesheet" href="assets/sitelayer/sluurm-uploaded-source.css?v=20261215-vivarium-controls-5">
@@ -183,7 +183,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const assets = () => window.ASSETS || {};
 const rate = (it) => (it.rating || 0).toFixed(1);
 const verb = (it) => (it.type === "game" ? "Play" : "Open");
-const kindOf = (it) => (it.type === "game" ? "Game" : "App");
+const kindOf = (it) => { const genre=(it.genres||[]).find(g=>g&&g!=="Games"&&g!=="Apps & Services"); return genre || (it.type === "game" ? "Game" : "App"); };
 const fmtDate = (s) => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
 const byUpdated = (a, b) => String(b.updated || "").localeCompare(String(a.updated || ""));
 const RECENT_PLAY_KEY = "sluurm.recently-played.v1";
@@ -612,7 +612,7 @@ function artBg(it, k) {
   if (k === "poster") return "background:radial-gradient(120% 75% at 85% 8%,hsl(" + h + " 72% 36% / .95),transparent 62%),radial-gradient(85% 65% at 8% 100%,hsl(" + h2 + " 60% 24% / .9),transparent 70%),linear-gradient(165deg,hsl(" + h + " 45% 13%),hsl(" + h + " 40% 5%))";
   return "background:radial-gradient(70% 110% at 78% 30%,hsl(" + h + " 70% 34% / .95),transparent 66%),radial-gradient(60% 90% at 12% 90%,hsl(" + h2 + " 60% 22% / .85),transparent 70%),linear-gradient(120deg,hsl(" + h + " 42% 11%),hsl(" + h + " 38% 5%))";
 }
-const mono = (it) => esc(it.title.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
+const mono = (it) => esc(it.title);
 function art(it, k, shift) {
   const x = shift ? Object.assign({}, it, { hue: (hueOf(it) + shift) % 360 }) : it;
   const artOverrides = { "1-on-1-soccer-1": "https://media.plix.gg/flash/game-thumbs/1-on-1-soccer/960.webp?v=1781866397532", "1-on-1-tennis-2": "https://www.playfg.com/assets/covers/1-on-1-tennis.webp" };
@@ -661,7 +661,7 @@ function cardTitle(it, useLogo) {
     '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">' +
     '<b class="cc60c-module__3gaoCG__tileName sluurm-title-fallback" hidden>' + esc(it.title) + '</b></span>';
 }
-const cardYear = (it, label) => esc(label || (it.type === "game" ? "Game" : "App")) + (it.year ? ' · ' + esc(it.year) : "");
+const cardYear = (it, label) => { const genre=(it.genres||[]).find(g=>g&&g!=="Games"&&g!=="Apps & Services"); return esc(label || genre || (it.type === "game" ? "Game" : "App")) + (it.year ? ' · ' + esc(it.year) : ""); };
 const wideCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">' + art(it, "wide") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it) + '</span></article>';
 const posterCard = (it, useLogo) => '<article class="cc60c-module__3gaoCG__tile sluurm-poster-tile"><span class="cc60c-module__3gaoCG__frame cc60c-module__3gaoCG__framePoster"><span class="cc60c-module__3gaoCG__clip">' + art(it, "poster") + '</span><a class="cc60c-module__3gaoCG__cover inherited-css" draggable="false" href="#/item/' + esc(it.id) + '" aria-label="' + esc(it.title) + '"></a></span>' + cardTitle(it, !!useLogo) + '<span class="cc60c-module__3gaoCG__tileSub">' + cardYear(it) + '</span></article>';
 const appCard = (it, useLogo) => {
@@ -760,14 +760,14 @@ function viewHome() {
   rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.");
   const genreCounts = {};
   games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
-  Object.keys(genreCounts).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
+  Object.keys(genreCounts).filter(genre => genreCounts[genre] >= 3).sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b)).forEach((genre) => {
     const list = games.filter((item) => (item.genres || []).includes(genre));
     rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
   });
   const markedFeatured = games.filter(item => item.featured === true);
   const featured = (markedFeatured.length ? markedFeatured : games)
     .slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>';
+  return '<div class="pageFade sluurm-vivarium-home"><div class="c5972-module__aNAOAq__snow" aria-hidden="true"></div><div class="cc60c-module__3gaoCG__root">' + heroHTML(featured) + '<div class="cc60c-module__3gaoCG__body"><div class="cc60c-module__3gaoCG__flow"><div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div><footer class="sluurm-home-footer"><a href="#/">Sluurm</a><span>·</span><a href="#/games">Games</a><span>·</span><a href="#/apps">Apps</a><span>·</span><a href="#/library">Library</a><span class="sluurm-home-footer-note">A place for the things you play.</span></footer></div>';
 }
 
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
@@ -1469,7 +1469,7 @@ function onClick(e) {
     }
     case "game-detail-scroll": {
       const target = $("#" + t.dataset.target);
-      if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      if (target) { const top=target.getBoundingClientRect().top+window.scrollY-88; window.scrollTo({top:Math.max(0,top),behavior:"smooth"}); }
       const nav=t.closest(".c52ce-module__yOwrXG__tabs");
       if(nav){
         const buttons=$(".c52ce-module__yOwrXG__tab",nav);
