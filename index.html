@@ -150,7 +150,20 @@
 .game-detail-page .game-detail-section {scroll-margin-top:100px}
 @media(max-width:600px){.game-detail-page .c52ce-module__yOwrXG__hero {min-height:380px}.game-detail-page .c52ce-module__yOwrXG__heroCopy {padding:20px}.game-detail-page .cc60c-module__3gaoCG__acts {flex-wrap:wrap}}
 </style>
-</head>
+<style id="sluurm-home-repair">
+/* Home shelves must have a real scrollport, with room for card content. */
+.sluurm-discovery{min-width:0;display:block;margin-bottom:32px}
+.sluurm-discovery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sluurm-discovery-heading h2{margin:0;font-size:24px;font-weight:600}
+.sluurm-discovery-heading a{display:inline-flex;align-items:center;gap:4px;color:inherit;opacity:.75}
+.cc60c-module__3gaoCG__main,.cc60c-module__3gaoCG__row{min-width:0}
+.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{display:flex;align-items:stretch;gap:16px;overflow-x:auto;overflow-y:hidden;max-width:100%;height:auto;min-height:0;padding:4px 2px 12px;box-sizing:border-box;scroll-padding-inline:2px}
+.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{flex:0 0 clamp(170px,19vw,260px);min-width:0;height:auto;overflow:visible;box-sizing:border-box}
+.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__frame{display:block;position:relative;width:100%;height:auto;aspect-ratio:16/9}
+.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__clip{display:block;position:absolute;inset:0;overflow:hidden}
+.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tileSub{position:static;display:block}
+@media(max-width:600px){.cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{flex-basis:160px}}
+</style></head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
 <div id="__next">
@@ -832,7 +845,7 @@ function viewHome() {
     '</ol></section>';
 
   return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
-    heroHTML(featured) +
+    '<section class="sluurm-discovery"><div class="sluurm-discovery-heading"><h2>Discover</h2><a href="#/discover">Explore all ' + ic("right", "sm") + '</a></div>' + heroHTML(featured) + '</section>' +
     '<div class="cc60c-module__3gaoCG__body cc60c-module__3gaoCG__flow"><aside class="cc60c-module__3gaoCG__side">' + quickBox + topBox + '</aside>' +
     '<div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>' +
     '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2026 Sluurm</p></footer></div>';
