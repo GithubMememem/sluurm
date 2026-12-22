@@ -466,6 +466,106 @@
 }
 </style>
 
+
+<style id="sluurm-sidebar-and-search-fix">
+/* Desktop: persistent left navigation rail */
+@media (min-width: 901px){
+ #header.ccb9e-module__45KE7q__bar{
+  position:fixed!important;z-index:1200!important;inset:14px auto 14px 14px!important;
+  transform:none!important;width:78px!important;min-width:78px!important;height:auto!important;
+  min-height:0!important;padding:12px 8px!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:16px!important;border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:18px!important;background:rgba(13,15,15,.78)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.2)!important;backdrop-filter:blur(24px) saturate(1.2)!important;
+  box-shadow:0 12px 44px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.04)!important;
+ }
+ #header .sluurm-brand{display:flex!important;justify-content:center!important;align-items:center!important;min-height:44px!important;margin:0!important}
+ #header .sluurm-brand span{display:none!important}
+ #header .sluurm-brand-image{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ #header .ccb9e-module__45KE7q__links{
+  position:static!important;inset:auto!important;width:100%!important;min-width:0!important;
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:6px!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
+ }
+ #header .ccb9e-module__45KE7q__link{
+  display:flex!important;min-height:54px!important;width:100%!important;box-sizing:border-box!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  padding:7px 2px!important;border:1px solid transparent!important;border-radius:11px!important;
+  font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;color:rgba(255,255,255,.64)!important;
+ }
+ #header .ccb9e-module__45KE7q__linkOn,#header .ccb9e-module__45KE7q__link.active{
+  background:rgba(255,255,255,.11)!important;border-color:rgba(255,255,255,.07)!important;color:#fff!important;
+ }
+ #header .ccb9e-module__45KE7q__linkIcon svg{width:19px!important;height:19px!important}
+ #header .sluurm-tools{
+  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-end!important;gap:8px!important;width:100%!important;min-width:0!important;margin-top:auto!important;
+ }
+ #header .sluurm-vivarium-search{display:block!important;position:relative!important;flex:0 0 auto!important;width:100%!important;min-width:0!important}
+ #header .sluurm-search-trigger{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;
+  width:100%!important;min-width:0!important;height:42px!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.1)!important;border-radius:11px!important;
+  background:rgba(255,255,255,.055)!important;color:#fff!important;
+ }
+ #header .sluurm-search-trigger>span:first-child{display:none!important}
+ #header .sluurm-search-trigger svg{width:18px!important;height:18px!important}
+ #header .sluurm-tools .sluurm-chat-slot,#header .sluurm-tools .c3531-module__jbLzUW__bellSlot,
+ #header .sluurm-tools .sluurm-account-wrap{display:flex!important;justify-content:center!important}
+ #header .sluurm-search-panel{
+  position:fixed!important;top:auto!important;right:auto!important;left:104px!important;bottom:24px!important;
+  width:min(390px,calc(100vw - 126px))!important;z-index:2000!important;
+ }
+ #view{width:calc(100% - 112px)!important;margin-left:112px!important;padding-left:0!important;box-sizing:border-box!important}
+ #view .pageFade{min-width:0!important}
+ #tabs{display:none!important}
+}
+/* Search remains a clear, usable control on every viewport */
+#header .sluurm-search-panel[hidden]{display:none!important}
+#header .sluurm-search-panel{overflow:hidden!important}
+#header .sluurm-search-field{display:flex!important;align-items:center!important;gap:10px!important;min-height:50px!important;padding:0 13px!important}
+#header .sluurm-search-field input{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;height:44px!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;font-size:14px!important;opacity:1!important}
+#header .sluurm-search-field input::placeholder{color:rgba(255,255,255,.48)!important}
+#header .sluurm-search-field [data-act="search-close"]{display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;padding:0!important}
+#header .sluurm-search-panel .s-res{display:block;max-height:52vh!important;overflow:auto!important}
+#header .sluurm-search-panel .s-res[hidden]{display:none!important}
+@media(max-width:900px){
+ #header.ccb9e-module__45KE7q__bar{
+  position:fixed!important;z-index:1200!important;inset:10px 10px auto 10px!important;
+  transform:none!important;width:auto!important;min-width:0!important;height:auto!important;min-height:56px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;padding:7px 10px!important;border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:16px!important;background:rgba(13,15,15,.82)!important;
+  -webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
+ }
+ #header .sluurm-brand{display:flex!important;align-items:center!important;flex:0 0 auto!important}
+ #header .sluurm-brand span{display:inline!important}
+ #header .sluurm-brand-image{width:30px!important;height:30px!important;flex-basis:30px!important}
+ #header .ccb9e-module__45KE7q__links{
+  position:static!important;display:flex!important;flex:1 1 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;
+  width:auto!important;padding:0!important;border:0!important;background:transparent!important;overflow-x:auto!important;
+ }
+ #header .ccb9e-module__45KE7q__link{display:flex!important;flex-direction:row!important;min-height:36px!important;padding:0 8px!important;font-size:11px!important}
+ #header .ccb9e-module__45KE7q__linkIcon svg{width:15px!important;height:15px!important}
+ #header .sluurm-tools{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:5px!important;width:auto!important;margin:0!important}
+ #header .sluurm-vivarium-search{display:block!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important}
+ #header .sluurm-search-trigger{display:flex!important;width:42px!important;min-width:42px!important;height:40px!important;justify-content:center!important;padding:0!important}
+ #header .sluurm-search-trigger>span:first-child{display:none!important}
+ #header .sluurm-search-panel{position:fixed!important;top:76px!important;right:12px!important;left:auto!important;bottom:auto!important;width:min(390px,calc(100vw - 24px))!important}
+ #view{width:100%!important;margin-left:0!important;padding-left:0!important}
+}
+@media(max-width:560px){
+ #header.ccb9e-module__45KE7q__bar{inset:7px 7px auto 7px!important;gap:5px!important;padding:6px!important}
+ #header .sluurm-brand span{display:none!important}
+ #header .ccb9e-module__45KE7q__link{padding:0 6px!important;font-size:10px!important}
+ #header .ccb9e-module__45KE7q__linkIcon{display:none!important}
+ #header .sluurm-tools .sluurm-chat-slot,#header .sluurm-tools .c3531-module__jbLzUW__bellSlot{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
