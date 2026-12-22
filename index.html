@@ -1971,15 +1971,20 @@ let homeHeroRequest=0;
 async function refreshHomeHero(){
   const seq=++homeHeroRequest;
   const local=ITEMS.filter(x=>x&&(x.type==="game"||x.type==="app")).map(x=>({...x,label:x.type==="game"?"Game":"App"}));
-  const cachedMovies=watchReadCache("movie").slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||"Movie",type:"movie",label:"Movie",year:x.year||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||"movie")})).filter(x=>x.id);
-  const cachedShows=watchReadCache("series").slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||"Series",type:"show",label:"Series",year:x.year||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||"show")})).filter(x=>x.id);
+  const fetchWatch=async kind=>{
+    const cached=watchReadCache(kind);if(cached.length)return cached;
+    try{const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top?skip=0",{headers:{accept:"application/json"}});if(!response.ok)return [];const data=await response.json();const list=Array.isArray(data.metas)?data.metas:[];if(list.length)watchWriteCache(kind,list);return list;}catch{return [];}
+  };
+  const [movies,shows]=await Promise.all([fetchWatch("movie"),fetchWatch("series")]);
   await loadLocalManga();
   if(seq!==homeHeroRequest||parse().name!=="home")return;
+  const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
   const hostedManga=mangaLibrary.slice(0,8).map(x=>({id:x.id,title:x.title,type:"manga",label:"Manga",year:x.year||"",backdrop:x.backdrop||x.cover||"",desc:x.description||"",hue:hashHue(x.title||"manga")}));
-  const all=[...local,...cachedMovies,...cachedShows,...hostedManga];
-  const seen=new Set(),mixed=all.filter(x=>x.id&&!seen.has(x.type+":"+x.id)&&seen.add(x.type+":"+x.id));
-  const featured=mixed.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)).slice(0,7);
-  const section=$(".sluurm-discovery");if(section&&featured.length)section.innerHTML=heroHTML(featured).replace(/^<h1[^>]*>/,"<h1 class=\"srOnly\">Sluurm</h1>");
+  const groups=[local.slice(0,8),convert(movies,"movie","Movie"),convert(shows,"show","Series"),hostedManga];
+  const all=[],seen=new Set();
+  for(let i=0;i<Math.max(...groups.map(g=>g.length),0);i++)for(const group of groups){const item=group[i];if(item&&item.id&&!seen.has(item.type+":"+item.id)){seen.add(item.type+":"+item.id);all.push(item);}}
+  const featured=all.slice(0,7);
+  const section=$(".sluurm-discovery");if(section&&featured.length)section.innerHTML=heroHTML(featured);
   if(featured.length)setHero(0);
 }
 function setHero(i) {
