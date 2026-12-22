@@ -242,42 +242,54 @@
   <link rel="stylesheet" href="./vivarium-compatible.css?v=1">
 
 <style id="sluurm-vidarium">
-.watch-page{width:min(1480px,100%);margin:0 auto;padding:112px clamp(18px,3vw,44px) 64px}
-.watch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.watch-page{width:min(1480px,100%);margin:0 auto;padding:154px clamp(18px,3vw,44px) 64px}
+.watch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
 .watch-head h1{margin:5px 0 8px;font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.045em}
 .watch-head p{margin:0;color:var(--text-muted,rgba(255,255,255,.58));font-size:13px}
-.watch-builder{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:18px;border:1px solid #ffffff17;border-radius:16px;background:rgba(255,255,255,.035);backdrop-filter:blur(18px)}
-.watch-fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-.watch-field{display:grid;gap:7px;min-width:0}
-.watch-field label{font-size:10px;font-weight:700;letter-spacing:.08em;color:#ffffffa6}
-.watch-field input,.watch-field select{width:100%;height:43px;padding:0 12px;border:1px solid #ffffff1c;border-radius:9px;background:#111;color:#fff;font-size:13px;outline:0}
-.watch-field input:focus,.watch-field select:focus{border-color:#ffffff70}
-.watch-builder .btn{height:43px;min-height:43px}
-.watch-help{margin:12px 2px 0;color:var(--text-muted);font-size:11px;line-height:1.6}
-.watch-help a{text-decoration:underline;text-underline-offset:3px}
-.watch-shelf{margin-top:38px}
+.watch-switch{display:flex;gap:6px;width:max-content;padding:4px;margin:0 0 20px;border:1px solid #ffffff16;border-radius:999px;background:#ffffff08}
+.watch-switch a{display:flex;align-items:center;justify-content:center;min-width:92px;padding:9px 17px;border-radius:999px;color:#ffffff9c;font-size:12px;font-weight:650}
+.watch-switch a.active{background:#f1f1f1;color:#111}
+.watch-search{display:flex;align-items:center;gap:11px;width:min(560px,100%);height:48px;padding:0 15px;margin:0 0 22px;border:1px solid #ffffff20;border-radius:12px;background:rgba(255,255,255,.055);backdrop-filter:blur(16px)}
+.watch-search>span{display:flex;color:#ffffff8c}
+.watch-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px}
+.watch-search input::placeholder{color:#ffffff68}
+.watch-search kbd{padding:3px 7px;border:1px solid #ffffff20;border-radius:5px;color:#ffffff70;font-size:10px}
+.watch-search-state{display:flex;align-items:center;gap:10px;padding:26px 4px;color:var(--text-muted);font-size:13px}
+.watch-title-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.watch-title-card{display:block;min-width:0;color:inherit;text-decoration:none}
+.watch-title-art{position:relative;display:block;overflow:hidden;aspect-ratio:2/3;border:1px solid #ffffff17;border-radius:11px;background:#171717;box-shadow:0 12px 34px #0003}
+.watch-title-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.watch-title-card:hover .watch-title-art img{transform:scale(1.035)}
+.watch-title-play{position:absolute;right:10px;bottom:10px;display:grid;width:34px;height:34px;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#111b;color:white;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}
+.watch-title-card:hover .watch-title-play,.watch-title-card:focus-visible .watch-title-play{opacity:1;transform:none}
+.watch-no-poster{display:grid;width:100%;height:100%;place-items:center;color:#ffffff55;font-size:12px;letter-spacing:.12em}
+.watch-title-copy{display:block;padding:10px 2px 0}
+.watch-title-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:650}
+.watch-title-copy small{display:block;overflow:hidden;margin-top:4px;color:var(--text-muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.watch-shelf{margin-top:42px}
 .watch-shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .watch-shelf-head h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.03em}
 .watch-history{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .watch-card{min-width:0;overflow:hidden;border:1px solid #ffffff15;border-radius:13px;background:#ffffff06}
-.watch-card-art{display:block;aspect-ratio:16/9;background:#171717 center/cover no-repeat}
+.watch-card-art{display:block;overflow:hidden;aspect-ratio:2/3;background:#171717}
+.watch-card-art img{width:100%;height:100%;object-fit:cover}
 .watch-card-copy{padding:12px}
 .watch-card-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .watch-card-copy small{display:block;margin-top:5px;color:var(--text-muted);font-size:11px}
 .watch-card-actions{display:flex;gap:8px;margin-top:12px}
 .watch-card-actions a,.watch-card-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0a;font-size:11px}
 .watch-card-actions a{background:#f2f2f2;color:#111;border-color:#f2f2f2;font-weight:700}
-.watch-player-page{width:min(1600px,100%);margin:0 auto;padding:96px clamp(12px,2.4vw,34px) 54px}
+.watch-empty{padding:22px 18px;border:1px solid #ffffff14;border-radius:13px;color:var(--text-muted);font-size:13px;background:#ffffff04}
+.watch-player-page{width:min(1600px,100%);margin:0 auto;padding:132px clamp(12px,2.4vw,34px) 54px}
 .watch-player-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
 .watch-player-top a{color:#ffffffb5;font-size:12px}
 .watch-player-top a:hover{color:#fff}
 .watch-player-title{font-size:14px;font-weight:650}
-.watch-player-wrap{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 150px);min-height:260px;border:1px solid #ffffff18;border-radius:14px;background:#050505;box-shadow:0 24px 80px #0008}
+.watch-player-wrap{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);min-height:260px;border:1px solid #ffffff18;border-radius:14px;background:#050505;box-shadow:0 24px 80px #0008}
 .watch-player-wrap iframe{display:block;width:100%;height:100%;border:0;background:#050505}
 .watch-player-note{margin:13px 2px 0;color:var(--text-muted);font-size:11px;line-height:1.6}
-.watch-empty{padding:24px;border:1px solid #ffffff14;border-radius:13px;color:var(--text-muted);font-size:13px;background:#ffffff04}
-@media(max-width:760px){.watch-builder{grid-template-columns:1fr}.watch-fields{grid-template-columns:1fr 1fr}.watch-builder>.btn{width:100%}.watch-player-wrap{min-height:220px;max-height:none}.watch-player-page{padding-top:86px}}
-@media(max-width:420px){.watch-fields{grid-template-columns:1fr 1fr}.watch-history{grid-template-columns:1fr 1fr;gap:10px}.watch-card-copy{padding:9px}}
+@media(max-width:760px){.watch-page{padding-top:120px}.watch-player-page{padding-top:104px}.watch-title-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:17px 11px}.watch-player-wrap{min-height:220px;max-height:none}.watch-title-play{opacity:1;transform:none}}
+@media(max-width:420px){.watch-history{grid-template-columns:1fr 1fr;gap:10px}.watch-card-copy{padding:9px}.watch-switch a{min-width:82px}}
 </style>
 
 </head>
@@ -1532,34 +1544,70 @@ function saveVidariumHistory(items){
   try { localStorage.setItem(VIDARIUM_WATCH_KEY,JSON.stringify(items.slice(0,60))); } catch {}
 }
 function vidariumWatchKey(x){ return [x.kind,x.id,x.season||0,x.episode||0].join(":"); }
-function openVidarium(){
-  const kind=$("#vidarium-kind")?.value||"movie", id=String($("#vidarium-id")?.value||"").trim();
-  if(!/^\\d{1,12}$/.test(id)){toast("Enter a valid TMDB ID.");$("#vidarium-id")?.focus();return;}
-  const season=Math.max(1,Number($("#vidarium-season")?.value)||1), episode=Math.max(1,Number($("#vidarium-episode")?.value)||1);
-  go("#/watch/"+kind+"/"+id+(kind==="tv"?"/"+season+"/"+episode:""));
+
+let vidariumSearchTimer=0, vidariumSearchSequence=0;
+function openVidarium(kind,id,season,episode){
+  const validId = /^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(String(id||""));
+  if(!["movie","tv"].includes(kind)||!validId)return;
+  const s=Math.max(1,Number(season)||1), e=Math.max(1,Number(episode)||1);
+  go("#/watch/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+s+"/"+e:""));
+}
+function vidariumTitleCard(item,kind){
+  const id=String(item.id||"");
+  if(!/^tt[0-9]{5,12}$/.test(id))return "";
+  const poster=item.i&&typeof item.i.imageUrl==="string"&&item.i.imageUrl.startsWith("https://m.media-amazon.com/images/")?item.i.imageUrl:"";
+  const title=esc(item.l||"Untitled"), year=esc(item.y||item.yr||""), sub=esc(item.s||"");
+  const href="#/watch/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/1/1":"");
+  return '<a class="watch-title-card" href="'+href+'"><span class="watch-title-art">'+(poster?'<img src="'+esc(poster)+'" alt="" loading="lazy">':'<span class="watch-no-poster">SLUURM</span>')+'<span class="watch-title-play">'+ic("play","sm")+'</span></span><span class="watch-title-copy"><b>'+title+'</b><small>'+year+(sub?" · "+sub:"")+'</small></span></a>';
+}
+async function searchVidariumTitles(query,kind){
+  const box=$("#vidarium-results");if(!box)return;
+  const q=String(query||"").trim();
+  if(!q){box.innerHTML='<div class="watch-empty">Search by title to find a '+(kind==="tv"?"show":"movie")+'.</div>';return;}
+  const seq=++vidariumSearchSequence;
+  box.innerHTML='<div class="watch-search-state"><span class="spinner"></span> Searching titles…</div>';
+  try{
+    const first=q[0].toLowerCase();
+    const url="https://v2.sg.media-imdb.com/suggestion/"+encodeURIComponent(first)+"/"+encodeURIComponent(q)+".json";
+    const response=await fetch(url,{headers:{accept:"application/json"}});
+    if(!response.ok)throw new Error("Title search returned "+response.status);
+    const data=await response.json();
+    if(seq!==vidariumSearchSequence||!$("#vidarium-results"))return;
+    const results=(Array.isArray(data.d)?data.d:[]).filter(item=>{
+      if(!item||!/^tt[0-9]{5,12}$/.test(String(item.id||"")))return false;
+      const qid=String(item.qid||"").toLowerCase();
+      return kind==="tv"?["tvseries","tvminiseries","tvspecial"].includes(qid):["movie","tvmovie"].includes(qid);
+    }).slice(0,24);
+    box.innerHTML=results.length?'<div class="watch-title-grid">'+results.map(item=>vidariumTitleCard(item,kind)).join("")+'</div>':'<div class="watch-empty">No '+(kind==="tv"?"shows":"movies")+' found for “'+esc(q)+'”. Try another title.</div>';
+  }catch(error){
+    if(seq!==vidariumSearchSequence)return;
+    box.innerHTML='<div class="watch-empty">Title search could not load right now. Check your connection and try again.</div>';
+  }
 }
 function viewVidarium(){
   const parts=String(parse().arg||"").split("/").filter(Boolean);
   const kind=parts[0]==="tv"?"tv":parts[0]==="movie"?"movie":"";
   const id=kind?String(parts[1]||""):"";
-  if(kind && /^\d{1,12}$/.test(id)){
+  if(kind && /^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id)){
     const season=kind==="tv"?Math.max(1,Number(parts[2])||1):0;
     const episode=kind==="tv"?Math.max(1,Number(parts[3])||1):0;
     const key=vidariumWatchKey({kind,id,season,episode});
     const saved=vidariumHistory().find(x=>vidariumWatchKey(x)===key);
-    const src="https://vidarium.st/embed/"+kind+"/"+id+(kind==="tv"?"/"+season+"/"+episode:"")+"?radius=12&color=eeeeee&back=close"+(saved&&saved.time>0?"&t="+Math.floor(saved.time):"");
-    const label=kind==="tv"?"TV · S"+season+" E"+episode:"Movie";
-    return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/watch">← Back to Movies &amp; TV</a><span class="watch-player-title">'+label+' · TMDB #'+esc(id)+'</span></div><div class="watch-player-wrap"><iframe id="vidarium-player" src="'+esc(src)+'" title="Vidarium video player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-player-note">Playback is provided by Vidarium. Your recent position is saved in this browser so you can continue watching here.</p></section>';
+    const src="https://vidarium.st/embed/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+season+"/"+episode:"")+"?radius=12&color=eeeeee&back=close"+(saved&&saved.time>0?"&t="+Math.floor(saved.time):"");
+    const label=kind==="tv"?"Show · S"+season+" E"+episode:"Movie";
+    return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/watch/'+(kind==="tv"?"shows":"movies")+'">← Back to '+(kind==="tv"?"Shows":"Movies")+'</a><span class="watch-player-title">'+label+'</span></div><div class="watch-player-wrap"><iframe id="vidarium-player" src="'+esc(src)+'" title="Vidarium video player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-player-note">Playback by Vidarium · Progress is saved in Continue Watching.</p></section>';
   }
-  const items=vidariumHistory().filter(x=>!x.ended).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const section=parts[0]==="shows"?"tv":"movie";
+  const items=vidariumHistory().filter(x=>x.kind===section&&!x.ended).sort((a,b)=>(b.updated||0)-(a.updated||0));
   const cards=items.length?items.map(x=>{
-    const art=typeof x.poster==="string"&&/^https:\/\/image\.tmdb\.org\//.test(x.poster)?' style="background-image:url(&quot;'+esc(x.poster)+'&quot;)"':"";
-    const title=esc(x.title||((x.kind==="tv"?"TV":"Movie")+" · TMDB #"+x.id));
+    const poster=typeof x.poster==="string"&&(x.poster.startsWith("https://m.media-amazon.com/images/")||x.poster.startsWith("https://image.tmdb.org/"))?x.poster:"";
+    const title=esc(x.title||((x.kind==="tv"?"Show":"Movie")+" · "+x.id));
     const href="#/watch/"+x.kind+"/"+encodeURIComponent(x.id)+(x.kind==="tv"?"/"+(x.season||1)+"/"+(x.episode||1):"");
     const progress=x.duration>0?Math.max(0,Math.min(100,Math.round((x.time/x.duration)*100))):0;
-    return '<article class="watch-card"><a class="watch-card-art" href="'+href+'"'+art+' aria-label="Resume '+title+'"></a><div class="watch-card-copy"><b>'+title+'</b><small>'+(x.kind==="tv"?"S"+(x.season||1)+" · E"+(x.episode||1)+" · ":"")+progress+'% watched</small><div class="watch-card-actions"><a href="'+href+'">Continue</a><button type="button" data-act="vidarium-remove" data-key="'+esc(vidariumWatchKey(x))+'">Remove</button></div></div></article>';
-  }).join(""):'<div class="watch-empty">Your watch history will appear here after you start a movie or show.</div>';
-  return '<section class="watch-page"><header class="watch-head"><div><span class="account-kicker">SLUURM · VIDARIUM</span><h1>Movies &amp; TV</h1><p>Pick up where you left off or open a title by its TMDB ID.</p></div><a class="btn btn-glass" href="https://vidarium.st/docs" target="_blank" rel="noopener noreferrer">Player info ↗</a></header><form class="watch-builder" id="vidarium-form"><div class="watch-fields"><div class="watch-field"><label for="vidarium-kind">TYPE</label><select id="vidarium-kind"><option value="movie">Movie</option><option value="tv">TV show</option></select></div><div class="watch-field"><label for="vidarium-id">TMDB ID</label><input id="vidarium-id" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 76600" required></div><div class="watch-field"><label for="vidarium-season">SEASON</label><input id="vidarium-season" type="number" min="1" max="99" value="1"></div><div class="watch-field"><label for="vidarium-episode">EPISODE</label><input id="vidarium-episode" type="number" min="1" max="999" value="1"></div></div><button class="btn btn-light" type="submit">Open player '+ic("play","sm")+'</button></form><p class="watch-help">Enter a movie or TV show TMDB ID. You can find a title using <a href="https://vidarium.st/build" target="_blank" rel="noopener noreferrer">Vidarium’s title builder</a>, then paste its ID here.</p><section class="watch-shelf"><div class="watch-shelf-head"><h2>Continue Watching</h2><span class="muted">'+items.length+' saved</span></div><div class="watch-history">'+cards+'</div></section></section>';
+    return '<article class="watch-card"><a class="watch-card-art" href="'+href+'">'+(poster?'<img src="'+esc(poster)+'" alt="" loading="lazy">':"")+'</a><div class="watch-card-copy"><b>'+title+'</b><small>'+(x.kind==="tv"?"S"+(x.season||1)+" · E"+(x.episode||1)+" · ":"")+progress+'% watched</small><div class="watch-card-actions"><a href="'+href+'">Continue</a><button type="button" data-act="vidarium-remove" data-key="'+esc(vidariumWatchKey(x))+'">Remove</button></div></div></article>';
+  }).join(""):'<div class="watch-empty">Nothing here yet. Titles you start watching will appear here.</div>';
+  const heading=section==="tv"?"Shows":"Movies";
+  return '<section class="watch-page"><header class="watch-head"><div><span class="account-kicker">SLUURM · VIDARIUM</span><h1>'+heading+'</h1><p>Find something to watch by searching its title.</p></div></header><nav class="watch-switch" aria-label="Choose movies or shows"><a class="'+(section==="movie"?"active":"")+'" href="#/watch/movies">Movies</a><a class="'+(section==="tv"?"active":"")+'" href="#/watch/shows">Shows</a></nav><label class="watch-search"><span>'+ic("search")+'</span><input id="vidarium-search" type="search" placeholder="Search '+(section==="tv"?"shows":"movies")+'…" autocomplete="off" spellcheck="false"><kbd>↵</kbd></label><div id="vidarium-results" aria-live="polite"><div class="watch-empty">Search by title to find a '+(section==="tv"?"show":"movie")+'. No TMDB IDs needed.</div></div><section class="watch-shelf"><div class="watch-shelf-head"><h2>Continue Watching</h2><span class="muted">'+items.length+' saved</span></div><div class="watch-history">'+cards+'</div></section></section>';
 }
 function handleVidariumMessage(event){
   if(event.origin!=="https://vidarium.st"||!event.data||event.data.type!=="vidarium")return;
@@ -1568,7 +1616,7 @@ function handleVidariumMessage(event){
   if(data.event==="close"){go("#/watch");return;}
   const parts=String(route.arg||"").split("/");
   const kind=parts[0], id=String(parts[1]||"");
-  if(!["movie","tv"].includes(kind)||String(data.id)!==id||data.kind!==kind)return;
+  if(!["movie","tv"].includes(kind)||data.kind!==kind||(/^[0-9]{1,12}$/.test(id)&&String(data.id)!==id))return;
   const season=kind==="tv"?Number(data.season||parts[2]||1):0;
   const episode=kind==="tv"?Number(data.episode||parts[3]||1):0;
   const key=vidariumWatchKey({kind,id,season,episode});
@@ -1776,7 +1824,7 @@ function onClick(e) {
       Auth.syncNow().then(()=>{paint(false);toast("Game history synced.");}).catch(error=>{button.disabled=false;button.textContent="Sync now";toast(error.message||"History sync failed.");});
       break;
     }
-    case "vidarium-open": openVidarium(); break;
+    case "vidarium-open": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "vidarium-remove": {
       const key=t.dataset.key;saveVidariumHistory(vidariumHistory().filter(x=>vidariumWatchKey(x)!==key));paint(false);break;
     }
@@ -1878,6 +1926,7 @@ function onInput(e) {
   const t = e.target;
   if (t.matches(".s-in")) showSearch(t.value);
   else if (t.id === "search-page-input") { const results=$("#search-page-results"); if(results)results.innerHTML=gridOf(searchItems(t.value),t.value.trim()?"No titles match that search.":"No titles are available yet."); }
+  else if (t.id === "vidarium-search") { clearTimeout(vidariumSearchTimer); const kind=parse().arg.startsWith("shows")?"tv":"movie"; vidariumSearchTimer=setTimeout(()=>searchVidariumTitles(t.value,kind),260); }
   else if (t.id === "discover-search") {
     state.q.discover = t.value;
     const list = discoverFilteredItems(), results = $("#discover-results"), count = $("#discover-count");
