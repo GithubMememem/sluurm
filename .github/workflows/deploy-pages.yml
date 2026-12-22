@@ -26,6 +26,7 @@ jobs:
           rm -rf dist
           mkdir -p dist/assets/data dist/assets/sitelayer dist/assets/vivarium/fonts
           cp index.html dist/index.html
+          cp vivarium-compatible.css dist/vivarium-compatible.css
           cp -R assets/data/. dist/assets/data/
           cp -R assets/sitelayer/. dist/assets/sitelayer/
           cp assets/vivarium/current-production.css dist/assets/vivarium/current-production.css
