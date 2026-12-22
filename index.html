@@ -1034,30 +1034,36 @@ function viewAuth(mode) {
 
 function heroHTML(feat) {
   if (!feat.length) return "";
-  const items = feat.slice(0, 5);
+  const items = feat.slice(0, 7);
+  const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : it.type === "manga" ? "#/manga/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
   const art = items.map((it, i) => {
-    const src = it.backdrop || it.cover;
+    const src = it.backdrop || it.cover || it.poster || "";
     const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
     if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
     return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
   }).join("");
   const copies = items.map((it, i) => {
-    const logo = titleLogo(it);
+    const logo = it.type === "game" || it.type === "app" ? titleLogo(it) : "";
     const title = logo
       ? '<img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">'
       : '<span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span>';
-    return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + hueOf(it) + '" aria-hidden="' + (i !== 0) + '">' +
-      '<a class="cc60c-module__3gaoCG__featureHead" href="#/item/' + esc(it.id) + '">' + title + '</a>' +
-      metaLine(it, false) + (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
-      '<div class="cc60c-module__3gaoCG__acts" style="position:relative"><button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>' +
-      '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="#/item/' + esc(it.id) + '" aria-label="Details">' + ic("info") + '</a></span></div></div>';
+    const isPlayable = it.type === "game" || it.type === "app";
+    const action = isPlayable
+      ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic(it.type === "manga" ? "book-open" : "info") + ' ' + (it.type === "manga" ? "Read" : "View details") + '</a>';
+    const controls = isPlayable ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>' : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
+    return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
+      '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
+      (it.type === "game" || it.type === "app" ? metaLine(it, false) : '<div class="cc60c-module__3gaoCG__meta">' + esc(it.label || (it.type === "movie" ? "Movie" : it.type === "show" ? "Series" : "Manga")) + (it.year ? ' · ' + esc(it.year) : '') + '</div>') +
+      (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
+      '<div class="cc60c-module__3gaoCG__acts" style="position:relative">' + action + controls + '</div></div>';
   }).join("");
   const segments = items.map((it, i) =>
     '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
   return '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide" aria-label="Featured games">' +
-    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' + art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured games">' + segments + '</div></section>';
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide" aria-label="Featured across Sluurm">' +
+    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' + art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured titles">' + segments + '</div></section>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -1793,40 +1799,48 @@ async function searchWatchTitles(query,section){
 
 const ANILIST_API="https://graphql.anilist.co";
 const MANGA_PROGRESS_KEY="sluurm_manga_progress_v1";
-let mangaSearchQuery="",mangaSearchTimer=0,mangaSearchSequence=0,mangaLoaded=[];
+const MANGA_LIBRARY_URL="/sluurm-manga/library.json";
+let mangaSearchQuery="",mangaSearchTimer=0,mangaSearchSequence=0,mangaLoaded=[],mangaLibrary=[];
 function readMangaProgress(){try{const value=JSON.parse(localStorage.getItem(MANGA_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
 function saveMangaProgress(id,value){const all=readMangaProgress();all[id]=Math.max(0,Number(value)||0);try{localStorage.setItem(MANGA_PROGRESS_KEY,JSON.stringify(all));}catch{}}
-function mangaCard(item){
-  const title=item.title?.english||item.title?.romaji||item.title?.native||"Untitled";
-  const cover=item.coverImage?.extraLarge||item.coverImage?.large||"";
-  const year=item.startDate?.year||"";
-  const total=Number(item.chapters)||0,current=Number(readMangaProgress()[item.id])||0;
+function localMangaCard(item){
+  const title=String(item.title||"Untitled"),cover=String(item.cover||"");
+  const current=Number(readMangaProgress()[item.id])||0,total=(item.chapters||[]).length;
   const percent=total?Math.max(0,Math.min(100,Math.round(current/total*100))):0;
-  const allowedReaders=["mangaplus.shueisha.co.jp","kmanga.kodansha.com","viz.com","webtoons.com","tapas.io","comikey.com","azuki.co","mangamo.com"];
-  const officialLink=(item.externalLinks||[]).find(link=>{try{const host=new URL(link.url).hostname;return allowedReaders.some(domain=>host===domain||host.endsWith("."+domain));}catch{return false;}});
-  const destination=officialLink?.url||item.siteUrl||("https://anilist.co/manga/"+item.id+"/");
-  const card=nativeCatalogCard({id:"anilist-"+item.id,title,year,backdrop:cover,cover,hue:hashHue(title)},destination,item.format==="ONE_SHOT"?"One-shot":"Manga",year,false);
-  return card.replace("</article>",'<div class="sl-manga-progress"><div class="sl-card-progress" aria-label="'+percent+' percent read"><i style="width:'+percent+'%"></i></div><label><span>'+current+(total?" / "+total:" chapters")+'</span><input type="number" min="0" '+(total?'max="'+total+'"':'max="9999"')+' step="1" value="'+current+'" data-manga-progress="'+item.id+'" aria-label="Chapters read for '+esc(title)+'"></label></div></article>');
+  const href="#/manga/"+encodeURIComponent(item.id);
+  return '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">'+(cover?'<img src="'+esc(cover)+'" alt="" loading="lazy">':'')+'</span><a class="cc60c-module__3gaoCG__cover inherited-css" href="'+href+'" aria-label="Read '+esc(title)+'"></a></span><a class="cc60c-module__3gaoCG__tileTitle" href="'+href+'">'+esc(title)+'</a><span class="cc60c-module__3gaoCG__tileSub">Hosted on Sluurm · '+total+' chapters</span><div class="sl-manga-progress"><div class="sl-card-progress"><i style="width:'+percent+'%"></i></div><small>'+current+' / '+total+' chapters</small></div></article>';
+}
+async function loadLocalManga(){
+  try{const response=await fetch(MANGA_LIBRARY_URL,{cache:"no-store"});if(!response.ok)throw new Error("Manga library manifest unavailable");const data=await response.json();mangaLibrary=Array.isArray(data.manga)?data.manga.filter(x=>x&&x.id&&Array.isArray(x.chapters)):[];return mangaLibrary;}catch(error){mangaLibrary=[];return [];}
+}
+function viewMangaReader(id){
+  const item=mangaLibrary.find(x=>String(x.id)===String(id));
+  if(!item)return '<section class="page sl-manga-page"><a href="#/manga">← Manga library</a><div class="empty"><h2>This title is not hosted yet.</h2><p>Only chapters stored in Sluurm’s own manga folder can be read here.</p></div></section>';
+  const chapters=item.chapters||[],saved=Number(readMangaProgress()[item.id])||0;
+  const chapterLinks=chapters.map((chapter,i)=>'<button type="button" class="sl-manga-chapter" data-act="manga-chapter" data-id="'+esc(item.id)+'" data-index="'+i+'">'+esc(chapter.title||("Chapter "+(i+1)))+'</button>').join("");
+  return '<section class="page sl-manga-reader"><header class="sl-manga-reader-head"><a href="#/manga">← Manga library</a><span class="account-kicker">SLUURM / SELF-HOSTED READER</span><h1>'+esc(item.title)+'</h1><p>Chapters and page images served from Sluurm.</p></header><nav class="sl-manga-chapter-list">'+(chapterLinks||'<p>No chapters have been added yet.</p>')+'</nav><div id="sl-manga-pages" class="sl-manga-pages"><p>Select a chapter to begin reading.</p></div></section>';
+}
+function renderLocalManga(query=""){
+  const box=$("#manga-results");if(!box)return;
+  const q=String(query||"").trim().toLowerCase();
+  const list=mangaLibrary.filter(x=>!q||String(x.title||"").toLowerCase().includes(q));
+  box.innerHTML=list.length?list.map(localMangaCard).join(""):'<div class="watch-empty">'+(q?'No hosted manga matches that search.':'No manga chapters are hosted yet. Add licensed or original chapter page files to /sluurm-manga and list them in library.json.')+'</div>';
 }
 function viewManga(){
-  return '<section class="page sl-manga-page"><header class="sl-manga-heading"><div><span class="account-kicker">SLUURM / LIBRARY</span><h1>Manga</h1><p>Discover manga and keep track of what you are reading.</p></div></header><label class="sl-manga-search">'+ic("search")+'<input id="manga-search" type="search" value="'+esc(mangaSearchQuery)+'" placeholder="Search manga" autocomplete="off" spellcheck="false"></label><p class="sl-manga-note">Catalogue by AniList. When available, cards open an official publisher or reading-service page; otherwise they open the AniList entry. Sluurm does not host manga chapters. Progress is saved in this browser.</p><div id="manga-results" class="sl-related-grid" aria-live="polite"><div class="watch-search-state"><span class="spinner"></span> Loading manga…</div></div></section>';
+  return '<section class="page sl-manga-page"><header class="sl-manga-heading"><div><span class="account-kicker">SLUURM / LIBRARY</span><h1>Manga</h1><p>Read chapters hosted directly by Sluurm.</p></div></header><label class="sl-manga-search">'+ic("search")+'<input id="manga-search" type="search" value="'+esc(mangaSearchQuery)+'" placeholder="Search hosted manga" autocomplete="off" spellcheck="false"></label><p class="sl-manga-note">Every readable page is served from this Sluurm site. Only original, public-domain, or properly licensed chapters are added.</p><div id="manga-results" class="sl-related-grid" aria-live="polite"><div class="watch-search-state"><span class="spinner"></span> Loading Sluurm manga…</div></div></section>';
 }
 async function loadMangaCatalog(query=""){
   const box=$("#manga-results");if(!box)return;
-  const seq=++mangaSearchSequence;
-  box.innerHTML='<div class="watch-search-state"><span class="spinner"></span> Loading manga…</div>';
-  const gql='query ($search:String){ Page(page:1,perPage:24){ media(type:MANGA,search:$search,sort:POPULARITY_DESC,isAdult:false,format_in:[MANGA,ONE_SHOT,NOVEL]){ id title{english romaji native} coverImage{large extraLarge} genres chapters format siteUrl externalLinks{url site type} startDate{year} } } }';
-  try{
-    const response=await fetch(ANILIST_API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query:gql,variables:{search:String(query||"").trim()||null}})});
-    if(!response.ok)throw new Error("AniList returned "+response.status);
-    const data=await response.json();
-    if(data.errors?.length)throw new Error("AniList could not complete the catalogue request.");
-    if(seq!==mangaSearchSequence||!$("#manga-results"))return;
-    mangaLoaded=data.data?.Page?.media||[];
-    box.innerHTML=mangaLoaded.length?mangaLoaded.map(mangaCard).join(""):'<div class="watch-empty">No manga found. Try another title.</div>';
-  }catch(error){
-    if(seq===mangaSearchSequence&&$("#manga-results"))box.innerHTML='<div class="watch-empty">Manga catalogue is temporarily unavailable. <button type="button" class="sl-watch-retry" data-act="manga-retry">Try again</button></div>';
-  }
+  await loadLocalManga();
+  renderLocalManga(query);
+}
+function openMangaChapter(id,index){
+  const item=mangaLibrary.find(x=>String(x.id)===String(id)),chapter=item&&item.chapters[Number(index)];
+  const box=$("#sl-manga-pages");if(!item||!chapter||!box)return;
+  const pages=Array.isArray(chapter.pages)?chapter.pages:[];
+  if(!pages.length){box.innerHTML='<p>This chapter has no page files yet.</p>';return;}
+  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="/sluurm-manga/'+String(src).replace(/^\\/+/, "").split("/").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
+  saveMangaProgress(item.id,Number(index)+1);
 }
 function viewWatchBrowse(section){
   const kind=watchKind(section),label=kind==="series"?"Shows":"Movies";
@@ -1939,7 +1953,7 @@ function html(r) {
     case "watch": return viewVidarium();
     case "movies": return viewWatchBrowse("movies");
     case "shows": return viewWatchBrowse("shows");
-    case "manga": return viewManga();
+    case "manga": return r.arg ? viewMangaReader(r.arg) : viewManga();
     case "movie": return viewWatchInfo(r.arg,"movie");
     case "show": return viewWatchInfo(r.arg,"series");
     case "community": return viewCommunity();
@@ -1953,6 +1967,21 @@ function html(r) {
   }
 }
 function stopHero() { clearTimeout(state.heroTimer); state.heroTimer = null; }
+let homeHeroRequest=0;
+async function refreshHomeHero(){
+  const seq=++homeHeroRequest;
+  const local=ITEMS.filter(x=>x&&(x.type==="game"||x.type==="app")).map(x=>({...x,label:x.type==="game"?"Game":"App"}));
+  const cachedMovies=watchReadCache("movie").slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||"Movie",type:"movie",label:"Movie",year:x.year||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||"movie")})).filter(x=>x.id);
+  const cachedShows=watchReadCache("series").slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||"Series",type:"show",label:"Series",year:x.year||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||"show")})).filter(x=>x.id);
+  await loadLocalManga();
+  if(seq!==homeHeroRequest||parse().name!=="home")return;
+  const hostedManga=mangaLibrary.slice(0,8).map(x=>({id:x.id,title:x.title,type:"manga",label:"Manga",year:x.year||"",backdrop:x.backdrop||x.cover||"",desc:x.description||"",hue:hashHue(x.title||"manga")}));
+  const all=[...local,...cachedMovies,...cachedShows,...hostedManga];
+  const seen=new Set(),mixed=all.filter(x=>x.id&&!seen.has(x.type+":"+x.id)&&seen.add(x.type+":"+x.id));
+  const featured=mixed.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)).slice(0,7);
+  const section=$(".sluurm-discovery");if(section&&featured.length)section.innerHTML=heroHTML(featured).replace(/^<h1[^>]*>/,"<h1 class=\"srOnly\">Sluurm</h1>");
+  if(featured.length)setHero(0);
+}
 function setHero(i) {
   const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
   if (!copies.length) return;
@@ -2005,9 +2034,10 @@ function paint(reset) {
     if (reset) window.scrollTo(0, 0);
     if (r.name === "item" && BY_ID[r.arg]) Atmos.setHue(hueOf(BY_ID[r.arg]));
     else if (r.name !== "home") Atmos.setHue(156);
-    if (r.name === "home") { setHero(0); }
+    if (r.name === "home") { setHero(0); refreshHomeHero(); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
-    if (r.name === "manga") loadMangaCatalog(mangaSearchQuery);
+    if (r.name === "manga" && !r.arg) loadMangaCatalog(mangaSearchQuery);
+    if (r.name === "manga" && r.arg) loadLocalManga().then(()=>{const box=$("#sl-manga-pages");if(box)box.innerHTML="<p>Select a chapter to begin reading.</p>";});
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
     if (r.name === "show") loadWatchInfo(r.arg,"series");
     if (r.name === "account") loadAccountProfile();
@@ -2120,6 +2150,7 @@ function onClick(e) {
     case "watch-play": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-retry": loadWatchInfo(t.dataset.id,t.dataset.kind); break;
     case "manga-retry": loadMangaCatalog(mangaSearchQuery); break;
+    case "manga-chapter": openMangaChapter(t.dataset.id,t.dataset.index); break;
     case "watch-more": loadMoreWatchCatalog(t.dataset.kind); break;
     case "vidarium-remove": {
       const key=t.dataset.key;saveVidariumHistory(vidariumHistory().filter(x=>vidariumWatchKey(x)!==key));paint(false);break;
