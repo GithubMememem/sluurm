@@ -1172,8 +1172,13 @@ function recommendedGames() {
     .slice(0, 16);
 }
 function related(it) {
-  const g = it.genres || [], score = (x) => (x.genres || []).filter((y) => g.indexOf(y) > -1).length;
-  return ITEMS.filter((x) => x.id !== it.id && x.type === it.type).sort((a, b) => score(b) - score(a) || (b.rating || 0) - (a.rating || 0)).slice(0, 10);
+  const generic = new Set(["adventure", "game", "games", "app", "apps", "apps & services", "all"]);
+  const g = (it.genres || []).map(value => String(value).trim().toLowerCase()).filter(value => value && !generic.has(value));
+  if (!g.length) return [];
+  const score = x => (x.genres || []).filter(y => g.includes(String(y).trim().toLowerCase())).length;
+  return ITEMS.filter(x => x.id !== it.id && x.type === it.type && score(x) > 0)
+    .sort((a, b) => score(b) - score(a) || (b.rating || 0) - (a.rating || 0))
+    .slice(0, 10);
 }
 
 function viewGameDetail(it) {
