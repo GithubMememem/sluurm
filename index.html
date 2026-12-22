@@ -213,6 +213,24 @@
 #view .sl-info-page .c52ce-module__yOwrXG__tabOn{background:white!important;color:#111!important}
 @media(max-width:600px){#view .sl-info-stage{min-height:70vh;gap:24px}#view .sl-info-strip{gap:14px}#view .sl-info-tile{flex-basis:180px}}
 </style>
+<style id="sluurm-info-final">
+#view .sl-info-page{box-sizing:border-box!important;overflow:visible!important}
+#view .sl-info-page .sl-info-stage{box-sizing:border-box!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:clamp(32px,6vh,72px)!important;padding:clamp(30px,5vh,60px) 0 18px!important;overflow:hidden!important}
+#view .sl-info-page .sl-info-main{position:relative!important;z-index:1!important;gap:12px!important;flex:0 0 auto!important}
+#view .sl-info-page .sl-info-title{font-family:Geist,Arial,sans-serif!important;max-width:100%!important}
+#view .sl-info-page .sl-info-title img{width:auto!important;height:auto!important;max-width:min(100%,460px)!important;max-height:120px!important}
+#view .sl-info-page .sl-info-strip{position:relative!important;z-index:1!important;box-sizing:border-box!important;display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;margin:0!important;gap:20px!important;padding:8px clamp(20px,5.5vw,76px) 14px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important}
+#view .sl-info-page .sl-info-tile{display:block!important;position:relative!important;flex:0 0 clamp(190px,17vw,250px)!important;width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;opacity:1!important;transform:none!important}
+#view .sl-info-page .sl-info-thumb{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border-radius:14px!important}
+#view .sl-info-page .sl-info-thumb-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#view .sl-info-page .sl-info-label{color:inherit!important;font-family:Geist,Arial,sans-serif!important}
+#view .sl-info-page .sl-info-wash{background:linear-gradient(180deg,rgba(18,24,29,.18),rgba(27,42,47,.12) 48%,rgba(7,45,58,.55))!important}
+#view .sl-info-page .sl-info-actions button{font-family:Geist,Arial,sans-serif!important;line-height:1.2!important}
+#view .sl-info-page .c52ce-module__yOwrXG__tabbed{padding:0 0 90px!important;margin:0!important}
+#view .sl-info-page .game-detail-content{max-width:1100px!important;margin:0 auto!important;padding:20px clamp(16px,4vw,48px)!important}
+.sl-auto-sync{display:inline-flex;align-items:center;font-size:13px;color:rgba(255,255,255,.65)}
+@media(max-width:600px){#view .sl-info-page .sl-info-strip{gap:14px!important}#view .sl-info-page .sl-info-tile{flex-basis:180px!important}#view .sl-info-page .sl-info-actions{flex-wrap:wrap!important}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -339,7 +357,7 @@ function handleGameSaveMessage(event){
   let origin="";try{origin=new URL(CFG.backendUrl).origin;}catch{}
   if(!origin||event.origin!==origin||event.data.gameId!==frame.dataset.sluurmGameId)return;
   if(writeGameCheckpoint(event.data.gameId,event.data.storage,event.data.savedAt)){
-    const status=$("#sluurm-cloud-save-status");if(status)status.textContent=Auth.user()?"Cloud save syncing":"Saved on this device";
+    const status=$("#sluurm-cloud-save-status");if(status)status.textContent=Auth.user()?"Saved locally · syncing automatically":"Saved on this device";
   }
 }
 
@@ -952,7 +970,7 @@ function removeRecentPlayed(id) {
 function viewHistory(){
  const list=readRecentPlayed().map(id=>BY_ID[id]).filter(Boolean),user=Auth.user(),account=Auth.account();
  const syncLabel=user?(account?.lastSyncedAt?"Last synced "+new Date(account.lastSyncedAt).toLocaleString():"Signed in · ready to sync"):"Sign in on each device to share game history and cloud saves.";
- return '<section class="page history-page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+esc(syncLabel)+'</p></div><div class="history-actions">'+(user?'<button class="discover-surprise tour-back" data-act="sync-history">Sync now</button>':'<a class="discover-surprise" href="#/login">Sign in to sync</a>')+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div></div>'+
+ return '<section class="page history-page"><div class="page-head"><div><h1>History</h1><p class="muted">'+list.length+' recently played · '+esc(syncLabel)+'</p></div><div class="history-actions">'+(user?'<span class="sl-auto-sync">Automatic sync</span>':'<a class="discover-surprise" href="#/login">Sign in to sync</a>')+(list.length?'<button class="discover-surprise" data-act="history-clear">Clear history</button>':'')+'</div></div>'+
   (list.length?'<div class="grid history-grid">'+list.map(item => '<div class="sluurm-continue-item">'+posterCard(item,true)+'<button type="button" class="sluurm-continue-remove" data-act="history-remove" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from Continue Playing" title="Remove from Continue Playing">×</button></div>').join("")+'</div>':'<div class="empty">Games you play will appear here. Sign in with the same account on your other devices to sync this list.</div>')+'</section>';
 }
 
@@ -1036,14 +1054,14 @@ function viewGameDetail(it) {
     '<div class="sl-info-actions"><button class="sl-info-play" data-act="play" data-id="'+it.id+'">'+ic("play")+' Play</button>'+
     '<button class="sl-info-action" data-act="lib" data-id="'+it.id+'">'+ic(saved?"check":"plus")+' '+(saved?"In library":"Library")+'</button>'+
     iconAction("Share","share","share",false)+'</div></div>'+
-    (strip?'<div class="sl-info-strip" aria-label="Related games">'+strip+'</div>':"")+'</div>'+
+    (strip?'<div class="sl-info-strip" id="game-related" aria-label="Related games">'+strip+'</div>':"")+'</div>'+
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Game information">'+tabs+
     '<i class="c52ce-module__yOwrXG__ink" aria-hidden="true" style="opacity:1;transform:translateX(14px);width:82px"></i></nav>'+
     '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
     '<section class="game-detail-section game-detail-overview-card" id="game-overview"><div class="game-detail-section-heading"><div><h2>About this game</h2></div></div>'+
     '<p class="game-detail-about">'+esc(it.desc||"Explore this title and launch it from Sluurm.")+'</p>'+
-    '<div class="game-detail-save-card"><div><span class="game-detail-save-label">CLOUD SAVE</span><b>'+(signedIn?(cloud?"Progress stored on your account":"Ready for your first checkpoint"):"Sign in to keep progress across devices")+'</b><small>'+(signedIn?"Sluurm checks this game’s browser save data while you play.":"Your game history and supported save data follow your Sluurm account.")+'</small></div><button type="button" data-act="game-cloud-sync" data-id="'+it.id+'">'+(signedIn?"Sync now":"Sign in")+'</button></div></section>'+
-    (relatedItems.length?'<section class="game-detail-section game-detail-related" id="game-related">'+rowSection(secHead("More like this",null),relatedItems.map(item => wideCard(item, true)).join(""),"No similar games yet.")+'</section>':"")+
+    '<div class="game-detail-save-card"><div><span class="game-detail-save-label">CLOUD SAVE</span><b>'+(signedIn?(cloud?"Progress stored on your account":"Ready for your first checkpoint"):"Sign in to keep progress across devices")+'</b><small>'+(signedIn?"Sluurm checks this game’s browser save data while you play.":"Your game history and supported save data follow your Sluurm account.")+'</small></div><span class="sl-auto-sync">'+(signedIn?"Automatic sync":'<a href="#/login">Sign in</a>')+'</span></div></section>'+
+    (relatedItems.length?'<section class="game-detail-section game-detail-related">'+rowSection(secHead("More like this",null),relatedItems.map(item => wideCard(item, true)).join(""),"No similar games yet.")+'</section>':"")+
     (it.media?'<section class="game-detail-section" id="game-media"><div class="game-detail-section-heading"><div><span>MEDIA</span><h2>Game media</h2></div></div><a href="'+esc(it.media)+'" target="_blank" rel="noopener noreferrer" class="game-detail-media-link">'+ic("play")+'<span>Open trailer or screenshots</span>'+ic("right","sm")+'</a></section>':"")+
     '<section class="game-detail-section" id="game-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="sluurm-detail-info"><div class="sluurm-detail-cover">'+imageMarkup(it.cover||it.backdrop,"","lazy","")+'</div><div class="game-detail-facts">'+facts.map(pair=>'<div><span>'+esc(pair[0])+'</span><b>'+esc(pair[1])+'</b></div>').join("")+'</div></div></section>'+
     (it.versions&&it.versions.length?'<section class="game-detail-section game-detail-versions-card" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':"")+
