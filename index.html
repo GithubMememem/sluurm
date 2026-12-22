@@ -1532,6 +1532,12 @@ function saveVidariumHistory(items){
   try { localStorage.setItem(VIDARIUM_WATCH_KEY,JSON.stringify(items.slice(0,60))); } catch {}
 }
 function vidariumWatchKey(x){ return [x.kind,x.id,x.season||0,x.episode||0].join(":"); }
+function openVidarium(){
+  const kind=$("#vidarium-kind")?.value||"movie", id=String($("#vidarium-id")?.value||"").trim();
+  if(!/^\\d{1,12}$/.test(id)){toast("Enter a valid TMDB ID.");$("#vidarium-id")?.focus();return;}
+  const season=Math.max(1,Number($("#vidarium-season")?.value)||1), episode=Math.max(1,Number($("#vidarium-episode")?.value)||1);
+  go("#/watch/"+kind+"/"+id+(kind==="tv"?"/"+season+"/"+episode:""));
+}
 function viewVidarium(){
   const parts=String(parse().arg||"").split("/").filter(Boolean);
   const kind=parts[0]==="tv"?"tv":parts[0]==="movie"?"movie":"";
@@ -1769,12 +1775,7 @@ function onClick(e) {
       Auth.syncNow().then(()=>{paint(false);toast("Game history synced.");}).catch(error=>{button.disabled=false;button.textContent="Sync now";toast(error.message||"History sync failed.");});
       break;
     }
-    case "vidarium-open": {
-      const kind=$("#vidarium-kind")?.value||"movie", id=String($("#vidarium-id")?.value||"").trim();
-      if(!/^\\d{1,12}$/.test(id)){toast("Enter a valid TMDB ID.");$("#vidarium-id")?.focus();break;}
-      const season=Math.max(1,Number($("#vidarium-season")?.value)||1), episode=Math.max(1,Number($("#vidarium-episode")?.value)||1);
-      go("#/watch/"+kind+"/"+id+(kind==="tv"?"/"+season+"/"+episode:""));break;
-    }
+    case "vidarium-open": openVidarium(); break;
     case "vidarium-remove": {
       const key=t.dataset.key;saveVidariumHistory(vidariumHistory().filter(x=>vidariumWatchKey(x)!==key));paint(false);break;
     }
@@ -2416,6 +2417,7 @@ function init() {
   });
   window.addEventListener("message",handleGameSaveMessage);
 document.addEventListener("input", onInput); document.addEventListener("keydown", onKey);
+  document.addEventListener("submit",e=>{if(e.target&&e.target.id==="vidarium-form"){e.preventDefault();openVidarium();}});
   window.addEventListener("message",handleVidariumMessage);
   
   document.addEventListener("scroll", (e) => { if (e.target.classList && (e.target.classList.contains("row-scroll") || e.target.classList.contains("cc60c-module__3gaoCG__track"))) updateArrows(e.target); }, true);
