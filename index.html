@@ -1081,7 +1081,7 @@ function viewGameDetail(it) {
     '<div class="sl-info-stage">'+bg+'<div class="sl-info-wash"></div>'+
     '<div class="sl-info-main"><h1 class="sl-info-title">'+(titleImage?'<img src="'+esc(titleImage)+'" alt="'+esc(it.title)+'">':esc(it.title))+'</h1>'+
     '<div class="sl-info-meta">'+metaLine(it,false)+'</div>'+
-    '<p class="sl-info-desc">'+esc(it.desc||"")+'</p>'+
+    '<p class="sl-info-desc">'+esc(it.desc||"Explore this game, view its details, and launch it from Sluurm.")+'</p>'+
     '<div class="sl-info-actions"><button class="sl-info-play" data-act="play" data-id="'+it.id+'">'+ic("play")+' Play</button>'+
     '<button class="sl-info-action" data-act="lib" data-id="'+it.id+'">'+ic(saved?"check":"plus")+' '+(saved?"In library":"Library")+'</button>'+
     iconAction("Share","share","share",false)+'</div></div>'+
