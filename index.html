@@ -1751,7 +1751,7 @@ async function loadMoreWatchCatalog(kind,reset=false){
     const data=await response.json(),page=Array.isArray(data.metas)?data.metas:[];
     const seen=new Set(state.items.map(watchId)),fresh=page.filter(item=>!seen.has(watchId(item)));
     state.items=state.items.concat(fresh);state.skip+=page.length;
-    state.done=page.length===0||page.length<WATCH_PAGE_SIZE||fresh.length===0;
+    state.done=typeof data.hasMore==="boolean"?!data.hasMore:(page.length===0||page.length<WATCH_PAGE_SIZE||fresh.length===0);
     watchWriteCache(kind,state.items);
     if(parse().name===section&&!$("#watch-search-input")?.value.trim())renderWatchCards(box,state.items,kind,true);
   }catch(error){
