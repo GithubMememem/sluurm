@@ -427,7 +427,7 @@ function handleGameSaveMessage(event){
 const P = {
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
-  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  user: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/>',
   play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>',
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -1186,7 +1186,7 @@ function viewItem(id) {
 const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["watch", "Watch", "#/watch", "play"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
- const accountLabel=user?"@"+user:"Guest";
+ const accountLabel=user?(state.accountProfile?.displayName||user):"Guest";
  const profile=state.accountProfile||{username:user||"Guest",displayName:user||"Guest"};
  const accountAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':ic("user");
  const menuAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<b>'+esc((profile.displayName||profile.username||"G").slice(0,1).toUpperCase())+'</b>';
@@ -1199,7 +1199,7 @@ function headerHTML(user) {
  '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap account-pop-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain barShade icon-btn account-trigger" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
  '<div class="pop popGlass c3531-module__jbLzUW__menu sluurm-account-pop account-pop">'+
  '<a class="c3531-module__jbLzUW__menuHead account-pop-head" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar'+(user?'':' c3531-module__jbLzUW__menuAvatarGuest')+' account-avatar-large">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
- (!user?'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/account">'+ic("user")+'<span>Account & profile</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>View public profile</span></a>')+
+ (!user?'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/account">'+ic("user")+'<span>Account</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("user")+'<span>Public profile</span></a>')+
  '<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span>'+
  '<a class="c3531-module__jbLzUW__menuItem popItem" href="#/settings">'+ic("sun")+'<span>Appearance</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/history">'+ic("cal")+'<span>History</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/discover">'+ic("search")+'<span>Discover</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/tour">'+ic("info")+'<span>Site tour</span></a>'+
  (user?'<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span><button class="c3531-module__jbLzUW__menuItem popItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
