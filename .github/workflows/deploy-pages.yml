@@ -29,7 +29,7 @@ jobs:
           cp -R assets/data/. dist/assets/data/
           cp -R assets/sitelayer/. dist/assets/sitelayer/
           cp assets/vivarium/current-production.css dist/assets/vivarium/current-production.css
-          curl -fsSL https://vivarium.st/fonts/Geist-Variable.woff2 -o dist/assets/vivarium/fonts/Geist-Variable.woff2
+          curl --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 90 -fsSL https://vivarium.st/fonts/Geist-Variable.woff2 -o dist/assets/vivarium/fonts/Geist-Variable.woff2
           curl -fsSL https://vivarium.st/fonts/Creato-Regular.woff2 -o dist/assets/vivarium/fonts/Creato-Regular.woff2
           curl -fsSL https://vivarium.st/fonts/NS-Sans-Light.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Light.woff2
           curl -fsSL https://vivarium.st/fonts/NS-Sans-Medium.woff2 -o dist/assets/vivarium/fonts/NS-Sans-Medium.woff2
