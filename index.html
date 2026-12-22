@@ -584,19 +584,28 @@ const Auth = (() => {
   async function pushRemote(keepalive, options = {}) {
     const session = ls.get(SK, null);
     if (AC.mode !== "api" || !session || !session.token || !AC.dataEndpoint) return false;
-    const all = accounts(), id = key(session.username), account = all[id];
+    const id = key(session.username), account = accounts()[id];
     if (!account) return false;
+    const revision = account.updatedLocalAt;
     const payload = accountPayload(account);
     if (options.clearHistory === true) payload.clearHistory = true;
     const result = await accountRequest("PUT", payload, keepalive);
-    if (result?.data) {
-      account.history = combine(result.data.history).slice(0, 100);
-      account.gameSaves = cleanGameSaves(result.data.gameSaves);
+    const all = accounts(), current = all[id];
+    if (!current) return false;
+    // Never replace edits made while a request was in flight.
+    if (current.updatedLocalAt !== revision) {
+      current.dirty = true;
+      save(all);
+      scheduleSync();
+      return false;
     }
-    account.historyRemovals = [];
-    account.dirty = false;
-    account.lastSyncedAt = Date.now();
-    all[id] = account;
+    if (result?.data) {
+      current.history = combine(result.data.history).slice(0, 100);
+      current.gameSaves = cleanGameSaves(result.data.gameSaves);
+    }
+    current.historyRemovals = [];
+    current.dirty = false;
+    current.lastSyncedAt = Date.now();
     save(all);
     return true;
   }
@@ -694,7 +703,7 @@ const Auth = (() => {
       const all = accounts(), id = key(u);
       fn(all[id]);
       all[id].dirty = true;
-      all[id].updatedLocalAt = Date.now();
+      all[id].updatedLocalAt = Math.max(Date.now(), (Number(all[id].updatedLocalAt) || 0) + 1);
       save(all);
       scheduleSync();
     },
@@ -720,6 +729,15 @@ const listOps = (field) => ({
     return on;
   },
 });
+// Retry pending local changes after connectivity returns and while the page is open.
+// Cloud sync requires an authenticated account and a reachable backend.
+function retryPendingSync() {
+  if (!Auth.user() || !Auth.account()?.dirty || !navigator.onLine) return;
+  Auth.syncNow().catch(error => console.warn("Automatic sync will retry:", error.message));
+}
+window.addEventListener("online", retryPendingSync);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) retryPendingSync(); });
+window.setInterval(retryPendingSync, 30000);
 const Lib = listOps("library"), Follow = listOps("follows");
 
 /* ---------- art ---------- */
