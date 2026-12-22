@@ -1551,7 +1551,7 @@ function viewVidarium(){
     const label=kind==="tv"?"TV · S"+season+" E"+episode:"Movie";
     return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/watch">← Back to Movies &amp; TV</a><span class="watch-player-title">'+label+' · TMDB #'+esc(id)+'</span></div><div class="watch-player-wrap"><iframe id="vidarium-player" src="'+esc(src)+'" title="Vidarium video player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-player-note">Playback is provided by Vidarium. Your recent position is saved in this browser so you can continue watching here.</p></section>';
   }
-  const items=vidariumHistory().sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const items=vidariumHistory().filter(x=>!x.ended).sort((a,b)=>(b.updated||0)-(a.updated||0));
   const cards=items.length?items.map(x=>{
     const art=typeof x.poster==="string"&&/^https:\/\/image\.tmdb\.org\//.test(x.poster)?' style="background-image:url(&quot;'+esc(x.poster)+'&quot;)"':"";
     const title=esc(x.title||((x.kind==="tv"?"TV":"Movie")+" · TMDB #"+x.id));
@@ -1565,6 +1565,7 @@ function handleVidariumMessage(event){
   if(event.origin!=="https://vidarium.st"||!event.data||event.data.type!=="vidarium")return;
   const data=event.data, route=parse();
   if(route.name!=="watch")return;
+  if(data.event==="close"){go("#/watch");return;}
   const parts=String(route.arg||"").split("/");
   const kind=parts[0], id=String(parts[1]||"");
   if(!["movie","tv"].includes(kind)||String(data.id)!==id||data.kind!==kind)return;
