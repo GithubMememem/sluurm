@@ -472,7 +472,7 @@
 @media (min-width: 901px){
  #header.ccb9e-module__45KE7q__bar{
   position:fixed!important;z-index:1200!important;inset:14px auto 14px 14px!important;
-  transform:none!important;width:78px!important;min-width:78px!important;height:auto!important;
+  transform:none!important;width:70px!important;min-width:70px!important;height:auto!important;
   min-height:0!important;padding:12px 8px!important;box-sizing:border-box!important;
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   justify-content:flex-start!important;gap:16px!important;border:1px solid rgba(255,255,255,.11)!important;
@@ -490,7 +490,7 @@
   border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
  }
  #header .ccb9e-module__45KE7q__link{
-  display:flex!important;min-height:54px!important;width:100%!important;box-sizing:border-box!important;
+  display:flex!important;min-height:48px!important;width:100%!important;box-sizing:border-box!important;
   flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
   padding:7px 2px!important;border:1px solid transparent!important;border-radius:11px!important;
   font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;color:rgba(255,255,255,.64)!important;
@@ -515,10 +515,10 @@
  #header .sluurm-tools .sluurm-chat-slot,#header .sluurm-tools .c3531-module__jbLzUW__bellSlot,
  #header .sluurm-tools .sluurm-account-wrap{display:flex!important;justify-content:center!important}
  #header .sluurm-search-panel{
-  position:fixed!important;top:auto!important;right:auto!important;left:104px!important;bottom:24px!important;
-  width:min(390px,calc(100vw - 126px))!important;z-index:2000!important;
+  position:fixed!important;top:auto!important;right:auto!important;left:96px!important;bottom:24px!important;
+  width:min(390px,calc(100vw - 112px))!important;z-index:2000!important;
  }
- #view{width:calc(100% - 112px)!important;margin-left:112px!important;padding-left:0!important;box-sizing:border-box!important}
+ #view{width:calc(100% - 94px)!important;margin-left:94px!important;padding-left:0!important;box-sizing:border-box!important}
  #view .pageFade{min-width:0!important}
  #tabs{display:none!important}
 }
@@ -566,7 +566,25 @@
 }
 </style>
 
-</head>
+<style id="sluurm-sidebar-fit-polish">
+@media(min-width:901px){
+ #header.ccb9e-module__45KE7q__bar{gap:10px!important;padding:10px 7px!important;border-radius:16px!important}
+ #header .sluurm-brand{min-height:38px!important}
+ #header .sluurm-brand-image{width:30px!important;height:30px!important;flex-basis:30px!important}
+ #header .ccb9e-module__45KE7q__links{gap:3px!important;overflow-y:auto!important;scrollbar-width:none!important}
+ #header .ccb9e-module__45KE7q__links::-webkit-scrollbar{display:none!important}
+ #header .ccb9e-module__45KE7q__link{min-height:44px!important;gap:3px!important;padding:5px 1px!important;font-size:9px!important;border-radius:10px!important}
+ #header .ccb9e-module__45KE7q__linkIcon{display:flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important}
+ #header .ccb9e-module__45KE7q__linkIcon svg{display:block!important;width:19px!important;height:19px!important;stroke:currentColor!important;opacity:1!important}
+ #header .ccb9e-module__45KE7q__word{display:block!important;line-height:1!important}
+ #header .sluurm-tools{gap:5px!important}
+ #view .page{padding-top:104px}
+}
+@media(max-width:900px){
+ #header .ccb9e-module__45KE7q__linkIcon{display:flex!important;align-items:center!important;justify-content:center!important}
+ #header .ccb9e-module__45KE7q__linkIcon svg{display:block!important;stroke:currentColor!important;opacity:1!important}
+}
+</style></head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
 <div id="__next">
@@ -729,7 +747,7 @@ const P = {
   mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
   music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 };
-const ic = (n, c) => '<svg class="ic' + (c ? " " + c : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + "</svg>";
+const ic = (n, c) => '<svg class="ic' + (c ? " " + c : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.info) + "</svg>";
 
 /* ---------- storage + auth ---------- */
 const mem = {};
@@ -1190,7 +1208,7 @@ function viewAuth(mode) {
 function heroHTML(feat) {
   if (!feat.length) return "";
   const items = feat.slice(0, 7);
-  const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : it.type === "manga" ? "#/manga/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
+  const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
   const art = items.map((it, i) => {
     const src = it.backdrop || it.cover || it.poster || "";
     const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
@@ -1205,11 +1223,11 @@ function heroHTML(feat) {
     const isPlayable = it.type === "game" || it.type === "app";
     const action = isPlayable
       ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
-      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic(it.type === "manga" ? "book-open" : "info") + ' ' + (it.type === "manga" ? "Read" : "View details") + '</a>';
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic("info") + " View details" + '</a>';
     const controls = isPlayable ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>' : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
     return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
       '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
-      (it.type === "game" || it.type === "app" ? metaLine(it, false) : '<div class="cc60c-module__3gaoCG__meta">' + esc(it.label || (it.type === "movie" ? "Movie" : it.type === "show" ? "Series" : "Manga")) + (it.year ? ' · ' + esc(it.year) : '') + '</div>') +
+      (it.type === "game" || it.type === "app" ? metaLine(it, false) : '<div class="cc60c-module__3gaoCG__meta">' + esc(it.label || (it.type === "movie" ? "Movie" : "Series")) + (it.year ? ' · ' + esc(it.year) : '') + '</div>') +
       (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
       '<div class="cc60c-module__3gaoCG__acts" style="position:relative">' + action + controls + '</div></div>';
   }).join("");
@@ -1441,7 +1459,7 @@ function viewItem(id) {
 }
 
 /* ---------- header ---------- */
-const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["movies", "Movies", "#/movies", "film"], ["shows", "Shows", "#/shows", "tv"], ["manga", "Manga", "#/manga", "book-open"], ["library", "Library", "#/library", "mark"]];
+const NAV = [["home", "Home", "#/", "home"], ["games", "Games", "#/games", "pad"], ["apps", "Apps", "#/apps", "grid"], ["movies", "Movies", "#/movies", "film"], ["shows", "Shows", "#/shows", "tv"], ["library", "Library", "#/library", "mark"]];
 function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).sort(byUpdated); }
 function headerHTML(user) {
  const accountLabel=user?(state.accountProfile?.displayName||user):"Guest";
@@ -1952,52 +1970,7 @@ async function searchWatchTitles(query,section){
   }
 }
 
-const ANILIST_API="https://graphql.anilist.co";
-const MANGA_PROGRESS_KEY="sluurm_manga_progress_v1";
-const MANGA_LIBRARY_URL="sluurm-manga/library.json";
-let mangaSearchQuery="",mangaSearchTimer=0,mangaSearchSequence=0,mangaLoaded=[],mangaLibrary=[];
-function readMangaProgress(){try{const value=JSON.parse(localStorage.getItem(MANGA_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
-function saveMangaProgress(id,value){const all=readMangaProgress();all[id]=Math.max(0,Number(value)||0);try{localStorage.setItem(MANGA_PROGRESS_KEY,JSON.stringify(all));}catch{}}
-function localMangaCard(item){
-  const title=String(item.title||"Untitled"),cover=String(item.cover||"");
-  const current=Number(readMangaProgress()[item.id])||0,total=(item.chapters||[]).length;
-  const percent=total?Math.max(0,Math.min(100,Math.round(current/total*100))):0;
-  const href="#/manga/"+encodeURIComponent(item.id);
-  return '<article class="cc60c-module__3gaoCG__tile"><span class="cc60c-module__3gaoCG__frame"><span class="cc60c-module__3gaoCG__clip">'+(cover?'<img src="'+esc(cover)+'" alt="" loading="lazy">':'')+'</span><a class="cc60c-module__3gaoCG__cover inherited-css" href="'+href+'" aria-label="Read '+esc(title)+'"></a></span><a class="cc60c-module__3gaoCG__tileTitle" href="'+href+'">'+esc(title)+'</a><span class="cc60c-module__3gaoCG__tileSub">Hosted on Sluurm · '+total+' chapters</span><div class="sl-manga-progress"><div class="sl-card-progress"><i style="width:'+percent+'%"></i></div><small>'+current+' / '+total+' chapters</small></div></article>';
-}
-async function loadLocalManga(){
-  try{const response=await fetch(MANGA_LIBRARY_URL,{cache:"no-store"});if(!response.ok)throw new Error("Manga library manifest unavailable");const data=await response.json();mangaLibrary=Array.isArray(data.manga)?data.manga.filter(x=>x&&x.id&&Array.isArray(x.chapters)):[];return mangaLibrary;}catch(error){mangaLibrary=[];return [];}
-}
-function viewMangaReader(id){
-  const item=mangaLibrary.find(x=>String(x.id)===String(id));
-  if(!item)return '<section class="page sl-manga-page"><a href="#/manga">← Manga library</a><div class="empty"><h2>This title is not hosted yet.</h2><p>Only chapters stored in Sluurm’s own manga folder can be read here.</p></div></section>';
-  const chapters=item.chapters||[],saved=Number(readMangaProgress()[item.id])||0;
-  const chapterLinks=chapters.map((chapter,i)=>'<button type="button" class="sl-manga-chapter" data-act="manga-chapter" data-id="'+esc(item.id)+'" data-index="'+i+'">'+esc(chapter.title||("Chapter "+(i+1)))+'</button>').join("");
-  return '<section class="page sl-manga-reader"><header class="sl-manga-reader-head"><a href="#/manga">← Manga library</a><span class="account-kicker">SLUURM / SELF-HOSTED READER</span><h1>'+esc(item.title)+'</h1><p>Chapters and page images served from Sluurm.</p></header><nav class="sl-manga-chapter-list">'+(chapterLinks||'<p>No chapters have been added yet.</p>')+'</nav><div id="sl-manga-pages" class="sl-manga-pages"><p>Select a chapter to begin reading.</p></div></section>';
-}
-function renderLocalManga(query=""){
-  const box=$("#manga-results");if(!box)return;
-  const q=String(query||"").trim().toLowerCase();
-  const list=mangaLibrary.filter(x=>!q||String(x.title||"").toLowerCase().includes(q));
-  box.innerHTML=list.length?list.map(localMangaCard).join(""):'<div class="watch-empty">'+(q?'No hosted manga matches that search.':'No manga chapters are hosted yet. Add licensed or original chapter page files to /sluurm-manga and list them in library.json.')+'</div>';
-}
-function viewManga(){
-  return '<section class="page sl-manga-page"><header class="sl-manga-heading"><div><span class="account-kicker">SLUURM / LIBRARY</span><h1>Manga</h1><p>Read chapters hosted directly by Sluurm.</p></div></header><label class="sl-manga-search">'+ic("search")+'<input id="manga-search" type="search" value="'+esc(mangaSearchQuery)+'" placeholder="Search hosted manga" autocomplete="off" spellcheck="false"></label><p class="sl-manga-note">Every readable page is served from this Sluurm site. Only original, public-domain, or properly licensed chapters are added.</p><div id="manga-results" class="sl-related-grid" aria-live="polite"><div class="watch-search-state"><span class="spinner"></span> Loading Sluurm manga…</div></div></section>';
-}
-async function loadMangaCatalog(query=""){
-  const box=$("#manga-results");if(!box)return;
-  await loadLocalManga();
-  renderLocalManga(query);
-}
-function openMangaChapter(id,index){
-  const item=mangaLibrary.find(x=>String(x.id)===String(id)),chapter=item&&item.chapters[Number(index)];
-  const box=$("#sl-manga-pages");if(!item||!chapter||!box)return;
-  const pages=Array.isArray(chapter.pages)?chapter.pages:[];
-  if(!pages.length){box.innerHTML='<p>This chapter has no page files yet.</p>';return;}
-  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="sluurm-manga/'+String(src).split("/").filter(part=>part&&part!=="."&&part!=="..").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
-  saveMangaProgress(item.id,Number(index)+1);
-}
-function viewWatchBrowse(section){
+
   const kind=watchKind(section),label=kind==="series"?"Shows":"Movies";
   const items=vidariumHistory().filter(x=>x.kind===(kind==="series"?"tv":"movie")&&!x.ended).sort((a,b)=>(b.updated||0)-(a.updated||0));
   const history=items.map(x=>{
@@ -2108,7 +2081,6 @@ function html(r) {
     case "watch": return viewVidarium();
     case "movies": return viewWatchBrowse("movies");
     case "shows": return viewWatchBrowse("shows");
-    case "manga": return r.arg ? viewMangaReader(r.arg) : viewManga();
     case "movie": return viewWatchInfo(r.arg,"movie");
     case "show": return viewWatchInfo(r.arg,"series");
     case "community": return viewCommunity();
@@ -2131,11 +2103,9 @@ async function refreshHomeHero(){
     try{const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top?skip=0",{headers:{accept:"application/json"}});if(!response.ok)return [];const data=await response.json();const list=Array.isArray(data.metas)?data.metas:[];if(list.length)watchWriteCache(kind,list);return list;}catch{return [];}
   };
   const [movies,shows]=await Promise.all([fetchWatch("movie"),fetchWatch("series")]);
-  await loadLocalManga();
   if(seq!==homeHeroRequest||parse().name!=="home")return;
   const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||"",backdrop:watchImage(x.background||x.images?.background?.medium||x.poster||x.images?.poster?.medium),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
-  const hostedManga=mangaLibrary.slice(0,8).map(x=>({id:x.id,title:x.title,type:"manga",label:"Manga",year:x.year||"",backdrop:x.backdrop||x.cover||"",desc:x.description||"",hue:hashHue(x.title||"manga")}));
-  const groups=[local.slice(0,8),convert(movies,"movie","Movie"),convert(shows,"show","Series"),hostedManga];
+  const groups=[local.slice(0,8),convert(movies,"movie","Movie"),convert(shows,"show","Series")];
   const all=[],seen=new Set();
   for(let i=0;i<Math.max(...groups.map(g=>g.length),0);i++)for(const group of groups){const item=group[i];if(item&&item.id&&!seen.has(item.type+":"+item.id)){seen.add(item.type+":"+item.id);all.push(item);}}
   const featured=all.slice(0,7);
@@ -2201,8 +2171,6 @@ function paint(reset) {
     else if (r.name !== "home") Atmos.setHue(156);
     if (r.name === "home") { setHero(0); refreshHomeHero(); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
-    if (r.name === "manga" && !r.arg) loadMangaCatalog(mangaSearchQuery);
-    if (r.name === "manga" && r.arg) loadLocalManga().then(()=>{if(parse().name==="manga"&&parse().arg===r.arg){$("#view").innerHTML=viewMangaReader(r.arg);}});
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
     if (r.name === "show") loadWatchInfo(r.arg,"series");
     if (r.name === "account") loadAccountProfile();
@@ -2314,8 +2282,6 @@ function onClick(e) {
     case "vidarium-open": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-play": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-retry": loadWatchInfo(t.dataset.id,t.dataset.kind); break;
-    case "manga-retry": loadMangaCatalog(mangaSearchQuery); break;
-    case "manga-chapter": openMangaChapter(t.dataset.id,t.dataset.index); break;
     case "watch-more": loadMoreWatchCatalog(t.dataset.kind); break;
     case "vidarium-remove": {
       const key=t.dataset.key;saveVidariumHistory(vidariumHistory().filter(x=>vidariumWatchKey(x)!==key));paint(false);break;
@@ -2423,7 +2389,6 @@ function onInput(e) {
   if (t.matches(".s-in")) showSearch(t.value);
   else if (t.id === "search-page-input") { const results=$("#search-page-results"); if(results)results.innerHTML=gridOf(searchItems(t.value),t.value.trim()?"No titles match that search.":"No titles are available yet."); }
   else if (t.id === "watch-search-input") { clearTimeout(watchSearchTimer); const section=parse().name; watchSearchTimer=setTimeout(()=>searchWatchTitles(t.value,section),220); }
-  else if (t.id === "manga-search") { mangaSearchQuery=t.value; clearTimeout(mangaSearchTimer); mangaSearchTimer=setTimeout(()=>loadMangaCatalog(mangaSearchQuery),260); }
   else if (t.id === "vsearch") { state.q.ver = t.value; const it = BY_ID[parse().arg]; if (it) $("#ver-list").innerHTML = versionsHTML(it); }
   else if (t.id === "community-user-search") { clearTimeout(communitySearchTimer); communitySearchTimer=setTimeout(()=>searchCommunityUsers(t.value),220); }
 }
@@ -3025,19 +2990,8 @@ else boot();
 .sl-related-grid .cc60c-module__3gaoCG__tile{min-width:0}
 .sl-card-progress{height:3px;margin:8px 0 0;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.14)}
 .sl-card-progress i{display:block;height:100%;border-radius:inherit;background:rgba(255,255,255,.82);transition:width .2s ease}
-.sl-manga-page{max-width:1500px;margin:0 auto;padding-top:calc(var(--bar-h,76px) + 28px)}
-.sl-manga-heading{margin-bottom:18px}
-.sl-manga-heading h1{margin:4px 0;font-size:32px;letter-spacing:-.04em;font-weight:650}
-.sl-manga-heading p{margin:6px 0;color:var(--text-muted);font-size:13px}
-.sl-manga-search{display:flex;align-items:center;gap:10px;width:min(100%,520px);height:44px;margin:0 0 12px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.7)}
-.sl-manga-search svg{width:17px;height:17px;flex:none}
-.sl-manga-search input{width:100%;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px}
-.sl-manga-note{margin:0 0 24px;color:var(--text-muted);font-size:11px}
-.sl-manga-progress{margin-top:7px}
-.sl-manga-progress label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:var(--text-muted);font-size:10px}
-.sl-manga-progress input{width:68px;height:26px;padding:2px 6px;border:1px solid rgba(255,255,255,.12);border-radius:6px;background:rgba(255,255,255,.045);font-size:11px}
 .sl-watch-info-page .sl-related-grid{margin-top:8px}
-@media(max-width:900px){.sl-settings-layout{grid-template-columns:1fr;gap:14px}.sl-settings-nav{flex-direction:row;border-right:0;border-bottom:1px solid rgba(255,255,255,.1);padding:0 0 10px}.sl-settings-nav a{flex:1}.sl-manga-page{padding-inline:16px}}
+@media(max-width:900px){.sl-settings-layout{grid-template-columns:1fr;gap:14px}.sl-settings-nav{flex-direction:row;border-right:0;border-bottom:1px solid rgba(255,255,255,.1);padding:0 0 10px}.sl-settings-nav a{flex:1}}
 @media(max-width:600px){.sl-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.sl-settings-heading h1{font-size:27px!important}}
 </style></body>
 </html>
