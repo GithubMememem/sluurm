@@ -2042,7 +2042,7 @@ function paint(reset) {
     if (r.name === "home") { setHero(0); refreshHomeHero(); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
     if (r.name === "manga" && !r.arg) loadMangaCatalog(mangaSearchQuery);
-    if (r.name === "manga" && r.arg) loadLocalManga().then(()=>{const box=$("#sl-manga-pages");if(box)box.innerHTML="<p>Select a chapter to begin reading.</p>";});
+    if (r.name === "manga" && r.arg) loadLocalManga().then(()=>{if(parse().name==="manga"&&parse().arg===r.arg){$("#view").innerHTML=viewMangaReader(r.arg);}});
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
     if (r.name === "show") loadWatchInfo(r.arg,"series");
     if (r.name === "account") loadAccountProfile();
