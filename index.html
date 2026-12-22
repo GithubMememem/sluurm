@@ -1799,7 +1799,7 @@ async function searchWatchTitles(query,section){
 
 const ANILIST_API="https://graphql.anilist.co";
 const MANGA_PROGRESS_KEY="sluurm_manga_progress_v1";
-const MANGA_LIBRARY_URL="/sluurm-manga/library.json";
+const MANGA_LIBRARY_URL="sluurm-manga/library.json";
 let mangaSearchQuery="",mangaSearchTimer=0,mangaSearchSequence=0,mangaLoaded=[],mangaLibrary=[];
 function readMangaProgress(){try{const value=JSON.parse(localStorage.getItem(MANGA_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
 function saveMangaProgress(id,value){const all=readMangaProgress();all[id]=Math.max(0,Number(value)||0);try{localStorage.setItem(MANGA_PROGRESS_KEY,JSON.stringify(all));}catch{}}
@@ -1839,7 +1839,7 @@ function openMangaChapter(id,index){
   const box=$("#sl-manga-pages");if(!item||!chapter||!box)return;
   const pages=Array.isArray(chapter.pages)?chapter.pages:[];
   if(!pages.length){box.innerHTML='<p>This chapter has no page files yet.</p>';return;}
-  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="/sluurm-manga/'+String(src).replace(/^\\/+/, "").split("/").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
+  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="sluurm-manga/'+String(src).replace(/^\\/+/, "").split("/").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
   saveMangaProgress(item.id,Number(index)+1);
 }
 function viewWatchBrowse(section){
