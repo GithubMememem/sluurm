@@ -1839,7 +1839,7 @@ function openMangaChapter(id,index){
   const box=$("#sl-manga-pages");if(!item||!chapter||!box)return;
   const pages=Array.isArray(chapter.pages)?chapter.pages:[];
   if(!pages.length){box.innerHTML='<p>This chapter has no page files yet.</p>';return;}
-  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="sluurm-manga/'+String(src).replace(/^\\/+/, "").split("/").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
+  box.innerHTML='<h2>'+esc(chapter.title||("Chapter "+(Number(index)+1)))+'</h2>'+pages.map((src,i)=>'<img class="sl-manga-page-image" src="sluurm-manga/'+String(src).split("/").filter(part=>part&&part!=="."&&part!=="..").map(encodeURIComponent).join("/")+'" alt="Page '+(i+1)+'" loading="lazy">').join("");
   saveMangaProgress(item.id,Number(index)+1);
 }
 function viewWatchBrowse(section){
