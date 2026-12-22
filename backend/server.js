@@ -216,7 +216,7 @@ app.use((req, res, next) => {
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   }
   if (req.method === 'OPTIONS') {
     return origin && allowedOrigins.has(origin) ? res.sendStatus(204) : res.sendStatus(403);
@@ -620,6 +620,14 @@ app.post('/api/community/messages', requireAccountToken, communityLimiter, (req,
   const result = insertCommunityMessage.run(req.accountUser.id, body, channel);
   const user = findPublicUser.get(req.accountUser.username), profile = publicProfile(user);
   return res.status(201).json({ message:{ id:Number(result.lastInsertRowid), username:user.username, displayName:profile.displayName, avatar:profile.avatar, body, channel, createdAt:new Date().toISOString() } });
+});
+app.delete('/api/community/messages/:id', requireAccountToken, (req, res) => {
+  const messageId = Math.floor(Number(req.params.id));
+  if (!Number.isSafeInteger(messageId) || messageId < 1) return res.status(400).json({ error:'Choose a valid message.' });
+  const message = findCommunityMessage.get(messageId);
+  if (!message || message.user_id !== req.accountUser.id) return res.status(404).json({ error:'Message not found.' });
+  db.prepare('DELETE FROM community_messages WHERE id = ? AND user_id = ?').run(messageId, req.accountUser.id);
+  return res.json({ deleted:true, id:messageId });
 });
 app.post('/api/community/report', requireAccountToken, (req, res) => {
   const messageId = Math.floor(Number(req.body?.messageId)), reason = String(req.body?.reason || '');
