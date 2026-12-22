@@ -32,3 +32,53 @@ html,body,button,input,select,textarea,#header,#header *,#view,#view *,#communit
 #community-dock-root .own-message-tools button{padding:5px 8px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:7px!important;background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.58)!important;font:500 10px/1 "Geist",Arial,sans-serif!important}
 #community-dock-root .own-message-tools button:hover{background:rgba(255,90,90,.14)!important;color:#ffb0b0!important}
 @media(max-width:760px){#community-dock-root .own-message-tools{opacity:.8!important;pointer-events:auto!important}}
+
+
+/* Game detail typography/layout: keep title, metadata, copy and actions in one flow. */
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy{
+  bottom:clamp(86px,14%,132px)!important;
+  width:min(700px,62%)!important;
+  gap:13px!important;
+  align-items:flex-start!important;
+}
+#view .game-detail-page .c52ce-module__yOwrXG__heroCopy>.game-detail-title-image{
+  width:auto!important;max-width:100%!important;
+  margin:0 0 2px!important;padding:0!important;
+  font:650 clamp(36px,5vw,64px)/1.04 "Geist",Arial,sans-serif!important;
+  line-height:1.04!important;letter-spacing:-.055em!important;
+  overflow-wrap:anywhere!important;
+}
+#view .game-detail-page .game-detail-title-logo{
+  max-width:min(480px,90%)!important;max-height:116px!important;
+  width:auto!important;height:auto!important;object-fit:contain!important;
+}
+#view .game-detail-page .game-detail-meta{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:8px 14px!important;max-width:100%!important;
+}
+#view .game-detail-page .game-detail-meta .meta-line{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:8px 12px!important;font:450 11px/1.5 "Geist",Arial,sans-serif!important;
+}
+#view .game-detail-page .game-detail-provider{font:450 11px/1.5 "Geist",Arial,sans-serif!important}
+#view .game-detail-page .c52ce-module__yOwrXG__overview{
+  max-width:610px!important;margin:0!important;
+  font:400 13px/1.65 "Geist",Arial,sans-serif!important;
+  color:rgba(255,255,255,.78)!important;
+}
+#view .game-detail-page .cc60c-module__3gaoCG__acts{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:10px!important;max-width:100%!important;
+}
+#view .game-detail-page .cc60c-module__3gaoCG__duo{flex:0 0 auto!important}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs{display:flex!important;align-items:center!important;gap:26px!important;min-height:52px!important}
+#view .game-detail-page .c52ce-module__yOwrXG__tabs button{flex:0 0 auto!important;white-space:nowrap!important}
+#view .game-detail-page .c52ce-module__yOwrXG__panelBody{min-width:0!important}
+#view .game-detail-page .game-detail-section-heading h2{font-family:"Geist",Arial,sans-serif!important}
+@media(max-width:768px){
+ #view .game-detail-page .c52ce-module__yOwrXG__heroCopy{left:20px!important;right:20px!important;bottom:9%!important;width:auto!important;max-width:none!important;gap:11px!important}
+ #view .game-detail-page .c52ce-module__yOwrXG__heroCopy>.game-detail-title-image{font-size:clamp(32px,8vw,48px)!important;line-height:1.05!important}
+ #view .game-detail-page .game-detail-title-logo{max-width:min(320px,92%)!important;max-height:88px!important}
+ #view .game-detail-page .c52ce-module__yOwrXG__overview{font-size:12px!important;line-height:1.55!important}
+ #view .game-detail-page .c52ce-module__yOwrXG__tabs{gap:20px!important;overflow-x:auto!important;scrollbar-width:none!important}
+}
