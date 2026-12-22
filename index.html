@@ -358,20 +358,7 @@
 .sl-watch-more-wrap{display:flex;justify-content:center;padding:28px 0 12px}
 .sl-watch-more{min-width:150px;min-height:40px;padding:0 18px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#fff;font-size:12px}
 .sl-watch-more:hover{background:#ffffff18}
-.sl-home-mix-section{margin:0 0 32px}
-.sl-home-mix-section>header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 15px}
-.sl-home-mix-section h2{margin:0;font:600 22px/1.2 "Geist",Arial,sans-serif;letter-spacing:-.04em}
-.sl-home-mix-section>header span{color:#ffffff70;font-size:11px}
-.sl-home-mix-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
-.sl-home-mix-card{display:block;min-width:0;color:inherit}
-.sl-home-mix-art{display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff14;border-radius:8px;background:#151515}
-.sl-home-mix-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
-.sl-home-mix-card:hover .sl-home-mix-art img{transform:scale(1.035)}
-.sl-home-mix-copy{display:block;padding:8px 2px 0}
-.sl-home-mix-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
-.sl-home-mix-copy small{display:block;margin-top:4px;color:#ffffff70;font-size:10px}
-@media(max-width:1000px){.sl-home-mix-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.sl-home-mix-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.sl-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.sl-watch-page{padding-top:112px}}
+.sl-home-mix-card:hover @media(max-width:640px){.sl-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.sl-watch-page{padding-top:112px}}
  
 .sl-watch-info-page{width:100%;max-width:none;padding:0!important;margin:0!important}
 .sl-watch-info-page .sl-info-stage{position:relative;isolation:isolate;display:flex;align-items:center;min-height:580px;height:min(76svh,700px);padding:120px clamp(24px,4vw,60px) 84px;overflow:hidden;background-color:#080909;background-position:center;background-size:cover}
@@ -1132,7 +1119,7 @@ function viewHome() {
   return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
     '<section class="sluurm-discovery" aria-label="Featured games">' + heroHTML(featured) + '</section>' +
     '<div class="cc60c-module__3gaoCG__body cc60c-module__3gaoCG__flow"><aside class="cc60c-module__3gaoCG__side">' + quickBox + topBox + '</aside>' +
-    '<div class="cc60c-module__3gaoCG__main"><div id="home-media-mix"></div>' + rows + '</div></div></div></div>' +
+    '<div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>' +
     '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2026 Sluurm</p></footer></div>';
 }
 
@@ -1710,27 +1697,6 @@ async function searchVidariumTitles(query,kind){
   }
 }
 const STREAMX_API = "https://api.streamx.qzz.io";
-function homeMixCard(item,type){
-  const media=type==="movie"||type==="series",id=media?watchId(item):String(item.id||"");
-  const title=String(item.name||item.title||"Untitled"),year=String(item.year||item.releaseInfo||"");
-  const image=media?watchImage(item.background||item.images?.background?.medium||item.poster):item.backdrop||item.cover||"";
-  const href=type==="movie"?"#/movie/"+encodeURIComponent(id):type==="series"?"#/show/"+encodeURIComponent(id):"#/item/"+encodeURIComponent(id);
-  const label=type==="series"?"Show":type==="movie"?"Movie":type==="game"?"Game":"App";
-  return nativeCatalogCard({...item,id,title,year,backdrop:image,cover:image},href,label,year,!media);
-}
-async function loadHomeMediaMix(){
-  const box=$("#home-media-mix");if(!box)return;
-  const games=ITEMS.filter(x=>x.type==="game").slice().sort(byUpdated).slice(0,5),apps=ITEMS.filter(x=>x.type==="app").slice().sort(byUpdated).slice(0,5);
-  const [movies,shows]=await Promise.all([
-    fetch(STREAMX_API+"/catalog/movie/top?skip=0").then(r=>r.ok?r.json():{metas:[]}).then(x=>x.metas||[]).catch(()=>[]),
-    fetch(STREAMX_API+"/catalog/series/top?skip=0").then(r=>r.ok?r.json():{metas:[]}).then(x=>x.metas||[]).catch(()=>[])
-  ]);
-  if(parse().name!=="home"||!$("#home-media-mix"))return;
-  watchWriteCache("movie",movies);watchWriteCache("series",shows);
-  const mixed=[];for(let i=0;i<5;i++){if(movies[i])mixed.push(homeMixCard(movies[i],"movie"));if(games[i])mixed.push(homeMixCard(games[i],"game"));if(shows[i])mixed.push(homeMixCard(shows[i],"series"));if(apps[i])mixed.push(homeMixCard(apps[i],"app"));}
-  box.innerHTML='<section class="sl-home-mix-section"><header><h2>Your mix</h2><span>Games · Apps · Movies · Shows</span></header><div class="sl-home-mix-grid">'+mixed.join("")+'</div></section>';
-}
-
 const WATCH_CACHE_PREFIX = "sluurm_watch_catalog_v2:";
 const watchMemory = {movie:null,series:null};
 const watchRequests = {};
@@ -2039,7 +2005,7 @@ function paint(reset) {
     if (reset) window.scrollTo(0, 0);
     if (r.name === "item" && BY_ID[r.arg]) Atmos.setHue(hueOf(BY_ID[r.arg]));
     else if (r.name !== "home") Atmos.setHue(156);
-    if (r.name === "home") { setHero(0); loadHomeMediaMix(); }
+    if (r.name === "home") { setHero(0); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
     if (r.name === "manga") loadMangaCatalog(mangaSearchQuery);
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
