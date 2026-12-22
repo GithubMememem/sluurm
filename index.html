@@ -340,6 +340,39 @@
 .sl-watch-retry{margin-left:8px;padding:6px 10px;border:1px solid #ffffff25;border-radius:6px;background:#ffffff0b;color:#fff}
 @media(max-width:760px){.sl-watch-page{padding-top:112px}.sl-watch-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:18px 11px}.sl-watch-info-page{padding-top:100px}.sl-watch-hero{min-height:470px;padding:22px;background-position:60% center}.sl-watch-hero-copy>p{font-size:12px}}
 </style>
+<style id="sluurm-watch-v3">
+.sluurm-vivarium-search{position:relative;isolation:isolate;flex:0 0 auto}
+.sluurm-search-trigger{position:relative;z-index:1}
+.sluurm-search-panel{position:absolute!important;top:calc(100% + 12px)!important;right:0!important;left:auto!important;z-index:220!important;width:min(420px,calc(100vw - 28px))!important;max-height:min(70vh,620px);overflow:visible;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(13,14,14,.98);box-shadow:0 24px 70px #000b;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.sluurm-search-panel[hidden]{display:none!important}
+.sluurm-search-field{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 13px;border-bottom:1px solid #ffffff15}
+.sluurm-search-field input{flex:1;min-width:0;height:44px;background:transparent;border:0;outline:0;color:#fff}
+.sluurm-search-field [data-act="search-close"]{width:30px;height:30px;border:0;border-radius:8px;background:#ffffff0c;color:#fff}
+.sluurm-search-panel .s-res{position:static!important;width:auto!important;max-height:52vh;overflow:auto;border:0!important;box-shadow:none!important;background:transparent!important}
+.sl-watch-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:25px 16px}
+.sl-watch-poster{aspect-ratio:16/9;border-radius:8px}
+.sl-watch-poster img{object-fit:cover}
+.sl-watch-card-copy{padding:10px 2px 0}
+.sl-watch-card-copy b{font-size:13px}
+.sl-watch-card-copy small{font-size:11px}
+.sl-watch-more-wrap{display:flex;justify-content:center;padding:28px 0 12px}
+.sl-watch-more{min-width:150px;min-height:40px;padding:0 18px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#fff;font-size:12px}
+.sl-watch-more:hover{background:#ffffff18}
+.sl-home-mix-section{margin:0 0 32px}
+.sl-home-mix-section>header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 15px}
+.sl-home-mix-section h2{margin:0;font:600 22px/1.2 "Geist",Arial,sans-serif;letter-spacing:-.04em}
+.sl-home-mix-section>header span{color:#ffffff70;font-size:11px}
+.sl-home-mix-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
+.sl-home-mix-card{display:block;min-width:0;color:inherit}
+.sl-home-mix-art{display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff14;border-radius:8px;background:#151515}
+.sl-home-mix-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.sl-home-mix-card:hover .sl-home-mix-art img{transform:scale(1.035)}
+.sl-home-mix-copy{display:block;padding:8px 2px 0}
+.sl-home-mix-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
+.sl-home-mix-copy small{display:block;margin-top:4px;color:#ffffff70;font-size:10px}
+@media(max-width:1000px){.sl-home-mix-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.sl-home-mix-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.sl-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.sl-watch-page{padding-top:112px}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1046,7 +1079,7 @@ function viewHome() {
   return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
     '<section class="sluurm-discovery" aria-label="Featured games">' + heroHTML(featured) + '</section>' +
     '<div class="cc60c-module__3gaoCG__body cc60c-module__3gaoCG__flow"><aside class="cc60c-module__3gaoCG__side">' + quickBox + topBox + '</aside>' +
-    '<div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>' +
+    '<div class="cc60c-module__3gaoCG__main"><div id="home-media-mix"></div>' + rows + '</div></div></div></div>' +
     '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2026 Sluurm</p></footer></div>';
 }
 
@@ -1644,6 +1677,28 @@ async function searchVidariumTitles(query,kind){
   }
 }
 const STREAMX_API = "https://api.streamx.qzz.io";
+function homeMixCard(item,type){
+  const media=type==="movie"||type==="series",id=media?watchId(item):String(item.id||"");
+  const title=esc(item.name||item.title||"Untitled"),year=esc(item.year||item.releaseInfo||"");
+  const image=media?watchImage(item.background||item.images?.background?.medium||item.poster):mediaCandidates(item.cover||item.backdrop||item.icon||item.logo)[0]||"";
+  const href=type==="movie"?"#/movie/"+encodeURIComponent(id):type==="series"?"#/show/"+encodeURIComponent(id):"#/item/"+encodeURIComponent(id);
+  const label=type==="series"?"Show":type==="movie"?"Movie":type==="game"?"Game":"App";
+  const sub=type==="app"?(item.platform||item.category||"App"):year;
+  return '<a class="sl-home-mix-card" href="'+href+'"><span class="sl-home-mix-art">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span class="sl-home-mix-copy"><b>'+title+'</b><small>'+label+' · '+esc(sub||"Explore")+'</small></span></a>';
+}
+async function loadHomeMediaMix(){
+  const box=$("#home-media-mix");if(!box)return;
+  const games=ITEMS.filter(x=>x.type==="game").slice().sort(byUpdated).slice(0,5),apps=ITEMS.filter(x=>x.type==="app").slice().sort(byUpdated).slice(0,5);
+  const [movies,shows]=await Promise.all([
+    fetch(STREAMX_API+"/catalog/movie/top?skip=0").then(r=>r.ok?r.json():{metas:[]}).then(x=>x.metas||[]).catch(()=>[]),
+    fetch(STREAMX_API+"/catalog/series/top?skip=0").then(r=>r.ok?r.json():{metas:[]}).then(x=>x.metas||[]).catch(()=>[])
+  ]);
+  if(parse().name!=="home"||!$("#home-media-mix"))return;
+  watchWriteCache("movie",movies);watchWriteCache("series",shows);
+  const mixed=[];for(let i=0;i<5;i++){if(movies[i])mixed.push(homeMixCard(movies[i],"movie"));if(games[i])mixed.push(homeMixCard(games[i],"game"));if(shows[i])mixed.push(homeMixCard(shows[i],"series"));if(apps[i])mixed.push(homeMixCard(apps[i],"app"));}
+  box.innerHTML='<section class="sl-home-mix-section"><header><h2>Discover</h2><span>Games · Apps · Movies · Shows</span></header><div class="sl-home-mix-grid">'+mixed.join("")+'</div></section>';
+}
+
 const WATCH_CACHE_PREFIX = "sluurm_watch_catalog_v2:";
 const watchMemory = {movie:null,series:null};
 const watchRequests = {};
@@ -1657,13 +1712,10 @@ function watchImage(url){
 }
 function watchCard(item,kind){
   const id=watchId(item);if(!/^tt\d{5,12}$/.test(id))return "";
-  const title=esc(item.name||item.title||"Untitled");
-  const year=esc(item.year||item.releaseInfo||"");
-  const poster=watchImage(item.poster||item.images?.poster?.medium);
-  const rating=Number(item.imdbRating);
-  const genres=Array.isArray(item.genres)?item.genres:Array.isArray(item.genre)?item.genre:[];
+  const title=esc(item.name||item.title||"Untitled"),year=esc(item.year||item.releaseInfo||String(item.released||"").slice(0,4)||"");
+  const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
   const href=kind==="series"?"#/show/"+encodeURIComponent(id):"#/movie/"+encodeURIComponent(id);
-  return '<a class="sl-watch-card" href="'+href+'"><span class="sl-watch-poster">'+(poster?'<img src="'+esc(poster)+'" alt="" loading="lazy">':'<span class="sl-watch-poster-fallback">'+title+'</span>')+'</span><span class="sl-watch-card-copy"><b>'+title+'</b><small>'+year+(Number.isFinite(rating)&&rating>0?' · '+rating.toFixed(1):'')+'</small></span></a>';
+  return '<a class="sl-watch-card" href="'+href+'"><span class="sl-watch-poster">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'<span class="sl-watch-poster-fallback">'+title+'</span>')+'</span><span class="sl-watch-card-copy"><b>'+title+'</b><small>'+(kind==="series"?"Show":"Movie")+' · '+(year||"Year unavailable")+'</small></span></a>';
 }
 function watchReadCache(kind){
   if(watchMemory[kind])return watchMemory[kind];
@@ -1674,37 +1726,53 @@ function watchWriteCache(kind,metas){
   watchMemory[kind]=metas;
   try{localStorage.setItem(WATCH_CACHE_PREFIX+kind,JSON.stringify({savedAt:Date.now(),metas}));}catch{}
 }
-function renderWatchCards(box,metas,kind){
+const WATCH_PAGE_SIZE=30;
+const watchPaging={movie:{skip:0,done:false,loading:false,items:[]},series:{skip:0,done:false,loading:false,items:[]}};
+function renderWatchCards(box,metas,kind,showMore=false){
   if(!box)return;
   const valid=(Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\d{5,12}$/.test(watchId(item))&&!((item.genres||item.genre||[]).some(g=>String(g).toLowerCase()==="adult")));
-  box.innerHTML=valid.length?'<div class="sl-watch-grid">'+valid.slice(0,30).map(item=>watchCard(item,kind)).join("")+'</div>':'<div class="watch-empty">No titles found.</div>';
+  box.innerHTML=valid.length?'<div class="sl-watch-grid">'+valid.map(item=>watchCard(item,kind)).join("")+'</div>':'<div class="watch-empty">No titles found.</div>';
+  if(showMore&&!watchPaging[kind].done)box.insertAdjacentHTML("beforeend",'<div class="sl-watch-more-wrap"><button type="button" class="sl-watch-more" data-act="watch-more" data-kind="'+kind+'">Load more</button></div>');
+  const button=showMore&&!watchPaging[kind].done?box.querySelector('[data-act="watch-more"]'):null;
+  if(button&&"IntersectionObserver" in window){
+    if(window.slWatchMoreObserver)window.slWatchMoreObserver.disconnect();
+    window.slWatchMoreObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){window.slWatchMoreObserver.disconnect();loadMoreWatchCatalog(kind);}},{rootMargin:"250px 0px"});
+    window.slWatchMoreObserver.observe(button);
+  }
+}
+async function loadMoreWatchCatalog(kind,reset=false){
+  const box=$("#watch-catalog-grid");if(!box)return;
+  const state=watchPaging[kind];if(state.loading||(!reset&&state.done))return;
+  if(reset){state.skip=0;state.done=false;state.items=[];}
+  state.loading=true;const section=kind==="series"?"shows":"movies";
+  try{
+    const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top?skip="+state.skip,{headers:{accept:"application/json"}});
+    if(!response.ok)throw new Error("Catalog request failed ("+response.status+")");
+    const data=await response.json(),page=Array.isArray(data.metas)?data.metas:[];
+    const seen=new Set(state.items.map(watchId)),fresh=page.filter(item=>!seen.has(watchId(item)));
+    state.items=state.items.concat(fresh);state.skip+=page.length;
+    state.done=page.length===0||page.length<WATCH_PAGE_SIZE||fresh.length===0;
+    watchWriteCache(kind,state.items);
+    if(parse().name===section&&!$("#watch-search-input")?.value.trim())renderWatchCards(box,state.items,kind,true);
+  }catch(error){
+    if(!state.items.length)box.innerHTML='<div class="watch-empty">Could not load the catalogue. Check your connection and try again.</div>';
+    else box.insertAdjacentHTML("beforeend",'<div class="watch-empty">Could not load more titles. <button type="button" data-act="watch-more" data-kind="'+kind+'">Retry</button></div>');
+  }finally{state.loading=false;}
 }
 async function loadWatchCatalog(section){
   const kind=watchKind(section),box=$("#watch-catalog-grid");if(!box)return;
   const cached=watchReadCache(kind);
-  if(cached.length)renderWatchCards(box,cached,kind);
+  if(cached.length){watchPaging[kind].items=cached;watchPaging[kind].skip=cached.length;watchPaging[kind].done=false;renderWatchCards(box,cached,kind,true);}
   else box.innerHTML='<div class="watch-search-state"><span class="spinner"></span> Loading '+(kind==="series"?"shows":"movies")+'…</div>';
   if(watchRequests[kind])return watchRequests[kind];
-  watchRequests[kind]=(async()=>{
-    try{
-      const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top",{headers:{accept:"application/json"}});
-      if(!response.ok)throw new Error("Catalog request failed ("+response.status+")");
-      const data=await response.json(),metas=Array.isArray(data.metas)?data.metas:[];
-      watchWriteCache(kind,metas);
-      const current=$("#watch-catalog-grid");
-      if(current&&parse().name===(kind==="series"?"shows":"movies")&&!$("#watch-search-input")?.value.trim())renderWatchCards(current,metas,kind);
-    }catch(error){
-      const current=$("#watch-catalog-grid");
-      if(current&&!cached.length)current.innerHTML='<div class="watch-empty">Could not load the catalogue. Check your connection and try again.</div>';
-    }finally{delete watchRequests[kind];}
-  })();
-  return watchRequests[kind];
+  watchRequests[kind]=loadMoreWatchCatalog(kind,!cached.length);
+  try{await watchRequests[kind];}finally{delete watchRequests[kind];}
 }
 let watchSearchSequence=0,watchSearchTimer=0;
 async function searchWatchTitles(query,section){
   const box=$("#watch-catalog-grid");if(!box)return;
   const q=String(query||"").trim(),kind=watchKind(section),seq=++watchSearchSequence;
-  if(!q){renderWatchCards(box,watchReadCache(kind),kind);return;}
+  if(!q){loadWatchCatalog(section);return;}
   box.innerHTML='<div class="watch-search-state"><span class="spinner"></span> Searching…</div>';
   try{
     const response=await fetch(STREAMX_API+"/search?q="+encodeURIComponent(q)+"&type="+kind,{headers:{accept:"application/json"}});
@@ -1878,7 +1946,7 @@ function paint(reset) {
     if (reset) window.scrollTo(0, 0);
     if (r.name === "item" && BY_ID[r.arg]) Atmos.setHue(hueOf(BY_ID[r.arg]));
     else if (r.name !== "home") Atmos.setHue(156);
-    if (r.name === "home") setHero(0);
+    if (r.name === "home") { setHero(0); loadHomeMediaMix(); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
     if (r.name === "show") loadWatchInfo(r.arg,"series");
@@ -1997,6 +2065,7 @@ function onClick(e) {
     case "vidarium-open": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-play": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-retry": loadWatchInfo(t.dataset.id,t.dataset.kind); break;
+    case "watch-more": loadMoreWatchCatalog(t.dataset.kind); break;
     case "vidarium-remove": {
       const key=t.dataset.key;saveVidariumHistory(vidariumHistory().filter(x=>vidariumWatchKey(x)!==key));paint(false);break;
     }
