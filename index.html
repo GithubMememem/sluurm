@@ -1333,9 +1333,9 @@ function headerHTML(user) {
  '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap account-pop-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain barShade icon-btn account-trigger" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
  '<div class="pop popGlass c3531-module__jbLzUW__menu sluurm-account-pop account-pop">'+
  '<a class="c3531-module__jbLzUW__menuHead account-pop-head" href="'+(user?'#/profile/'+encodeURIComponent(user):'#/login')+'"><span class="c3531-module__jbLzUW__menuAvatar'+(user?'':' c3531-module__jbLzUW__menuAvatarGuest')+' account-avatar-large">'+menuAvatar+'</span><span class="c3531-module__jbLzUW__menuInfo"><b class="c3531-module__jbLzUW__menuName">'+esc(accountLabel)+'</b><small class="c3531-module__jbLzUW__menuEmail">'+(user?"Your account":"Not signed in")+'</small></span></a>'+
- (!user?'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/settings/profile">'+ic("user")+'<span>Settings</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("globe")+'<span>Public profile</span></a>')+
+ (!user?'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/login">'+ic("login")+'<span>Sign in</span></a>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/profile/'+encodeURIComponent(user)+'">'+ic("globe")+'<span>Public profile</span></a>')+
  '<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span>'+
- '<a class="c3531-module__jbLzUW__menuItem popItem" href="#/settings/display">'+ic("sliders")+'<span>Settings</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/history">'+ic("cal")+'<span>History</span></a>'+
+ '<a class="c3531-module__jbLzUW__menuItem popItem" href="#/settings/profile">'+ic("sliders")+'<span>Settings</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/library">'+ic("mark")+'<span>Library</span></a><a class="c3531-module__jbLzUW__menuItem popItem" href="#/history">'+ic("cal")+'<span>History</span></a>'+
  (user?'<span class="c3531-module__jbLzUW__menuDivide account-menu-divider"></span><button class="c3531-module__jbLzUW__menuItem popItem" data-act="logout">'+ic("logout")+'<span>Sign out</span></button>':'<a class="c3531-module__jbLzUW__menuItem popItem" href="#/signup">'+ic("userplus")+'<span>Create account</span></a>')+
  '</div></div></div>';
 }
@@ -2218,7 +2218,7 @@ function viewSearch(query) {
   const q=String(query||"").trim();
   const list=searchItems(q);
   return '<section class="page search-page"><div class="page-head"><div><span class="account-kicker">CATALOG</span><h1>Search</h1><p class="muted">'+(q?'Results for “'+esc(q)+'”':"Find a game or app by title.")+'</p></div></div>'+
-    '<label class="search-page-field">'+ic("search")+'<input id="search-page-input" type="search" value="'+esc(q)+'" placeholder="Search games and apps" autocomplete="off"></label>'+
+    '<label class="search-page-field">'+ic("search")+'<input id="search-page-input" type="search" value="'+esc(q)+'" placeholder="Search games, apps, movies and shows" autocomplete="off"></label>'+
     '<div id="search-page-results">'+gridOf(list,q?"No titles match that search.":"No titles are available yet.")+'</div></section>';
 }
 function showSearch(q) {
