@@ -292,6 +292,7 @@
 @media(max-width:420px){.watch-history{grid-template-columns:1fr 1fr;gap:10px}.watch-card-copy{padding:9px}.watch-switch a{min-width:82px}}
 </style>
 
+<link rel="stylesheet" href="assets/sitelayer/final-consistency-pass.css?v=20261222-final-consistency-1">
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -443,6 +444,9 @@ const P = {
   eyeoff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
   home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20"/><path d="M12 2a15.3 15.3 0 0 0 0 20"/>',
+  message: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+  refresh: '<path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/>',
+  close: '<path d="m18 6-12 12M6 6l12 12"/>',
   pad: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>',
   grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
@@ -1023,7 +1027,7 @@ function viewLibrary() {
   const games=saved.filter(item=>item.type==="game").sort((a,b)=>a.title.localeCompare(b.title));
   const apps=saved.filter(item=>item.type==="app").sort((a,b)=>a.title.localeCompare(b.title));
   const cards=list=>list.map(item=>'<div class="sluurm-library-item">'+posterCard(item, true)+'<button type="button" class="sluurm-library-remove" data-act="lib" data-id="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from library" title="Remove from library">×</button></div>').join("");
-  return '<section class="page library-page"><div class="page-head"><div><span class="account-kicker">YOUR COLLECTION</span><h1>Library</h1><p class="muted">'+saved.length+' saved '+(saved.length===1?'title':'titles')+'</p></div></div>'+
+  return '<section class="page library-page"><div class="page-head"><div><h1>Library</h1></div></div>'+
     (saved.length?'<section class="library-section"><div class="library-section-head"><h2>Games</h2><span>'+games.length+'</span></div>'+(games.length?'<div class="grid library-grid">'+cards(games)+'</div>':'<div class="empty">No saved games yet.</div>')+
     '<div class="library-section-head"><h2>Apps & services</h2><span>'+apps.length+'</span></div>'+(apps.length?'<div class="grid library-grid">'+cards(apps)+'</div>':'<div class="empty">No saved apps yet.</div>')+'</section>':
     '<div class="empty library-empty"><h2>Your library is empty.</h2><p>Save games and apps with the + button and they will show up here.</p><a class="btn btn-light" href="#/games">Explore games</a></div>')+'</section>';
@@ -1190,7 +1194,7 @@ function headerHTML(user) {
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '</nav>'+
  '<div class="ccb9e-module__45KE7q__tools sluurm-tools hactions"><div class="z99cf-module__ sluurm-vivarium-search search" role="search" aria-label="Search"><button type="button" class="z74f4-module__ barGlass sluurm-search-trigger search-box" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span class="zc01a-module__">Search</span><span class="zc8e1-module__"><span class="c751e-module__O-1r8G__wrap">'+ic("search")+'</span></span></button><div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games and apps" autocomplete="off" spellcheck="false" aria-label="Search games and apps"><button type="button" data-act="search-close" aria-label="Close search">×</button></div><div class="s-res" hidden></div></div></div>'+
- '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut icon-btn" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("globe")+'</span></button></span>'+
+ '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut icon-btn" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("message")+'</span></button></span>'+
  '<span class="c3531-module__jbLzUW__bellSlot"><div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><span class="c751e-module__O-1r8G__wrap"><button type="button" class="cbd05-module__tSTqsq__bell iconCircle icon-btn" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button></span><div class="pop popGlass cbd05-module__tSTqsq__menu updates-pop" id="bell-pop"></div></div></span>'+
  '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap account-pop-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain barShade icon-btn account-trigger" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
  '<div class="pop popGlass c3531-module__jbLzUW__menu sluurm-account-pop account-pop">'+
@@ -1419,7 +1423,7 @@ function communityMessageHTML(m) {
   return '<article class="community-message chat-message" data-message-id="'+Number(m.id)+'">'+
     '<button type="button" class="community-message-avatar chat-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
     '<div class="community-message-body chat-message-body"><div class="community-message-meta chat-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
-    (Auth.user()&&!own?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>':"")+'</article>';
+    (Auth.user()&&own?'<div class="community-message-tools own-message-tools"><button data-act="chat-delete" data-id="'+Number(m.id)+'" aria-label="Delete your message" title="Delete message">Delete</button></div>':(Auth.user()?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>':""))+'</article>';
 }
 function scheduleCommunityPoll() {
   clearTimeout(communityPollTimer);
@@ -1463,6 +1467,12 @@ async function sendCommunityMessage() {
     }
   }catch(error){toast(error.message);}
   finally{if(button)button.disabled=false;}
+}
+async function deleteCommunityMessage(id) {
+  const messageId=Number(id);if(!Number.isSafeInteger(messageId)||messageId<1)return;
+  if(!window.confirm("Delete this message? This cannot be undone."))return;
+  try{await accountApi("/community/messages/"+messageId,{method:"DELETE"});$("[data-message-id=\""+messageId+"\"]").forEach(node=>node.remove());toast("Message deleted.");}
+  catch(error){toast(error.message);}
 }
 async function reportCommunityMessage(id) {
   if(!window.confirm("Report this message for review?"))return;
@@ -1878,6 +1888,7 @@ function onClick(e) {
     case "chat-refresh": loadCommunity(true);break;
     case "chat-pin-dismiss": { const pin=$("#community-dock-pinned");if(pin)pin.remove();break; }
     case "tour-search": go("#/");openHeaderSearch();break;
+    case "chat-delete": deleteCommunityMessage(id);break;
     case "chat-report": reportCommunityMessage(id);break;
     case "chat-block": blockCommunityUser(t.dataset.username);break;
     case "pw": { const i = $("#" + id), show = i.type === "password"; i.type = show ? "text" : "password"; t.innerHTML = ic(show ? "eyeoff" : "eye"); t.setAttribute("aria-label", show ? "Hide password" : "Show password"); break; }
@@ -1920,7 +1931,7 @@ function showSearch(q) {
   box.hidden=false;
   const heading=query?"Matching titles":"Suggested titles";
   box.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+
-    (list.length?list.map(it=>'<a class="s-item" href="#/item/'+encodeURIComponent(it.id)+'"><span class="s-thumb">'+art(it,"wide")+'</span><span><b>'+esc(it.title)+'</b><small>'+kindOf(it)+' · '+esc(it.year||"")+'</small></span><span class="s-item-arrow">↗</span></a>').join(""):'<div class="s-none">'+(query?"No matching titles. Try another search.":"No suggested titles yet.")+'</div>');
+    (list.length?list.map(it=>'<a class="s-item" href="#/item/'+encodeURIComponent(it.id)+'"><span class="s-thumb">'+art(it,"wide")+'</span><span><b>'+esc(it.title)+'</b><small>'+kindOf(it)+' · '+esc(it.year||"")+'</small></span></a>').join(""):'<div class="s-none">'+(query?"No matching titles. Try another search.":"No suggested titles yet.")+'</div>');
 }
 function onInput(e) {
   const t = e.target;
