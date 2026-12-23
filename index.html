@@ -105,7 +105,7 @@
 <link rel="stylesheet" href="assets/sitelayer/vivarium-home-hero.css?v=20261221-vivarium-carousel-1">
 <link rel="stylesheet" href="assets/sitelayer/vivarium-library-profile-font.css?v=20261221-geist-library-profile">
 <link rel="stylesheet" href="assets/sitelayer/projectwallace-profile-adapted.css?v=20261223-profile-clean-1">
-<link rel="stylesheet" href="assets/sitelayer/responsive-spacing-repair.css?v=20261223-spacing-1">
+
 <link rel="stylesheet" href="assets/sitelayer/carousel-glass-profile.css?v=20261222-carousel-glass-profile-1">
 <link rel="stylesheet" href="assets/sitelayer/header-vivarium.css?v=20261215-source-menus-5">
 <link rel="stylesheet" href="assets/sitelayer/game-info-vivarium-fix.css?v=20261220-invisible-box-and-detail-fix-1">
@@ -3291,5 +3291,103 @@ else boot();
 @media(max-width:600px){.sl-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.sl-settings-heading h1{font-size:27px!important}}
 </style>
 
+
+<style id="sluurm-responsive-spacing-repair">
+/* Correct the header's three-column geometry without changing its visual design. */
+#header.ccb9e-module__45KE7q__bar{
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  column-gap:clamp(6px,1.2vw,16px)!important;
+  min-width:0!important;
+}
+#header .ccb9e-module__45KE7q__brand,
+#header .ccb9e-module__45KE7q__links,
+#header .ccb9e-module__45KE7q__tools{
+  min-width:0!important;
+  align-self:center!important;
+  max-height:48px!important;
+}
+#header .ccb9e-module__45KE7q__brand{white-space:nowrap!important}
+#header .ccb9e-module__45KE7q__tools{max-width:100%!important}
+#view .page-head{min-width:0;gap:14px}
+#view .page-head>div{min-width:0}
+#view .page-head h1{overflow-wrap:anywhere}
+#view .page-head p{max-width:62ch;line-height:1.6}
+#view .page,#view .detail-page,#view .discover-page,#view .apps-page{
+  box-sizing:border-box!important;
+  padding-left:clamp(16px,3.5vw,52px)!important;
+  padding-right:clamp(16px,3.5vw,52px)!important;
+}
+#view .public-profile-page,
+#view .public-profile-page .public-profile-back,
+#view .public-profile-page #public-profile-content{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:900px){
+  #header.ccb9e-module__45KE7q__bar{
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    column-gap:6px!important;
+    padding-inline:12px!important;
+  }
+  #header .ccb9e-module__45KE7q__brand{padding-inline:0!important}
+  #header .ccb9e-module__45KE7q__links{
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    justify-content:center!important;
+    gap:0!important;
+    padding:0 2px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scrollbar-width:none!important;
+    overscroll-behavior-x:contain;
+  }
+  #header .ccb9e-module__45KE7q__links::-webkit-scrollbar{display:none!important}
+  #header .ccb9e-module__45KE7q__link{flex:0 0 auto!important;min-width:0!important}
+  #header .ccb9e-module__45KE7q__tools{gap:2px!important;padding-inline:0!important}
+}
+@media(max-width:760px){
+  #header .ccb9e-module__45KE7q__brand{gap:5px!important}
+  #header .ccb9e-module__45KE7q__brand span{font-size:13px!important;letter-spacing:-.03em!important}
+  #header .ccb9e-module__45KE7q__links{justify-content:flex-start!important}
+  #header .ccb9e-module__45KE7q__link{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 29px!important;width:29px!important;height:40px!important;padding:0!important;
+  }
+  #header .ccb9e-module__45KE7q__word{display:none!important}
+  #header .ccb9e-module__45KE7q__linkIcon{display:grid!important;place-items:center!important}
+  #header .ccb9e-module__45KE7q__linkIcon svg{width:18px!important;height:18px!important}
+  #header .ccb9e-module__45KE7q__tools [role="search"]{flex:0 0 34px!important;width:34px!important;margin:0!important}
+  #header .z99cf-module__{flex:0 0 34px!important;width:34px!important;margin:0!important}
+  #header .z99cf-module__>.z74f4-module__,
+  #header .z99cf-module__ .zc8e1-module__{width:34px!important;height:34px!important}
+  #header .sluurm-tools>.c3531-module__jbLzUW__bellSlot,
+  #header .sluurm-tools>.sluurm-pop-wrap{
+    flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:36px!important;
+  }
+  #header .sluurm-tools>.c3531-module__jbLzUW__bellSlot>*,
+  #header .sluurm-tools>.sluurm-pop-wrap>button{width:34px!important;height:34px!important}
+  #view .page-head{align-items:flex-start!important;gap:10px!important;margin-bottom:20px!important}
+  #view .page-head h1{font-size:clamp(25px,7vw,32px)!important;line-height:1.12!important}
+  #view .page-head p{font-size:12px!important}
+  #view .page,#view .discover-page,#view .apps-page{
+    padding-left:16px!important;padding-right:16px!important;padding-bottom:44px!important;
+  }
+  #view .detail-page{padding-left:16px!important;padding-right:16px!important}
+  #view .library-page .page-head{justify-content:flex-start!important;text-align:left!important}
+}
+@media(max-width:390px){
+  #header.ccb9e-module__45KE7q__bar{padding-inline:8px!important;column-gap:4px!important}
+  #header .sluurm-brand-image{width:26px!important;height:26px!important;flex-basis:26px!important}
+  #header .ccb9e-module__45KE7q__brand span{font-size:12px!important}
+  #header .ccb9e-module__45KE7q__link{flex-basis:27px!important;width:27px!important}
+  #header .sluurm-tools>.c3531-module__jbLzUW__bellSlot,
+  #header .sluurm-tools>.sluurm-pop-wrap{flex-basis:32px!important;width:32px!important;min-width:32px!important}
+}
+</style>
 </body>
 </html>
