@@ -1533,10 +1533,9 @@ function renderCommunityDock() {
     root.innerHTML=
       '<div class="community-dock-scrim chat-scrim" data-act="chat-close" aria-hidden="true"></div>'+
       '<aside class="community-dock c6996-module__OeWuga__panel chat-drawer" role="dialog" aria-modal="false" aria-label="Sluurm chat">'+
-      '<div class="community-dock-head chat-head"><div class="chat-head-info"><div class="chat-head-title"><h2>Chat</h2><span class="community-dock-live"><i></i><b class="community-online-count" id="community-online-count">Checking readers…</b></span></div><p>Talk with the Sluurm community</p></div>'+
-      '<div class="community-dock-head-actions chat-head-actions"><button data-act="chat-refresh" title="Refresh chat" aria-label="Refresh chat">'+ic("refresh")+'</button><button data-act="chat-close" title="Close chat" aria-label="Close chat">'+ic("close")+'</button></div></div>'+
+      '<div class="community-dock-head chat-head"><div class="chat-head-info"><div class="chat-head-title"><h2>Lobby</h2><span class="community-dock-live"><i></i><b class="community-online-count" id="community-online-count">Live</b></span></div></div>'+
+      '<div class="community-dock-head-actions chat-head-actions"><button data-act="chat-refresh" title="Refresh" aria-label="Refresh chat">'+ic("refresh")+'</button><button data-act="chat-close" title="Close" aria-label="Close chat">'+ic("close")+'</button></div></div>'+
       '<div class="community-dock-tabs chat-tabs">'+tabs.map(t=>'<button data-act="chat-channel" data-channel="'+t[0]+'" class="chat-tab '+(state.communityChannel===t[0]?"active":"")+'">'+t[1]+'</button>').join("")+'</div>'+
-      '<div class="community-dock-pinned chat-pinned" id="community-dock-pinned"><span class="community-dock-pin">⌖</span><span><b>Welcome to Sluurm chat</b><small>Keep it friendly. Never share private details.</small></span><button type="button" data-act="chat-pin-dismiss" aria-label="Dismiss pinned notice">×</button></div>'+
       '<div class="community-dock-messages chat-feed" id="community-dock-messages" aria-live="polite"><div class="community-loading chat-empty">Loading chat…</div></div>'+
       (user==="guest"
         ? '<div class="community-dock-guest chat-composer"><a class="btn btn-light" href="#/login">Sign in</a></div>'
@@ -1616,13 +1615,16 @@ function toggleCommunityFollow(username, button) {
   if(button)button.textContent=next.includes(key)?"Following":"Follow";
 }
 
-function communityMessageHTML(m) {
-  const date=m.createdAt?new Date(m.createdAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+function communityMessageHTML(m,previous) {
+  const date=m.createdAt?new Date(m.createdAt):null;
+  const time=date&&!Number.isNaN(date.getTime())?date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
   const username=String(m.username||"");
   const own=username.toLowerCase()===String(Auth.user()||"").toLowerCase();
-  return '<article class="community-message chat-message" data-message-id="'+Number(m.id)+'">'+
+  const previousDate=previous?.createdAt?new Date(previous.createdAt):null;
+  const grouped=!!(previous&&String(previous.username||"").toLowerCase()===username.toLowerCase()&&date&&previousDate&&!Number.isNaN(previousDate.getTime())&&date-previousDate>=0&&date-previousDate<5*60*1000);
+  return '<article class="community-message chat-message'+(grouped?' is-grouped':'')+'" data-message-id="'+Number(m.id)+'">'+
     '<button type="button" class="community-message-avatar chat-avatar" data-act="chat-user-card" data-username="'+esc(username)+'" aria-label="Open @'+esc(username)+' profile">'+avatarHTML(m,"community-avatar")+'</button>'+
-    '<div class="community-message-body chat-message-body"><div class="community-message-meta chat-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(date)+'</time></div><p>'+esc(m.body)+'</p></div>'+
+    '<div class="community-message-body chat-message-body">'+(grouped?'<span class="chat-group-time">'+esc(time)+'</span>':'<div class="community-message-meta chat-message-meta"><button type="button" data-act="chat-user-card" data-username="'+esc(username)+'">'+esc(m.displayName||username)+'</button><span>@'+esc(username)+'</span><time>'+esc(time)+'</time></div>')+'<p>'+esc(m.body)+'</p></div>'+
     (Auth.user()&&own?'<div class="community-message-tools own-message-tools"><button data-act="chat-delete" data-id="'+Number(m.id)+'" aria-label="Delete your message" title="Delete message">Delete</button></div>':(Auth.user()?'<div class="community-message-tools"><button data-act="chat-report" data-id="'+Number(m.id)+'" aria-label="Report message">•••</button><button data-act="chat-block" data-username="'+esc(username)+'" aria-label="Block user">Block</button></div>':""))+'</article>';
 }
 function scheduleCommunityPoll() {
@@ -1642,8 +1644,11 @@ async function loadCommunity(initial=true) {
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||"Could not load the community chat.");
     const messages=result.messages||[];
-    if(initial)boxes.forEach(box=>box.innerHTML=messages.length?messages.map(communityMessageHTML).join(""):'<div class="community-empty chat-empty">It’s quiet in here. Start the conversation.</div>');
-    else if(messages.length)boxes.forEach(box=>{const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",messages.map(communityMessageHTML).join(""));});
+    let previous=initial?null:(state.communityLastMessage||null);
+    const markup=messages.map(m=>{const html=communityMessageHTML(m,previous);previous=m;return html;}).join("");
+    if(messages.length)state.communityLastMessage=previous;
+    if(initial)boxes.forEach(box=>box.innerHTML=messages.length?markup:'<div class="community-empty chat-empty">No messages yet.</div>');
+    else if(messages.length)boxes.forEach(box=>{const empty=box.querySelector(".community-empty");if(empty)empty.remove();box.insertAdjacentHTML("beforeend",markup);});
     messages.forEach(m=>{state.communityLastId=Math.max(state.communityLastId||0,Number(m.id)||0);});
     if(initial)boxes.forEach(box=>box.scrollTop=box.scrollHeight);
     else if(messages.length)boxes.forEach(box=>{if(box.scrollHeight-box.scrollTop-box.clientHeight<100)box.scrollTop=box.scrollHeight;});
