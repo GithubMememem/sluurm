@@ -1846,7 +1846,7 @@ function saveVidariumHistory(items,forceCloud=false){
     watchCloudTimer=null;
     if(!pendingWatchCloudHistory||!Auth.user())return;
     const latest=pendingWatchCloudHistory;pendingWatchCloudHistory=null;watchCloudLastSync=Date.now();
-    Auth.mutate(account=>{account.watchHistory=mergeWatchHistory(account.watchHistory,latest);});
+    Auth.mutate(account=>{account.watchHistory=cleanWatchHistory([...(Array.isArray(account.watchHistory)?account.watchHistory:[]),...latest]);});
   };
   if(forceCloud||Date.now()-watchCloudLastSync>=12000)flush();
   else if(!watchCloudTimer)watchCloudTimer=setTimeout(flush,Math.max(250,12000-(Date.now()-watchCloudLastSync)));
@@ -1932,7 +1932,7 @@ function watchCard(item,kind){
   const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
   const href=kind==="series"?"#/show/"+encodeURIComponent(id):"#/movie/"+encodeURIComponent(id);
   const card=nativeCatalogCard({id,title,year,backdrop:image,cover:image,hue:hashHue(title)},href,kind==="series"?"Show":"Movie",year,false);
-  const progress=vidariumHistory().filter(x=>(String(x.imdbId||"")===id||String(x.id)===id)&&x.duration>0).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  const progress=vidariumHistory().filter(x=>(String(x.imdbId||"")===id||String(x.id)===id)&&(x.duration>0||x.percent>0)).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
   const percent=progress?Math.max(0,Math.min(100,Math.round(Number(progress.percent)>0?Number(progress.percent):(Number(progress.time)||0)/Number(progress.duration)*100))):0;
   if(!progress||progress.ended||percent<=0)return card;
   return card.replace("</a></span>",'</a><span class="sl-card-progress" aria-label="'+percent+' percent watched"><i style="width:'+percent+'%"></i><b>'+percent+'%</b></span></span>');
