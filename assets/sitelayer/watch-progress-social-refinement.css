@@ -129,3 +129,151 @@
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.82) 68%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.82) 68%,transparent 100%);
 }
+
+
+/* 2026-12-22 — player continuity, title pages, profile and shared glass surfaces. */
+#sluurm-player-dock[hidden]{display:none!important}
+#sluurm-player-dock{
+  position:fixed;z-index:980;left:22px;bottom:22px;width:min(420px,calc(100vw - 32px));
+  padding:9px;border:1px solid rgba(255,255,255,.16);border-radius:18px;
+  background:rgba(13,16,18,.62);-webkit-backdrop-filter:blur(30px) saturate(1.55);
+  backdrop-filter:blur(30px) saturate(1.55);box-shadow:0 22px 70px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.08);
+}
+.sluurm-mini-player-head{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:3px 4px 9px}
+.sluurm-mini-player-head>span{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.5);font-size:9px;font-weight:750;letter-spacing:.16em}
+.sluurm-mini-player-head>span i{width:6px;height:6px;border-radius:50%;background:#8ee0b1;box-shadow:0 0 12px #8ee0b177}
+.sluurm-mini-player-head>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:12px;font-weight:600}
+.sluurm-mini-player-head>div{grid-column:2;grid-row:1/3;display:flex;gap:5px}
+.sluurm-mini-player-head button{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(255,255,255,.07);color:#fff}
+.sluurm-mini-player-head button:hover{background:rgba(255,255,255,.15)}
+.sluurm-mini-player-mount{overflow:hidden;aspect-ratio:16/9;border-radius:11px;background:#050607}
+.sluurm-mini-player-mount iframe{display:block;width:100%;height:100%;border:0}
+.watch-player-page{width:min(1600px,100%);margin:0 auto;padding:126px clamp(16px,3vw,44px) 56px}
+.watch-player-wrap{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);min-height:260px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#050607;box-shadow:0 26px 90px rgba(0,0,0,.48)}
+.watch-player-wrap iframe{display:block;width:100%;height:100%;border:0;background:#050607}
+.watch-player-note{margin:13px 2px 0;color:rgba(255,255,255,.48);font-size:11px;line-height:1.6}
+
+/* The movie/show page is player-first, with the image itself behind a true blur layer. */
+#view .sl-watch-info-page{position:relative;isolation:isolate;min-height:100vh;width:100%;padding:112px clamp(18px,3vw,46px) 76px;overflow:clip;background:transparent}
+#view .sl-watch-backdrop{position:absolute;z-index:-3;inset:-55px -6% auto;height:760px;background-color:#0a0c0e;background-position:center 20%;background-size:cover;filter:blur(0);transform:scale(1.04);opacity:.82}
+#view .sl-watch-frost{position:absolute;z-index:-2;inset:-55px -6% auto;height:760px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,9,11,.24),rgba(7,9,11,.54) 54%,#080a0b 100%);
+  -webkit-backdrop-filter:blur(38px) saturate(1.48);backdrop-filter:blur(38px) saturate(1.48)}
+#view .sl-watch-info-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;max-width:1500px;margin:0 auto}
+#view .sl-watch-primary{min-width:0}
+#view .sl-watch-player-shell{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:240px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(8,10,12,.65);box-shadow:0 28px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08)}
+#view .sl-watch-player-shell iframe{display:block;width:100%;height:100%;min-height:240px;border:0;background:#050607}
+#view .sl-watch-player-placeholder{position:absolute;inset:0;display:grid;place-items:center;background-color:#101315;background-position:center;background-size:cover}
+#view .sl-watch-player-placeholder-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,8,.78),rgba(4,6,8,.28)),linear-gradient(0deg,rgba(4,6,8,.72),transparent 72%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#view .sl-watch-player-placeholder-copy{position:relative;z-index:1;display:grid;justify-items:start;gap:10px;width:min(620px,100%);padding:clamp(20px,4vw,48px)}
+#view .sl-watch-player-placeholder-copy>span,#view .sl-watch-overline{color:rgba(255,255,255,.58);font-size:9px;font-weight:750;letter-spacing:.2em}
+#view .sl-watch-player-placeholder-copy>b{max-width:700px;font-size:clamp(23px,4vw,43px);font-weight:650;line-height:1.06;letter-spacing:-.055em}
+#view .sl-watch-player-placeholder-copy>small{color:rgba(255,255,255,.58);font-size:11px}
+#view .sl-watch-start{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;border:1px solid rgba(255,255,255,.82);border-radius:999px;background:#f2f2f2;color:#101112;font-size:12px;font-weight:700;transition:transform .2s,background .2s}
+#view .sl-watch-start:hover{transform:translateY(-1px);background:#fff}
+#view .sl-watch-title-block{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:24px 2px 19px;border-bottom:1px solid rgba(255,255,255,.1)}
+#view .sl-watch-title-copy{min-width:0}
+#view .sl-watch-title-copy h1{margin:6px 0 10px;color:#fff;font-size:clamp(28px,4vw,42px);font-weight:650;line-height:1.05;letter-spacing:-.055em}
+#view .sl-watch-title-copy h1 img{display:block;max-width:min(420px,100%);max-height:76px;object-fit:contain;object-position:left center}
+#view .sl-watch-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;color:rgba(255,255,255,.63);font-size:11px}
+#view .sl-watch-rating{display:inline-flex;align-items:center;gap:5px;color:#f3d38c}
+#view .sl-watch-age{padding:3px 7px;border:1px solid rgba(255,255,255,.24);border-radius:5px;color:rgba(255,255,255,.8);font-size:10px}
+#view .sl-watch-genres{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#view .sl-watch-genres span{padding:5px 9px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.68);font-size:10px}
+#view .sl-watch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;flex:0 0 auto}
+#view .sl-watch-actions .sl-watch-start{min-height:38px;padding:0 14px}
+#view .sl-watch-glass-action{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.88);font-size:11px;backdrop-filter:blur(18px) saturate(1.4)}
+#view .sl-watch-glass-action:hover{background:rgba(255,255,255,.12)}
+#view .sl-watch-anchor-nav{display:flex;gap:22px;overflow-x:auto;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.09);scrollbar-width:none}
+#view .sl-watch-anchor-nav a{flex:none;color:rgba(255,255,255,.56);font-size:11px;font-weight:600}
+#view .sl-watch-anchor-nav a:hover{color:#fff}
+#view .sl-watch-section{padding:26px 2px 8px;scroll-margin-top:100px}
+#view .sl-watch-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:15px}
+#view .sl-watch-section-head>div>span,#view .sl-watch-side-card>span{display:block;margin-bottom:6px;color:rgba(255,255,255,.4);font-size:9px;font-weight:750;letter-spacing:.17em}
+#view .sl-watch-section-head h2{margin:0;font-size:20px;font-weight:620;letter-spacing:-.035em}
+#view .sl-watch-section-head>small{color:rgba(255,255,255,.45);font-size:10px}
+#view .sl-watch-description{max-width:900px;margin:0;color:rgba(255,255,255,.72);font-size:13px;line-height:1.8}
+#view .sl-watch-cast{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+#view .sl-watch-cast>b{width:100%;margin-bottom:2px;color:rgba(255,255,255,.48);font-size:10px}
+#view .sl-watch-cast span{padding:6px 9px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);font-size:10px}
+#view .sl-watch-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view .sl-watch-facts>div{display:grid;gap:5px;padding:12px 13px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.035)}
+#view .sl-watch-facts span{color:rgba(255,255,255,.44);font-size:10px}
+#view .sl-watch-facts b{color:rgba(255,255,255,.88);font-size:12px;font-weight:580}
+#view .sl-watch-side{display:grid;align-content:start;gap:12px}
+#view .sl-watch-side-card{padding:17px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(16,19,21,.38);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px rgba(255,255,255,.06)}
+#view .sl-watch-side-card>b{display:block;font-size:14px;font-weight:620;line-height:1.4}
+#view .sl-watch-side-card>small{display:block;margin-top:5px;color:rgba(255,255,255,.46);font-size:10px}
+#view .sl-watch-side-card>p{margin:0 0 12px;color:rgba(255,255,255,.6);font-size:11px;line-height:1.65}
+#view .sl-watch-side-card>button,#view .sl-watch-side-card>a{display:inline-flex;align-items:center;gap:7px;margin:10px 10px 0 0;color:rgba(255,255,255,.8);font-size:10px}
+#view .sl-watch-season{margin-top:16px}
+#view .sl-watch-season h3{margin:0 0 10px;font-size:13px;font-weight:620}
+#view .sl-watch-episode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#view .sl-watch-episode{display:grid;gap:7px;padding:8px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.035);text-align:left;color:#fff}
+#view .sl-watch-episode>span{display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;border-radius:7px;background:rgba(255,255,255,.07)}
+#view .sl-watch-episode>span img{width:100%;height:100%;object-fit:cover}
+#view .sl-watch-episode>span i{color:rgba(255,255,255,.5);font-size:20px;font-style:normal}
+#view .sl-watch-episode>b{font-size:10px;font-weight:560}
+#view .sl-watch-empty-episodes{padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:10px;color:rgba(255,255,255,.5);font-size:11px}
+#view .sl-watch-info-page .sl-related-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#view:has(.sl-watch-info-page) .sl-watch-info-layout{padding-right:0}
+#view:has(.sl-watch-info-page) .sl-watch-side{position:sticky;top:calc(var(--bar-h,76px) + 16px)}
+#community-dock-root .community-dock.c6996-module__OeWuga__panel{
+  background:rgba(12,15,18,.62)!important;-webkit-backdrop-filter:blur(32px) saturate(1.55)!important;
+  backdrop-filter:blur(32px) saturate(1.55)!important;border-color:rgba(255,255,255,.16)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#community-dock-root .community-dock-head{background:rgba(255,255,255,.025)!important}
+#community-dock-root .community-dock-tabs button{font-size:11px!important}
+#community-dock-root .community-dock-compose textarea{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important}
+#community-dock-root .community-dock-compose .chat-send{border-radius:50%!important;background:rgba(255,255,255,.12)!important}
+
+/* Account controls are one continuous tinted-glass cluster across every page. */
+#header .sluurm-tools{padding:5px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;background:rgba(12,15,17,.56)!important;-webkit-backdrop-filter:blur(30px) saturate(1.55)!important;backdrop-filter:blur(30px) saturate(1.55)!important;box-shadow:0 10px 35px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)!important}
+#header .sluurm-search-trigger,#header .sluurm-community-shortcut,#header .cbd05-module__tSTqsq__bell,#header .sluurm-profile-wrap>.account-trigger{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.08)!important}
+#header .sluurm-account-pop{background:rgba(15,18,20,.72)!important;-webkit-backdrop-filter:blur(34px) saturate(1.6)!important;backdrop-filter:blur(34px) saturate(1.6)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 25px 75px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.08)!important}
+
+/* Public member profiles: broad cover, anchored identity, useful information blocks. */
+#view .sl-profile-cover{position:relative;height:clamp(170px,23vw,280px);overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:radial-gradient(70% 120% at 12% 18%,rgba(125,151,157,.3),transparent 68%),radial-gradient(65% 120% at 85% 0%,rgba(151,116,91,.24),transparent 72%),linear-gradient(125deg,#171c20,#101214 55%,#1a1715)}
+#view .sl-profile-cover:before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 60% 55%,rgba(255,255,255,.12),transparent 54%);filter:blur(40px);animation:slProfileDrift 14s ease-in-out infinite alternate}
+@keyframes slProfileDrift{from{transform:translate3d(-3%,1%,0) scale(.95)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}
+#view .sl-profile-cover-glow{position:absolute;inset:0;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.38))}
+#view .sl-profile-shell{position:relative;max-width:1180px;margin:-48px auto 0;padding:0 clamp(8px,2vw,26px) 44px}
+#view .sl-profile-identity{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:20px;align-items:end;padding:0 0 25px;border-bottom:1px solid rgba(255,255,255,.1)}
+#view .sl-profile-avatar-wrap{width:128px;height:128px;padding:5px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(10,12,14,.65);backdrop-filter:blur(22px)}
+#view .sl-profile-avatar-wrap .public-profile-avatar{width:100%;height:100%;margin:0;border:0}
+#view .sl-profile-identity-copy{min-width:0;padding-bottom:4px}
+#view .sl-profile-identity-copy h1{margin:0;font-size:clamp(25px,4vw,38px);font-weight:650;letter-spacing:-.055em;line-height:1.05}
+#view .sl-profile-handle{display:block;margin-top:6px;color:rgba(255,255,255,.56);font-size:12px}
+#view .sl-profile-joined{display:block;margin-top:9px;color:rgba(255,255,255,.42);font-size:10px}
+#view .sl-profile-actions{display:flex;align-items:center;gap:8px;padding-bottom:5px}
+#view .sl-profile-actions .btn{min-height:38px;padding:0 17px;font-size:11px}
+#view .sl-profile-more{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(18px)}
+#view .sl-profile-content-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);gap:16px;margin-top:22px}
+#view .sl-profile-about,#view .sl-profile-side-card,#view .sl-profile-following{padding:22px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(15,18,20,.42);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+#view .sl-profile-section-head>span,#view .sl-profile-side-card>span{display:block;margin-bottom:6px;color:rgba(255,255,255,.4);font-size:9px;font-weight:750;letter-spacing:.17em}
+#view .sl-profile-section-head h2{margin:0;font-size:18px;font-weight:620;letter-spacing:-.035em}
+#view .sl-profile-about>p{margin:13px 0 18px;color:rgba(255,255,255,.74);font-size:12px;line-height:1.7;white-space:pre-wrap}
+#view .sl-profile-facts{display:flex;flex-wrap:wrap;gap:10px}
+#view .sl-profile-facts>div{display:grid;gap:4px;min-width:140px;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.03)}
+#view .sl-profile-facts span{color:rgba(255,255,255,.42);font-size:9px}
+#view .sl-profile-facts b{font-size:11px;font-weight:580}
+#view .sl-profile-side-card>b{display:block;margin:4px 0 8px;font-size:14px;font-weight:620}
+#view .sl-profile-side-card>p{margin:0;color:rgba(255,255,255,.6);font-size:11px;line-height:1.65}
+#view .sl-profile-side-card>button{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#fff;font-size:11px}
+#view .sl-profile-following{margin-top:16px}
+#view .sl-profile-following-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#view .sl-profile-following-list>a{display:flex;align-items:center;gap:9px;min-width:190px;padding:9px 11px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(255,255,255,.035)}
+#view .sl-profile-following-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);font-size:12px}
+#view .sl-profile-following-list>a>span:nth-child(2){display:grid;gap:3px;min-width:0}
+#view .sl-profile-following-list b{font-size:11px;font-weight:600}
+#view .sl-profile-following-list small{color:rgba(255,255,255,.42);font-size:9px}
+#view .sl-profile-following-list .ic{margin-left:auto;color:rgba(255,255,255,.4)}
+#view .sl-account-cover{display:grid;gap:6px;margin:0 0 18px;padding:22px 24px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:radial-gradient(60% 120% at 5% 0%,rgba(140,158,162,.16),transparent 70%),linear-gradient(120deg,rgba(19,23,26,.7),rgba(19,19,18,.5));-webkit-backdrop-filter:blur(28px) saturate(1.35);backdrop-filter:blur(28px) saturate(1.35)}
+#view .sl-account-cover>span{color:rgba(255,255,255,.42);font-size:9px;font-weight:750;letter-spacing:.17em}
+#view .sl-account-cover>b{font-size:19px;font-weight:620;letter-spacing:-.03em}
+#view .sl-account-cover>small{color:rgba(255,255,255,.52);font-size:11px}
+@media(max-width:1050px){#view .sl-watch-info-layout{grid-template-columns:minmax(0,1fr)}#view .sl-watch-side{grid-template-columns:repeat(2,minmax(0,1fr));position:static}#view .sl-watch-info-page{padding-right:clamp(18px,3vw,46px)}}
+@media(max-width:760px){#view .sl-watch-title-block{align-items:flex-start;flex-direction:column}#view .sl-watch-actions{width:100%}#view .sl-watch-side{grid-template-columns:1fr}#view .sl-profile-identity{grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center}#view .sl-profile-avatar-wrap{width:84px;height:84px}#view .sl-profile-actions{grid-column:1/-1;padding:0}#view .sl-profile-content-grid{grid-template-columns:1fr}#view .sl-profile-shell{margin-top:-34px}}
+@media(max-width:520px){#sluurm-player-dock{left:10px;bottom:10px;width:calc(100vw - 20px)}#view .sl-watch-info-page{padding:94px 12px 48px}#view .sl-watch-player-shell{border-radius:12px;min-height:190px}#view .sl-watch-player-shell iframe{min-height:190px}#view .sl-watch-player-placeholder-copy{padding:17px}#view .sl-watch-title-copy h1{font-size:27px}#view .sl-watch-facts{grid-template-columns:1fr 1fr}#view .sl-profile-cover{height:150px}#view .sl-profile-shell{padding:0 2px 30px}#view .sl-profile-about,#view .sl-profile-side-card,#view .sl-profile-following{padding:16px}}
+@media(prefers-reduced-motion:reduce){#view .sl-profile-cover:before{animation:none}}
