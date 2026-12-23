@@ -347,3 +347,65 @@
     min-height:36px!important;
   }
 }
+
+
+/* Dec 23 corrective search-width fix.
+   The icon sizing rule above also caught Vivarium's search trigger. Keep the
+   search control at its desktop width instead of collapsing it to an icon. */
+#header .sluurm-tools .z99cf-module__ {
+  display:block!important;
+  flex:0 1 240px!important;
+  width:240px!important;
+  min-width:180px!important;
+  max-width:240px!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0 4px 0 0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+#header .sluurm-tools .z99cf-module__ > .z74f4-module__ {
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 12px!important;
+  border-radius:999px!important;
+}
+#header .sluurm-tools .z99cf-module__ > .z74f4-module__ .zc01a-module__ {
+  display:block!important;
+}
+#header .sluurm-tools .z99cf-module__ > .z74f4-module__ .zc8e1-module__ {
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:36px!important;
+  height:40px!important;
+}
+@media(max-width:900px) {
+  #header .sluurm-tools .z99cf-module__ {
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    margin-right:2px!important;
+  }
+  #header .sluurm-tools .z99cf-module__ > .z74f4-module__ {
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    padding:0!important;
+    justify-content:center!important;
+  }
+  #header .sluurm-tools .z99cf-module__ > .z74f4-module__ .zc01a-module__ {
+    display:none!important;
+  }
+  #header .sluurm-tools .z99cf-module__ > .z74f4-module__ .zc8e1-module__ {
+    width:36px!important;
+    min-width:36px!important;
+    border-left:0!important;
+  }
+}
