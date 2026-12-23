@@ -1865,8 +1865,8 @@ function openVidarium(kind,id,season,episode,meta={}){
       try{$("#vidarium-player").contentWindow.postMessage({type:"vidarium",cmd:"episode",value:{season:s,episode:e}},"https://vidarium.st");}catch{}
       saveVidariumHistory([{kind,id:String(id),season:s,episode:e,imdbId:imdbId||activeVidarium.imdbId,title:meta.title||activeVidarium.title,poster:meta.poster||activeVidarium.poster,time:0,duration:0,updated:Date.now()},...vidariumHistory()].slice(0,60),true);
     }
-    activeVidarium.returnRoute=route;
-    mountActiveVidariumForRoute(current);
+    activeVidarium.returnRoute=detailRoute;
+    go(route);
     return;
   }
   const old=$("#vidarium-player");if(old)old.remove();
@@ -2300,7 +2300,7 @@ function updateArrows(sc) {
   if (b) b.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
 }
 function chrome(user, r) {
-  const showChrome = PUBLIC.indexOf(r.name) < 0, header = $("#header"), tabs = $("#tabs");
+  const showChrome = PUBLIC.indexOf(r.name) < 0 && r.name !== "watch", header = $("#header"), tabs = $("#tabs");
   header.className = "ccb9e-module__45KE7q__bar";
   document.body.classList.toggle("app", showChrome);
   header.hidden = !showChrome; tabs.hidden = !showChrome;
