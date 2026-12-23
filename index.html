@@ -1968,6 +1968,12 @@ function watchImage(url){
   const value=String(url||"");
   return /^https:\/\/(images\.metahub\.space|episodes\.metahub\.space|api\.streamx\.qzz\.io|image\.tmdb\.org)\//.test(value)?value:"";
 }
+function watchArtwork(item,variant="background"){
+  const id=watchId(item);
+  const candidates=variant==="poster"?[item?.poster,item?.images?.poster?.medium,item?.images?.poster?.large,item?.background,item?.images?.background?.medium]:[item?.background,item?.images?.background?.medium,item?.images?.background?.large,item?.poster,item?.images?.poster?.medium];
+  for(const candidate of candidates){const valid=watchImage(candidate);if(valid)return valid;}
+  return /^tt\d{5,12}$/.test(id)?"https://images.metahub.space/"+(variant==="poster"?"poster/small/":"background/medium/")+encodeURIComponent(id)+"/img":"";
+}
 function nativeCatalogCard(item,href,label,year,useLogo=true){
   const title=String(item.title||item.name||"Untitled"),image=item.backdrop||item.cover||item.poster||"";
   const cardItem={...item,id:String(item.id||title),title,year:year||item.year||"",type:"game",backdrop:image,cover:image};
@@ -1976,7 +1982,7 @@ function nativeCatalogCard(item,href,label,year,useLogo=true){
 function watchCard(item,kind){
   const id=watchId(item);if(!/^tt\d{5,12}$/.test(id))return "";
   const title=String(item.name||item.title||"Untitled"),year=String(item.year||item.releaseInfo||String(item.released||"").slice(0,4)||"");
-  const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
+  const image=watchArtwork(item,"background");
   const href=kind==="series"?"#/show/"+encodeURIComponent(id):"#/movie/"+encodeURIComponent(id);
   const imdbRating=Number(item.imdbRating)||0;
   const card=nativeCatalogCard({id,title,year,backdrop:image,cover:image,rating:imdbRating,hue:hashHue(title)},href,kind==="series"?"Show":"Movie",year,false).replace("</article>",'<span class="sl-watch-card-rating">'+(imdbRating>0?'<b>★ '+imdbRating.toFixed(1)+'</b>':'<small>IMDb rating unavailable</small>')+'</span></article>');
@@ -2667,24 +2673,22 @@ function viewSearch(query) {
 }
 let headerSearchSequence=0,searchPageSequence=0,searchPageTimer=0;
 function mediaSearchRows(metas,kind){
-  return (Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\\d{5,12}$/.test(watchId(item))).slice(0,6).map(item=>{
+  return (Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\d{5,12}$/.test(watchId(item))).slice(0,6).map(item=>{
     const id=watchId(item),title=item.name||item.title||"Untitled";
-    const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
+    const image=watchArtwork(item,"poster");
     const year=item.year||item.releaseInfo||"";
-    return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+(year?' · '+esc(year):"")+'</small></span></a>';
+    return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="'+esc(title)+' poster" loading="lazy">':'<span class="s-thumb-fallback">'+ic("film")+'</span>')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+(year?' · '+esc(year):"")+"</small></span></a>";
   }).join("");
 }
 function showSearch(q) {
   const box=$(".s-res");if(!box)return;
-  const query=String(q||"").trim(),seq=++headerSearchSequence,list=searchItems(query).slice(0,6);
-  const cached=[...watchReadCache("movie").map(item=>({...item,_kind:"movie"})),...watchReadCache("series").map(item=>({...item,_kind:"series"}))]
-    .filter(item=>{const title=String(item.name||item.title||"").toLowerCase();return !query||title.includes(query.toLowerCase());});
+  const query=String(q||"").trim(),seq=++headerSearchSequence;
+  if(!query){box.innerHTML="";box.hidden=true;return;}
+  const list=searchItems(query).slice(0,6);
+  const gameRows=list.map(it=>'<a class="s-item" href="#/item/'+encodeURIComponent(it.id)+'"><span class="s-thumb">'+art(it,"wide")+'</span><span><b>'+esc(it.title)+'</b><small>'+kindOf(it)+' · '+esc(it.year||"")+"</small></span></a>").join("");
   box.hidden=false;
-  const heading=query?"Matching titles":"Suggested titles";
-  const gameRows=list.map(it=>'<a class="s-item" href="#/item/'+encodeURIComponent(it.id)+'"><span class="s-thumb">'+art(it,"wide")+'</span><span><b>'+esc(it.title)+'</b><small>'+kindOf(it)+' · '+esc(it.year||"")+'</small></span></a>').join("");
-  const cachedRows=cached.slice(0,6).map(item=>{const kind=item._kind,id=watchId(item),title=item.name||item.title||"Untitled",image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+' · '+esc(item.year||"")+'</small></span></a>';}).join("");
-  box.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+gameRows+cachedRows+(!gameRows&&!cachedRows?'<div class="s-none">'+(query?"Searching movies and shows…":"No suggested titles yet.")+'</div>':"");
-  if(!query||!STREAMX_API)return;
+  box.innerHTML='<div class="s-suggest-heading">Matching titles</div>'+gameRows+'<div class="s-search-loading">Searching movies and shows…</div>';
+  if(!STREAMX_API){if(!gameRows)box.innerHTML='<div class="s-none">No matching titles found.</div>';return;}
   Promise.all(["movie","series"].map(async kind=>{
     try{const response=await fetch(STREAMX_API+"/search?q="+encodeURIComponent(query)+"&type="+kind,{headers:{accept:"application/json"}});
       if(!response.ok)return "";const data=await response.json();return mediaSearchRows(data.metas,kind);
@@ -2693,8 +2697,7 @@ function showSearch(q) {
     const current=$(".s-res"),input=$(".s-in");
     if(seq!==headerSearchSequence||!current||!input||input.value.trim()!==query||current.hidden)return;
     const remote=rows.join("");
-    const local=gameRows+cachedRows;
-    current.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+local+remote+(!local&&!remote?'<div class="s-none">No matching titles found.</div>':"");
+    current.innerHTML='<div class="s-suggest-heading">Matching titles</div>'+gameRows+remote+(!gameRows&&!remote?'<div class="s-none">No matching titles found.</div>':"");
   });
 }
 function loadSearchPageMedia(query){
