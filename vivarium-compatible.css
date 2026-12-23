@@ -399,3 +399,24 @@ body{background:
  #view .sluurm-proxy-toolbar input{flex:1 1 100%!important}
  #view .sluurm-proxy-stage{height:65dvh!important;min-height:300px!important}
 }
+
+
+/* Proxy address field is a single flexible control beside its actions. */
+#view .sluurm-proxy-address{
+ display:flex!important;align-items:center!important;gap:11px!important;flex:1 1 auto!important;
+ min-width:0!important;height:46px!important;padding:0 15px!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;
+ background:rgba(0,0,0,.22)!important;color:rgba(255,255,255,.62)!important;
+}
+#view .sluurm-proxy-address>svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
+#view .sluurm-proxy-address input{
+ flex:1 1 auto!important;width:100%!important;min-width:0!important;height:42px!important;
+ padding:0!important;border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+#view .sluurm-proxy-address:focus-within{border-color:rgba(255,255,255,.3)!important}
+#view .sluurm-proxy-status-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#79c99b;box-shadow:0 0 12px rgba(121,201,155,.35)}
+#view .sluurm-proxy-empty-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:6px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.76)}
+#view .sluurm-proxy-empty-mark svg{width:22px;height:22px}
+#view .sluurm-proxy-reload{display:grid!important;place-items:center;width:44px!important;min-width:44px!important;padding:0!important}
+@media(max-width:650px){#view .sluurm-proxy-address{flex-basis:100%!important}}
