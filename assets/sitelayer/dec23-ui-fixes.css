@@ -51,3 +51,46 @@
 .sluurm-game-player-stage.player-size-large{width:min(96vw,1600px)!important;height:min(86vh,900px)!important}
 @media(max-width:760px){#view .public-profile-page .sl-profile-identity{grid-template-columns:68px minmax(0,1fr)!important;gap:14px!important;padding:18px!important}#view .public-profile-page .sl-profile-avatar-wrap,#view .public-profile-page .public-profile-avatar{width:68px!important;height:68px!important}#view .public-profile-page .sl-profile-actions{grid-column:1/-1;justify-self:start}.sluurm-game-player-stage,.sluurm-game-player-stage.player-size-small,.sluurm-game-player-stage.player-size-large{width:calc(100vw - 18px)!important;height:auto!important;aspect-ratio:16/9!important;max-height:calc(100dvh - 76px)!important;resize:none!important}}
 @media(prefers-reduced-motion:reduce){#sluurm-global-ambient>span{transition:none!important}}
+
+
+/* Floating movie mini-player: draggable by its header and resizable from its edge. */
+#sluurm-player-dock[hidden]{display:none!important}
+#sluurm-player-dock:not([hidden]){
+  position:fixed!important;z-index:10050!important;right:24px;bottom:24px;left:auto;top:auto;
+  display:flex!important;flex-direction:column;width:min(440px,calc(100vw - 28px));
+  height:clamp(220px,30vw,286px);min-width:280px;min-height:180px;
+  max-width:calc(100vw - 12px);max-height:calc(100dvh - 24px);
+  overflow:hidden;resize:both;background:#090a0b;
+  border:1px solid rgba(255,255,255,.2);border-radius:12px;
+  box-shadow:0 18px 70px rgba(0,0,0,.68);backdrop-filter:blur(18px);
+}
+#sluurm-player-dock .sluurm-mini-player-head{
+  flex:0 0 38px;min-height:38px;display:flex;align-items:center;gap:9px;
+  padding:0 9px 0 12px;background:rgba(22,23,24,.97);
+  border-bottom:1px solid rgba(255,255,255,.1);cursor:grab;touch-action:none;
+  user-select:none;
+}
+#sluurm-player-dock .sluurm-mini-player-head:active{cursor:grabbing}
+#sluurm-player-dock .sluurm-mini-player-head>span{
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+  color:rgba(255,255,255,.56);font-size:9px;font-weight:700;letter-spacing:.08em;
+}
+#sluurm-player-dock .sluurm-mini-player-head>span i{
+  width:6px;height:6px;border-radius:50%;background:#ddd;display:inline-block;
+}
+#sluurm-player-dock .sluurm-mini-player-head>b{
+  min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#fff;font-size:11px;font-weight:600;
+}
+#sluurm-player-dock .sluurm-mini-player-head>div{display:flex;gap:4px}
+#sluurm-player-dock .sluurm-mini-player-head button{
+  display:grid;place-items:center;width:27px;height:27px;padding:0;
+  border:1px solid rgba(255,255,255,.13);border-radius:6px;
+  background:rgba(255,255,255,.07);color:#fff;cursor:pointer;
+}
+#sluurm-player-dock .sluurm-mini-player-head button:hover{background:rgba(255,255,255,.17)}
+#sluurm-player-dock .sluurm-mini-player-mount{position:relative;flex:1;min-height:0;background:#000}
+#sluurm-player-dock #vidarium-player{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+@media(max-width:600px){
+  #sluurm-player-dock:not([hidden]){right:8px;bottom:8px;width:calc(100vw - 16px);height:230px;min-width:0;resize:vertical}
+}
