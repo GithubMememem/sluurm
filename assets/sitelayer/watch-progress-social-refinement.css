@@ -121,7 +121,7 @@
   position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#080909!important;
 }
 #view .cc60c-module__3gaoCG__feature::after{
-  content:""!important;display:block!important;position:absolute!important;z-index:3!important;
+  content:""!important;display:block!important;position:absolute!important;z-index:1!important;
   left:0!important;right:0!important;bottom:0!important;height:68%!important;pointer-events:none!important;
   background:linear-gradient(180deg,rgba(8,9,9,0) 0%,rgba(8,9,9,.12) 18%,rgba(8,9,9,.42) 42%,rgba(8,9,9,.78) 68%,#080909 100%)!important;
 }
