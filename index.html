@@ -1856,7 +1856,7 @@ function openVidarium(kind,id,season,episode,meta={}){
   if(!["movie","tv"].includes(kind)||!validId)return;
   const s=kind==="tv"?Math.max(1,Number(season)||1):0,e=kind==="tv"?Math.max(1,Number(episode)||1):0;
   const current=parse(),imdbId=String(meta.imdbId||"");
-  const detailRoute=window.location.hash||cur;
+  const detailRoute=(current.name==="movie"||current.name==="show")?(window.location.hash||cur):("#/"+(kind==="tv"?"shows":"movies"));
   const route="#/watch/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+s+"/"+e:"");
   if(activeVidarium&&activeVidarium.kind===kind&&String(activeVidarium.id)===String(id)&&$("#vidarium-player")){
     if(kind==="tv"&&(activeVidarium.season!==s||activeVidarium.episode!==e)){
