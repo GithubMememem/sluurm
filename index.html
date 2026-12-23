@@ -2129,6 +2129,7 @@ function createVidariumFrame(){
   frame.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write");
   frame.setAttribute("allowfullscreen","");
   frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+  frame.style.cssText="position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;border:0;background:#050607;z-index:4";
   // Vidarium explicitly does not support sandboxed embeds; do not add sandbox here.
   return frame;
 }
