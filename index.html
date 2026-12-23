@@ -2032,7 +2032,7 @@ function html(r) {
     case "show": return viewWatchInfo(r.arg,"series");
     case "community": return viewCommunity();
     case "games": return viewList("game", r.arg);
-    case "apps": return viewList("app");
+    case "apps": return r.arg ? viewItem(r.arg) : viewList("app");
     case "library": return viewLibrary();
     case "history": return viewHistory();
     case "search": return viewSearch(r.arg);
@@ -2157,7 +2157,7 @@ function route() {
   // Sluurm accounts remain available for library sync, follows and saved preferences.
   if (user && authPage) { go("#/", true); return; }
   if (r.name === "account" && !user) { go("#/login", true); return; }
-  if (r.name === "item") { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
+  if (r.name === "item" || (r.name === "apps" && r.arg)) { state.q.ver = ""; state.dd["ver.channel"] = "all"; }
   paint(true);
 }
 
