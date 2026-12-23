@@ -191,3 +191,94 @@ body{overflow-x:clip}
  #header .sluurm-vivarium-search{flex:1 1 auto!important;width:auto!important;min-width:0!important}
  #header .sluurm-search-trigger{width:100%!important;min-width:0!important}
 }
+
+
+/* Header icon cluster: size the bar to its contents, never to the free row width. */
+#header.ccb9e-module__45KE7q__bar{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  column-gap:clamp(12px,2vw,26px)!important;
+}
+#header .ccb9e-module__45KE7q__links{
+  flex:0 1 auto!important;
+  width:auto!important;
+  justify-self:center!important;
+  min-width:0!important;
+}
+#header .ccb9e-module__45KE7q__tools.sluurm-tools{
+  display:flex!important;
+  flex:0 0 max-content!important;
+  width:max-content!important;
+  max-width:max-content!important;
+  min-width:0!important;
+  justify-self:end!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  padding:0!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+#header .sluurm-tools>*{
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  margin:0!important;
+}
+#header .sluurm-tools>.sluurm-vivarium-search{
+  flex:0 0 240px!important;
+  width:240px!important;
+  min-width:240px!important;
+  max-width:240px!important;
+  height:42px!important;
+}
+#header .sluurm-tools .sluurm-search-trigger{
+  width:100%!important;
+  min-width:0!important;
+  height:42px!important;
+}
+#header .sluurm-tools .sluurm-pop-wrap,
+#header .sluurm-tools .bellSlot,
+#header .sluurm-tools .sluurm-profile-wrap,
+#header .sluurm-tools .sluurm-notification-wrap{
+  display:flex!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#header .sluurm-tools .sluurm-bar-button,
+#header .sluurm-tools button.icon-btn,
+#header .sluurm-tools button.iconCircle{
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  padding:0!important;
+}
+@media(max-width:900px){
+  #header.ccb9e-module__45KE7q__bar{
+    grid-template-columns:max-content minmax(0,1fr) max-content!important;
+    column-gap:10px!important;
+  }
+  #header .sluurm-tools.sluurm-tools{gap:5px!important}
+  #header .sluurm-tools>.sluurm-vivarium-search{
+    flex-basis:40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;
+  }
+  #header .sluurm-tools .sluurm-search-trigger{
+    width:40px!important;min-width:40px!important;justify-content:center!important;padding:0!important;
+  }
+  #header .sluurm-tools .sluurm-search-trigger>.zc01a-module__{display:none!important}
+}
+@media(max-width:650px){
+  #header.ccb9e-module__45KE7q__bar{grid-template-columns:max-content minmax(0,1fr)!important}
+  #header .ccb9e-module__45KE7q__links{display:none!important}
+  #header .sluurm-tools>.sluurm-vivarium-search{flex-basis:40px!important}
+}
