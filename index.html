@@ -116,7 +116,7 @@
 
 <link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-exact-home-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1">
-<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261223-inline-player-ratings-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
+<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261223-player-cleanup-2"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
 <style id="sluurm-browse-layout">
 /* Browse shelves use landscape artwork, not the movie-poster aspect ratio. */
 .sluurm-browse{padding:clamp(24px,4vw,64px) var(--pad,32px) 56px;max-width:none;min-width:0}
@@ -469,7 +469,7 @@
 <div id="grain" aria-hidden="true"></div>
 <div id="sluurm-global-ambient" aria-hidden="true"><span></span><span></span></div>
 <header id="header" class="ccb9e-module__45KE7q__bar" hidden></header>
-<div id="community-dock-root" hidden></div>
+
 <div id="community-popover-root"></div>
 <div id="sluurm-player-dock" hidden aria-live="polite"></div>
 <main id="view"></main>
@@ -1449,7 +1449,7 @@ function headerHTML(user) {
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'" aria-label="'+n[1]+'" title="'+n[1]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
  '</nav>'+
  '<div class="ccb9e-module__45KE7q__tools sluurm-tools hactions"><div class="z99cf-module__ sluurm-vivarium-search search" role="search" aria-label="Search"><button type="button" class="z74f4-module__ barGlass sluurm-search-trigger search-box" data-act="search-open" aria-expanded="false" aria-controls="sluurm-search-panel"><span class="zc01a-module__">Search</span><span class="zc8e1-module__"><span class="c751e-module__O-1r8G__wrap">'+ic("search")+'</span></span></button><div class="sluurm-search-panel" id="sluurm-search-panel" hidden><div class="sluurm-search-field">'+ic("search")+'<input class="s-in" type="search" placeholder="Search games, apps, movies and shows" autocomplete="off" spellcheck="false" aria-label="Search games, apps, movies and shows"><button type="button" data-act="search-close" aria-label="Close search">'+ic("close")+'</button></div><div class="s-res" hidden></div></div></div>'+
- '<span class="c751e-module__O-1r8G__wrap sluurm-chat-slot"><button type="button" class="c6996-module__OeWuga__btn c7f65-module__rym9oW__round barGlass sluurm-community-shortcut icon-btn" data-act="chat-toggle" aria-label="Open community chat" aria-expanded="false" title="Community chat"><span class="c6996-module__OeWuga__ico">'+ic("message")+'</span></button></span>'+
+ ''+
  '<span class="c3531-module__jbLzUW__bellSlot"><div class="has-pop cbd05-module__tSTqsq__wrap sluurm-pop-wrap"><span class="c751e-module__O-1r8G__wrap"><button type="button" class="cbd05-module__tSTqsq__bell iconCircle icon-btn" data-act="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span class="cbd05-module__tSTqsq__glyph">'+ic("bell")+'</span><i class="pip cbd05-module__tSTqsq__badge" id="pip" hidden></i></button></span><div class="pop popGlass cbd05-module__tSTqsq__menu updates-pop" id="bell-pop"></div></div></span>'+
  '<div class="has-pop c3531-module__jbLzUW__account sluurm-pop-wrap sluurm-profile-wrap account-pop-wrap"><button type="button" class="c3531-module__jbLzUW__avatar c3531-module__jbLzUW__avatarPlain barShade icon-btn account-trigger" data-act="usermenu" aria-label="Account" aria-haspopup="menu" aria-expanded="false">'+accountAvatar+'</button>'+
  '<div class="pop popGlass c3531-module__jbLzUW__menu sluurm-account-pop account-pop">'+
@@ -1856,9 +1856,8 @@ function openVidarium(kind,id,season,episode,meta={}){
   if(!["movie","tv"].includes(kind)||!validId)return;
   const s=kind==="tv"?Math.max(1,Number(season)||1):0,e=kind==="tv"?Math.max(1,Number(episode)||1):0;
   const current=parse(),imdbId=String(meta.imdbId||"");
-  const isDetail=(kind==="movie"&&current.name==="movie"||kind==="tv"&&current.name==="show")&&(!imdbId||current.arg===imdbId||current.arg===String(id));
   const detailRoute=window.location.hash||cur;
-  const route=isDetail?detailRoute:"#/watch/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+s+"/"+e:"");
+  const route="#/watch/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+s+"/"+e:"");
   if(activeVidarium&&activeVidarium.kind===kind&&String(activeVidarium.id)===String(id)&&$("#vidarium-player")){
     if(kind==="tv"&&(activeVidarium.season!==s||activeVidarium.episode!==e)){
       activeVidarium.season=s;activeVidarium.episode=e;activeVidarium.returnRoute=route;
@@ -1871,8 +1870,8 @@ function openVidarium(kind,id,season,episode,meta={}){
     return;
   }
   const old=$("#vidarium-player");if(old)old.remove();
-  activeVidarium={kind,id:String(id),season:s,episode:e,imdbId:/^tt[0-9]{5,12}$/.test(imdbId)?imdbId:"",title:String(meta.title||"").slice(0,200),poster:String(meta.poster||""),year:Number(meta.year)||0,returnRoute:route,pendingEpisode:null};
-  if(!isDetail)go(route);else mountActiveVidariumForRoute(current);
+  activeVidarium={kind,id:String(id),season:s,episode:e,imdbId:/^tt[0-9]{5,12}$/.test(imdbId)?imdbId:"",title:String(meta.title||"").slice(0,200),poster:String(meta.poster||""),year:Number(meta.year)||0,returnRoute:detailRoute,pendingEpisode:null};
+  go(route);
 }
 function vidariumTitleCard(item,kind){
   const id=String(item.id||"");
@@ -1928,7 +1927,8 @@ function watchCard(item,kind){
   const title=String(item.name||item.title||"Untitled"),year=String(item.year||item.releaseInfo||String(item.released||"").slice(0,4)||"");
   const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
   const href=kind==="series"?"#/show/"+encodeURIComponent(id):"#/movie/"+encodeURIComponent(id);
-  const card=nativeCatalogCard({id,title,year,backdrop:image,cover:image,hue:hashHue(title)},href,kind==="series"?"Show":"Movie",year,false);
+  const imdbRating=Number(item.imdbRating||item.rating)||0;
+  const card=nativeCatalogCard({id,title,year,backdrop:image,cover:image,rating:imdbRating,hue:hashHue(title)},href,kind==="series"?"Show":"Movie",year,false).replace("</article>",'<span class="sl-watch-card-rating">'+(imdbRating>0?'<b>★ '+imdbRating.toFixed(1)+'</b>':'<small>IMDb rating unavailable</small>')+'</span></article>');
   const progress=vidariumHistory().filter(x=>(String(x.imdbId||"")===id||String(x.id)===id)&&(x.duration>0||x.percent>0)).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
   const percent=progress?Math.max(0,Math.min(100,Math.round(Number(progress.percent)>0?Number(progress.percent):(Number(progress.time)||0)/Number(progress.duration)*100))):0;
   if(!progress||progress.ended||percent<=0)return card;
@@ -2067,16 +2067,14 @@ function watchInfoMarkup(meta,kind){
     const seasons=[...new Set(eps.map(v=>Number(v.season)))].sort((a,b)=>a-b);
     episodes='<section class="game-detail-section" id="watch-episodes"><div class="game-detail-section-heading"><div><span>EPISODES</span><h2>Episodes</h2></div><span class="count">'+eps.length+'</span></div>'+(eps.length?seasons.map(season=>'<section class="sl-watch-season"><h3>Season '+season+'</h3><div class="sl-watch-episode-grid">'+eps.filter(v=>Number(v.season)===season).slice(0,80).map(v=>'<button type="button" class="sl-watch-episode" data-act="watch-play" data-kind="tv" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="'+Number(v.season)+'" data-episode="'+Number(v.episode||v.number||1)+'"><span>'+(v.thumbnail?'<img src="'+esc(watchImage(v.thumbnail))+'" alt="" loading="lazy">':'<i>'+Number(v.episode||v.number||1)+'</i>')+'</span><b>E'+Number(v.episode||v.number||1)+' · '+esc(v.name||"Episode")+'</b></button>').join("")+'</div></section>').join(""):'<div class="watch-empty">Episode details are not available yet.</div>')+'</section>';
   }
-  const facts=[["Type",kindLabel],["Year",year],["Age rating",ageRating],["Runtime",meta.runtime||meta.runtimeStr||""],["IMDb rating",Number.isFinite(rating)&&rating>0?rating.toFixed(1):""],["Country",meta.country||""],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director||""]].filter(x=>x[1]);
+  const facts=[["Type",kindLabel],["Year",year],["Age rating",ageRating],["Runtime",meta.runtime||meta.runtimeStr||""],["IMDb rating",Number.isFinite(rating)&&rating>0?rating.toFixed(1)+" / 10":"Unavailable"],["Country",meta.country||""],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director||""]].filter(x=>x[1]);
   const tabs='<a href="#watch-about">Overview</a>'+(kind==="series"?'<a href="#watch-episodes">Episodes</a>':"")+'<a href="#watch-details">Details</a>'+(relatedTitles.length?'<a href="#watch-related">More like this</a>':"");
   const titleLogo=logo?'<img src="'+esc(logo)+'" alt="'+title+'">':title;
   return '<section class="game-detail-page sl-info-page sl-watch-info-page" style="--game-hue:220">'+
     '<div class="sl-info-stage">'+(backdrop?'<img class="sl-info-bg" src="'+esc(backdrop)+'" alt="" fetchpriority="high">':"")+'<div class="sl-info-wash"></div>'+
       '<div class="sl-info-main"><h1 class="sl-info-title">'+titleLogo+'</h1>'+
-      '<div class="sl-info-meta">'+(year?'<span>'+year+'</span>':"")+(meta.runtime?'<span>'+esc(meta.runtime)+'</span>':"")+(Number.isFinite(rating)&&rating>0?'<span class="rate">'+ic("star","sm")+' '+rating.toFixed(1)+'</span>':"")+'<span class="sl-watch-age">'+esc(ageRating)+'</span>'+genres+'</div>'+
+      '<div class="sl-info-meta">'+(year?'<span>'+year+'</span>':"")+(meta.runtime?'<span>'+esc(meta.runtime)+'</span>':"")+(Number.isFinite(rating)&&rating>0?'<span class="rate">'+ic("star","sm")+' '+rating.toFixed(1)+'</span>':'<span class="sl-watch-imdb-missing">IMDb rating unavailable</span>')+'<span class="sl-watch-age">'+esc(ageRating)+'</span>'+genres+'</div>'+
       '<p class="sl-info-desc">'+description+'</p><div class="sl-info-actions">'+playButton+'<button class="sl-info-action" type="button" data-act="share">'+ic("share")+' Share</button></div></div></div>'+
-    '<section class="sl-watch-player-section"><div class="game-detail-section-heading"><div><span>NOW PLAYING</span><h2>'+title+'</h2></div></div>'+
-      '<div class="sl-watch-player-shell" id="sl-watch-inline-player"><div class="sl-watch-player-placeholder"'+imageStyle+'><div class="sl-watch-player-placeholder-shade"></div><div class="sl-watch-player-placeholder-copy"><span>'+kindLabel.toUpperCase()+'</span><b>'+title+'</b><small>Play here without leaving this page</small>'+playButton+'</div></div></div></section>'+
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Title information">'+tabs+'</nav><div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
       '<section class="game-detail-section" id="watch-about"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this '+kindLabel.toLowerCase()+'</h2></div></div><p class="game-detail-about">'+description+'</p>'+(cast?'<div class="sl-watch-cast"><b>Cast</b>'+cast+'</div>':"")+'</section>'+
       episodes+
@@ -2139,7 +2137,7 @@ function mountActiveVidariumForRoute(route){
   const r=route||parse();
   if(!activeVidarium&&r.name==="watch")activeVidarium=vidariumRouteFromParts();
   if(!activeVidarium)return;
-  const target=r.name==="watch"?$("#vidarium-player-mount"):((r.name==="movie"||r.name==="show")?$("#sl-watch-inline-player"):null);
+  const target=r.name==="watch"?$("#vidarium-player-mount"):null;
   if(!target){moveVidariumToDock();return;}
   let frame=$("#vidarium-player");
   if(!frame)frame=createVidariumFrame();
@@ -2155,7 +2153,8 @@ function viewVidarium(){
   const parts=String(parse().arg||"").split("/").filter(Boolean),kind=parts[0]==="tv"?"tv":parts[0]==="movie"?"movie":"",id=kind?String(parts[1]||""):"";
   if(!kind||! /^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id))return '<section class="sl-watch-page"><div class="watch-empty">Choose a title first. <a href="#/movies">Browse movies</a></div></section>';
   const season=kind==="tv"?Math.max(1,Number(parts[2])||1):0,episode=kind==="tv"?Math.max(1,Number(parts[3])||1):0;
-  return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/'+(kind==="tv"?"shows":"movies")+'">← Back</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span></div><div class="watch-player-wrap" id="vidarium-player-mount"></div><p class="watch-player-note">Playback stays active while you browse. Your progress is saved locally and synced when signed in.</p></section>';
+  const back=activeVidarium?.returnRoute||("#/"+(kind==="tv"?"shows":"movies"));
+  return '<section class="watch-player-page watch-player-fullscreen"><div class="watch-player-top"><a href="'+esc(back)+'">← Back to details</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span></div><div class="watch-player-wrap" id="vidarium-player-mount"></div></section>';
 }
 function handleVidariumMessage(event){
   if(event.origin!=="https://vidarium.st"||!event.data||event.data.type!=="vidarium")return;
@@ -2305,17 +2304,15 @@ function chrome(user, r) {
   header.className = "ccb9e-module__45KE7q__bar";
   document.body.classList.toggle("app", showChrome);
   header.hidden = !showChrome; tabs.hidden = !showChrome;
-  if (!showChrome) { state.chatDockOpen=false; renderCommunityDock(); return; }
+  if (!showChrome) { state.chatDockOpen=false; clearTimeout(communityPollTimer); return; }
   if (state.headerFor !== (user || "guest")) { header.innerHTML = headerHTML(user); tabs.innerHTML = tabsHTML(); state.headerFor = user || "guest"; }
   const cur = r.name === "item" && BY_ID[r.arg] ? (BY_ID[r.arg].type === "game" ? "games" : "apps") : (r.name === "shows" ? "movies" : r.name);
   $$("[data-nav]").forEach((a) => { const active = a.dataset.nav === cur; a.classList.toggle("ccb9e-module__45KE7q__linkOn", active); });
   const unread=notes().length;const pip=$("#pip");if(pip){pip.hidden=!unread;pip.textContent=unread>9?"9+":String(unread);}
   header.classList.toggle("ccb9e-module__45KE7q__moved", window.scrollY > 24);
-  renderCommunityDock();
 }
 function paint(reset) {
   const r = parse(), user = Auth.user();
-  if(r.name==="movie"||r.name==="show")state.chatDockOpen=true;
   applyVisualStyles(r.name);
   stopHero();
   try {
@@ -2335,8 +2332,7 @@ function paint(reset) {
     if (r.name === "show") loadWatchInfo(r.arg,"series");
     if (r.name === "account") loadAccountProfile();
     else if (r.name === "profile") loadPublicProfile(r.arg);
-    if (state.chatDockOpen) { clearTimeout(communityPollTimer); loadCommunity(true).then(scheduleCommunityPoll); }
-    else clearTimeout(communityPollTimer);
+    clearTimeout(communityPollTimer);
     if (user && !state.profileLoaded && r.name !== "account") loadAccountProfile();
     $$(".cc60c-module__3gaoCG__track").forEach(updateArrows);
   } catch (e) {
