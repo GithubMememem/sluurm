@@ -394,3 +394,39 @@
 .community-dock-live{white-space:nowrap!important}
 .community-dock-messages .community-message{min-width:0!important}
 .community-dock-messages .community-message-body>p{overflow-wrap:anywhere!important}
+
+
+/* Chat layout repair: keep the conversation as the flexible middle region so
+   messages scroll independently and the composer remains anchored at the bottom. */
+#community-dock-root .community-dock.c6996-module__OeWuga__panel{
+  display:flex!important;flex-direction:column!important;min-height:0!important;
+  overflow:hidden!important;isolation:isolate;
+}
+#community-dock-root .community-dock-head,
+#community-dock-root .community-dock-tabs,
+#community-dock-root .community-dock-pinned,
+#community-dock-root .community-dock-compose,
+#community-dock-root .community-dock-guest,
+#community-dock-root .community-dock-note{flex:0 0 auto!important}
+#community-dock-root .community-dock-messages{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  min-height:0!important;max-height:none!important;overflow-x:hidden!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  scrollbar-gutter:stable;
+}
+#community-dock-root .community-dock-compose{
+  position:relative!important;z-index:1!important;margin-top:auto!important;
+  padding-bottom:8px!important;background:rgba(17,19,19,.94)!important;
+}
+#community-dock-root .community-dock-compose textarea{
+  min-height:42px!important;max-height:112px!important;resize:none!important;
+}
+#community-dock-root .community-dock-guest{margin-top:auto!important;padding-top:12px!important}
+#community-dock-root .community-dock-note{padding-bottom:2px!important}
+@media(max-width:600px){
+  #community-dock-root .community-dock.c6996-module__OeWuga__panel{
+    right:8px!important;width:calc(100vw - 16px)!important;
+    max-height:calc(100dvh - var(--bar-h,76px) - 12px)!important;
+  }
+  #community-dock-root .community-dock-messages{padding-bottom:12px!important}
+}
