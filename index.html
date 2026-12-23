@@ -511,7 +511,7 @@ body{background:#080a0b!important}
 @media(max-width:600px){#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{flex-basis:158px!important}}
 @media(prefers-reduced-motion:reduce){#sluurm-global-ambient span{transition:none!important}}
 </style>
-  <link rel="stylesheet" href="./vivarium-compatible.css?v=3">
+  <link rel="stylesheet" href="./vivarium-compatible.css?v=4">
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -2280,10 +2280,10 @@ function handleVidariumMessage(event){
 
 let proxyHostRules=[];
 function viewProxyPage(){
-  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><h1>Proxy Search</h1><p>Search the web inside Sluurm.</p></div></header>'+
-    '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter an approved site…" aria-label="Search or website address"><button type="button" class="btn btn-light" data-act="proxy-search">Search</button><button type="button" class="btn btn-glass" data-act="proxy-reload" aria-label="Reload">↻</button></div>'+
-    '<div class="sluurm-proxy-meta"><span id="sluurm-proxy-status" role="status">Loading proxy search…</span></div>'+
-    '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><b>Search privately within Sluurm</b><span>Search with Google or enter a site enabled in Sluurm. Some websites block proxy browsing or require features that cannot be relayed.</span></div></div></div></section>';
+  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><span class="account-kicker">SLUURM TOOLS</span><h1>Proxy</h1><p>Open a search or a site available through the Sluurm proxy.</p></div></header>'+
+    '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><label class="sluurm-proxy-address">'+ic("search")+'<input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter a site…" aria-label="Search or website address"></label><button type="button" class="btn btn-light" data-act="proxy-search">Go</button><button type="button" class="btn btn-glass sluurm-proxy-reload" data-act="proxy-reload" aria-label="Reload" title="Reload">'+ic("refresh")+'</button></div>'+
+    '<div class="sluurm-proxy-meta"><span class="sluurm-proxy-status-dot"></span><span id="sluurm-proxy-status" role="status">Connecting to proxy…</span></div>'+
+    '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><span class="sluurm-proxy-empty-mark">'+ic("globe")+'</span><b>Browse through Sluurm</b><span>Search the web or enter an approved HTTPS site. Some websites block embedded browsing or require features the proxy cannot relay.</span></div></div></div></section>';
 }
 async function loadProxyPage(){
   const status=$("#sluurm-proxy-status");if(!status)return;
@@ -2379,20 +2379,24 @@ function setHero(i) {
   const activeImage = art[i];
   const slideBackground = activeImage
     ? (activeImage.tagName === "IMG"
-      ? (activeImage.currentSrc || activeImage.src || "")
+      ? (activeImage.currentSrc || activeImage.src || activeImage.getAttribute("src") || "")
       : (getComputedStyle(activeImage).backgroundImage || ""))
     : "";
   const ambient = $(".sluurm-home-ambient span");
   if (ambient && slideBackground && slideBackground !== "none") ambient.style.backgroundImage =
     activeImage.tagName === "IMG" ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
   const globalAmbient = $("#sluurm-global-ambient");
-  if (globalAmbient && slideBackground && slideBackground !== "none") {
+  if (globalAmbient) {
     const layers = $("span", globalAmbient);
     const nextLayer = 1 - (state.heroAmbientLayer || 0);
     const next = layers[nextLayer], previous = layers[1 - nextLayer];
     if (next) {
-      next.style.backgroundImage = activeImage.tagName === "IMG"
-        ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+      if (slideBackground && slideBackground !== "none") {
+        next.style.backgroundImage = activeImage.tagName === "IMG"
+          ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+      } else {
+        next.style.backgroundImage = "";
+      }
       requestAnimationFrame(() => {
         next.classList.add("active");
         if (previous) previous.classList.remove("active");
@@ -2452,6 +2456,7 @@ function paint(reset) {
     else if (r.name !== "home") Atmos.setHue(156);
     if (r.name === "home") { setHero(0); refreshHomeHero(); }
     if (r.name === "movies" || r.name === "shows") loadWatchCatalog(r.name);
+    if (r.name === "search") loadSearchPageMedia(r.arg);
     if (r.name === "proxy") loadProxyPage();
     if (r.name === "movie") loadWatchInfo(r.arg,"movie");
     if (r.name === "show") loadWatchInfo(r.arg,"series");
@@ -2658,23 +2663,59 @@ function viewSearch(query) {
   const list=searchItems(q);
   return '<section class="page search-page"><div class="page-head"><div><span class="account-kicker">CATALOG</span><h1>Search</h1><p class="muted">'+(q?'Results for “'+esc(q)+'”':"Find a game or app by title.")+'</p></div></div>'+
     '<label class="search-page-field">'+ic("search")+'<input id="search-page-input" type="search" value="'+esc(q)+'" placeholder="Search games, apps, movies and shows" autocomplete="off"></label>'+
-    '<div id="search-page-results">'+gridOf(list,q?"No titles match that search.":"No titles are available yet.")+'</div></section>';
+    '<div id="search-page-results">'+gridOf(list,q?"No games or apps match that search.":"No titles are available yet.")+'</div><section id="search-page-media" class="search-page-media"></section></section>';
+}
+let headerSearchSequence=0,searchPageSequence=0,searchPageTimer=0;
+function mediaSearchRows(metas,kind){
+  return (Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\\d{5,12}$/.test(watchId(item))).slice(0,6).map(item=>{
+    const id=watchId(item),title=item.name||item.title||"Untitled";
+    const image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);
+    const year=item.year||item.releaseInfo||"";
+    return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+(year?' · '+esc(year):"")+'</small></span></a>';
+  }).join("");
 }
 function showSearch(q) {
   const box=$(".s-res");if(!box)return;
-  const query=String(q||"").trim(),list=searchItems(query).slice(0,6);
-  const media=[...watchReadCache("movie").map(item=>({...item,_kind:"movie"})),...watchReadCache("series").map(item=>({...item,_kind:"series"}))]
-    .filter(item=>{const title=String(item.name||item.title||"").toLowerCase();return !query||title.includes(query.toLowerCase());}).slice(0,6);
+  const query=String(q||"").trim(),seq=++headerSearchSequence,list=searchItems(query).slice(0,6);
+  const cached=[...watchReadCache("movie").map(item=>({...item,_kind:"movie"})),...watchReadCache("series").map(item=>({...item,_kind:"series"}))]
+    .filter(item=>{const title=String(item.name||item.title||"").toLowerCase();return !query||title.includes(query.toLowerCase());});
   box.hidden=false;
   const heading=query?"Matching titles":"Suggested titles";
   const gameRows=list.map(it=>'<a class="s-item" href="#/item/'+encodeURIComponent(it.id)+'"><span class="s-thumb">'+art(it,"wide")+'</span><span><b>'+esc(it.title)+'</b><small>'+kindOf(it)+' · '+esc(it.year||"")+'</small></span></a>').join("");
-  const mediaRows=media.map(item=>{const kind=item._kind,id=watchId(item),title=item.name||item.title||"Untitled",image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+' · '+esc(item.year||"")+'</small></span></a>';}).join("");
-  box.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+(gameRows+mediaRows||'<div class="s-none">'+(query?"No matching titles in the loaded catalogues. Try another search.":"No suggested titles yet.")+'</div>');
+  const cachedRows=cached.slice(0,6).map(item=>{const kind=item._kind,id=watchId(item),title=item.name||item.title||"Untitled",image=watchImage(item.background||item.images?.background?.medium||item.poster||item.images?.poster?.medium);return '<a class="s-item" href="'+(kind==="movie"?"#/movie/":"#/show/")+encodeURIComponent(id)+'"><span class="s-thumb">'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy">':'')+'</span><span><b>'+esc(title)+'</b><small>'+(kind==="movie"?"Movie":"Show")+' · '+esc(item.year||"")+'</small></span></a>';}).join("");
+  box.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+gameRows+cachedRows+(!gameRows&&!cachedRows?'<div class="s-none">'+(query?"Searching movies and shows…":"No suggested titles yet.")+'</div>':"");
+  if(!query||!STREAMX_API)return;
+  Promise.all(["movie","series"].map(async kind=>{
+    try{const response=await fetch(STREAMX_API+"/search?q="+encodeURIComponent(query)+"&type="+kind,{headers:{accept:"application/json"}});
+      if(!response.ok)return "";const data=await response.json();return mediaSearchRows(data.metas,kind);
+    }catch{return "";}
+  })).then(rows=>{
+    const current=$(".s-res"),input=$(".s-in");
+    if(seq!==headerSearchSequence||!current||!input||input.value.trim()!==query||current.hidden)return;
+    const remote=rows.join("");
+    const local=gameRows+cachedRows;
+    current.innerHTML='<div class="s-suggest-heading">'+heading+'</div>'+local+remote+(!local&&!remote?'<div class="s-none">No matching titles found.</div>':"");
+  });
+}
+function loadSearchPageMedia(query){
+  const box=$("#search-page-media");if(!box)return;
+  const q=String(query||"").trim(),seq=++searchPageSequence;
+  if(!q){box.innerHTML="";return;}
+  box.innerHTML='<h2>Movies & shows</h2><div class="watch-search-state"><span class="spinner"></span> Searching…</div>';
+  Promise.all(["movie","series"].map(async kind=>{
+    try{const response=await fetch(STREAMX_API+"/search?q="+encodeURIComponent(q)+"&type="+kind,{headers:{accept:"application/json"}});
+      if(!response.ok)return [];const data=await response.json();return (data.metas||[]).map(item=>({...item,_kind:kind}));
+    }catch{return [];}
+  })).then(groups=>{
+    if(seq!==searchPageSequence||!$("#search-page-media"))return;
+    const items=groups.flat();
+    box.innerHTML='<h2>Movies & shows</h2>'+(items.length?'<div class="sl-watch-grid">'+items.map(item=>watchCard(item,item._kind)).join("")+'</div>':'<p class="muted">No movie or show matches found.</p>');
+  });
 }
 function onInput(e) {
   const t = e.target;
   if (t.matches(".s-in")) showSearch(t.value);
-  else if (t.id === "search-page-input") { const results=$("#search-page-results"); if(results)results.innerHTML=gridOf(searchItems(t.value),t.value.trim()?"No titles match that search.":"No titles are available yet."); }
+  else if (t.id === "search-page-input") { const results=$("#search-page-results"); if(results)results.innerHTML=gridOf(searchItems(t.value),t.value.trim()?"No games or apps match that search.":"No titles are available yet."); clearTimeout(searchPageTimer);searchPageTimer=setTimeout(()=>loadSearchPageMedia(t.value),220); }
   else if (t.id === "watch-search-input") { clearTimeout(watchSearchTimer); const section=parse().name; watchSearchTimer=setTimeout(()=>searchWatchTitles(t.value,section),220); }
   else if (t.id === "vsearch") { state.q.ver = t.value; const it = BY_ID[parse().arg]; if (it) $("#ver-list").innerHTML = versionsHTML(it); }
   else if (t.id === "community-user-search") { clearTimeout(communitySearchTimer); communitySearchTimer=setTimeout(()=>searchCommunityUsers(t.value),220); }
