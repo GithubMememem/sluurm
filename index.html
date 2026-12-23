@@ -116,7 +116,7 @@
 
 <link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-exact-home-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1">
-<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261222-player-profile-glass-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
+<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261222-player-profile-glass-2"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
 <style id="sluurm-browse-layout">
 /* Browse shelves use landscape artwork, not the movie-poster aspect ratio. */
 .sluurm-browse{padding:clamp(24px,4vw,64px) var(--pad,32px) 56px;max-width:none;min-width:0}
@@ -2050,8 +2050,10 @@ function watchInfoMarkup(meta,kind){
   const backdrop=watchImage(meta.background||meta.images?.background?.large||meta.images?.background?.medium||poster);
   const logo=watchImage(meta.logo||meta.images?.logo?.large);
   const description=esc(meta.description||meta.plot||"No description available.");
-  const genres=(meta.genres||meta.genre||[]).slice(0,5).map(x=>'<span>'+esc(x)+'</span>').join("");
-  const cast=(meta.cast||[]).slice(0,10).map(x=>'<span>'+esc(x)+'</span>').join("");
+  const genreList=Array.isArray(meta.genres)?meta.genres:Array.isArray(meta.genre)?meta.genre:(meta.genre?[meta.genre]:[]);
+  const castList=Array.isArray(meta.cast)?meta.cast:[];
+  const genres=genreList.slice(0,5).map(x=>'<span>'+esc(x)+'</span>').join("");
+  const cast=castList.slice(0,10).map(x=>'<span>'+esc(x)+'</span>').join("");
   const relatedTitles=watchRelatedItems(meta,kind),rating=Number(meta.imdbRating||meta.rating);
   const playId=String(meta.moviedb_id||meta.externalIds?.tmdb||id);
   const ageRating=String(meta.contentRating||meta.certification||meta.ageRating||meta.maturityRating||meta.mpaa||meta.ratingCertificate||meta.certificate||"Age rating unavailable");
@@ -3075,6 +3077,7 @@ function init() {
   document.addEventListener("click", onClick);
   document.addEventListener("change", e => { if(e.target && e.target.id==="profile-picture") loadProfilePicture(e.target.files&&e.target.files[0]); });
   window.addEventListener("pagehide", () => {
+    if(pendingWatchCloudHistory)saveVidariumHistory(pendingWatchCloudHistory,true);
     const frame=$("#sluurm-game-player iframe");
     if(frame){try{frame.contentWindow.postMessage({type:"sluurm:save-now"},new URL(CFG.backendUrl).origin);}catch{}}
     Auth.flush().catch(() => {});
