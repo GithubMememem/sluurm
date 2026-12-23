@@ -104,3 +104,37 @@
 #view .sl-manga-page .sl-related-grid{margin-top:22px}
 #view .sl-manga-page .sl-manga-progress{padding:10px 12px;display:grid;gap:6px}
 #view .sl-manga-page .sl-manga-progress small{opacity:.6}
+
+
+/* Home placement: let the cinematic feature begin at the document's top edge,
+   beneath the translucent fixed header instead of inheriting page top padding. */
+#view:has(.sluurm-discovery) .c7b6f-module__sR0ihW__page{
+  margin-top:0!important;padding-top:0!important;
+}
+#view:has(.sluurm-discovery) .sluurm-discovery,
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__root{
+  margin-top:0!important;padding-top:0!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__feature{
+  margin-top:0!important;
+}
+#view .cc60c-module__3gaoCG__feature .sluurm-feature-title{
+  display:block;width:max-content;max-width:100%;margin:0 0 14px;
+}
+#view .cc60c-module__3gaoCG__feature .sluurm-feature-title .cc60c-module__3gaoCG__featureLogo{
+  display:block;width:auto;max-width:min(440px,90%);max-height:clamp(76px,12vh,140px);
+  margin:0;object-fit:contain;object-position:left bottom;
+}
+#view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__metaLine>span{
+  display:inline-flex;align-items:center;gap:6px;
+}
+#view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__metaLine .age{
+  padding:2px 6px;border:1px solid rgba(255,255,255,.45);border-radius:4px;
+  background:rgba(0,0,0,.35);font-size:11px;font-weight:650;
+}
+@media(max-width:768px){
+  #view .cc60c-module__3gaoCG__feature .sluurm-feature-title{margin-bottom:10px}
+  #view .cc60c-module__3gaoCG__feature .sluurm-feature-title .cc60c-module__3gaoCG__featureLogo{
+    max-width:min(270px,82%);max-height:82px;
+  }
+}
