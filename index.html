@@ -1326,7 +1326,7 @@ function viewGameDetail(it) {
   const following=Follow.has(it.id),saved=Lib.has(it.id),relatedItems=related(it).slice(0,14),titleImage=titleLogo(it);
   const cloud=readGameSave(it.id),signedIn=!!Auth.user();
   const savedLabel=cloud?.savedAt?"Last saved "+new Date(cloud.savedAt).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):signedIn?"Cloud save is ready":"Sign in to sync progress";
-  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(x=>x[1]);
+  const facts=[["Year",it.year],["Age guidance",it.age||it.ageRating||"Age guidance not provided"],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(x=>x[1]);
   const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
   const tabs=tab("Overview","game-overview",true)+(relatedItems.length?tab("More like this","game-related",false):"")+(it.media?tab("Media","game-media",false):"")+tab("Details","game-details",false)+(it.versions&&it.versions.length?tab("Versions","game-versions",false):"");
   const heroArt=imageMarkup(it.backdrop||it.cover,"cc60c-module__3gaoCG__art cc60c-module__3gaoCG__ready c52ce-module__yOwrXG__tallArt","eager","");
@@ -1336,7 +1336,7 @@ function viewGameDetail(it) {
   return '<section class="game-detail-page sl-info-page" style="--game-hue:'+hueOf(it)+'">'+
     '<div class="sl-info-stage">'+bg+'<div class="sl-info-wash"></div>'+
     '<div class="sl-info-main"><h1 class="sl-info-title">'+(titleImage?'<img src="'+esc(titleImage)+'" alt="'+esc(it.title)+'">':esc(it.title))+'</h1>'+
-    '<div class="sl-info-meta">'+metaLine(it,false)+'</div>'+
+    '<div class="sl-info-meta">'+metaLine(it,false)+'<span class="game-detail-provider">Age guidance · '+esc(it.age||it.ageRating||"Age guidance not provided")+'</span></div>'+
     '<p class="sl-info-desc">'+esc(it.desc||"Explore this game, view its details, and launch it from Sluurm.")+'</p>'+
     '<div class="sl-info-actions"><button class="sl-info-play" data-act="play" data-id="'+it.id+'">'+ic("play")+' Play</button>'+
     '<button class="sl-info-action" data-act="lib" data-id="'+it.id+'">'+ic(saved?"check":"plus")+' '+(saved?"In library":"Library")+'</button>'+
@@ -1356,7 +1356,8 @@ function viewGameDetail(it) {
 }
 function viewAppDetail(it) {
   const following=Follow.has(it.id),saved=Lib.has(it.id),relatedItems=related(it).slice(0,12),titleImage=titleLogo(it);
-  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(row=>row[1]);
+  const ageLabel=it.age||it.ageRating||"Age guidance not provided";
+  const facts=[["Year",it.year],["Age guidance",ageLabel],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size],["Last updated",it.updated?fmtDate(it.updated):""]].filter(row=>row[1]);
   const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
   const versions=(it.versions||[]).length?'<section class="game-detail-section" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div></div><div class="ver-tools">'+dd("ver.channel",[{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}],state.dd["ver.channel"],true)+'<label class="vsearch">'+ic("search")+'<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="'+esc(state.q.ver)+'"></label></div><div id="ver-list">'+versionsHTML(it)+'</div></section>':'';
   const heroArt=imageMarkup(it.backdrop||it.cover,"cc60c-module__3gaoCG__art cc60c-module__3gaoCG__ready c52ce-module__yOwrXG__tallArt","eager","");
@@ -1364,13 +1365,13 @@ function viewAppDetail(it) {
   return '<section class="cc60c-module__3gaoCG__root game-detail-page app-detail-page" style="--game-hue:'+hueOf(it)+'">'+
     '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
     '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
-    '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
+    '<div class="game-detail-meta">'+metaLine(it,false)+'<span class="game-detail-provider">Age guidance · '+esc(ageLabel)+'</span>'+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
     (it.desc?'<p class="c52ce-module__yOwrXG__overview">'+esc(it.desc)+'</p>':'')+
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+esc(it.id)+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
     '<span class="cc60c-module__3gaoCG__duo">'+iconAction(saved?"Remove from library":"Add to library","lib",saved?"check":"plus",saved)+'<i></i>'+iconAction(following?"Unfollow updates":"Follow updates","follow","bell",following)+'<i></i>'+iconAction("Share","share","share",false)+'</span></div></div></section>'+
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Application information">'+tab("Overview","app-overview",true)+tab("Details","app-details",false)+(versions?tab("Versions","game-versions",false):"")+'</nav>'+
     '<div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
-    '<section class="game-detail-section" id="app-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this app</h2></div></div><p class="game-detail-about">'+esc(it.desc||"Explore this app or service from Sluurm.")+'</p></section>'+
+    '<section class="game-detail-section app-overview-section" id="app-overview"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About '+esc(it.title)+'</h2></div></div><p class="game-detail-about">'+esc(it.desc||"Explore this app or service from Sluurm.")+'</p>'+(it.provider?'<p class="app-provider-note">Provided by '+esc(it.provider)+'.</p>':'')+(it.media?'<a href="'+esc(it.media)+'" target="_blank" rel="noopener noreferrer" class="game-detail-media-link">'+ic("play")+'<span>View app media</span>'+ic("right","sm")+'</a>':'')+'</section>'+
     '<section class="game-detail-section" id="app-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="game-detail-facts">'+facts.map(row=>'<div><span>'+esc(row[0])+'</span><b>'+esc(row[1])+'</b></div>').join('')+'</div></section>'+
     versions+'</div></div></section>'+
     (relatedItems.length?'<section class="game-detail-related game-detail-section" id="game-related"><div class="game-detail-section-heading"><div><h2>More like this</h2></div></div>'+relatedCatalogCards(relatedItems)+'</section>':'')+'</section>';
