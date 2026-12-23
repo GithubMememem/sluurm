@@ -492,6 +492,26 @@ body.sluurm-watch-fullscreen #view{height:100dvh;min-height:100dvh;overflow:auto
 @media(max-width:650px){.sluurm-proxy-toolbar{flex-wrap:wrap}.sluurm-proxy-toolbar input{flex-basis:100%}.sluurm-proxy-stage{height:65dvh;min-height:280px}.watch-player-fullscreen .watch-player-wrap.player-size-small{width:100%;height:65%;}}
 </style>
 
+<style id="sluurm-dec23-visual-repair">
+/* Solid glyphs: force the filled silhouette through inherited icon styles. */
+#header .ic.ic-filled,#header .ic.ic-filled *,.ic.ic-filled,.ic.ic-filled *{fill:currentColor!important;stroke:none!important}
+#header .ic.ic-filled{overflow:visible}
+#header .ccb9e-module__45KE7q__linkIcon .ic{width:19px;height:19px}
+/* Hero artwork becomes a soft, persistent page atmosphere instead of a black canvas. */
+#atmos{z-index:0!important;opacity:.92!important}
+#sluurm-global-ambient{position:fixed!important;inset:-4vh -3vw 0!important;z-index:0!important;display:block!important;overflow:hidden!important;pointer-events:none!important;opacity:1!important}
+#sluurm-global-ambient span{position:absolute!important;inset:-9%!important;display:block!important;background-position:center 22%!important;background-size:cover!important;background-repeat:no-repeat!important;filter:blur(64px) saturate(1.28) brightness(.48)!important;opacity:0!important;transform:scale(1.08)!important;transition:opacity 1.2s ease!important;will-change:opacity}
+#sluurm-global-ambient span.active{opacity:.62!important}
+#sluurm-global-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,9,.08) 0%,rgba(5,8,9,.30) 34%,rgba(5,8,9,.78) 74%,#080a0b 100%),linear-gradient(90deg,rgba(5,8,9,.24),transparent 55%,rgba(5,8,9,.18));}
+#view{background:transparent!important}
+body{background:#080a0b!important}
+#view .home-shelves .rows{gap:22px!important}
+#view .cc60c-module__3gaoCG__row{margin:0!important}
+#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{gap:12px!important;padding:3px 2px 9px!important}
+#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{flex-basis:clamp(170px,16.5vw,224px)!important}
+@media(max-width:600px){#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{flex-basis:158px!important}}
+@media(prefers-reduced-motion:reduce){#sluurm-global-ambient span{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -633,7 +653,7 @@ const P = {
   film: "<path fill=\"currentColor\" stroke=\"none\" fill-rule=\"evenodd\" d=\"M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 3v3h2V6zm0 5v3h2v-3zm0 5v3h2v-3zm12-10v3h2V6zm0 5v3h2v-3zm0 5v3h2v-3zM9 6v13h6V6z\"/>",
   tv: "<rect x=\"2\" y=\"5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"m9 9 6 3.5L9 16z\" fill=\"#151719\" stroke=\"none\"/><path d=\"m8 2 4 3 4-3\"/>",
   mark: "<path fill=\"currentColor\" stroke=\"none\" d=\"M6 2h12a2 2 0 0 1 2 2v18l-8-5-8 5V4a2 2 0 0 1 2-2z\"/>",
- search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ search: '<path d="M20.2 19.1 15.8 14.7a8 8 0 1 0-1.1 1.1l4.4 4.4a.78.78 0 0 0 1.1-1.1ZM4.2 10.5a6.3 6.3 0 1 1 12.6 0 6.3 6.3 0 0 1-12.6 0Z" fill="currentColor" stroke="none"/>',
   bell: '<path fill="currentColor" stroke="none" d="M8.35179 20.2418C9.19288 21.311 10.5142 22 12 22C13.4858 22 14.8071 21.311 15.6482 20.2418C13.2264 20.57 10.7736 20.57 8.35179 20.2418ZM18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5136 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5136 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z"/>',
   user: '<path fill="currentColor" stroke="none" d="M12 13C16.4183 13 20 15.0147 20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13ZM12 2C14.2091 2 16 3.79086 16 6C16 8.20914 14.2091 10 12 10C9.79086 10 8 8.20914 8 6C8 3.79086 9.79086 2 12 2Z" fill-rule="evenodd" clip-rule="evenodd"/>',
   play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>',
@@ -658,7 +678,8 @@ const P = {
   close: '<path d="m18 6-12 12M6 6l12 12"/>',
   music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 };
-const ic = (n, c) => '<svg class="ic' + (c ? " " + c : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.info) + "</svg>";
+const FILLED_ICONS = new Set(["search","bell","user","message","play"]);
+const ic = (n, c) => '<svg class="ic' + (FILLED_ICONS.has(n) ? " ic-filled" : "") + (c ? " " + c : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.info) + "</svg>";
 
 /* ---------- storage + auth ---------- */
 const mem = {};
@@ -2680,10 +2701,10 @@ async function doSubmit(box) {
 const Atmos = (() => {
   let cv,ctx,low,lctx,W=0,H=0,raf=0,last=0,time=0,hue=156,targetHue=156,reduce=false;
   const clouds=[
-    {x:.16,y:.20,r:.68,o:-18,a:.34,sx:.035,sy:.025,p:0},
-    {x:.78,y:.28,r:.58,o:12,a:.29,sx:.028,sy:.034,p:2.2},
-    {x:.46,y:.82,r:.72,o:38,a:.24,sx:.025,sy:.03,p:4.1},
-    {x:.94,y:.76,r:.48,o:-42,a:.18,sx:.04,sy:.02,p:1.1}
+    {x:.16,y:.20,r:.72,o:-18,a:.58,sx:.035,sy:.025,p:0},
+    {x:.78,y:.28,r:.64,o:12,a:.52,sx:.028,sy:.034,p:2.2},
+    {x:.46,y:.82,r:.76,o:38,a:.44,sx:.025,sy:.03,p:4.1},
+    {x:.94,y:.76,r:.54,o:-42,a:.36,sx:.04,sy:.02,p:1.1}
   ];
   function setHue(value){
     const n=Number(value);
@@ -2703,7 +2724,7 @@ const Atmos = (() => {
     const delta=((targetHue-hue+540)%360)-180;
     hue=(hue+delta*(reduce?1:Math.min(1,dt*1.15))+360)%360;
     lctx.globalCompositeOperation="source-over";
-    lctx.fillStyle="#060708";
+    lctx.fillStyle="#0b1010";
     lctx.fillRect(0,0,low.width,low.height);
     lctx.globalCompositeOperation="lighter";
     clouds.forEach(c=>{
@@ -2712,9 +2733,9 @@ const Atmos = (() => {
       const r=c.r*Math.max(low.width,low.height);
       const shade=(hue+c.o+360)%360;
       const glow=lctx.createRadialGradient(x,y,0,x,y,r);
-      glow.addColorStop(0,"hsla("+shade+",54%,34%,"+c.a+")");
-      glow.addColorStop(.48,"hsla("+shade+",48%,24%,"+(c.a*.42)+")");
-      glow.addColorStop(1,"hsla("+shade+",42%,16%,0)");
+      glow.addColorStop(0,"hsla("+shade+",62%,48%,"+c.a+")");
+      glow.addColorStop(.48,"hsla("+shade+",54%,34%,"+(c.a*.52)+")");
+      glow.addColorStop(1,"hsla("+shade+",48%,22%,0)");
       lctx.fillStyle=glow;
       lctx.fillRect(0,0,low.width,low.height);
     });
