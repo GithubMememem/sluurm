@@ -278,3 +278,36 @@
 @media(max-width:760px){#view .sl-watch-title-block{align-items:flex-start;flex-direction:column}#view .sl-watch-actions{width:100%}#view .sl-watch-side{grid-template-columns:1fr}#view .sl-profile-identity{grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center}#view .sl-profile-avatar-wrap{width:84px;height:84px}#view .sl-profile-actions{grid-column:1/-1;padding:0}#view .sl-profile-content-grid{grid-template-columns:1fr}#view .sl-profile-shell{margin-top:-34px}}
 @media(max-width:520px){#sluurm-player-dock{left:10px;bottom:10px;width:calc(100vw - 20px)}#view .sl-watch-info-page{padding:94px 12px 48px}#view .sl-watch-player-shell{border-radius:12px;min-height:190px}#view .sl-watch-player-shell iframe{min-height:190px}#view .sl-watch-player-placeholder-copy{padding:17px}#view .sl-watch-title-copy h1{font-size:27px}#view .sl-watch-facts{grid-template-columns:1fr 1fr}#view .sl-profile-cover{height:150px}#view .sl-profile-shell{padding:0 2px 30px}#view .sl-profile-about,#view .sl-profile-side-card,#view .sl-profile-following{padding:16px}}
 @media(prefers-reduced-motion:reduce){#view .sl-profile-cover:before{animation:none}}
+
+
+/* Detail-page alignment and real inline video viewport. */
+#view .sl-info-stage{min-height:650px!important}
+#view .sl-info-main{padding-top:clamp(150px,22vh,245px)!important;padding-bottom:clamp(78px,10vh,120px)!important}
+#view .game-detail-page .sl-info-title{margin-bottom:18px}
+#view .game-detail-page .sl-info-desc{max-width:610px;line-height:1.7}
+#view .app-detail-page .sl-info-stage{min-height:650px!important}
+#view .app-detail-page .sl-info-main{max-width:720px!important}
+#view .sl-watch-info-page .sl-info-stage{min-height:650px!important}
+#view .sl-watch-info-page .sl-info-title img{display:block;max-width:min(430px,90vw);max-height:120px;object-fit:contain;object-position:left center}
+#view .sl-watch-info-page .sl-info-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px 13px}
+#view .sl-watch-info-page .sl-info-meta>span{display:inline-flex;align-items:center}
+#view .sl-watch-info-page .sl-info-meta .sl-watch-age{margin:0}
+#view .sl-watch-player-section{width:min(1120px,calc(100% - 48px));margin:28px auto 8px}
+#view .sl-watch-player-section .game-detail-section-heading{margin-bottom:14px}
+#view .sl-watch-player-shell{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:16/9;min-height:300px;max-height:calc(100vh - 150px);overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:#050607;box-shadow:0 24px 80px rgba(0,0,0,.42)}
+#view .sl-watch-player-shell #vidarium-player{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important;background:#050607!important;z-index:4}
+#view .sl-watch-player-shell .sl-watch-player-placeholder{z-index:1}
+#view .sl-watch-player-shell:has(#vidarium-player) .sl-watch-player-placeholder{display:none}
+#view .sl-watch-info-page .game-detail-content{width:min(1120px,100%);margin:0 auto}
+#view .sl-watch-info-page .game-detail-section{scroll-margin-top:110px}
+#view .sl-watch-info-page .sl-watch-episode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#view .sl-watch-info-page .sl-watch-episode{min-width:0;text-align:left;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.035);overflow:hidden}
+#view .sl-watch-info-page .sl-watch-episode>span{display:grid;place-items:center;aspect-ratio:16/9;background:#161819}
+#view .sl-watch-info-page .sl-watch-episode img{width:100%;height:100%;object-fit:cover}
+#view .sl-watch-info-page .sl-watch-episode>b{display:block;padding:9px;font-size:11px}
+@media(max-width:760px){
+  #view .sl-info-stage,#view .app-detail-page .sl-info-stage,#view .sl-watch-info-page .sl-info-stage{min-height:620px!important}
+  #view .sl-info-main{padding:180px 22px 78px!important}
+  #view .sl-watch-player-section{width:calc(100% - 28px)}
+  #view .sl-watch-player-shell{min-height:220px;border-radius:10px}
+}
