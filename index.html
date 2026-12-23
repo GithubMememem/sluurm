@@ -2055,7 +2055,9 @@ function watchInfoMarkup(meta,kind){
   const playId=String(meta.moviedb_id||meta.externalIds?.tmdb||id);
   const ratingValues=meta.certifications||meta.ratings||meta.contentRatings||{};
   const usRating=Array.isArray(ratingValues)?ratingValues.find(x=>String(x.country||x.iso_3166_1||"").toUpperCase()==="US"):ratingValues.US||ratingValues.us||ratingValues.us_rating;
-  const ageRating=String(meta.contentRating||meta.certification||meta.ageRating||meta.maturityRating||meta.mpaa||meta.ratingCertificate||meta.certificate||usRating?.rating||usRating?.certification||"Rating not provided");
+  const wikidataRating=String(meta.facts?.certification||"").match(/Q\d+$/)?.[0]||"";
+  const wikidataRatingLabels={"Q18665330":"G","Q18665334":"PG","Q18665339":"PG-13","Q18665344":"R","Q18665349":"NC-17","Q47274658":"X","Q29841070":"M","Q29841078":"GP","Q50321114":"M/PG"};
+  const ageRating=String(meta.contentRating||meta.certification||meta.ageRating||meta.maturityRating||meta.mpaa||meta.ratingCertificate||meta.certificate||usRating?.rating||usRating?.certification||wikidataRatingLabels[wikidataRating]||"Rating not provided");
   const kindLabel=kind==="series"?"Show":"Movie",playerKind=kind==="series"?"tv":"movie";
   const imageStyle=backdrop?' style="background-image:url(\''+esc(backdrop)+'\')"':"";
   const playButton='<button class="sl-info-play" type="button" data-act="watch-play" data-kind="'+playerKind+'" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="1" data-episode="1">'+ic("play")+' <span>'+(kind==="series"?"Play episode 1":"Play movie")+'</span></button>';
