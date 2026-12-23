@@ -104,6 +104,7 @@
 <link rel="stylesheet" href="assets/vivarium/current-production.css?v=20261220-oPabGreI1WjPKVN1gmMyk">
 <link rel="stylesheet" href="assets/sitelayer/vivarium-home-hero.css?v=20261221-vivarium-carousel-1">
 <link rel="stylesheet" href="assets/sitelayer/vivarium-library-profile-font.css?v=20261221-geist-library-profile">
+<link rel="stylesheet" href="assets/sitelayer/carousel-glass-profile.css?v=20261222-carousel-glass-profile-1">
 <link rel="stylesheet" href="assets/sitelayer/header-vivarium.css?v=20261215-source-menus-5">
 <link rel="stylesheet" href="assets/sitelayer/game-info-vivarium-fix.css?v=20261220-invisible-box-and-detail-fix-1">
 <link rel="stylesheet" href="assets/sitelayer/account-community.css?v=20261219-chat-account-cleanup-2">
@@ -465,6 +466,7 @@
 <div id="__next">
 <canvas id="atmos" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
+<div id="sluurm-global-ambient" aria-hidden="true"><span></span><span></span></div>
 <header id="header" class="ccb9e-module__45KE7q__bar" hidden></header>
 <div id="community-dock-root" hidden></div>
 <div id="community-popover-root"></div>
@@ -1993,11 +1995,32 @@ function setHero(i) {
   const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
   if (!copies.length) return;
   i = (i + copies.length) % copies.length; state.hero = i;
-  Atmos.setHue(copies[i].dataset.slideHue || 156);
-  const ambient = $(".sluurm-home-ambient span");
+  const activeHue = copies[i].dataset.slideHue || 156;
+  Atmos.setHue(activeHue);
+  document.documentElement.style.setProperty("--sluurm-active-hue", String(activeHue));
   const activeImage = art[i];
-  if (ambient && activeImage && activeImage.tagName === "IMG" && activeImage.getAttribute("src")) {
-    ambient.style.backgroundImage = "url(" + JSON.stringify(activeImage.src) + ")";
+  const slideBackground = activeImage
+    ? (activeImage.tagName === "IMG"
+      ? (activeImage.currentSrc || activeImage.src || "")
+      : (getComputedStyle(activeImage).backgroundImage || ""))
+    : "";
+  const ambient = $(".sluurm-home-ambient span");
+  if (ambient && slideBackground && slideBackground !== "none") ambient.style.backgroundImage =
+    activeImage.tagName === "IMG" ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+  const globalAmbient = $("#sluurm-global-ambient");
+  if (globalAmbient && slideBackground && slideBackground !== "none") {
+    const layers = $("span", globalAmbient);
+    const nextLayer = 1 - (state.heroAmbientLayer || 0);
+    const next = layers[nextLayer], previous = layers[1 - nextLayer];
+    if (next) {
+      next.style.backgroundImage = activeImage.tagName === "IMG"
+        ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+      requestAnimationFrame(() => {
+        next.classList.add("active");
+        if (previous) previous.classList.remove("active");
+      });
+      state.heroAmbientLayer = nextLayer;
+    }
   }
   art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
   copies.forEach((copy, k) => {
