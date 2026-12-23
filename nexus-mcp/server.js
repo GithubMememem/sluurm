@@ -11,6 +11,7 @@ import { z } from "zod";
 const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: false, limit: "32kb" }));
 
 const PORT = Number(process.env.PORT || 3000);
 const TOKEN = process.env.MCP_AUTH_TOKEN || "";
@@ -293,12 +294,96 @@ function createMcpServer() {
   return server;
 }
 
+
+const codes = new Map();
+const ACCESS_TTL = 3600;
+const REFRESH_TTL = 30 * 24 * 3600;
+function b64(value) { return Buffer.from(value).toString("base64url"); }
+function sign(value) { return crypto.createHmac("sha256", TOKEN).update(value).digest("base64url"); }
+function safeEqual(a, b) {
+  const x = Buffer.from(String(a || ""));
+  const y = Buffer.from(String(b || ""));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+function encodeSigned(payload) {
+  const body = b64(JSON.stringify(payload));
+  return body + "." + sign(body);
+}
+function decodeSigned(value) {
+  const [body, signature] = String(value || "").split(".");
+  if (!body || !signature || !safeEqual(sign(body), signature)) return null;
+  try { return JSON.parse(Buffer.from(body, "base64url").toString("utf8")); } catch { return null; }
+}
+function originFor(req) {
+  const proto = String(req.headers["x-forwarded-proto"] || req.protocol || "https").split(",")[0].trim();
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+  return proto + "://" + host;
+}
+function validRedirect(uri) {
+  try {
+    const u = new URL(uri);
+    return (u.protocol === "https:" || (u.protocol === "http:" && ["localhost", "127.0.0.1"].includes(u.hostname))) && !u.username && !u.password;
+  } catch { return false; }
+}
+app.get("/.well-known/oauth-authorization-server", (req, res) => {
+  const origin = originFor(req);
+  res.json({ issuer: origin, authorization_endpoint: origin + "/oauth/authorize", token_endpoint: origin + "/oauth/token", registration_endpoint: origin + "/oauth/register", response_types_supported: ["code"], grant_types_supported: ["authorization_code", "refresh_token"], code_challenge_methods_supported: ["S256"], token_endpoint_auth_methods_supported: ["none"] });
+});
+app.get("/.well-known/oauth-protected-resource/mcp", (req, res) => {
+  const origin = originFor(req);
+  res.json({ resource: origin + "/mcp", authorization_servers: [origin], bearer_methods_supported: ["header"] });
+});
+app.post("/oauth/register", (req, res) => {
+  const uris = req.body?.redirect_uris;
+  if (!Array.isArray(uris) || !uris.length || uris.length > 10 || uris.some(uri => typeof uri !== "string" || !validRedirect(uri))) return res.status(400).json({ error: "invalid_redirect_uri" });
+  const client_id = encodeSigned({ redirects: [...new Set(uris)].sort() });
+  res.status(201).json({ client_id, client_name: String(req.body.client_name || "Nexus MCP Client").slice(0, 100), redirect_uris: [...new Set(uris)], grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "none" });
+});
+app.get("/oauth/authorize", (req, res) => {
+  const { response_type, client_id, redirect_uri, state, code_challenge, code_challenge_method } = req.query;
+  const client = decodeSigned(client_id);
+  if (response_type !== "code" || !client || !client.redirects?.includes(redirect_uri) || !validRedirect(redirect_uri) || code_challenge_method !== "S256" || typeof code_challenge !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(code_challenge)) return res.status(400).send("Invalid OAuth authorization request.");
+  const hidden = { client_id, redirect_uri, state: String(state || ""), code_challenge };
+  const esc = v => String(v).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+  const fields = Object.entries(hidden).map(([k,v]) => '<input type="hidden" name="' + k + '" value="' + esc(v) + '">').join("");
+  res.type("html").send('<!doctype html><meta name="viewport" content="width=device-width"><title>Connect Nexus MCP</title><style>body{font:16px system-ui;background:#101114;color:#eee;display:grid;place-items:center;min-height:95vh;margin:0}.card{width:min(390px,88vw);padding:28px;border:1px solid #34363c;border-radius:18px;background:#1b1d22}input,button{box-sizing:border-box;width:100%;padding:13px;border-radius:9px;margin-top:12px}input{background:#111318;color:#fff;border:1px solid #444}button{background:#eee;color:#111;border:0;font-weight:650;cursor:pointer}</style><main class="card"><h2>Connect Nexus MCP</h2><p>Enter your Nexus access passphrase to authorize this ChatGPT connection.</p><form method="post" action="/oauth/authorize">' + fields + '<input type="password" name="password" autocomplete="current-password" required placeholder="Access passphrase"><button>Authorize connection</button></form></main>');
+});
+app.post("/oauth/authorize", (req, res) => {
+  const { client_id, redirect_uri, state, code_challenge, password } = req.body || {};
+  const client = decodeSigned(client_id);
+  if (!client || !client.redirects?.includes(redirect_uri) || !validRedirect(redirect_uri)) return res.status(400).send("Invalid OAuth client.");
+  if (!safeEqual(password, process.env.MCP_LOGIN_PASSWORD || "")) return res.status(401).send("Incorrect passphrase. Go back and try again.");
+  const code = crypto.randomBytes(32).toString("base64url");
+  codes.set(code, { client_id, redirect_uri, state, code_challenge, expires: Date.now() + 300000 });
+  const target = new URL(redirect_uri);
+  target.searchParams.set("code", code);
+  if (state) target.searchParams.set("state", state);
+  res.redirect(302, target.href);
+});
+app.post("/oauth/token", (req, res) => {
+  const { grant_type, code, redirect_uri, client_id, code_verifier, refresh_token } = req.body || {};
+  if (grant_type === "authorization_code") {
+    const record = codes.get(code);
+    codes.delete(code);
+    const client = decodeSigned(client_id);
+    if (!record || record.expires < Date.now() || record.client_id !== client_id || record.redirect_uri !== redirect_uri || !client?.redirects?.includes(redirect_uri) || typeof code_verifier !== "string" || !/^[A-Za-z0-9._~-]{43,128}$/.test(code_verifier) || b64(crypto.createHash("sha256").update(code_verifier).digest()) !== record.code_challenge) return res.status(400).json({ error: "invalid_grant" });
+    const now = Math.floor(Date.now() / 1000);
+    return res.json({ access_token: encodeSigned({ sub: client_id, scope: "browser", exp: now + ACCESS_TTL, typ: "access" }), token_type: "Bearer", expires_in: ACCESS_TTL, refresh_token: encodeSigned({ sub: client_id, exp: now + REFRESH_TTL, typ: "refresh" }), scope: "browser" });
+  }
+  if (grant_type === "refresh_token") {
+    const data = decodeSigned(refresh_token);
+    const now = Math.floor(Date.now() / 1000);
+    if (!data || data.typ !== "refresh" || data.exp < now) return res.status(400).json({ error: "invalid_grant" });
+    return res.json({ access_token: encodeSigned({ sub: data.sub, scope: "browser", exp: now + ACCESS_TTL, typ: "access" }), token_type: "Bearer", expires_in: ACCESS_TTL, refresh_token: encodeSigned({ sub: data.sub, exp: now + REFRESH_TTL, typ: "refresh" }), scope: "browser" });
+  }
+  return res.status(400).json({ error: "unsupported_grant_type" });
+});
+
 function authorized(req) {
   const value = req.headers.authorization || "";
   const supplied = value.startsWith("Bearer ") ? value.slice(7) : "";
-  const a = Buffer.from(supplied);
-  const b = Buffer.from(TOKEN);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  const payload = decodeSigned(supplied);
+  return Boolean(payload && payload.typ === "access" && payload.exp > Math.floor(Date.now() / 1000));
 }
 app.get("/health", (_req, res) => res.json({ ok: true, service: "nexus-mcp", version: "1.0.0" }));
 app.all("/mcp", async (req, res) => {
