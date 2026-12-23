@@ -107,9 +107,13 @@ function isValidProxyHostRule(value) {
   return host.length <= 253 &&
     /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
 }
+// Sluurm's catalog includes self-contained app builds hosted on GitHub's
+// public raw-content CDN. Allow that static source host by default so these
+// bundled apps work on a fresh deployment; all other origins remain explicitly
+// configured by the operator.
+const BUILTIN_APP_HOSTS = ['raw.githubusercontent.com'];
 const allowedHosts = new Set(
-  (process.env.PROXY_ALLOWED_HOSTS || '')
-    .split(',')
+  [...BUILTIN_APP_HOSTS, ...(process.env.PROXY_ALLOWED_HOSTS || '').split(',')]
     .map(value => value.trim().toLowerCase())
     .filter(value => value && isValidProxyHostRule(value))
 );
