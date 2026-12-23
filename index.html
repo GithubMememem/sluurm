@@ -465,25 +465,30 @@
 <style id="sluurm-proxy-player-v1">
 body.sluurm-watch-fullscreen{overflow:hidden!important}
 body.sluurm-watch-fullscreen #header,body.sluurm-watch-fullscreen #tabs{display:none!important}
-body.sluurm-watch-fullscreen #view{height:100dvh;min-height:100dvh;overflow:hidden}
+body.sluurm-watch-fullscreen #view{height:100dvh;min-height:100dvh;overflow:auto}
 .watch-player-page.watch-player-fullscreen{display:flex;flex-direction:column;gap:12px;width:100%;max-width:none;height:100dvh;min-height:100dvh;margin:0;padding:14px clamp(12px,2vw,28px);box-sizing:border-box}
-.watch-player-fullscreen .watch-player-top{flex:0 0 36px;min-height:36px;margin:0}
-.watch-player-fullscreen .watch-player-wrap{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
-.watch-player-fullscreen .watch-player-wrap iframe{position:absolute;inset:0}
-.sluurm-proxy-page{max-width:1200px!important}
-.sluurm-proxy-panel{padding:22px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff05}
-.sluurm-proxy-status-row{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #ffffff12}
-.sluurm-proxy-status-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#777}
-.sluurm-proxy-status-dot.is-online{background:#66c98c;box-shadow:0 0 12px #66c98c55}
-.sluurm-proxy-status-row b,.sluurm-proxy-status-row small{display:block}
-.sluurm-proxy-status-row b{font-size:14px;font-weight:650}
-.sluurm-proxy-status-row small{margin-top:4px;color:#ffffff78;font-size:11px}
-.sluurm-proxy-section{padding:20px 0}
-.sluurm-proxy-section h2{margin:0 0 12px;font-size:14px;font-weight:600}
-.sluurm-proxy-hosts{display:flex;flex-wrap:wrap;gap:7px}
-.sluurm-proxy-hosts span{padding:6px 9px;border:1px solid #ffffff14;border-radius:6px;background:#ffffff06;color:#ffffffa8;font:10px "Geist",Arial,sans-serif}
-.sluurm-proxy-note{max-width:760px;margin:0 0 18px;color:#ffffff78;font-size:12px;line-height:1.65}
-@media(max-width:650px){.sluurm-proxy-panel{padding:16px}}
+.watch-player-fullscreen .watch-player-top{flex:0 0 42px;min-height:42px;margin:0}
+.watch-player-controls{display:flex;align-items:center;gap:7px}
+.watch-player-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#fff;font-size:19px;cursor:pointer}
+.watch-player-controls .watch-player-exit{background:#ffffff18;font-size:24px}
+.watch-player-fullscreen .watch-player-wrap{flex:1 1 auto;width:100%;height:auto;min-height:220px;max-height:none;aspect-ratio:auto;resize:both;overflow:hidden;min-width:min(100%,320px);max-width:100%;min-height:220px;max-height:calc(100dvh - 90px)}
+.watch-player-fullscreen .watch-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+.watch-player-fullscreen .watch-player-wrap.player-size-small{flex:0 1 62%;width:62%;height:62%;align-self:center}
+.watch-player-fullscreen .watch-player-wrap.player-size-large{flex:1 1 auto;width:100%;height:100%;align-self:stretch}
+.sluurm-proxy-page{max-width:1540px!important}
+.sluurm-proxy-browser{overflow:hidden;border:1px solid #ffffff18;border-radius:14px;background:#0b0b0c}
+.sluurm-proxy-toolbar{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #ffffff12}
+.sluurm-proxy-toolbar input{flex:1;min-width:0;height:42px;padding:0 13px;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff08;color:#fff;font:13px "Geist",Arial,sans-serif;outline:0}
+.sluurm-proxy-toolbar input:focus{border-color:#ffffff60}
+.sluurm-proxy-toolbar .btn{min-height:40px;padding:0 14px;border-radius:9px}
+.sluurm-proxy-meta{padding:10px 14px;color:#ffffff83;font-size:11px}
+.sluurm-proxy-stage{position:relative;height:calc(100dvh - 280px);min-height:360px;background:#050505}
+.sluurm-proxy-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.sluurm-proxy-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:24px;text-align:center;background:#090909;color:#fff}
+.sluurm-proxy-empty[hidden]{display:none}
+.sluurm-proxy-empty b{font-size:16px;font-weight:600}
+.sluurm-proxy-empty span{max-width:440px;color:#ffffff78;font-size:12px;line-height:1.6}
+@media(max-width:650px){.sluurm-proxy-toolbar{flex-wrap:wrap}.sluurm-proxy-toolbar input{flex-basis:100%}.sluurm-proxy-stage{height:65dvh;min-height:280px}.watch-player-fullscreen .watch-player-wrap.player-size-small{width:100%;height:65%;}}
 </style>
 
 </head>
@@ -2180,7 +2185,7 @@ function viewVidarium(){
   if(!kind||! /^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id))return '<section class="sl-watch-page"><div class="watch-empty">Choose a title first. <a href="#/movies">Browse movies</a></div></section>';
   const season=kind==="tv"?Math.max(1,Number(parts[2])||1):0,episode=kind==="tv"?Math.max(1,Number(parts[3])||1):0;
   const back=activeVidarium?.returnRoute||("#/"+(kind==="tv"?"shows":"movies"));
-  return '<section class="watch-player-page watch-player-fullscreen"><div class="watch-player-top"><a href="'+esc(back)+'">← Back to details</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span></div><div class="watch-player-wrap" id="vidarium-player-mount"></div></section>';
+  return '<section class="watch-player-page watch-player-fullscreen"><div class="watch-player-top"><a href="'+esc(back)+'">← Back to details</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span><div class="watch-player-controls"><button type="button" data-act="watch-player-size" data-size="small" aria-label="Smaller player">−</button><button type="button" data-act="watch-player-size" data-size="large" aria-label="Larger player">＋</button><button type="button" data-act="watch-player-fullscreen" aria-label="Fullscreen">⛶</button><button type="button" class="watch-player-exit" data-act="watch-player-close" aria-label="Exit player">×</button></div></div><div class="watch-player-wrap" id="vidarium-player-mount"></div></section>';
 }
 function handleVidariumMessage(event){
   if(event.origin!=="https://vidarium.st"||!event.data||event.data.type!=="vidarium")return;
@@ -2228,36 +2233,46 @@ function handleVidariumMessage(event){
 
 let proxyHostRules=[];
 function viewProxyPage(){
-  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><h1>Proxy</h1><p>App compatibility and service status.</p></div></header>'+
-    '<div class="sluurm-proxy-panel"><div class="sluurm-proxy-status-row"><span class="sluurm-proxy-status-dot" id="sluurm-proxy-dot"></span><div><b id="sluurm-proxy-status">Checking proxy service…</b><small id="sluurm-proxy-detail">Connecting to the Sluurm backend.</small></div></div>'+
-    '<section class="sluurm-proxy-section"><h2>Enabled app origins</h2><div id="sluurm-proxy-hosts" class="sluurm-proxy-hosts"><span>Loading…</span></div></section>'+
-    '<p class="sluurm-proxy-note">Sluurm uses its configured relay for compatible app and game assets. Some websites cannot be embedded because they require native apps, DRM, special browser APIs, or block framing. Those limitations cannot be fixed by proxying every site.</p><a class="btn btn-light" href="#/apps">Back to apps</a></div></section>';
+  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><h1>Proxy Search</h1><p>Search the web inside Sluurm.</p></div></header>'+
+    '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter an approved site…" aria-label="Search or website address"><button type="button" class="btn btn-light" data-act="proxy-search">Search</button><button type="button" class="btn btn-glass" data-act="proxy-reload" aria-label="Reload">↻</button></div>'+
+    '<div class="sluurm-proxy-meta"><span id="sluurm-proxy-status" role="status">Loading proxy search…</span></div>'+
+    '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><b>Search privately within Sluurm</b><span>Search with Google or enter a site enabled in Sluurm. Some websites block proxy browsing or require features that cannot be relayed.</span></div></div></div></section>';
 }
 async function loadProxyPage(){
-  const status=$("#sluurm-proxy-status"),detail=$("#sluurm-proxy-detail"),dot=$("#sluurm-proxy-dot"),list=$("#sluurm-proxy-hosts");
-  if(!status||!list)return;
-  let backend=String(CFG.backendUrl||"");
-  while(backend.endsWith("/"))backend=backend.slice(0,-1);
-  if(!backend){status.textContent="Proxy service is not configured.";if(detail)detail.textContent="Add the backend URL in Sluurm configuration.";return;}
+  const status=$("#sluurm-proxy-status");if(!status)return;
+  let backend=String(CFG.backendUrl||"");while(backend.endsWith("/"))backend=backend.slice(0,-1);
+  if(!backend){status.textContent="Proxy service is not configured.";return;}
   try{
-    const [healthResponse,hostsResponse]=await Promise.all([
-      fetch(backend+"/health",{cache:"no-store"}),
-      fetch(backend+"/api/proxy-hosts",{cache:"no-store",headers:{accept:"application/json"}})
-    ]);
-    if(!healthResponse.ok||!hostsResponse.ok)throw new Error("Backend returned "+(!healthResponse.ok?healthResponse.status:hostsResponse.status));
-    const health=await healthResponse.json(),data=await hostsResponse.json();
-    proxyHostRules=Array.isArray(data.hosts)?data.hosts.map(x=>String(x).toLowerCase()):[];
-    status.textContent=health.status==="ok"?"Proxy backend online":"Proxy backend responded";
-    if(detail)detail.textContent=proxyHostRules.length+" configured origin rules are available for app/game compatibility.";
-    if(dot)dot.classList.add("is-online");
-    list.innerHTML=proxyHostRules.length?proxyHostRules.map(host=>'<span>'+esc(host)+'</span>').join(""):'<span>No origins are configured.</span>';
-  }catch(error){
-    proxyHostRules=[];
-    status.textContent="Proxy backend unavailable";
-    if(detail)detail.textContent=error.message||"Could not reach the backend.";
-    if(dot)dot.classList.remove("is-online");
-    list.innerHTML='<span>Could not load configured origins.</span>';
-  }
+    const response=await fetch(backend+"/api/proxy-hosts",{cache:"no-store",headers:{accept:"application/json"}});
+    if(!response.ok)throw new Error("Proxy service returned "+response.status);
+    const data=await response.json();proxyHostRules=Array.isArray(data.hosts)?data.hosts.map(x=>String(x).toLowerCase()):[];
+    status.textContent="Search is ready · "+proxyHostRules.length+" approved site origins";
+  }catch(error){proxyHostRules=[];status.textContent="Proxy service unavailable: "+(error.message||"connection failed");}
+}
+function proxyHostAllowed(host){
+  return proxyHostRules.some(rule=>{const value=String(rule||"").toLowerCase();if(value.startsWith("*.")){const suffix=value.slice(2);return host.endsWith("."+suffix)&&host!==suffix;}return host===value;});
+}
+function proxyToken(url){
+  const bytes=new TextEncoder().encode(url);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
+  return btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/,"");
+}
+function openProxySearch(){
+  const input=$("#sluurm-proxy-query"),frame=$("#sluurm-proxy-frame"),empty=$("#sluurm-proxy-empty"),status=$("#sluurm-proxy-status");
+  if(!input||!frame)return;const value=input.value.trim();if(!value){if(status)status.textContent="Type a search or website address.";return;}
+  let target;
+  try{
+    if(/^https?:\/\//i.test(value)||/^[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(value)){
+      target=new URL(value.includes("://")?value:"https://"+value);
+      if(target.protocol!=="https:"||target.username||target.password||(target.port&&target.port!=="443"))throw new Error("Only public HTTPS sites are supported.");
+      if(!proxyHostAllowed(target.hostname.toLowerCase()))throw new Error("This site is not enabled in Sluurm's proxy allowlist.");
+    }else{
+      target=new URL("https://www.google.com/search?q="+encodeURIComponent(value));
+    }
+  }catch(error){if(status)status.textContent=error.message||"Enter a valid search or HTTPS address.";return;}
+  let backend=String(CFG.backendUrl||"");while(backend.endsWith("/"))backend=backend.slice(0,-1);
+  if(!backend){if(status)status.textContent="Proxy service is not configured.";return;}
+  frame.src=backend+"/proxy/"+target.hostname.toLowerCase()+"/~/"+proxyToken(target.href);
+  if(empty)empty.hidden=true;if(status)status.textContent="Opening "+target.hostname+" through Sluurm proxy…";
 }
 function viewBlank() {
   return '<section class="page music-page"><div class="page-head"><div><span class="account-kicker">SLUURM</span><h1>Music</h1><p class="muted">Music is not available in this version yet.</p></div></div><div class="empty"><h2>Nothing to play here yet.</h2><p>The music section has not been connected.</p><a class="btn btn-light" href="#/">Back to Home</a></div></section>';
@@ -2501,7 +2516,11 @@ function onClick(e) {
     case "vidarium-open": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode); break;
     case "watch-play": openVidarium(t.dataset.kind,t.dataset.id,t.dataset.season,t.dataset.episode,{imdbId:t.dataset.imdbId,title:t.dataset.title,poster:t.dataset.poster,year:t.dataset.year}); break;
     case "watch-player-return": if(activeVidarium?.returnRoute)go(activeVidarium.returnRoute); break;
-    case "watch-player-close": closeActiveVidarium(); break;
+    case "watch-player-close": { const destination=activeVidarium?.returnRoute||"#/movies"; closeActiveVidarium(); go(destination); break; }
+    case "watch-player-size": { const wrap=$("#vidarium-player-mount"); if(wrap){wrap.classList.remove("player-size-small","player-size-large");if(t.dataset.size==="small")wrap.classList.add("player-size-small");else wrap.classList.add("player-size-large");} break; }
+    case "watch-player-fullscreen": { const wrap=$("#vidarium-player-mount"); if(wrap){if(document.fullscreenElement)document.exitFullscreen?.();else wrap.requestFullscreen?.().catch(()=>{});} break; }
+    case "proxy-search": openProxySearch(); break;
+    case "proxy-reload": { const frame=$("#sluurm-proxy-frame");if(frame&&frame.src)frame.src=frame.src;break; }
     case "watch-retry": loadWatchInfo(t.dataset.id,t.dataset.kind); break;
     case "watch-more": loadMoreWatchCatalog(t.dataset.kind); break;
     case "vidarium-remove": {
@@ -2614,6 +2633,7 @@ function onInput(e) {
   else if (t.id === "community-user-search") { clearTimeout(communitySearchTimer); communitySearchTimer=setTimeout(()=>searchCommunityUsers(t.value),220); }
 }
 function onKey(e) {
+  if(e.key==="Enter"&&e.target&&e.target.id==="sluurm-proxy-query"){e.preventDefault();openProxySearch();return;}
   const t = e.target;
   if (t.id === "search-page-input" && e.key === "Enter" && t.value.trim()) { e.preventDefault(); go("#/search/"+encodeURIComponent(t.value.trim())); return; }
   if (e.key === "Enter" && t.matches && t.matches(".input") && t.closest && t.closest("[data-auth]")) { e.preventDefault(); doSubmit(t.closest("[data-auth]")); return; }
@@ -2952,13 +2972,7 @@ function builtInGames() {
     { id: "sluurm-snake", type: "game", title: "Snake", year: 2026, genres: ["Arcade"], updated: "2026-12-12", url: base + "snake.html", provider: "Sluurm Arcade", hue: 145, desc: "Guide the snake, collect dots and try to beat your high score." },
     { id: "sluurm-2048", type: "game", title: "Sluurm 2048", year: 2026, genres: ["Puzzle"], updated: "2026-12-12", url: base + "2048.html", provider: "Sluurm Arcade", hue: 42, desc: "Sluurm's own 2048 puzzle. Slide matching number tiles together and work your way up to 2048." }
   ];
-  const external = [
-    { id:"minecraft-394",type:"game",title:"Minecraft",year:2026,genres:["Sandbox"],updated:"2026-12-23",url:"https://www.minecraft.net/en-us",cover:"https://www.google.com/s2/favicons?domain=minecraft.net&sz=256",provider:"Official game site · external launch",platform:"PC / Console / Mobile",launchMode:"external",desc:"The official Minecraft site for the PC and console editions. Open the site to choose the edition and platform." },
-    { id:"trackmania-395",type:"game",title:"Trackmania",year:2026,genres:["Racing"],updated:"2026-12-23",url:"https://www.trackmania.com/",cover:"https://www.google.com/s2/favicons?domain=trackmania.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Trackmania site for its racing game, platform details and supported launch options." },
-    { id:"fall-guys-396",type:"game",title:"Fall Guys",year:2026,genres:["Platformer"],updated:"2026-12-23",url:"https://www.fallguys.com/",cover:"https://www.google.com/s2/favicons?domain=fallguys.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Fall Guys site. Open it for the current game and platform launch options." },
-    { id:"rocket-league-official-397",type:"game",title:"Rocket League (Official Site)",year:2026,genres:["Sports"],updated:"2026-12-23",url:"https://www.rocketleague.com/",cover:"https://www.google.com/s2/favicons?domain=rocketleague.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Rocket League site for the car-soccer game, updates and platform launch options." }
-  ];
-  return local.concat(githubGames(),external);
+  return local.concat(githubGames());
 }
 function builtInApps() {
   const base = "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/";
@@ -3063,12 +3077,6 @@ function play(it) {
     const destination = new URL(it.url, window.location.href);
     if (!["https:","http:"].includes(destination.protocol)) throw new Error("Unsupported URL scheme");
     rememberPlayed(it);
-    if(it.launchMode==="external"){
-      closeGamePlayer();
-      window.open(destination.href,"_blank","noopener,noreferrer");
-      toast("Opened the official game site in a new tab.");
-      return;
-    }
     const local = destination.origin === window.location.origin;
     let src = destination.href;
     if (!local) {
