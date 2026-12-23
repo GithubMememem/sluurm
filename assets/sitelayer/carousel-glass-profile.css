@@ -1,0 +1,64 @@
+/* December 22 — carousel-led ambient glass, member profile and unified header controls. */
+#__next{position:relative;isolation:isolate}
+#sluurm-global-ambient{position:fixed;z-index:-1;inset:-9%;overflow:hidden;pointer-events:none;opacity:1}
+#sluurm-global-ambient:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 12%,hsla(var(--sluurm-active-hue,156),48%,38%,.20),transparent 62%),linear-gradient(180deg,rgba(3,5,6,.24),rgba(3,5,6,.78) 70%,#030506)}
+#sluurm-global-ambient span{position:absolute;inset:-3%;display:block;background-position:center;background-size:cover;filter:blur(62px) saturate(1.28);transform:scale(1.12);opacity:0;transition:opacity 1.05s ease,filter 1s ease}
+#sluurm-global-ambient span.active{opacity:.34}
+#atmos{opacity:.72!important;mix-blend-mode:screen}
+#view{background:transparent!important}
+#view .cc60c-module__3gaoCG__root{position:relative}
+#view .cc60c-module__3gaoCG__body{position:relative;z-index:1}
+#view .cc60c-module__3gaoCG__feature{isolation:isolate}
+#view .cc60c-module__3gaoCG__feature .sluurm-home-ambient{inset:-12%!important;opacity:.58!important;filter:blur(4px) saturate(1.28)}
+#view .cc60c-module__3gaoCG__feature .sluurm-home-ambient span{filter:blur(54px) saturate(1.42)!important;opacity:.82!important;transform:scale(1.18)!important;transition:background-image .8s ease,opacity .8s ease!important}
+#view .cc60c-module__3gaoCG__feature:after{background:linear-gradient(0deg,rgba(3,5,6,.98) 0%,rgba(3,5,6,.76) 18%,rgba(3,5,6,.26) 48%,transparent 76%),linear-gradient(90deg,rgba(3,5,6,.64),rgba(3,5,6,.24) 44%,transparent 82%),linear-gradient(180deg,rgba(3,5,6,.26),transparent 28%)!important}
+#view .cc60c-module__3gaoCG__body{background:linear-gradient(180deg,transparent,rgba(3,5,6,.12) 18%,rgba(3,5,6,.20));}
+#view .cc60c-module__3gaoCG__box,
+#view .cc60c-module__3gaoCG__side .cc60c-module__3gaoCG__box{background:rgba(14,17,18,.34)!important;border:1px solid rgba(255,255,255,.085)!important;backdrop-filter:blur(22px) saturate(1.2)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2)!important;box-shadow:0 18px 55px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.045)!important}
+
+/* The controls share one quiet tinted-glass capsule; source icon glyphs stay intact. */
+#header .sluurm-tools{gap:2px!important;padding:5px!important;border:1px solid rgba(255,255,255,.105)!important;border-radius:999px!important;background:rgba(14,17,19,.48)!important;backdrop-filter:blur(26px) saturate(1.35)!important;-webkit-backdrop-filter:blur(26px) saturate(1.35)!important;box-shadow:0 9px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.055)!important}
+#header .sluurm-tools .z99cf-module__{flex:0 1 190px!important;width:190px!important;margin:0 3px 0 0!important}
+#header .sluurm-tools .sluurm-search-trigger{min-height:40px!important;height:40px!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:999px!important;background:rgba(255,255,255,.055)!important;backdrop-filter:blur(16px)!important}
+#header .sluurm-tools .sluurm-pop-wrap,
+#header .sluurm-tools>.c3531-module__jbLzUW__bellSlot,
+#header .sluurm-tools>.sluurm-chat-slot{flex-basis:38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+#header .sluurm-tools .sluurm-community-shortcut,
+#header .sluurm-tools .cbd05-module__tSTqsq__bell,
+#header .sluurm-tools .account-trigger{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;border:1px solid transparent!important;border-radius:50%!important;background:transparent!important;transition:background .18s,border-color .18s,transform .18s!important}
+#header .sluurm-tools .sluurm-community-shortcut:hover,
+#header .sluurm-tools .cbd05-module__tSTqsq__bell:hover,
+#header .sluurm-tools .account-trigger:hover{background:rgba(255,255,255,.095)!important;border-color:rgba(255,255,255,.09)!important;transform:translateY(-1px)}
+#header .sluurm-tools .sluurm-account-pop,
+#header .sluurm-tools .updates-pop,
+#header .sluurm-tools .sluurm-search-panel{border:1px solid rgba(255,255,255,.14)!important;background:rgba(17,20,23,.76)!important;backdrop-filter:blur(30px) saturate(1.35)!important;-webkit-backdrop-filter:blur(30px) saturate(1.35)!important;box-shadow:0 24px 75px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)!important}
+#header .sluurm-tools .sluurm-account-pop{border-radius:17px!important;padding:8px!important}
+#header .sluurm-tools .sluurm-account-pop .account-pop-head{border-radius:12px!important}
+#header .sluurm-tools .sluurm-account-pop .popItem{border-radius:9px!important;transition:background .16s ease}
+#header .sluurm-tools .sluurm-account-pop .popItem:hover{background:rgba(255,255,255,.085)!important}
+#header .sluurm-tools .sluurm-search-panel{top:calc(100% + 12px)!important;border-radius:18px!important}
+#header .sluurm-tools:has(.sluurm-search-panel:not([hidden])) .sluurm-vivarium-search{z-index:15!important}
+#header .sluurm-tools:has(.sluurm-search-panel:not([hidden])) .sluurm-search-trigger{border-color:rgba(255,255,255,.16)!important;background:rgba(255,255,255,.10)!important}
+@media(max-width:760px){#header .sluurm-tools{gap:1px!important;padding:4px!important}#header .sluurm-tools .z99cf-module__{flex:0 0 38px!important;width:38px!important;margin-right:1px!important}#header .sluurm-tools .sluurm-search-trigger{width:38px!important;min-width:38px!important;padding:0!important}}
+
+/* Public profile: wide cover atmosphere, centered identity and glass information surface. */
+#view .public-profile-page{position:relative!important;isolation:isolate!important;min-height:calc(100svh - var(--bar-h,76px))!important;max-width:none!important;margin:0!important;padding:calc(var(--bar-h,76px) + 28px) clamp(16px,4vw,56px) 80px!important;overflow:hidden}
+#view .public-profile-page:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:560px;background:radial-gradient(ellipse at 50% 10%,hsla(var(--sluurm-active-hue,156),44%,38%,.16),transparent 68%),linear-gradient(180deg,rgba(255,255,255,.025),transparent 70%);pointer-events:none}
+#view .public-profile-back{position:relative!important;top:auto!important;left:auto!important;z-index:2!important;width:min(1040px,100%);margin:0 auto 20px!important}
+#view .public-profile-back .back{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.035);backdrop-filter:blur(16px);font-size:11px}
+#view #public-profile-content{position:relative;isolation:isolate;width:min(1040px,100%);margin:0 auto}
+#view .public-profile-cover{position:absolute!important;z-index:-1!important;top:0!important;left:50%!important;width:100vw!important;height:390px!important;margin:0!important;transform:translateX(-50%)!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 12%,hsla(var(--sluurm-active-hue,156),54%,44%,.23),transparent 66%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(3,5,6,.10) 50%,rgba(3,5,6,.88))!important}
+#view .public-profile-card{position:relative!important;display:grid!important;grid-template-columns:128px minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;column-gap:28px!important;align-items:center!important;width:min(860px,100%)!important;margin:215px auto 0!important;padding:28px 34px 30px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(28,32,35,.68),rgba(9,12,14,.74))!important;backdrop-filter:blur(30px) saturate(1.25)!important;-webkit-backdrop-filter:blur(30px) saturate(1.25)!important;box-shadow:0 28px 90px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.075)!important;text-align:left!important}
+#view .public-profile-avatar{grid-column:1;grid-row:1 / span 4!important;width:116px!important;height:116px!important;margin:0!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}
+#view .public-profile-card .profile-copy{grid-column:2;display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0}
+#view .public-profile-card .account-kicker{display:block!important;margin:0 0 8px!important;color:rgba(255,255,255,.46)!important;font-size:9px!important;letter-spacing:.17em!important}
+#view .public-profile-card .profile-identity{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:9px 13px!important}
+#view .public-profile-card .profile-identity h1{margin:0!important;font-size:clamp(28px,4vw,40px)!important;font-weight:650!important;letter-spacing:-.06em!important;line-height:1.05!important}
+#view .public-profile-card .public-profile-handle{margin:0!important;color:rgba(255,255,255,.48)!important;font-size:12px!important}
+#view .public-profile-card .public-profile-joined{margin:8px 0 0!important;color:rgba(255,255,255,.43)!important;font-size:10px!important}
+#view .public-profile-card .public-profile-bio{grid-column:2;max-width:620px!important;min-height:0!important;margin:18px 0 5px!important;color:rgba(255,255,255,.78)!important;font-size:13px!important;line-height:1.7!important;text-align:left!important}
+#view .public-profile-card .public-profile-actions{grid-column:2;justify-content:flex-start!important;gap:8px!important;margin:14px 0 0!important}
+#view .public-profile-card .public-profile-actions .btn,
+#view .public-profile-card .public-profile-more{min-height:37px!important;padding:0 15px!important;border-radius:999px!important;font-size:11px!important}
+@media(max-width:620px){#view .public-profile-page{padding:calc(var(--bar-h,66px) + 20px) 14px 54px!important}#view .public-profile-cover{height:320px!important}#view .public-profile-card{grid-template-columns:1fr!important;justify-items:center!important;gap:0!important;margin-top:175px!important;padding:24px 19px 22px!important;text-align:center!important}#view .public-profile-avatar{grid-column:1!important;grid-row:auto!important;width:96px!important;height:96px!important;margin:0 0 18px!important}#view .public-profile-card .profile-copy{grid-column:1!important;align-items:center!important}#view .public-profile-card .profile-identity{justify-content:center!important}#view .public-profile-card .public-profile-bio{grid-column:1!important;text-align:center!important;margin:15px 0 4px!important}#view .public-profile-card .public-profile-actions{grid-column:1!important;justify-content:center!important;flex-wrap:wrap!important}}
+@media(prefers-reduced-motion:reduce){#sluurm-global-ambient span{transition:none!important}}
