@@ -311,3 +311,75 @@
   #view .sl-watch-player-section{width:calc(100% - 28px)}
   #view .sl-watch-player-shell{min-height:220px;border-radius:10px}
 }
+
+
+/* Dec 23 cleanup: let the actual carousel artwork dissolve into the page.
+   Remove the stacked synthetic overlay layers and their expensive blurred copies. */
+#view .cc60c-module__3gaoCG__feature{
+  background:#080909!important;
+  isolation:isolate!important;
+}
+#view .cc60c-module__3gaoCG__feature::before,
+#view .cc60c-module__3gaoCG__feature::after{
+  content:none!important;
+  display:none!important;
+}
+#view .cc60c-module__3gaoCG__feature .sluurm-home-ambient,
+#sluurm-global-ambient,
+#grain,
+#lights,
+#atmos{
+  display:none!important;
+}
+#view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__art{
+  object-fit:cover!important;
+  transform:none!important;
+  filter:none!important;
+  opacity:0!important;
+  transition:opacity .45s ease!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.72) 79%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.72) 79%,transparent 100%);
+}
+#view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__art.cc60c-module__3gaoCG__ready{
+  opacity:1!important;
+}
+#view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__featureCopy{
+  transition:opacity .22s ease,transform .22s ease!important;
+}
+#view .cc60c-module__3gaoCG__body{background:transparent!important}
+#view .cc60c-module__3gaoCG__tile,
+#view .sl-watch-card,
+#view .watch-title-card{content-visibility:auto;contain-intrinsic-size:280px 360px}
+#view .sl-watch-card-rating{display:block;margin:5px 2px 0;color:rgba(255,255,255,.64);font-size:10px}
+#view .sl-watch-card-rating b{color:#f2c76c;font-weight:650}
+#view .sl-watch-card-rating small,
+#view .sl-watch-imdb-missing{color:rgba(255,255,255,.48);font-size:10px}
+#view .watch-player-fullscreen{
+  width:100%!important;max-width:none!important;min-height:100dvh!important;
+  margin:0!important;padding:24px clamp(12px,2vw,32px) 28px!important;
+  display:flex;flex-direction:column;justify-content:center;gap:14px;
+  background:#050607!important;
+}
+#view .watch-player-fullscreen .watch-player-top{
+  width:100%;max-width:1600px;margin:0 auto;
+}
+#view .watch-player-fullscreen .watch-player-wrap{
+  width:100%;max-width:1600px;aspect-ratio:16/9;
+  max-height:calc(100dvh - 100px);min-height:0;margin:0 auto;
+  border:0;border-radius:0;box-shadow:none;
+}
+#view .watch-player-fullscreen .watch-player-wrap iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+body:has(.watch-player-fullscreen) #header,
+body:has(.watch-player-fullscreen) #tabs{display:none!important}
+body:has(.watch-player-fullscreen) #view{min-height:100dvh}
+@media(max-width:700px){
+  #view .watch-player-fullscreen{padding:12px 0 20px!important;justify-content:flex-start}
+  #view .watch-player-fullscreen .watch-player-top{padding:0 14px}
+  #view .watch-player-fullscreen .watch-player-wrap{aspect-ratio:16/9;max-height:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__art,
+  #view .cc60c-module__3gaoCG__feature .cc60c-module__3gaoCG__featureCopy{transition:none!important}
+}
