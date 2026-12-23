@@ -115,3 +115,58 @@
   -webkit-backdrop-filter:blur(38px) saturate(1.55)!important;
   backdrop-filter:blur(38px) saturate(1.55)!important;
 }
+
+
+/* Bring the game backdrop into the visible stacking context; the old negative
+   z-index placed it behind the stage's own background on some browsers. */
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-stage{
+  min-height:clamp(560px,76vh,780px)!important;
+  justify-content:center!important;
+  padding:clamp(112px,15vh,160px) 0 70px!important;
+  background:#090a0a!important;
+}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-bg{
+  z-index:0!important;opacity:.9!important;filter:blur(8px) saturate(1.05) brightness(.48)!important;
+  transform:scale(1.04);
+}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-wash{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(5,6,7,.9) 0%,rgba(5,6,7,.62) 48%,rgba(5,6,7,.18) 100%),
+    linear-gradient(0deg,#090a0a 0%,rgba(9,10,10,.22) 42%,rgba(9,10,10,.18) 100%)!important;
+}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-main{
+  position:relative!important;z-index:2!important;align-items:flex-start!important;
+  text-align:left!important;width:min(88%,760px)!important;margin:0 0 0 clamp(24px,7vw,104px)!important;
+}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-title img{margin:0!important;object-position:left center!important}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-meta{justify-content:flex-start!important}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-actions{justify-content:flex-start!important}
+#view .sl-info-page:not(.sl-watch-info-page) .sl-info-desc{max-width:620px!important;-webkit-line-clamp:4!important}
+#view .app-detail-page > .c52ce-module__yOwrXG__hero{
+  min-height:min(76vh,760px)!important;height:auto!important;max-height:none!important;
+  border-radius:0!important;
+}
+#view .app-detail-page > .c52ce-module__yOwrXG__hero:after{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:2!important;
+  background:linear-gradient(90deg,rgba(5,6,7,.93) 0%,rgba(5,6,7,.68) 46%,rgba(5,6,7,.08) 100%),
+    linear-gradient(0deg,#090a0a 0%,rgba(9,10,10,.62) 18%,transparent 62%)!important;
+}
+#view .app-detail-page .c52ce-module__yOwrXG__hero .cc60c-module__3gaoCG__art{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;opacity:.92!important;filter:none!important;z-index:0!important;
+}
+#view .app-detail-page .c52ce-module__yOwrXG__heroCopy{
+  position:absolute!important;z-index:3!important;left:clamp(24px,7vw,104px)!important;
+  right:24px!important;bottom:clamp(56px,9vh,100px)!important;
+  width:min(660px,66%)!important;max-width:660px!important;
+  display:block!important;align-items:flex-start!important;text-align:left!important;
+}
+#view .app-detail-page .game-detail-meta{justify-content:flex-start!important}
+#view .app-detail-page .game-detail-content{padding-top:20px!important}
+#view .app-detail-page .game-detail-related{padding-top:26px!important}
+#view .app-detail-page .game-detail-related .sl-related-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important;gap:18px 14px!important}
+@media(max-width:760px){
+  #view .sl-info-page:not(.sl-watch-info-page) .sl-info-main{width:calc(100% - 40px)!important;margin:0 20px!important}
+  #view .app-detail-page > .c52ce-module__yOwrXG__hero{min-height:590px!important;height:74svh!important;max-height:760px!important}
+  #view .app-detail-page .c52ce-module__yOwrXG__heroCopy{left:20px!important;right:20px!important;bottom:38px!important;width:auto!important}
+}
