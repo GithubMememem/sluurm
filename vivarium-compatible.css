@@ -420,3 +420,29 @@ body{background:
 #view .sluurm-proxy-empty-mark svg{width:22px;height:22px}
 #view .sluurm-proxy-reload{display:grid!important;place-items:center;width:44px!important;min-width:44px!important;padding:0!important}
 @media(max-width:650px){#view .sluurm-proxy-address{flex-basis:100%!important}}
+
+
+/* Homepage rhythm repair: reduce the oversized hero and tighten the transition into shelves. */
+#view .sluurm-discovery{
+  margin-bottom:24px!important;
+}
+#view .sluurm-discovery>.cc60c-module__3gaoCG__feature{
+  height:clamp(460px,43vw,640px)!important;
+  min-height:0!important;
+}
+#view .cc60c-module__3gaoCG__body{
+  padding-top:0!important;
+}
+#view .cc60c-module__3gaoCG__main{
+  padding-top:18px!important;
+  gap:30px!important;
+}
+#view .cc60c-module__3gaoCG__side{
+  padding-top:18px!important;
+}
+@media(max-width:760px){
+  #view .sluurm-discovery>.cc60c-module__3gaoCG__feature{
+    height:clamp(430px,72vw,540px)!important;
+  }
+  #view .cc60c-module__3gaoCG__main{gap:26px!important}
+}
