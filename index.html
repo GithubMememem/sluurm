@@ -2170,8 +2170,34 @@ function moveVidariumToDock(){
   if(!frame||!root||!activeVidarium)return;
   const key=[activeVidarium.kind,activeVidarium.id,activeVidarium.season||0,activeVidarium.episode||0].join(":");
   if(root.dataset.key!==key){
-    root.innerHTML='<div class="sluurm-mini-player-head"><span><i></i> NOW PLAYING</span><b>'+esc(activeVidarium.title||"Sluurm player")+'</b><div><button type="button" data-act="watch-player-return" aria-label="Return to player" title="Return to player">'+ic("maximize")+'</button><button type="button" data-act="watch-player-close" aria-label="Close player" title="Close player">'+ic("close")+'</button></div></div><div class="sluurm-mini-player-mount" id="sluurm-mini-player-mount"></div>';
+    root.innerHTML='<div class="sluurm-mini-player-head" title="Drag to move player"><span><i></i> NOW PLAYING</span><b>'+esc(activeVidarium.title||"Sluurm player")+'</b><div><button type="button" data-act="watch-player-return" aria-label="Expand player" title="Expand player">'+ic("maximize")+'</button><button type="button" data-act="watch-player-close" aria-label="Close player" title="Close player">'+ic("close")+'</button></div></div><div class="sluurm-mini-player-mount" id="sluurm-mini-player-mount"></div>';
     root.dataset.key=key;
+    const head=root.querySelector(".sluurm-mini-player-head");
+    if(head&&!head.dataset.dragReady){
+      head.dataset.dragReady="1";
+      head.addEventListener("pointerdown",event=>{
+        if(event.target.closest("button"))return;
+        const rect=root.getBoundingClientRect();
+        const offsetX=event.clientX-rect.left,offsetY=event.clientY-rect.top;
+        root.style.left=rect.left+"px";root.style.top=rect.top+"px";
+        root.style.right="auto";root.style.bottom="auto";
+        head.setPointerCapture?.(event.pointerId);
+        const move=e=>{
+          const maxX=Math.max(0,window.innerWidth-root.offsetWidth);
+          const maxY=Math.max(0,window.innerHeight-root.offsetHeight);
+          root.style.left=Math.max(0,Math.min(maxX,e.clientX-offsetX))+"px";
+          root.style.top=Math.max(0,Math.min(maxY,e.clientY-offsetY))+"px";
+        };
+        const stop=()=>{
+          head.removeEventListener("pointermove",move);
+          head.removeEventListener("pointerup",stop);
+          head.removeEventListener("pointercancel",stop);
+        };
+        head.addEventListener("pointermove",move);
+        head.addEventListener("pointerup",stop);
+        head.addEventListener("pointercancel",stop);
+      });
+    }
   }
   const mount=$("#sluurm-mini-player-mount");if(mount&&frame.parentElement!==mount)mount.appendChild(frame);
   root.hidden=false;
