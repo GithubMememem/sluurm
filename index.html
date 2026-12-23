@@ -1355,8 +1355,35 @@ function viewGameDetail(it) {
     (it.versions&&it.versions.length?'<section class="game-detail-section game-detail-versions-card" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div><span class="count">'+it.versions.length+'</span></div><div class="game-detail-versions">'+versionsHTML(it)+'</div></section>':"")+
     '</div></div></section></section>';
 }
+function appSummary(it){
+  const descriptions={
+    "youtube":"Watch videos, live streams and creator channels, or publish and share your own videos.",
+    "instagram":"Share photos, short videos and stories, follow creators, and exchange messages.",
+    "geforce now":"Stream supported PC games from the cloud to compatible devices.",
+    "nautilus os":"A browser-based desktop-style environment for exploring its included web tools.",
+    "emulatorjs":"A browser-based emulator frontend for supported classic game systems.",
+    "github search":"Search GitHub repositories and discover projects, source code and developers.",
+    "meowio nes emulator":"A browser-based interface for playing supported NES game files.",
+    "pico 8 edu":"An educational fantasy-console environment for making and exploring small games.",
+    "ruffle emulator":"An open-source Flash Player emulator for supported legacy Flash content.",
+    "scratch editor":"Create interactive stories, animations and games with a visual block-based coding editor.",
+    "silk":"A web browser interface for opening and navigating websites.",
+    "soundboard":"A simple soundboard for browsing and playing available audio clips.",
+    "tiktok":"Discover and create short-form videos, follow creators and share clips.",
+    "snapchat":"Share photos and short videos, view stories and chat with friends.",
+    "whatsapp":"Send messages and make voice or video calls through the web client.",
+    "twitch":"Watch live streams, follow channels and join creator communities.",
+    "reddit":"Browse community discussions, posts and topic-focused forums.",
+    "youtube music":"Explore music, playlists, albums, mixes and music videos."
+  };
+  const current=String(it.desc||"").trim();
+  if(current&&!/^(?:Explore this app or service from Sluurm\.?|.+ app\.)$/i.test(current))return current;
+  return descriptions[String(it.title||"").trim().toLowerCase()]||"A detailed description has not been added for this app yet.";
+}
 function viewAppDetail(it) {
-  const following=Follow.has(it.id),saved=Lib.has(it.id),relatedItems=related(it).slice(0,12),titleImage=titleLogo(it);
+  const following=Follow.has(it.id),saved=Lib.has(it.id),titleImage=titleLogo(it),summary=appSummary(it);
+  const relatedMatches=related(it).slice(0,12);
+  const relatedItems=relatedMatches.length?relatedMatches:ITEMS.filter(item=>item&&item.type==="app"&&item.id!==it.id).slice(0,8);
   const ageLabel=it.age||it.ageRating||"Age guidance not provided";
   const facts=[["Year",it.year],["Age guidance",ageLabel],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size],["Last updated",it.updated?fmtDate(it.updated):""]].filter(row=>row[1]);
   const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
@@ -1367,7 +1394,7 @@ function viewAppDetail(it) {
     '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
     '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
     '<div class="game-detail-meta">'+metaLine(it,false)+'<span class="game-detail-provider">Age guidance · '+esc(ageLabel)+'</span>'+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
-    (it.desc?'<p class="c52ce-module__yOwrXG__overview">'+esc(it.desc)+'</p>':'')+
+    '<p class="c52ce-module__yOwrXG__overview">'+esc(summary)+'</p>'+
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+esc(it.id)+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
     '<span class="cc60c-module__3gaoCG__duo">'+iconAction(saved?"Remove from library":"Add to library","lib",saved?"check":"plus",saved)+'<i></i>'+iconAction(following?"Unfollow updates":"Follow updates","follow","bell",following)+'<i></i>'+iconAction("Share","share","share",false)+'</span></div></div></section>'+
     '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Application information">'+tab("Overview","app-overview",true)+tab("Details","app-details",false)+(versions?tab("Versions","game-versions",false):"")+'</nav>'+
