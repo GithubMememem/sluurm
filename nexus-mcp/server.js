@@ -217,7 +217,7 @@ function createMcpServer() {
 
   define(server, "browser_tabs", "List open tabs and identify the active tab.", {}, async () => {
     const page = await getBrowser();
-    return textResult(context.pages().map((p, index) => ({ index, active: p === page, url: p.url(), title: p.isClosed() ? "" : "" })));
+    return textResult(await Promise.all(context.pages().map(async (p, index) => ({ index, active: p === page, url: p.url(), title: p.isClosed() ? "" : await p.title() }))));
   });
 
   define(server, "browser_new_tab", "Open a new tab in the persistent browser session, optionally navigating to a public URL.", {
