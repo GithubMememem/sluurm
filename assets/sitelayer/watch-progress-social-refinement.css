@@ -159,7 +159,7 @@
 #view .sl-watch-frost{position:absolute;z-index:-2;inset:-55px -6% auto;height:760px;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,9,11,.24),rgba(7,9,11,.54) 54%,#080a0b 100%);
   -webkit-backdrop-filter:blur(38px) saturate(1.48);backdrop-filter:blur(38px) saturate(1.48)}
-#view .sl-watch-info-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;max-width:1500px;margin:0 auto}
+#view .sl-watch-info-layout{position:relative;z-index:1;display:block;max-width:1500px;margin:0 auto}
 #view .sl-watch-primary{min-width:0}
 #view .sl-watch-player-shell{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:240px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(8,10,12,.65);box-shadow:0 28px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08)}
 #view .sl-watch-player-shell iframe{display:block;width:100%;height:100%;min-height:240px;border:0;background:#050607}
@@ -200,7 +200,7 @@
 #view .sl-watch-facts>div{display:grid;gap:5px;padding:12px 13px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.035)}
 #view .sl-watch-facts span{color:rgba(255,255,255,.44);font-size:10px}
 #view .sl-watch-facts b{color:rgba(255,255,255,.88);font-size:12px;font-weight:580}
-#view .sl-watch-side{display:grid;align-content:start;gap:12px}
+#view .sl-watch-side{display:none!important}
 #view .sl-watch-side-card{padding:17px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(16,19,21,.38);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1px rgba(255,255,255,.06)}
 #view .sl-watch-side-card>b{display:block;font-size:14px;font-weight:620;line-height:1.4}
 #view .sl-watch-side-card>small{display:block;margin-top:5px;color:rgba(255,255,255,.46);font-size:10px}
@@ -273,7 +273,8 @@
 #view .sl-account-cover>span{color:rgba(255,255,255,.42);font-size:9px;font-weight:750;letter-spacing:.17em}
 #view .sl-account-cover>b{font-size:19px;font-weight:620;letter-spacing:-.03em}
 #view .sl-account-cover>small{color:rgba(255,255,255,.52);font-size:11px}
-@media(max-width:1050px){#view .sl-watch-info-layout{grid-template-columns:minmax(0,1fr)}#view .sl-watch-side{grid-template-columns:repeat(2,minmax(0,1fr));position:static}#view .sl-watch-info-page{padding-right:clamp(18px,3vw,46px)}}
+@media(min-width:1051px){#view .sl-watch-info-page{padding-right:440px}}
+@media(max-width:1050px){#view .sl-watch-info-page{padding-right:clamp(18px,3vw,46px)}}
 @media(max-width:760px){#view .sl-watch-title-block{align-items:flex-start;flex-direction:column}#view .sl-watch-actions{width:100%}#view .sl-watch-side{grid-template-columns:1fr}#view .sl-profile-identity{grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center}#view .sl-profile-avatar-wrap{width:84px;height:84px}#view .sl-profile-actions{grid-column:1/-1;padding:0}#view .sl-profile-content-grid{grid-template-columns:1fr}#view .sl-profile-shell{margin-top:-34px}}
 @media(max-width:520px){#sluurm-player-dock{left:10px;bottom:10px;width:calc(100vw - 20px)}#view .sl-watch-info-page{padding:94px 12px 48px}#view .sl-watch-player-shell{border-radius:12px;min-height:190px}#view .sl-watch-player-shell iframe{min-height:190px}#view .sl-watch-player-placeholder-copy{padding:17px}#view .sl-watch-title-copy h1{font-size:27px}#view .sl-watch-facts{grid-template-columns:1fr 1fr}#view .sl-profile-cover{height:150px}#view .sl-profile-shell{padding:0 2px 30px}#view .sl-profile-about,#view .sl-profile-side-card,#view .sl-profile-following{padding:16px}}
 @media(prefers-reduced-motion:reduce){#view .sl-profile-cover:before{animation:none}}
