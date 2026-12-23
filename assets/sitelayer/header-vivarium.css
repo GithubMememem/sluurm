@@ -223,3 +223,127 @@
 @media(prefers-reduced-motion:reduce){
   #header .sluurm-search-trigger,#header .sluurm-search-panel{transition:none!important;animation:none!important}
 }
+
+
+/* Dec 23 icon-bar repair: keep the search/chat/notification/profile controls
+   in one stable row. Earlier inherited Vivarium motion rules scaled and
+   translated the nested tools island, while flex shrinking clipped its icons. */
+#header.ccb9e-module__45KE7q__bar .ccb9e-module__45KE7q__tools,
+#header .sluurm-tools {
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  height:50px!important;
+  min-height:50px!important;
+  padding:5px!important;
+  overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  scale:1!important;
+}
+#header .sluurm-tools > *,
+#header .sluurm-tools .sluurm-pop-wrap,
+#header .sluurm-tools > .c3531-module__jbLzUW__bellSlot,
+#header .sluurm-tools > .sluurm-chat-slot {
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+#header .sluurm-tools button,
+#header .sluurm-tools a,
+#header .sluurm-tools [role="button"] {
+  flex:0 0 40px!important;
+  display:grid!important;
+  place-items:center!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  margin:0!important;
+  line-height:1!important;
+  border-radius:50%!important;
+  overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+}
+#header .sluurm-tools svg,
+#header .sluurm-tools button svg,
+#header .sluurm-tools a svg {
+  display:block!important;
+  flex:none!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  min-height:20px!important;
+  max-width:20px!important;
+  max-height:20px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  overflow:visible!important;
+}
+#header .sluurm-tools .sluurm-search-trigger,
+#header .sluurm-tools .sluurm-community-shortcut,
+#header .sluurm-tools .cbd05-module__tSTqsq__bell,
+#header .sluurm-tools .account-trigger {
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  color:rgba(255,255,255,.92)!important;
+}
+#header .sluurm-tools .sluurm-search-trigger:hover,
+#header .sluurm-tools .sluurm-community-shortcut:hover,
+#header .sluurm-tools .cbd05-module__tSTqsq__bell:hover,
+#header .sluurm-tools .account-trigger:hover {
+  background:rgba(255,255,255,.12)!important;
+}
+#header .sluurm-tools .sluurm-search-trigger *,
+#header .sluurm-tools .sluurm-community-shortcut *,
+#header .sluurm-tools .cbd05-module__tSTqsq__bell *,
+#header .sluurm-tools .account-trigger * {
+  pointer-events:none;
+}
+#header.ccb9e-module__45KE7q__bar.ccb9e-module__45KE7q__moved .sluurm-tools,
+#header.ccb9e-module__45KE7q__bar.ccb9e-module__45KE7q__moved .ccb9e-module__45KE7q__tools {
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  scale:1!important;
+}
+@media(max-width:900px){
+  #header .sluurm-tools,
+  #header.ccb9e-module__45KE7q__bar .ccb9e-module__45KE7q__tools {
+    gap:2px!important;
+    padding:3px!important;
+  }
+  #header .sluurm-tools > *,
+  #header .sluurm-tools .sluurm-pop-wrap,
+  #header .sluurm-tools > .c3531-module__jbLzUW__bellSlot,
+  #header .sluurm-tools > .sluurm-chat-slot,
+  #header .sluurm-tools button,
+  #header .sluurm-tools a,
+  #header .sluurm-tools [role="button"] {
+    flex-basis:36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    height:36px!important;
+    min-height:36px!important;
+  }
+}
