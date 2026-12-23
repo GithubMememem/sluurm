@@ -2024,7 +2024,7 @@ async function loadWatchInfo(id,kind){
   if(watchDetails[cacheKey]){box.innerHTML=watchInfoMarkup(watchDetails[cacheKey],kind);mountActiveVidariumForRoute(parse());return;}
   box.innerHTML='<div class="watch-search-state"><span class="spinner"></span> Loading title…</div>';
   try{
-    const response=await fetch(STREAMX_API+"/meta/"+kind+"/"+encodeURIComponent(id)+"?enrich=0",{headers:{accept:"application/json"}});
+    const response=await fetch(STREAMX_API+"/meta/"+kind+"/"+encodeURIComponent(id)+"?enrich=1",{headers:{accept:"application/json"}});
     if(!response.ok)throw new Error("Title details unavailable ("+response.status+")");
     const data=await response.json(),meta=data.meta||data;
     if(!meta||!(meta.id||meta.imdb_id))throw new Error("No title details were returned.");
@@ -2056,31 +2056,34 @@ function watchInfoMarkup(meta,kind){
   const cast=castList.slice(0,10).map(x=>'<span>'+esc(x)+'</span>').join("");
   const relatedTitles=watchRelatedItems(meta,kind),rating=Number(meta.imdbRating||meta.rating);
   const playId=String(meta.moviedb_id||meta.externalIds?.tmdb||id);
-  const ageRating=String(meta.contentRating||meta.certification||meta.ageRating||meta.maturityRating||meta.mpaa||meta.ratingCertificate||meta.certificate||"Age rating unavailable");
+  const ratingValues=meta.certifications||meta.ratings||meta.contentRatings||{};
+  const usRating=Array.isArray(ratingValues)?ratingValues.find(x=>String(x.country||x.iso_3166_1||"").toUpperCase()==="US"):ratingValues.US||ratingValues.us||ratingValues.us_rating;
+  const ageRating=String(meta.contentRating||meta.certification||meta.ageRating||meta.maturityRating||meta.mpaa||meta.ratingCertificate||meta.certificate||usRating?.rating||usRating?.certification||"Rating not provided");
   const kindLabel=kind==="series"?"Show":"Movie",playerKind=kind==="series"?"tv":"movie";
-  const backHref=kind==="series"?"#/shows":"#/movies";
   const imageStyle=backdrop?' style="background-image:url(\''+esc(backdrop)+'\')"':"";
-  const playButton='<button class="sl-watch-start" type="button" data-act="watch-play" data-kind="'+playerKind+'" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="1" data-episode="1">'+ic("play")+' <span>'+(kind==="series"?"Play episode 1":"Play movie")+'</span></button>';
+  const playButton='<button class="sl-info-play" type="button" data-act="watch-play" data-kind="'+playerKind+'" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="1" data-episode="1">'+ic("play")+' <span>'+(kind==="series"?"Play episode 1":"Play movie")+'</span></button>';
   let episodes="";
   if(kind==="series"){
     const eps=Array.isArray(meta.videos)?meta.videos.filter(v=>Number(v.season)>0):[];
     const seasons=[...new Set(eps.map(v=>Number(v.season)))].sort((a,b)=>a-b);
-    episodes='<section class="sl-watch-section" id="watch-episodes"><div class="sl-watch-section-head"><div><span>EPISODES</span><h2>Episodes</h2></div><small>'+eps.length+' listed</small></div>'+(eps.length?seasons.map(season=>'<section class="sl-watch-season"><h3>Season '+season+'</h3><div class="sl-watch-episode-grid">'+eps.filter(v=>Number(v.season)===season).slice(0,80).map(v=>'<button type="button" class="sl-watch-episode" data-act="watch-play" data-kind="tv" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="'+Number(v.season)+'" data-episode="'+Number(v.episode||v.number||1)+'"><span>'+(v.thumbnail?'<img src="'+esc(watchImage(v.thumbnail))+'" alt="" loading="lazy">':'<i>'+Number(v.episode||v.number||1)+'</i>')+'</span><b>E'+Number(v.episode||v.number||1)+' · '+esc(v.name||"Episode")+'</b></button>').join("")+'</div></section>').join(""):'<div class="sl-watch-empty-episodes">Episode details are not available yet.</div>')+'</section>';
+    episodes='<section class="game-detail-section" id="watch-episodes"><div class="game-detail-section-heading"><div><span>EPISODES</span><h2>Episodes</h2></div><span class="count">'+eps.length+'</span></div>'+(eps.length?seasons.map(season=>'<section class="sl-watch-season"><h3>Season '+season+'</h3><div class="sl-watch-episode-grid">'+eps.filter(v=>Number(v.season)===season).slice(0,80).map(v=>'<button type="button" class="sl-watch-episode" data-act="watch-play" data-kind="tv" data-id="'+esc(playId)+'" data-imdb-id="'+esc(id)+'" data-title="'+esc(meta.name||meta.title||"Untitled")+'" data-poster="'+esc(poster)+'" data-year="'+esc(year)+'" data-season="'+Number(v.season)+'" data-episode="'+Number(v.episode||v.number||1)+'"><span>'+(v.thumbnail?'<img src="'+esc(watchImage(v.thumbnail))+'" alt="" loading="lazy">':'<i>'+Number(v.episode||v.number||1)+'</i>')+'</span><b>E'+Number(v.episode||v.number||1)+' · '+esc(v.name||"Episode")+'</b></button>').join("")+'</div></section>').join(""):'<div class="watch-empty">Episode details are not available yet.</div>')+'</section>';
   }
   const facts=[["Type",kindLabel],["Year",year],["Age rating",ageRating],["Runtime",meta.runtime||meta.runtimeStr||""],["IMDb rating",Number.isFinite(rating)&&rating>0?rating.toFixed(1):""],["Country",meta.country||""],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director||""]].filter(x=>x[1]);
-  const tabs='<a href="#watch-about">About</a>'+(kind==="series"?'<a href="#watch-episodes">Episodes</a>':"")+'<a href="#watch-details">Details</a>'+(relatedTitles.length?'<a href="#watch-related">More like this</a>':"");
-  return '<section class="sl-watch-info-page">'+
-    '<div class="sl-watch-backdrop"'+imageStyle+' aria-hidden="true"></div><div class="sl-watch-frost" aria-hidden="true"></div>'+
-    '<div class="sl-watch-info-layout"><main class="sl-watch-primary">'+
-      '<div class="sl-watch-player-shell" id="sl-watch-inline-player"><div class="sl-watch-player-placeholder"'+imageStyle+'><div class="sl-watch-player-placeholder-shade"></div><div class="sl-watch-player-placeholder-copy"><span>'+kindLabel.toUpperCase()+'</span><b>'+title+'</b><small>Ready when you are</small>'+playButton+'</div></div></div>'+
-      '<header class="sl-watch-title-block"><div class="sl-watch-title-copy"><span class="sl-watch-overline">'+kindLabel.toUpperCase()+'</span><h1>'+(logo?'<img src="'+esc(logo)+'" alt="'+title+'">':title)+'</h1><div class="sl-watch-meta">'+(year?'<span>'+year+'</span>':"")+(meta.runtime?'<span>'+esc(meta.runtime)+'</span>':"")+(Number.isFinite(rating)&&rating>0?'<span class="sl-watch-rating">'+ic("star","sm")+' '+rating.toFixed(1)+'</span>':"")+'<span class="sl-watch-age">'+esc(ageRating)+'</span></div><div class="sl-watch-genres">'+genres+'</div></div>'+
-        '<div class="sl-watch-actions">'+playButton+'<button class="sl-watch-glass-action" type="button" data-act="share">'+ic("share")+' Share</button></div></header>'+
-      '<nav class="sl-watch-anchor-nav" aria-label="Title sections">'+tabs+'</nav>'+
-      '<section class="sl-watch-section" id="watch-about"><div class="sl-watch-section-head"><div><span>OVERVIEW</span><h2>About this '+kindLabel.toLowerCase()+'</h2></div></div><p class="sl-watch-description">'+description+'</p>'+(cast?'<div class="sl-watch-cast"><b>Cast</b>'+cast+'</div>':"")+'</section>'+
+  const tabs='<a href="#watch-about">Overview</a>'+(kind==="series"?'<a href="#watch-episodes">Episodes</a>':"")+'<a href="#watch-details">Details</a>'+(relatedTitles.length?'<a href="#watch-related">More like this</a>':"");
+  const titleLogo=logo?'<img src="'+esc(logo)+'" alt="'+title+'">':title;
+  return '<section class="game-detail-page sl-info-page sl-watch-info-page" style="--game-hue:220">'+
+    '<div class="sl-info-stage">'+(backdrop?'<img class="sl-info-bg" src="'+esc(backdrop)+'" alt="" fetchpriority="high">':"")+'<div class="sl-info-wash"></div>'+
+      '<div class="sl-info-main"><h1 class="sl-info-title">'+titleLogo+'</h1>'+
+      '<div class="sl-info-meta">'+(year?'<span>'+year+'</span>':"")+(meta.runtime?'<span>'+esc(meta.runtime)+'</span>':"")+(Number.isFinite(rating)&&rating>0?'<span class="rate">'+ic("star","sm")+' '+rating.toFixed(1)+'</span>':"")+'<span class="sl-watch-age">'+esc(ageRating)+'</span>'+genres+'</div>'+
+      '<p class="sl-info-desc">'+description+'</p><div class="sl-info-actions">'+playButton+'<button class="sl-info-action" type="button" data-act="share">'+ic("share")+' Share</button></div></div></div>'+
+    '<section class="sl-watch-player-section"><div class="game-detail-section-heading"><div><span>NOW PLAYING</span><h2>'+title+'</h2></div></div>'+
+      '<div class="sl-watch-player-shell" id="sl-watch-inline-player"><div class="sl-watch-player-placeholder"'+imageStyle+'><div class="sl-watch-player-placeholder-shade"></div><div class="sl-watch-player-placeholder-copy"><span>'+kindLabel.toUpperCase()+'</span><b>'+title+'</b><small>Play here without leaving this page</small>'+playButton+'</div></div></div></section>'+
+    '<section class="c52ce-module__yOwrXG__part c52ce-module__yOwrXG__tabbed"><nav class="c52ce-module__yOwrXG__tabs" aria-label="Title information">'+tabs+'</nav><div class="c52ce-module__yOwrXG__pane c52ce-module__yOwrXG__paneOn"><div class="c52ce-module__yOwrXG__panelBody game-detail-content">'+
+      '<section class="game-detail-section" id="watch-about"><div class="game-detail-section-heading"><div><span>OVERVIEW</span><h2>About this '+kindLabel.toLowerCase()+'</h2></div></div><p class="game-detail-about">'+description+'</p>'+(cast?'<div class="sl-watch-cast"><b>Cast</b>'+cast+'</div>':"")+'</section>'+
       episodes+
-      '<section class="sl-watch-section" id="watch-details"><div class="sl-watch-section-head"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="sl-watch-facts">'+facts.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div></section>'+
-      (relatedTitles.length?'<section class="sl-watch-section" id="watch-related"><div class="sl-watch-section-head"><div><span>DISCOVER</span><h2>More like this</h2></div></div><div class="sl-related-grid">'+relatedTitles.map(item=>watchCard(item,kind)).join("")+'</div></section>':"")+
-    '</main></div></section>';
+      '<section class="game-detail-section" id="watch-details"><div class="game-detail-section-heading"><div><span>INFORMATION</span><h2>Details</h2></div></div><div class="game-detail-facts">'+facts.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div></section>'+
+      (relatedTitles.length?'<section class="game-detail-section" id="watch-related"><div class="game-detail-section-heading"><div><span>DISCOVER</span><h2>More like this</h2></div></div><div class="sl-related-grid">'+relatedTitles.map(item=>watchCard(item,kind)).join("")+'</div></section>':"")+
+    '</div></div></section></section>';
 }
 function viewWatchInfo(id,kind){
   if(!/^tt\d{5,12}$/.test(String(id||"")))return '<section class="sl-watch-page"><div class="watch-empty">That title could not be opened. <a href="'+(kind==="series"?"#/shows":"#/movies")+'">Back</a></div></section>';
