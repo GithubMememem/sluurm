@@ -454,6 +454,8 @@ function normalizeAccountData(value) {
         ended: raw.ended === true,
         updated: Math.max(0, Number(raw.updated) || Date.now())
       };
+      if (typeof raw.imdbId === 'string' && /^tt[0-9]{5,12}$/.test(raw.imdbId)) item.imdbId = raw.imdbId;
+      if (Number.isFinite(Number(raw.percent))) item.percent = Math.max(0, Math.min(100, Number(raw.percent)));
       if (typeof raw.title === 'string') item.title = raw.title.slice(0, 200);
       if (Number.isFinite(Number(raw.year))) item.year = Number(raw.year);
       if (typeof raw.poster === 'string' && /^https:\/\/image\.tmdb\.org\//.test(raw.poster)) item.poster = raw.poster.slice(0, 1000);
