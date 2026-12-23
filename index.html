@@ -2119,7 +2119,7 @@ function vidariumRouteFromParts(){
   if(!kind||! /^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id))return null;
   const season=kind==="tv"?Math.max(1,Number(parts[2])||1):0,episode=kind==="tv"?Math.max(1,Number(parts[3])||1):0;
   const saved=vidariumHistory().find(x=>x.kind===kind&&String(x.id)===id&&Number(x.season||0)===season&&Number(x.episode||0)===episode);
-  return {kind,id,season,episode,imdbId:saved?.imdbId||"",title:saved?.title||"",poster:saved?.poster||"",year:saved?.year||0,returnRoute:window.location.hash||cur};
+  return {kind,id,season,episode,imdbId:saved?.imdbId||"",title:saved?.title||"",poster:saved?.poster||"",year:saved?.year||0,returnRoute:"#/"+(kind==="tv"?"shows":"movies")};
 }
 function vidariumRouteMatches(r,active){
   if(!r||!active)return false;
@@ -2952,7 +2952,13 @@ function builtInGames() {
     { id: "sluurm-snake", type: "game", title: "Snake", year: 2026, genres: ["Arcade"], updated: "2026-12-12", url: base + "snake.html", provider: "Sluurm Arcade", hue: 145, desc: "Guide the snake, collect dots and try to beat your high score." },
     { id: "sluurm-2048", type: "game", title: "Sluurm 2048", year: 2026, genres: ["Puzzle"], updated: "2026-12-12", url: base + "2048.html", provider: "Sluurm Arcade", hue: 42, desc: "Sluurm's own 2048 puzzle. Slide matching number tiles together and work your way up to 2048." }
   ];
-  return local.concat(githubGames());
+  const external = [
+    { id:"minecraft-394",type:"game",title:"Minecraft",year:2026,genres:["Sandbox"],updated:"2026-12-23",url:"https://www.minecraft.net/en-us",cover:"https://www.google.com/s2/favicons?domain=minecraft.net&sz=256",provider:"Official game site · external launch",platform:"PC / Console / Mobile",launchMode:"external",desc:"The official Minecraft site for the PC and console editions. Open the site to choose the edition and platform." },
+    { id:"trackmania-395",type:"game",title:"Trackmania",year:2026,genres:["Racing"],updated:"2026-12-23",url:"https://www.trackmania.com/",cover:"https://www.google.com/s2/favicons?domain=trackmania.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Trackmania site for its racing game, platform details and supported launch options." },
+    { id:"fall-guys-396",type:"game",title:"Fall Guys",year:2026,genres:["Platformer"],updated:"2026-12-23",url:"https://www.fallguys.com/",cover:"https://www.google.com/s2/favicons?domain=fallguys.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Fall Guys site. Open it for the current game and platform launch options." },
+    { id:"rocket-league-official-397",type:"game",title:"Rocket League (Official Site)",year:2026,genres:["Sports"],updated:"2026-12-23",url:"https://www.rocketleague.com/",cover:"https://www.google.com/s2/favicons?domain=rocketleague.com&sz=256",provider:"Official game site · external launch",platform:"PC / Console",launchMode:"external",desc:"The official Rocket League site for the car-soccer game, updates and platform launch options." }
+  ];
+  return local.concat(githubGames(),external);
 }
 function builtInApps() {
   const base = "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/";
