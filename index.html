@@ -1620,14 +1620,12 @@ async function loadPublicProfile(username) {
     box.classList.remove("public-profile-loading");
     const joined=formatJoinedAt(p.joinedAt),followed=followedCommunityUsers().includes(String(p.username).toLowerCase());
     const following=own?followedCommunityUsers():[];
-    const followingMarkup=following.length?'<section class="sl-profile-following"><div class="sl-profile-section-head"><span>YOUR NETWORK</span><h2>Following</h2></div><div class="sl-profile-following-list">'+following.map(name=>'<a href="#/profile/'+encodeURIComponent(name)+'"><span class="sl-profile-following-avatar">'+esc(String(name).slice(0,1).toUpperCase())+'</span><span><b>'+esc(name)+'</b><small>@'+esc(name)+'</small></span>'+ic("arrow-up-right","sm")+'</a>').join("")+'</div></section>':'';
-    box.innerHTML='<div class="sl-profile-cover" aria-hidden="true"><div class="sl-profile-cover-glow"></div></div>'+
-      '<section class="sl-profile-shell"><header class="sl-profile-identity">'+
-        '<div class="sl-profile-avatar-wrap">'+avatarHTML(p,"public-profile-avatar profile-avatar")+'</div>'+
-        '<div class="sl-profile-identity-copy"><span class="account-kicker">SLUURM MEMBER</span><h1>'+esc(p.displayName||p.username)+'</h1><span class="sl-profile-handle">@'+esc(p.username)+'</span><span class="sl-profile-joined">'+esc(joined)+'</span></div>'+
-        '<div class="sl-profile-actions">'+(own?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<button class="btn btn-light" data-act="chat-user-follow" data-username="'+esc(p.username)+'">'+(followed?"Following":"Follow")+'</button>')+'<button type="button" class="sl-profile-more" data-act="chat-toggle" aria-label="Open community chat" title="Open community chat">'+ic("message")+'</button></div>'+
-      '</header><div class="sl-profile-content-grid"><section class="sl-profile-about"><div class="sl-profile-section-head"><span>PROFILE</span><h2>About</h2></div><p>'+esc(p.bio||"This member hasn't added a bio yet.")+'</p><div class="sl-profile-facts"><div><span>Username</span><b>@'+esc(p.username)+'</b></div><div><span>Member since</span><b>'+esc(joined)+'</b></div></div></section>'+
-      '<aside class="sl-profile-side-card"><span>SLUURM COMMUNITY</span><b>Make yourself at home.</b><p>Find people to talk with, share what you are playing and keep your profile up to date.</p><button type="button" data-act="chat-toggle">'+ic("message")+' Open chat</button></aside></div>'+followingMarkup+'</section>';
+    const followingMarkup=following.length?'<section class="sl-profile-following"><h2>Following</h2><div class="sl-profile-following-list">'+following.map(name=>'<a href="#/profile/'+encodeURIComponent(name)+'"><span class="sl-profile-following-avatar">'+esc(String(name).slice(0,1).toUpperCase())+'</span><span><b>'+esc(name)+'</b><small>@'+esc(name)+'</small></span></a>').join("")+'</div></section>':'';
+    box.innerHTML='<section class="sl-profile-shell"><header class="sl-profile-identity">'+
+      '<div class="sl-profile-avatar-wrap">'+avatarHTML(p,"public-profile-avatar profile-avatar")+'</div>'+
+      '<div class="sl-profile-identity-copy"><h1>'+esc(p.displayName||p.username)+'</h1><span class="sl-profile-handle">@'+esc(p.username)+'</span><span class="sl-profile-joined">Joined '+esc(joined)+'</span></div>'+
+      '<div class="sl-profile-actions">'+(own?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<button class="btn btn-light" data-act="chat-user-follow" data-username="'+esc(p.username)+'">'+(followed?"Following":"Follow")+'</button>')+'</div>'+
+      '</header><div class="sl-profile-content-grid"><section class="sl-profile-about"><h2>About</h2><p>'+esc(p.bio||"No bio yet.")+'</p></section></div>'+followingMarkup+'</section>';
   }catch(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
 }
 function finishTour() {
