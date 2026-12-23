@@ -107,3 +107,47 @@
   #view .public-profile-page .public-profile-avatar{width:58px!important;height:58px!important}
   #view .public-profile-page .sl-profile-identity-copy h1{font-size:25px!important}
 }
+/* Profile layout repair: the source markup includes a community side panel.
+   Keep it in the same glass system and collapse cleanly on narrow screens. */
+#view .public-profile-page .sl-profile-content-grid{
+  grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr)!important;
+  align-items:start!important;
+}
+#view .public-profile-page .sl-profile-side-card{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:10px!important;min-width:0!important;padding:22px 22px 20px!important;
+  border:1px solid rgba(249,245,215,.105)!important;border-radius:15px!important;
+  background:linear-gradient(150deg,rgba(36,38,37,.68),rgba(15,16,16,.62))!important;
+  color:#f9f5d7!important;-webkit-backdrop-filter:blur(22px) saturate(1.12)!important;
+  backdrop-filter:blur(22px) saturate(1.12)!important;
+  box-shadow:inset 0 1px rgba(249,245,215,.035)!important;
+}
+#view .public-profile-page .sl-profile-side-card>span{
+  color:rgba(249,245,215,.43)!important;font-size:9px!important;font-weight:700!important;
+  letter-spacing:.15em!important;
+}
+#view .public-profile-page .sl-profile-side-card>b{
+  color:#f9f5d7!important;font-size:17px!important;font-weight:620!important;
+  letter-spacing:-.035em!important;
+}
+#view .public-profile-page .sl-profile-side-card>p{
+  margin:0!important;color:rgba(249,245,215,.61)!important;
+  font-size:12px!important;line-height:1.7!important;
+}
+#view .public-profile-page .sl-profile-side-card>button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;min-height:36px!important;margin-top:5px!important;padding:0 13px!important;
+  border:1px solid rgba(249,245,215,.15)!important;border-radius:9px!important;
+  background:rgba(249,245,215,.075)!important;color:#f9f5d7!important;
+  font-size:11px!important;font-weight:600!important;
+}
+#view .public-profile-page .sl-profile-side-card>button:hover{
+  border-color:rgba(211,134,155,.32)!important;background:rgba(211,134,155,.13)!important;
+}
+#view .public-profile-page .sl-profile-following{grid-column:1/-1!important}
+#view .public-profile-page .sl-profile-cover{pointer-events:none!important}
+@media(max-width:760px){
+  #view .public-profile-page .sl-profile-content-grid{grid-template-columns:minmax(0,1fr)!important}
+  #view .public-profile-page .sl-profile-side-card{padding:18px!important}
+  #view .public-profile-page .sl-profile-following{grid-column:auto!important}
+}
