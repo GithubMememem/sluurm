@@ -743,13 +743,35 @@ const Auth = (() => {
     });
     return cleanGameSaves(merged);
   };
+  const cleanWatchHistory = value => {
+    if (!Array.isArray(value)) return [];
+    const byKey = new Map();
+    for (const raw of value) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+      const kind = raw.kind === "tv" ? "tv" : raw.kind === "movie" ? "movie" : "";
+      const id = String(raw.id || "");
+      if (!kind || !/^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id)) continue;
+      const season = kind === "tv" ? Math.max(1, Math.min(999, Number(raw.season) || 1)) : 0;
+      const episode = kind === "tv" ? Math.max(1, Math.min(9999, Number(raw.episode) || 1)) : 0;
+      const item = {kind,id,season,episode,time:Math.max(0,Math.min(86400,Number(raw.time)||0)),duration:Math.max(0,Math.min(86400,Number(raw.duration)||0)),ended:raw.ended===true,updated:Math.max(0,Number(raw.updated)||Date.now())};
+      if (typeof raw.title === "string") item.title = raw.title.slice(0,200);
+      if (Number.isFinite(Number(raw.year))) item.year = Number(raw.year);
+      if (typeof raw.poster === "string" && /^https:\/\/image\.tmdb\.org\//.test(raw.poster)) item.poster = raw.poster.slice(0,1000);
+      const key=[kind,id,season,episode].join(":");
+      const prior=byKey.get(key);
+      if(!prior||item.updated>=prior.updated)byKey.set(key,item);
+    }
+    return [...byKey.values()].sort((a,b)=>b.updated-a.updated).slice(0,60);
+  };
+  const mergeWatchHistory = (primary, secondary) => cleanWatchHistory([...(Array.isArray(primary)?primary:[]),...(Array.isArray(secondary)?secondary:[])]);
   function accountPayload(account) {
     return {
       library: combine(account.library).slice(0, 1000),
       follows: combine(account.follows).slice(0, 1000),
       history: combine(account.history).slice(0, 100),
       removeHistory: combine(account.historyRemovals).slice(0, 100),
-      gameSaves: cleanGameSaves(account.gameSaves)
+      gameSaves: cleanGameSaves(account.gameSaves),
+      watchHistory: cleanWatchHistory(account.watchHistory)
     };
   }
   async function derive(pw, salt, iter) {
@@ -794,6 +816,7 @@ const Auth = (() => {
       const remote = remoteResult && remoteResult.data ? remoteResult.data : {};
       const removedHistory = new Set(combine(account.historyRemovals));
       account.gameSaves = mergeLocal ? mergeGameSaves(account.gameSaves, remote.gameSaves) : cleanGameSaves(remote.gameSaves);
+      account.watchHistory = mergeLocal ? mergeWatchHistory(account.watchHistory, remote.watchHistory) : cleanWatchHistory(remote.watchHistory);
       if (mergeLocal) {
         account.library = combine(remote.library, account.library).slice(0, 1000);
         account.follows = combine(remote.follows, account.follows).slice(0, 1000);
@@ -802,12 +825,14 @@ const Auth = (() => {
         if (saved?.data) {
           account.history = combine(saved.data.history).slice(0, 100);
           account.gameSaves = cleanGameSaves(saved.data.gameSaves);
+          account.watchHistory = cleanWatchHistory(saved.data.watchHistory);
           account.historyRemovals = [];
         }
       } else {
         account.library = combine(remote.library).slice(0, 1000);
         account.follows = combine(remote.follows).slice(0, 1000);
         account.history = combine(remote.history).filter(id => !removedHistory.has(id)).slice(0, 100);
+        account.watchHistory = cleanWatchHistory(remote.watchHistory);
       }
       account.dirty = false;
       account.lastSyncedAt = Date.now();
@@ -840,6 +865,7 @@ const Auth = (() => {
     if (result?.data) {
       current.history = combine(result.data.history).slice(0, 100);
       current.gameSaves = cleanGameSaves(result.data.gameSaves);
+      current.watchHistory = cleanWatchHistory(result.data.watchHistory);
     }
     current.historyRemovals = [];
     current.dirty = false;
@@ -857,9 +883,10 @@ const Auth = (() => {
   }
   async function begin(username, token) {
     const all = accounts(), id = key(username), existedOnThisDevice = !!all[id];
-    if (!all[id]) all[id] = { username, library: [], follows: [], history: [], historyRemovals: [], gameSaves: {}, created: Date.now() };
+    if (!all[id]) all[id] = { username, library: [], follows: [], history: [], historyRemovals: [], gameSaves: {}, watchHistory: [], created: Date.now() };
     const account = all[id];
     account.gameSaves = cleanGameSaves(account.gameSaves);
+    account.watchHistory = cleanWatchHistory(account.watchHistory);
     account.historyRemovals = combine(account.historyRemovals).slice(0, 100);
     const guest = ls.get(GK, null);
     let guestHistory = [];
@@ -900,7 +927,8 @@ const Auth = (() => {
       username: name, salt: toB64(salt), hash: toB64(hash), iter, created: Date.now(),
       library: old ? old.library || [] : [], follows: old ? old.follows || [] : [],
       history: old ? old.history || [] : [],
-      gameSaves: old ? cleanGameSaves(old.gameSaves) : {}
+      gameSaves: old ? cleanGameSaves(old.gameSaves) : {},
+      watchHistory: old ? cleanWatchHistory(old.watchHistory) : []
     };
     save(a);
     return begin(name);
