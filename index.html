@@ -2193,7 +2193,7 @@ function mountActiveVidariumForRoute(route){
   let frame=$("#vidarium-player");
   if(!frame)frame=createVidariumFrame();
   if(frame&&frame.parentElement!==target)target.appendChild(frame);
-  loadWatchProviders(activeVidarium.kind,activeVidarium.id);
+  loadWatchProviders(activeVidarium.kind,activeVidarium.imdbId||activeVidarium.id);
   const dock=$("#sluurm-player-dock");if(dock){dock.hidden=true;dock.innerHTML="";delete dock.dataset.key;}
 }
 function closeActiveVidarium(){
