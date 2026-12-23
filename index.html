@@ -1906,13 +1906,14 @@ async function searchVidariumTitles(query,kind){
   }
 }
 const STREAMX_API = "https://api.streamx.qzz.io";
-const WATCH_CACHE_PREFIX = "sluurm_watch_catalog_v2:";
+const WATCH_CACHE_PREFIX = "sluurm_watch_catalog_v3:";
 const watchMemory = {movie:null,series:null};
 const watchRequests = {};
 const watchDetails = {};
 function watchKind(section){return section==="shows"||section==="series"?"series":"movie";}
 function watchType(section){return watchKind(section)==="series"?"tv":"movie";}
 function watchId(item){return String(item&&(item.id||item.imdb_id)||"");}
+function watchGenres(item){const raw=item&&(item.genres??item.genre);const list=Array.isArray(raw)?raw:(raw==null?[]:[raw]);return list.map(value=>String(value&&typeof value==="object"?(value.name||value.title||""):value).trim().toLowerCase()).filter(Boolean);}
 function watchImage(url){
   const value=String(url||"");
   return /^https:\/\/(images\.metahub\.space|episodes\.metahub\.space|api\.streamx\.qzz\.io|image\.tmdb\.org)\//.test(value)?value:"";
@@ -1947,7 +1948,7 @@ const WATCH_PAGE_SIZE=30;
 const watchPaging={movie:{skip:0,done:false,loading:false,items:[]},series:{skip:0,done:false,loading:false,items:[]}};
 function renderWatchCards(box,metas,kind,showMore=false){
   if(!box)return;
-  const valid=(Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\d{5,12}$/.test(watchId(item))&&!((item.genres||item.genre||[]).some(g=>String(g).toLowerCase()==="adult")));
+  const valid=(Array.isArray(metas)?metas:[]).filter(item=>item&&/^tt\d{5,12}$/.test(watchId(item))&&!watchGenres(item).includes("adult"));
   box.innerHTML=valid.length?'<div class="sl-watch-grid">'+valid.map(item=>watchCard(item,kind)).join("")+'</div>':'<div class="watch-empty">No titles found.</div>';
   if(showMore&&!watchPaging[kind].done)box.insertAdjacentHTML("beforeend",'<div class="sl-watch-more-wrap"><button type="button" class="sl-watch-more" data-act="watch-more" data-kind="'+kind+'">Load more</button></div>');
   const button=showMore&&!watchPaging[kind].done?box.querySelector('[data-act="watch-more"]'):null;
@@ -2034,9 +2035,9 @@ async function loadWatchInfo(id,kind){
 
 function watchRelatedItems(meta,kind){
   const source=watchReadCache(kind==="series"?"series":"movie");
-  const ownId=watchId(meta),genres=(meta.genres||meta.genre||[]).map(x=>String(x).toLowerCase());
+  const ownId=watchId(meta),genres=watchGenres(meta);
   if(!genres.length)return [];
-  const score=item=>(item.genres||item.genre||[]).filter(g=>genres.includes(String(g).toLowerCase())).length;
+  const score=item=>watchGenres(item).filter(g=>genres.includes(g)).length;
   return source.filter(item=>watchId(item)!==ownId&&score(item)>0)
     .sort((a,b)=>score(b)-score(a)||(Number(b.imdbRating)||0)-(Number(a.imdbRating)||0))
     .slice(0,12);
