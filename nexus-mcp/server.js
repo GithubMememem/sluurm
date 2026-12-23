@@ -25,6 +25,7 @@ let context;
 let activePage;
 const pageLogs = new WeakMap();
 const pageRequests = new WeakMap();
+const pageResponses = new WeakMap();
 
 function isPublicIp(address) {
   if (net.isIPv4(address)) {
@@ -70,6 +71,7 @@ async function getBrowser() {
 function attachPage(page) {
   pageLogs.set(page, []);
   pageRequests.set(page, []);
+  pageResponses.set(page, []);
   page.on("console", msg => {
     const logs = pageLogs.get(page) || [];
     logs.push({ type: msg.type(), text: msg.text().slice(0, 1000), at: new Date().toISOString() });
@@ -83,6 +85,11 @@ function attachPage(page) {
   page.on("request", req => {
     const rows = pageRequests.get(page) || [];
     rows.push({ method: req.method(), url: req.url().slice(0, 1500), resourceType: req.resourceType() });
+    if (rows.length > 300) rows.shift();
+  });
+  page.on("response", response => {
+    const rows = pageResponses.get(page) || [];
+    rows.push({ status: response.status(), url: response.url().slice(0, 1500), ok: response.ok(), fromServiceWorker: response.fromServiceWorker() });
     if (rows.length > 300) rows.shift();
   });
   page.on("close", () => { if (activePage === page) activePage = context?.pages()[0] || null; });
@@ -271,7 +278,7 @@ function createMcpServer() {
       return walk(el);
     });
     if (includeConsole) result.console = (pageLogs.get(page) || []).slice(-80);
-    if (includeNetwork) result.network = (pageRequests.get(page) || []).slice(-150);
+    if (includeNetwork) result.network = { requests: (pageRequests.get(page) || []).slice(-150), responses: (pageResponses.get(page) || []).slice(-150) };
     return textResult(result);
   });
 
@@ -283,6 +290,115 @@ function createMcpServer() {
   define(server, "devtools_network", "Read recent network requests observed in the active tab, including method and resource type.", {}, async () => {
     const page = await getBrowser();
     return textResult(pageRequests.get(page) || []);
+  });
+
+
+  define(server, "browser_back", "Navigate the active tab one step back in its history.", {}, async () => {
+    const page = await getBrowser();
+    await page.goBack({ waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => null);
+    return textResult({ url: page.url(), title: await page.title() });
+  });
+
+  define(server, "browser_reload", "Reload the active browser tab.", {
+    waitUntil: z.enum(["domcontentloaded", "load", "networkidle"]).default("domcontentloaded")
+  }, async ({ waitUntil }) => {
+    const page = await getBrowser();
+    await page.reload({ waitUntil, timeout: 45000 });
+    return textResult({ url: page.url(), title: await page.title() });
+  });
+
+  define(server, "browser_hover", "Hover over an element selected by CSS selector.", {
+    selector: z.string().min(1).max(500)
+  }, async ({ selector }) => {
+    const page = await getBrowser();
+    await page.locator(selector).first().hover({ timeout: 10000 });
+    return textResult({ hovered: selector });
+  });
+
+  define(server, "browser_press_key", "Press a keyboard key while an optional selector is focused.", {
+    key: z.string().min(1).max(40),
+    selector: z.string().max(500).optional()
+  }, async ({ key, selector }) => {
+    const page = await getBrowser();
+    if (selector) await page.locator(selector).first().press(key, { timeout: 10000 });
+    else await page.keyboard.press(key);
+    return textResult({ pressed: key, selector: selector || null });
+  });
+
+  define(server, "browser_resize", "Resize the active browser viewport.", {
+    width: z.number().int().min(320).max(3840),
+    height: z.number().int().min(240).max(2160)
+  }, async ({ width, height }) => {
+    const page = await getBrowser();
+    await page.setViewportSize({ width, height });
+    return textResult({ viewport: { width, height }, url: page.url() });
+  });
+
+  define(server, "browser_switch_tab", "Switch the active browser tab by its zero-based index.", {
+    index: z.number().int().min(0).max(30)
+  }, async ({ index }) => {
+    const tabs = context?.pages() || [];
+    if (!tabs[index]) throw new Error("No tab exists at index " + index);
+    activePage = tabs[index];
+    await activePage.bringToFront();
+    return textResult({ active: index, url: activePage.url(), title: await activePage.title() });
+  });
+
+  define(server, "devtools_element_inspect", "Inspect a DOM element by CSS selector, including attributes, text, dimensions, and computed styles.", {
+    selector: z.string().min(1).max(500)
+  }, async ({ selector }) => {
+    const page = await getBrowser();
+    return textResult(await page.locator(selector).first().evaluate(el => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return {
+        tag: el.tagName.toLowerCase(),
+        id: el.id || null,
+        classes: typeof el.className === "string" ? el.className : "",
+        text: (el.innerText || el.textContent || "").trim().slice(0, 3000),
+        attributes: Object.fromEntries([...el.attributes].slice(0, 40).map(a => [a.name, a.value.slice(0, 500)])),
+        rect: { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) },
+        styles: {
+          display: s.display, position: s.position, visibility: s.visibility, opacity: s.opacity,
+          color: s.color, backgroundColor: s.backgroundColor, fontFamily: s.fontFamily,
+          fontSize: s.fontSize, fontWeight: s.fontWeight, lineHeight: s.lineHeight,
+          margin: s.margin, padding: s.padding, border: s.border, overflow: s.overflow
+        }
+      };
+    }));
+  });
+
+  define(server, "devtools_accessibility", "Read the active page's accessibility tree as an ARIA snapshot.", {}, async () => {
+    const page = await getBrowser();
+    return textResult(await page.locator("body").ariaSnapshot());
+  });
+
+  define(server, "devtools_storage_metadata", "Inspect storage metadata for the active page. Returns cookie names and local/session storage keys only, never stored values.", {}, async () => {
+    const page = await getBrowser();
+    const storage = await page.evaluate(() => ({
+      localStorageKeys: Object.keys(localStorage),
+      sessionStorageKeys: Object.keys(sessionStorage)
+    }));
+    const cookies = (await context.cookies(page.url())).map(c => ({
+      name: c.name, domain: c.domain, path: c.path, expires: c.expires,
+      httpOnly: c.httpOnly, secure: c.secure, sameSite: c.sameSite
+    }));
+    return textResult({ storage, cookies });
+  });
+
+  define(server, "devtools_performance", "Inspect navigation and resource timing data for the active page.", {}, async () => {
+    const page = await getBrowser();
+    return textResult(await page.evaluate(() => ({
+      navigation: performance.getEntriesByType("navigation").map(e => ({
+        type: e.type, duration: Math.round(e.duration), domInteractive: Math.round(e.domInteractive),
+        domContentLoaded: Math.round(e.domContentLoadedEventEnd), load: Math.round(e.loadEventEnd),
+        transferSize: e.transferSize, encodedBodySize: e.encodedBodySize, decodedBodySize: e.decodedBodySize
+      })),
+      resources: performance.getEntriesByType("resource").slice(-150).map(e => ({
+        name: e.name, initiatorType: e.initiatorType, duration: Math.round(e.duration),
+        transferSize: e.transferSize, decodedBodySize: e.decodedBodySize
+      }))
+    })));
   });
 
   define(server, "browser_close", "Close the browser session and its tabs.", {}, async () => {
