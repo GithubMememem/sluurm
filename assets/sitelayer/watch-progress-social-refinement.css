@@ -1,0 +1,106 @@
+/* Media progress overlays, detail-page hierarchy, and restrained community styling. */
+#view .sl-watch-grid .cc60c-module__3gaoCG__frame{position:relative;overflow:hidden}
+#view .sl-watch-grid .cc60c-module__3gaoCG__frame>.sl-card-progress{
+  position:absolute;z-index:5;left:10px;right:10px;bottom:10px;height:4px;margin:0;
+  overflow:visible;border-radius:99px;background:rgba(255,255,255,.28);
+  box-shadow:0 1px 8px rgba(0,0,0,.35);pointer-events:none;
+}
+#view .sl-watch-grid .sl-card-progress i{
+  display:block;height:100%;min-width:2px;border-radius:inherit;
+  background:linear-gradient(90deg,#fff,rgba(255,255,255,.78));
+  box-shadow:0 0 8px rgba(255,255,255,.24);transition:width .8s cubic-bezier(.22,1,.36,1);
+}
+#view .sl-watch-grid .sl-card-progress b{
+  position:absolute;right:0;bottom:8px;color:#fff;font:600 10px/1 "Geist",Arial,sans-serif;
+  text-shadow:0 1px 5px rgba(0,0,0,.9);letter-spacing:.01em;
+}
+#view .watch-card-art{position:relative;overflow:hidden}
+#view .watch-card-art .sl-card-progress{position:absolute;left:8px;right:8px;bottom:9px;height:4px;margin:0;border-radius:99px;background:rgba(255,255,255,.28);pointer-events:none}
+#view .watch-card-art .sl-card-progress i{display:block;height:100%;border-radius:inherit;background:#fff;transition:width .8s cubic-bezier(.22,1,.36,1)}
+#view .watch-card-art .sl-card-progress b{position:absolute;right:0;bottom:8px;color:#fff;font:600 10px/1 "Geist",Arial,sans-serif;text-shadow:0 1px 5px #000}
+
+/* Detail pages: one coherent layout, with the app information readable first. */
+#view .app-detail-page{width:100%;max-width:none;margin:0 auto}
+#view .app-detail-page .c52ce-module__yOwrXG__hero{position:relative;min-height:min(76vh,760px);height:auto;aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:#080909}
+#view .app-detail-page .c52ce-module__yOwrXG__hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,7,.94) 0%,rgba(5,6,7,.70) 43%,rgba(5,6,7,.10) 100%),linear-gradient(0deg,#090a0a 0%,rgba(9,10,10,.76) 13%,rgba(9,10,10,0) 58%)}
+#view .app-detail-page .c52ce-module__yOwrXG__hero .cc60c-module__3gaoCG__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.88;transform:scale(1.01)}
+#view .app-detail-page .c52ce-module__yOwrXG__heroCopy{position:absolute;z-index:2;left:clamp(24px,7vw,104px);right:24px;bottom:clamp(56px,9vh,100px);width:min(660px,66%);padding:0;background:transparent;border:0;box-shadow:none}
+#view .app-detail-page .game-detail-title-image{margin:0 0 18px}
+#view .app-detail-page .game-detail-title-logo{max-width:min(420px,90%);max-height:120px;object-fit:contain;object-position:left center}
+#view .app-detail-page .game-detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin:0 0 12px}
+#view .app-detail-page .game-detail-provider{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;border:1px solid rgba(255,255,255,.22);border-radius:4px;color:rgba(255,255,255,.78);font-size:10px;font-weight:550;background:rgba(0,0,0,.18)}
+#view .app-detail-page .c52ce-module__yOwrXG__overview{max-width:590px;margin:12px 0 20px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.65;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#view .app-detail-page .cc60c-module__3gaoCG__acts{gap:10px}
+#view .app-detail-page .game-detail-content{width:min(1120px,100%);margin:0 auto}
+#view .game-detail-section{padding-top:24px;padding-bottom:26px}
+#view .game-detail-section-heading{margin-bottom:15px}
+#view .game-detail-section-heading h2{font-size:19px;letter-spacing:-.025em}
+#view .game-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+#view .game-detail-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:18px;min-height:44px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.075)}
+#view .game-detail-facts>div>span{color:rgba(255,255,255,.48);font-size:11px}
+#view .game-detail-facts>div>b{color:rgba(255,255,255,.88);font-size:12px;font-weight:550;text-align:right}
+#view .app-overview-section .app-provider-note{margin:12px 0;color:rgba(255,255,255,.52);font-size:11px}
+#view .app-overview-section .game-detail-media-link{margin-top:14px}
+#view .sl-watch-age{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:2px 0 8px;padding:4px 8px;border:1px solid rgba(255,255,255,.24);border-radius:4px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.78);font-size:10px;font-weight:600}
+#view .sl-watch-info-page .sl-info-stage{min-height:590px}
+#view .sl-watch-info-page .sl-info-main{max-width:680px}
+#view .sl-watch-info-page .sl-info-desc{max-width:600px;line-height:1.65}
+@media(max-width:760px){
+  #view .app-detail-page .c52ce-module__yOwrXG__hero{min-height:590px;height:74svh;max-height:760px}
+  #view .app-detail-page .c52ce-module__yOwrXG__heroCopy{left:20px;right:20px;bottom:38px;width:auto}
+  #view .app-detail-page .game-detail-title-logo{max-width:78%;max-height:84px}
+  #view .app-detail-page .c52ce-module__yOwrXG__overview{font-size:12px;-webkit-line-clamp:3}
+  #view .game-detail-facts{grid-template-columns:1fr}
+}
+
+/* Vivarium-like chat: quiet glass, natural message rhythm, no oversized notice cards. */
+#community-dock-root .community-dock.c6996-module__OeWuga__panel{
+  width:min(390px,calc(100vw - 24px))!important;max-height:min(720px,calc(100dvh - 92px))!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.13)!important;border-radius:15px!important;
+  background:rgba(13,15,16,.88)!important;-webkit-backdrop-filter:blur(30px) saturate(1.35)!important;
+  backdrop-filter:blur(30px) saturate(1.35)!important;box-shadow:0 18px 58px rgba(0,0,0,.42)!important;
+}
+#community-dock-root .community-dock-head{min-height:48px!important;padding:12px 14px 8px!important;border:0!important;background:transparent!important}
+#community-dock-root .chat-head-title{display:flex;align-items:center;gap:10px}
+#community-dock-root .chat-head-title h2{font:600 14px/1 "Geist",Arial,sans-serif!important;letter-spacing:-.02em}
+#community-dock-root .community-dock-live{gap:6px!important}
+#community-dock-root .community-dock-live i{width:5px!important;height:5px!important}
+#community-dock-root .community-dock-live b{font:450 10px/1 "Geist",Arial,sans-serif!important;color:rgba(255,255,255,.48)!important}
+#community-dock-root .community-dock-head-actions{gap:5px!important}
+#community-dock-root .community-dock-head-actions button{width:27px!important;height:27px!important;border-radius:50%!important;color:rgba(255,255,255,.62)!important;background:transparent!important}
+#community-dock-root .community-dock-tabs{display:flex!important;gap:18px!important;padding:0 14px!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+#community-dock-root .community-dock-tabs button{min-height:37px!important;padding:0 1px!important;border:0!important;border-radius:0!important;background:transparent!important;color:rgba(255,255,255,.48)!important;font:500 11px/1 "Geist",Arial,sans-serif!important}
+#community-dock-root .community-dock-tabs button.active{color:#fff!important;border-bottom:1px solid rgba(255,255,255,.88)!important}
+#community-dock-root .community-dock-pinned{display:none!important}
+#community-dock-root .community-dock-messages{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;gap:0!important;padding:8px 10px 14px!important;scrollbar-width:thin;overscroll-behavior:contain!important}
+#community-dock-root .community-message{display:flex!important;align-items:flex-start!important;gap:9px!important;padding:8px 5px!important;border-radius:8px!important;background:transparent!important}
+#community-dock-root .community-message:hover{background:rgba(255,255,255,.035)!important}
+#community-dock-root .community-message-avatar{flex:0 0 29px!important;width:29px!important;height:29px!important}
+#community-dock-root .community-avatar{width:29px!important;height:29px!important;border-radius:50%!important}
+#community-dock-root .community-message-body{min-width:0!important;flex:1 1 auto!important}
+#community-dock-root .community-message-meta{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:6px!important}
+#community-dock-root .community-message-meta>button{font:600 11px/1.3 "Geist",Arial,sans-serif!important;color:rgba(255,255,255,.92)!important}
+#community-dock-root .community-message-meta>span{font:400 9px/1.3 "Geist",Arial,sans-serif!important;color:rgba(255,255,255,.34)!important}
+#community-dock-root .community-message-meta>time{font:400 9px/1.3 "Geist",Arial,sans-serif!important;color:rgba(255,255,255,.38)!important}
+#community-dock-root .community-message-body>p{margin:3px 0 0!important;color:rgba(255,255,255,.82)!important;font:400 12px/1.5 "Geist",Arial,sans-serif!important;overflow-wrap:anywhere}
+#community-dock-root .community-message.is-grouped{padding-top:1px!important;padding-bottom:5px!important}
+#community-dock-root .community-message.is-grouped .community-message-avatar{visibility:hidden!important}
+#community-dock-root .chat-group-time{display:block;height:0;overflow:hidden;font-size:0}
+#community-dock-root .community-message-tools{opacity:0;transition:opacity .15s ease}
+#community-dock-root .community-message:hover .community-message-tools{opacity:.65}
+#community-dock-root .community-dock-compose{flex:0 0 auto!important;margin:0 12px!important;padding:9px 0 4px!important;border-top:1px solid rgba(255,255,255,.09)!important;background:transparent!important}
+#community-dock-root .community-dock-compose textarea{min-height:40px!important;max-height:100px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:9px!important;background:rgba(255,255,255,.055)!important;font:400 12px/1.45 "Geist",Arial,sans-serif!important}
+#community-dock-root .community-dock-compose button{width:34px!important;height:34px!important;flex-basis:34px!important;border-radius:50%!important}
+#community-dock-root .community-dock-note{margin:2px 14px 9px!important;font-size:9px!important;color:rgba(255,255,255,.3)!important}
+#community-dock-root .community-dock-guest{margin:0 12px 12px!important;padding:10px 0 0!important;border-top:1px solid rgba(255,255,255,.09)!important}
+@media(max-width:600px){#community-dock-root .community-dock.c6996-module__OeWuga__panel{right:8px!important;width:calc(100vw - 16px)!important;max-height:calc(100dvh - 86px)!important}}
+
+/* The carousel artwork dissolves into the page rather than ending at a hard edge. */
+#view .cc60c-module__3gaoCG__feature:after{
+  background:linear-gradient(0deg,#090a0a 0%,rgba(9,10,10,.98) 7%,rgba(9,10,10,.82) 18%,rgba(9,10,10,.34) 36%,transparent 57%),
+    linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.38) 32%,rgba(0,0,0,.08) 68%,transparent 100%),
+    linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 24%);
+}
+#view .cc60c-module__3gaoCG__feature .sluurm-home-ambient{inset:-8% -4% -12%!important;opacity:.48!important;filter:saturate(1.15)}
+#view .cc60c-module__3gaoCG__feature .sluurm-home-ambient span{filter:blur(54px) saturate(1.3)!important;transform:scale(1.16)!important}
