@@ -2986,6 +2986,10 @@ function closeGamePlayer() {
 }
 function play(it) {
   if (!it || !it.url) { toast(it ? it.title + " doesn't have a published launch URL." : "This item cannot be opened."); return; }
+  if (it.type === "app" && /\bproxy\b/i.test(String(it.title || ""))) {
+    toast("Standalone proxy apps aren't supported in Sluurm. Other apps can still launch normally.");
+    return;
+  }
   try {
     const destination = new URL(it.url, window.location.href);
     if (!["https:","http:"].includes(destination.protocol)) throw new Error("Unsupported URL scheme");
