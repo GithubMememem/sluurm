@@ -116,7 +116,7 @@
 
 <link rel="stylesheet" href="assets/sitelayer/vivarium-appearance-match.css?v=20261220-exact-home-1">
 <link rel="stylesheet" href="assets/sitelayer/final-ui-repair.css?v=20261220-final-ui-repair-1">
-<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261222-watch-progress-social-1"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
+<link rel="stylesheet" href="assets/sitelayer/watch-progress-social-refinement.css?v=20261222-watch-progress-social-2"><!-- Global layout override intentionally disabled to preserve Sluurm font and card sizing. -->
 <style id="sluurm-browse-layout">
 /* Browse shelves use landscape artwork, not the movie-poster aspect ratio. */
 .sluurm-browse{padding:clamp(24px,4vw,64px) var(--pad,32px) 56px;max-width:none;min-width:0}
@@ -1984,7 +1984,7 @@ function viewVidarium(){
   const season=kind==="tv"?Math.max(1,Number(parts[2])||1):0,episode=kind==="tv"?Math.max(1,Number(parts[3])||1):0;
   const key=vidariumWatchKey({kind,id,season,episode}),saved=vidariumHistory().find(x=>vidariumWatchKey(x)===key);
   const src="https://vidarium.st/embed/"+kind+"/"+encodeURIComponent(id)+(kind==="tv"?"/"+season+"/"+episode:"")+"?radius=12&color=eeeeee&back=close"+(saved&&saved.time>0?"&t="+Math.floor(saved.time):"");
-  return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/'+(kind==="tv"?"shows":"movies")+'">← Back</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span></div><div class="watch-player-wrap"><iframe id="vidarium-player" src="'+esc(src)+'" title="Vidarium video player" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-orientation-lock allow-pointer-lock" allow="autoplay *; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-player-note">Playback by Vidarium · Progress is saved in Continue Watching.</p></section>';
+  return '<section class="watch-player-page"><div class="watch-player-top"><a href="#/'+(kind==="tv"?"shows":"movies")+'">← Back</a><span class="watch-player-title">'+(kind==="tv"?"Show · S"+season+" E"+episode:"Movie")+'</span></div><div class="watch-player-wrap"><iframe id="vidarium-player" src="'+esc(src)+'" title="Vidarium video player" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-orientation-lock allow-pointer-lock" allow="autoplay *; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="watch-player-note">Playback by Vidarium · Sign in to sync progress across devices; guests save on this device.</p></section>';
 }
 function handleVidariumMessage(event){
   if(event.origin!=="https://vidarium.st"||!event.data||event.data.type!=="vidarium")return;
