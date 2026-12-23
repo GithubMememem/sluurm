@@ -2387,7 +2387,7 @@ function setHero(i) {
     activeImage.tagName === "IMG" ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
   const globalAmbient = $("#sluurm-global-ambient");
   if (globalAmbient) {
-    const layers = $("span", globalAmbient);
+    const layers = $("span", globalAmbient); // NodeList for two-layer crossfade
     const nextLayer = 1 - (state.heroAmbientLayer || 0);
     const next = layers[nextLayer], previous = layers[1 - nextLayer];
     if (next) {
