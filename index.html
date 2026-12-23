@@ -1088,10 +1088,10 @@ const gridOf = (list, none) => (list.length ? '<div class="grid">' + list.map(it
 
 function metaLine(it, full) {
   const b = [];
-  if (it.rating) b.push('<span class="rate cc60c-module__3gaoCG__gold">' + ic("star", "sm") + rate(it) + "</span>");
+  if ((it.type === "movie" || it.type === "show") && it.rating) b.push('<span class="rate cc60c-module__3gaoCG__gold">' + ic("star", "sm") + rate(it) + "</span>");
   b.push("<span>" + ic("cal", "sm") + (full && it.updated ? esc(fmtDate(it.updated)) : it.year) + "</span>");
   if (full && it.version) b.push("<span>" + ic("layers", "sm") + "v" + esc(it.version) + "</span>");
-  if (full && it.age) b.push('<span class="age' + (+it.age >= 16 ? "" : " g") + '">' + esc(it.age) + "</span>");
+  if (full && (it.type === "movie" || it.type === "show") && it.age) b.push('<span class="age' + (+it.age >= 16 ? "" : " g") + '">' + esc(it.age) + "</span>");
   b.push("<span>" + esc((it.genres || []).slice(0, full ? 3 : 1).join(", ")) + "</span>");
   if (full && it.platform) b.push("<span>" + esc(it.platform) + (it.size ? " &middot; " + esc(it.size) : "") + "</span>");
   return '<div class="meta-line cc60c-module__3gaoCG__metaLine">' + b.join("") + "</div>";
@@ -1324,19 +1324,34 @@ function relatedCatalogCards(items){
   }).join("")+'</div>';
 }
 function gameSummary(it){
-  const descriptions={
-    "2048":"Slide numbered tiles across the board, combine matching values and work toward the 2048 tile.",
-    "minecraft 26.2":"Explore a sandbox world, gather resources, build structures and create your own adventures."
-  };
-  const current=String(it.desc||"").trim();
+  const current=String(it.desc||it.description||it.summary||"").trim();
   if(current&&!/^Explore this game, view its details, and launch it from Sluurm\.?$|^Explore this title and launch it from Sluurm\.?$/i.test(current))return current;
-  return descriptions[String(it.title||"").trim().toLowerCase()]||"A detailed description has not been added for this game yet.";
+  const title=String(it.title||"This game").trim(), lower=title.toLowerCase();
+  const genres=(Array.isArray(it.genres)?it.genres:[]).map(x=>String(x||"").toLowerCase()).join(" ");
+  if(/minecraft|eaglercraft/.test(lower))return "Explore a block-based sandbox, gather resources, build structures and shape your own world. Different versions offer their own features and ways to play.";
+  if(/2048|bloxorz|wordle|cupcakes/.test(lower))return "Solve a focused puzzle by studying the board, planning each move and working toward the level's objective. The challenge grows as you make progress.";
+  if(/soccer|football|tennis|basket|basketball|baseball|8 ball|pool|golf|wrestle|volley|kick/.test(lower)||/sport/.test(genres))return "Compete in quick sports matches where timing, positioning and control matter. Play through rounds, improve your technique and aim for the win.";
+  if(/racing|racer|drift|drive|car|truck|bus simulator|flight simulator|roadster/.test(lower)||/racing|driving/.test(genres))return "Take control of a vehicle and navigate courses or open environments. Manage your speed, steer carefully and work toward the next challenge.";
+  if(/tower|bloons|td |defense|defence/.test(lower)||/strategy|tower defense/.test(genres))return "Build a plan, manage your resources and respond to increasingly challenging waves. Each round rewards thoughtful choices and smart upgrades.";
+  if(/among us/.test(lower))return "Work with a crew to complete shared tasks while trying to figure out who can be trusted. Observation, teamwork and deduction shape each round.";
+  if(/angry birds|bad piggies/.test(lower))return "Use physics-based puzzles and creative problem-solving to complete each stage. Experiment with angles, structures and different approaches to reach the goal.";
+  if(/agar|\.io/.test(lower)||/io/.test(genres))return "Enter a shared arcade-style arena, grow your presence and react to the other players around you. Each round is quick and built around simple competitive mechanics.";
+  if(/horror|backrooms|scary|fear|bad parenting/.test(lower)||/horror/.test(genres))return "Explore an unsettling setting, pay attention to your surroundings and work through story-led challenges. The experience focuses on atmosphere, exploration and suspense.";
+  if(/mario|sonic|red ball|wheely|stickman/.test(lower)||/platformer/.test(genres))return "Move through a series of stages, avoid obstacles and learn each level's timing. Exploration and precise movement help you reach the finish.";
+  if(/simulation|simulator|bitlife|city|survival|planet/.test(lower)||/simulation|sandbox|survival/.test(genres))return "Explore an interactive simulation where your choices shape how the experience develops. Experiment with its systems, discover new possibilities and set your own goals.";
+  if(/puzzle|brain|logic|mahjong|sudoku|solitaire|chess|checkers/.test(lower)||/puzzle|board|card/.test(genres))return "Work through brain-teasing challenges by spotting patterns, planning ahead and finding a solution. New stages introduce fresh ways to test your thinking.";
+  if(/adventure|quest|story|escape|world/.test(lower)||/adventure|story/.test(genres))return "Explore new areas, take on objectives and progress through an adventure built around discovery and problem-solving.";
+  if(/arcade/.test(genres))return "A pick-up-and-play arcade game built around short challenges, quick reactions and improving your results over repeated rounds.";
+  if(/action/.test(genres))return "A fast-paced action game built around responsive controls, challenging stages and a steady stream of objectives to complete.";
+  if(/strategy/.test(genres))return "Plan your approach, make choices with limited resources and adapt your strategy as the challenge develops.";
+  if(/adventure/.test(genres))return "Explore new areas, take on objectives and progress through an adventure built around discovery and problem-solving.";
+  return "Play "+title+" and explore its "+(genres?genres.split(" ").slice(0,3).join(" "):"arcade")+"-style challenges. Learn how its levels and mechanics work, make progress at your own pace and see how far you can get.";
 }
 function viewGameDetail(it) {
   const following=Follow.has(it.id),saved=Lib.has(it.id),relatedItems=related(it).slice(0,14),titleImage=titleLogo(it),summary=gameSummary(it);
   const cloud=readGameSave(it.id),signedIn=!!Auth.user();
   const savedLabel=cloud?.savedAt?"Last saved "+new Date(cloud.savedAt).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):signedIn?"Cloud save is ready":"Sign in to sync progress";
-  const facts=[["Year",it.year],["Age guidance",it.age||it.ageRating||"Age guidance not provided"],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(x=>x[1]);
+  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size]].filter(x=>x[1]);
   const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
   const tabs=tab("Overview","game-overview",true)+(relatedItems.length?tab("More like this","game-related",false):"")+(it.media?tab("Media","game-media",false):"")+tab("Details","game-details",false)+(it.versions&&it.versions.length?tab("Versions","game-versions",false):"");
   const heroArt=imageMarkup(it.backdrop||it.cover,"cc60c-module__3gaoCG__art cc60c-module__3gaoCG__ready c52ce-module__yOwrXG__tallArt","eager","");
@@ -1346,7 +1361,7 @@ function viewGameDetail(it) {
   return '<section class="game-detail-page sl-info-page" style="--game-hue:'+hueOf(it)+'">'+
     '<div class="sl-info-stage">'+bg+'<div class="sl-info-wash"></div>'+
     '<div class="sl-info-main"><h1 class="sl-info-title">'+(titleImage?'<img src="'+esc(titleImage)+'" alt="'+esc(it.title)+'">':esc(it.title))+'</h1>'+
-    '<div class="sl-info-meta">'+metaLine(it,false)+'<span class="game-detail-provider">Age guidance · '+esc(it.age||it.ageRating||"Age guidance not provided")+'</span></div>'+
+    '<div class="sl-info-meta">'+metaLine(it,false)+'</div>'+
     '<p class="sl-info-desc">'+esc(summary)+'</p>'+
     '<div class="sl-info-actions"><button class="sl-info-play" data-act="play" data-id="'+it.id+'">'+ic("play")+' Play</button>'+
     '<button class="sl-info-action" data-act="lib" data-id="'+it.id+'">'+ic(saved?"check":"plus")+' '+(saved?"In library":"Library")+'</button>'+
@@ -1393,17 +1408,15 @@ function viewAppDetail(it) {
   const following=Follow.has(it.id),saved=Lib.has(it.id),titleImage=titleLogo(it),summary=appSummary(it);
   const relatedMatches=related(it).slice(0,12);
   const relatedItems=relatedMatches.length?relatedMatches:ITEMS.filter(item=>item&&item.type==="app"&&item.id!==it.id).slice(0,8);
-  const ageLabel=it.age||it.ageRating||"Not provided";
-  const facts=[["Year",it.year],["Age guidance",ageLabel],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size],["Last updated",it.updated?fmtDate(it.updated):""]].filter(row=>row[1]);
+  const facts=[["Year",it.year],["Genre",(it.genres||[]).join(", ")],["Platform",it.platform],["Version",it.version],["Provider",it.provider],["Size",it.size],["Last updated",it.updated?fmtDate(it.updated):""]].filter(row=>row[1]);
   const tab=(label,target,active)=>'<button type="button" class="c52ce-module__yOwrXG__tab'+(active?' c52ce-module__yOwrXG__tabOn':'')+'" data-act="game-detail-scroll" data-target="'+target+'">'+label+'</button>';
   const versions=(it.versions||[]).length?'<section class="game-detail-section" id="game-versions"><div class="game-detail-section-heading"><div><span>RELEASES</span><h2>Versions</h2></div></div><div class="ver-tools">'+dd("ver.channel",[{v:"all",label:"All channels"},{v:"stable",label:"Stable"},{v:"beta",label:"Beta"}],state.dd["ver.channel"],true)+'<label class="vsearch">'+ic("search")+'<input id="vsearch" type="search" placeholder="Search versions" autocomplete="off" value="'+esc(state.q.ver)+'"></label></div><div id="ver-list">'+versionsHTML(it)+'</div></section>':'';
   const heroArt=imageMarkup(it.backdrop||it.cover,"cc60c-module__3gaoCG__art cc60c-module__3gaoCG__ready c52ce-module__yOwrXG__tallArt","eager","");
-  const appIcon=it.cover?'<span class="app-detail-icon"><img src="'+esc(it.cover)+'" alt="'+esc(it.title)+'" loading="eager"></span>':"";
   const iconAction=(label,action,icon,on)=>'<button type="button" class="cc60c-module__3gaoCG__round'+(on?' on':'')+'" data-act="'+action+'" data-id="'+esc(it.id)+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'</button>';
   return '<section class="cc60c-module__3gaoCG__root game-detail-page app-detail-page" style="--game-hue:'+hueOf(it)+'">'+
     '<section class="cc60c-module__3gaoCG__panel c52ce-module__yOwrXG__hero" data-vt-part>'+heroArt+
-    '<div class="c52ce-module__yOwrXG__heroCopy"><div class="app-detail-title-row">'+appIcon+'<h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1></div>'+
-    '<div class="game-detail-meta">'+metaLine(it,false)+'<span class="game-detail-provider">Age guidance · '+esc(ageLabel)+'</span>'+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
+    '<div class="c52ce-module__yOwrXG__heroCopy"><h1 class="game-detail-title-image">'+(titleImage?'<img class="game-detail-title-logo" src="'+esc(titleImage)+'" alt="'+esc(it.title)+'" loading="eager">':esc(it.title))+'</h1>'+
+    '<div class="game-detail-meta">'+metaLine(it,false)+(it.provider?'<span class="game-detail-provider">'+esc(it.provider)+'</span>':'')+'</div>'+
     '<p class="c52ce-module__yOwrXG__overview">'+esc(summary)+'</p>'+
     '<div class="cc60c-module__3gaoCG__acts"><button class="cc60c-module__3gaoCG__play" data-act="play" data-id="'+esc(it.id)+'">'+ic("play")+'<span>'+verb(it)+'</span></button>'+
     '<span class="cc60c-module__3gaoCG__duo">'+iconAction(saved?"Remove from library":"Add to library","lib",saved?"check":"plus",saved)+'<i></i>'+iconAction(following?"Unfollow updates":"Follow updates","follow","bell",following)+'<i></i>'+iconAction("Share","share","share",false)+'</span></div></div></section>'+
