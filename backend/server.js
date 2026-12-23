@@ -437,17 +437,44 @@ function normalizeAccountData(value) {
     }
     return result;
   };
+  const cleanWatchHistory = input => {
+    if (!Array.isArray(input)) return [];
+    const byKey = new Map();
+    for (const raw of input) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+      const kind = raw.kind === 'tv' ? 'tv' : raw.kind === 'movie' ? 'movie' : '';
+      const id = String(raw.id || '');
+      if (!kind || !/^(?:[0-9]{1,12}|tt[0-9]{5,12})$/.test(id)) continue;
+      const season = kind === 'tv' ? Math.max(1, Math.min(999, Number(raw.season) || 1)) : 0;
+      const episode = kind === 'tv' ? Math.max(1, Math.min(9999, Number(raw.episode) || 1)) : 0;
+      const time = Math.max(0, Math.min(86400, Number(raw.time) || 0));
+      const duration = Math.max(0, Math.min(86400, Number(raw.duration) || 0));
+      const item = {
+        kind, id, season, episode, time, duration,
+        ended: raw.ended === true,
+        updated: Math.max(0, Number(raw.updated) || Date.now())
+      };
+      if (typeof raw.title === 'string') item.title = raw.title.slice(0, 200);
+      if (Number.isFinite(Number(raw.year))) item.year = Number(raw.year);
+      if (typeof raw.poster === 'string' && /^https:\/\/image\.tmdb\.org\//.test(raw.poster)) item.poster = raw.poster.slice(0, 1000);
+      const key = [kind, id, season, episode].join(':');
+      const previous = byKey.get(key);
+      if (!previous || item.updated >= previous.updated) byKey.set(key, item);
+    }
+    return [...byKey.values()].sort((a,b) => b.updated - a.updated).slice(0, 60);
+  };
   return {
     library: cleanList(value.library, 1000),
     follows: cleanList(value.follows, 1000),
     history: cleanList(value.history, 100),
-    gameSaves: normalizeGameSaves(value.gameSaves)
+    gameSaves: normalizeGameSaves(value.gameSaves),
+    watchHistory: cleanWatchHistory(value.watchHistory)
   };
 }
 
 app.get('/api/account/data', requireAccountToken, (req, res) => {
   const row = getAccountData.get(req.accountUser.id);
-  let data = { library: [], follows: [], history: [], gameSaves: {} };
+  let data = { library: [], follows: [], history: [], gameSaves: {}, watchHistory: [] };
   if (row?.data_json) {
     try {
       data = normalizeAccountData(JSON.parse(row.data_json)) || data;
@@ -468,7 +495,7 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
     // History is additive across devices. Cloud saves use a per-game timestamp
     // so the most recent checkpoint wins when two devices update the same game.
     const existingRow = getAccountData.get(req.accountUser.id);
-    let existing = { library: [], follows: [], history: [], gameSaves: {} };
+    let existing = { library: [], follows: [], history: [], gameSaves: {}, watchHistory: [] };
     if (existingRow?.data_json) {
       try {
         existing = normalizeAccountData(JSON.parse(existingRow.data_json)) || existing;
@@ -497,12 +524,19 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
       existing.history.filter(id => !removedHistory.has(id)),
       100
     );
+    const watchByKey = new Map();
+    for (const item of [...incoming.watchHistory, ...existing.watchHistory]) {
+      const key = [item.kind, item.id, item.season || 0, item.episode || 0].join(':');
+      const prior = watchByKey.get(key);
+      if (!prior || item.updated >= prior.updated) watchByKey.set(key, item);
+    }
     const data = {
       // Library and follows retain replacement semantics so removals stay removed.
       library: incoming.library,
       follows: incoming.follows,
       history,
-      gameSaves: mergeGameSaves(incoming.gameSaves, existing.gameSaves)
+      gameSaves: mergeGameSaves(incoming.gameSaves, existing.gameSaves),
+      watchHistory: [...watchByKey.values()].sort((a,b) => b.updated - a.updated).slice(0, 60)
     };
     saveAccountData.run(req.accountUser.id, JSON.stringify(data));
     res.set('Cache-Control', 'no-store');
