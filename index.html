@@ -1066,7 +1066,7 @@ function heroMediaMeta(it) {
   const rating = Number(it.rating || it.imdbRating || 0);
   if (rating > 0) parts.push('<span class="rate cc60c-module__3gaoCG__gold">' + ic("star", "sm") + rating.toFixed(1) + '</span>');
   if (it.year) parts.push('<span>' + ic("cal", "sm") + esc(it.year) + '</span>');
-  if (it.runtime) parts.push('<span>' + ic("clock", "sm") + esc(it.runtime) + '</span>');
+  if (it.runtime) parts.push('<span>' + esc(it.runtime) + '</span>');
   if (it.age || it.certification) parts.push('<span class="age">' + esc(it.age || it.certification) + '</span>');
   const genres = Array.isArray(it.genres) ? it.genres : (it.genre ? [it.genre] : []);
   if (genres.length) parts.push('<span>' + esc(genres.slice(0, 2).join(", ")) + '</span>');
@@ -1994,7 +1994,7 @@ async function refreshHomeHero(){
   };
   const [movies,shows]=await Promise.all([fetchWatch("movie"),fetchWatch("series")]);
   if(seq!==homeHeroRequest||parse().name!=="home")return;
-  const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||String(x.released||"").slice(0,4)||"",backdrop:watchImage(x.background||x.images?.background?.large||x.images?.background?.medium||x.poster||x.images?.poster?.medium),titleLogo:watchImage(x.logo||x.images?.logo?.large||x.images?.logo?.medium),rating:Number(x.imdbRating||x.rating)||0,runtime:x.runtime||x.runtimeStr||"",age:x.contentRating||x.certification||x.ageRating||"",genres:Array.isArray(x.genres)?x.genres:(Array.isArray(x.genre)?x.genre:[]),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
+  const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||String(x.released||"").slice(0,4)||"",backdrop:watchImage(x.background||x.images?.background?.large||x.images?.background?.medium||x.poster||x.images?.poster?.medium),titleLogo:watchImage(x.logo||x.images?.logo?.large||x.images?.logo?.medium),rating:Number(x.imdbRating||x.rating)||0,runtime:x.runtime||x.runtimeStr||"",age:x.contentRating||x.certification||x.ageRating||"",genres:Array.isArray(x.genres)?x.genres:(Array.isArray(x.genre)?x.genre:(x.genre?[x.genre]:[])),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
   const groups=[local.slice(0,8),convert(movies,"movie","Movie"),convert(shows,"show","Series")];
   const all=[],seen=new Set();
   for(let i=0;i<Math.max(...groups.map(g=>g.length),0);i++)for(const group of groups){const item=group[i];if(item&&item.id&&!seen.has(item.type+":"+item.id)){seen.add(item.type+":"+item.id);all.push(item);}}
