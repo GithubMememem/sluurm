@@ -2896,5 +2896,150 @@ else boot();
 .sl-watch-info-page .sl-related-grid{margin-top:8px}
 @media(max-width:900px){.sl-settings-layout{grid-template-columns:1fr;gap:14px}.sl-settings-nav{flex-direction:row;border-right:0;border-bottom:1px solid rgba(255,255,255,.1);padding:0 0 10px}.sl-settings-nav a{flex:1}}
 @media(max-width:600px){.sl-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.sl-settings-heading h1{font-size:27px!important}}
-</style></body>
+</style>
+<style id="sluurm-appbar-final-override">
+/* Final app-bar layer: loaded after the imported Vivarium styles so they cannot
+   hide the icons, expand labels, or restore the full-width header. */
+#header.ccb9e-module__45KE7q__bar{
+  position:fixed!important;inset:12px auto auto 50%!important;
+  transform:translateX(-50%)!important;
+  display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;
+  grid-template-rows:60px!important;align-items:center!important;
+  width:min(1160px,calc(100% - 24px))!important;min-width:0!important;
+  height:60px!important;min-height:60px!important;padding:0 12px!important;
+  gap:10px!important;box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.13)!important;border-radius:19px!important;
+  background:rgba(13,15,16,.94)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(140%)!important;
+  backdrop-filter:blur(22px) saturate(140%)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.28)!important;
+  z-index:1200!important;overflow:visible!important;
+}
+#header[hidden]{display:none!important}
+#header>.sluurm-brand{grid-column:1;grid-row:1;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:36px!important;min-width:36px!important;height:44px!important;
+  padding:0!important;gap:0!important}
+#header .sluurm-brand-image{display:block!important;width:32px!important;
+  height:32px!important;flex:0 0 32px!important;object-fit:contain!important}
+#header .sluurm-brand>span{display:none!important}
+#header>.ccb9e-module__45KE7q__links{grid-column:2;grid-row:1;
+  position:static!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  width:auto!important;min-width:0!important;height:44px!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;background:transparent!important;box-shadow:none!important}
+#header .ccb9e-module__45KE7q__link,
+#header .ccb9e-module__45KE7q__link.ccb9e-module__45KE7q__link,
+#header .ccb9e-module__45KE7q__linkOn.ccb9e-module__45KE7q__linkOn{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 42px!important;width:42px!important;min-width:42px!important;
+  max-width:42px!important;height:42px!important;min-height:42px!important;
+  margin:0!important;padding:0!important;gap:0!important;border:0!important;
+  border-radius:12px!important;background:transparent!important;
+  color:rgba(255,255,255,.76)!important;overflow:visible!important;
+}
+#header .ccb9e-module__45KE7q__link:hover,
+#header .ccb9e-module__45KE7q__linkOn{
+  background:rgba(255,255,255,.11)!important;color:#fff!important;
+}
+#header .ccb9e-module__45KE7q__word,
+#header .ccb9e-module__45KE7q__linkOn .ccb9e-module__45KE7q__word{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  width:0!important;max-width:0!important;margin:0!important;padding:0!important;
+}
+#header .ccb9e-module__45KE7q__linkIcon,
+#header .ccb9e-module__45KE7q__linkOn .ccb9e-module__45KE7q__linkIcon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  visibility:visible!important;opacity:1!important;width:22px!important;
+  min-width:22px!important;height:22px!important;margin:0!important;
+  overflow:visible!important;transform:none!important;
+}
+#header .ccb9e-module__45KE7q__linkIcon svg{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:21px!important;height:21px!important;overflow:visible!important;
+}
+#header .ccb9e-module__45KE7q__ink{display:none!important;opacity:0!important}
+#header>.sluurm-tools{
+  grid-column:3;grid-row:1;display:flex!important;align-items:center!important;
+  justify-content:flex-end!important;gap:4px!important;width:auto!important;
+  min-width:0!important;height:44px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;box-shadow:none!important;
+}
+#header .z99cf-module__{display:flex!important;flex:0 0 42px!important;
+  width:42px!important;min-width:42px!important;height:42px!important;
+  margin:0!important;padding:0!important;overflow:visible!important}
+#header .z99cf-module__>.z74f4-module__,
+#header .sluurm-search-trigger{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;min-width:42px!important;height:42px!important;
+  padding:0!important;gap:0!important;border-radius:12px!important;
+}
+#header .z99cf-module__ .zc01a-module__{display:none!important}
+#header .z99cf-module__ .zc8e1-module__{display:flex!important;align-items:center!important;
+  justify-content:center!important;width:42px!important;height:42px!important;
+  border:0!important}
+#header .sluurm-tools .sluurm-pop-wrap,
+#header .sluurm-tools>.sluurm-chat-slot,
+#header .sluurm-tools>.c3531-module__jbLzUW__bellSlot{
+  display:flex!important;flex:0 0 40px!important;align-items:center!important;
+  justify-content:center!important;width:40px!important;min-width:40px!important;
+  height:40px!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+#header .sluurm-tools button.icon-btn{display:grid!important;place-items:center!important;
+  width:40px!important;min-width:40px!important;height:40px!important;
+  padding:0!important;border-radius:12px!important}
+#header .sluurm-tools svg{visibility:visible!important;opacity:1!important}
+#header .sluurm-search-panel{position:fixed!important;top:84px!important;
+  right:max(12px,calc((100vw - 1160px)/2))!important;left:auto!important;
+  width:min(390px,calc(100vw - 24px))!important;z-index:2000!important}
+#view{position:relative;z-index:0;min-width:0}
+@media(max-width:900px){
+ #header.ccb9e-module__45KE7q__bar{width:calc(100% - 24px)!important;gap:5px!important;padding:0 8px!important}
+ #header>.ccb9e-module__45KE7q__links{gap:1px!important}
+ #header .ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__link.ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__linkOn.ccb9e-module__45KE7q__linkOn{
+   flex-basis:36px!important;width:36px!important;min-width:36px!important;
+   max-width:36px!important;height:40px!important;min-height:40px!important}
+}
+@media(max-width:650px){
+ #header.ccb9e-module__45KE7q__bar{inset:8px auto auto 50%!important;
+   grid-template-columns:32px minmax(0,1fr) auto!important;
+   grid-template-rows:52px!important;height:52px!important;min-height:52px!important;
+   width:calc(100% - 16px)!important;padding:0 6px!important;gap:2px!important;
+   border-radius:16px!important}
+ #header>.sluurm-brand{width:32px!important;min-width:32px!important}
+ #header .sluurm-brand-image{width:29px!important;height:29px!important;flex-basis:29px!important}
+ #header>.ccb9e-module__45KE7q__links{gap:0!important;height:40px!important}
+ #header .ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__link.ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__linkOn.ccb9e-module__45KE7q__linkOn{
+   flex-basis:31px!important;width:31px!important;min-width:31px!important;
+   max-width:31px!important;height:36px!important;min-height:36px!important}
+ #header .ccb9e-module__45KE7q__linkIcon,
+ #header .ccb9e-module__45KE7q__linkOn .ccb9e-module__45KE7q__linkIcon{
+   width:19px!important;min-width:19px!important;height:19px!important}
+ #header .ccb9e-module__45KE7q__linkIcon svg{width:18px!important;height:18px!important}
+ #header>.sluurm-tools{gap:1px!important}
+ #header .sluurm-tools>.sluurm-chat-slot,
+ #header .sluurm-tools>.c3531-module__jbLzUW__bellSlot{display:none!important}
+ #header .z99cf-module__,#header .z99cf-module__>.z74f4-module__,
+ #header .sluurm-search-trigger{flex-basis:32px!important;width:32px!important;
+   min-width:32px!important;height:36px!important}
+ #header .z99cf-module__ .zc8e1-module__{width:32px!important;height:36px!important}
+ #header .sluurm-tools .sluurm-profile-wrap,
+ #header .sluurm-tools .sluurm-profile-wrap>.icon-btn{flex-basis:34px!important;
+   width:34px!important;min-width:34px!important;height:36px!important}
+ #header .sluurm-search-panel{top:68px!important;right:8px!important}
+}
+@media(max-width:350px){
+ #header>.ccb9e-module__45KE7q__links{gap:0!important}
+ #header .ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__link.ccb9e-module__45KE7q__link,
+ #header .ccb9e-module__45KE7q__linkOn.ccb9e-module__45KE7q__linkOn{
+   flex-basis:28px!important;width:28px!important;min-width:28px!important;max-width:28px!important}
+}
+</style>
+</body>
 </html>
