@@ -1151,11 +1151,31 @@ async function proxyHttp(req, res) {
     headers.referer = target.origin + '/';
   }
 
+function serializeParsedProxyBody(req) {
+  const contentType = String(req.headers['content-type'] || '').split(';', 1)[0].trim().toLowerCase();
+  if (contentType === 'application/x-www-form-urlencoded') {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(req.body || {})) {
+      const values = Array.isArray(value) ? value : [value];
+      for (const item of values) {
+        if (item === undefined || item === null) continue;
+        params.append(key, typeof item === 'object' ? JSON.stringify(item) : String(item));
+      }
+    }
+    return Buffer.from(params.toString());
+  }
+  if (contentType === 'application/json' || contentType.endsWith('+json')) {
+    return Buffer.from(JSON.stringify(req.body));
+  }
+  if (Buffer.isBuffer(req.body)) return req.body;
+  return Buffer.from(String(req.body));
+}
+
   try {
     let body;
     if (!['GET', 'HEAD'].includes(req.method)) {
       if (req.body !== undefined) {
-        body = Buffer.from(JSON.stringify(req.body));
+        body = serializeParsedProxyBody(req);
       } else {
         const chunks = [];
         for await (const chunk of req) chunks.push(chunk);
