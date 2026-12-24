@@ -54,8 +54,13 @@ async function resolvePublicAddresses(hostname) {
   const cached = publicDnsCache.get(host);
   if (cached && cached.expiresAt > now) return cached.promise;
   const pending = dns.promises.lookup(host, { all: true, verbatim: true }).then(addresses => {
-    if (!addresses.length || addresses.some(item => !isPublicAddress(item.address))) throw new Error("Proxy destination resolves to a non-public address.");
-    return addresses;
+    // Some public sites publish mixed A/AAAA answers, including unusable or
+    // non-global records. Filter those records rather than rejecting the
+    // entire hostname; safeLookup can only connect to the public addresses
+    // retained here, so private destinations remain unreachable.
+    const publicAddresses = addresses.filter(item => isPublicAddress(item.address));
+    if (!publicAddresses.length) throw new Error("Proxy destination has no publicly reachable address.");
+    return publicAddresses;
   }).catch(error => {
     const current = publicDnsCache.get(host);
     if (current && current.promise === pending) publicDnsCache.delete(host);
