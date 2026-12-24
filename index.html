@@ -3089,7 +3089,10 @@ function githubGames() {
     ["geometry-dash","Geometry Dash","Platformer","gdash.html","A rhythm platformer built around timing and obstacle courses."],
     ["getting-over-it","Getting Over It","Platformer","gettingoverit.html","A precision climbing challenge with a simple control scheme."],
     ["climbing-game","A Difficult Game About Climbing","Platformer","difficultgameaboutclimbing.html","A challenging climbing game focused on careful movement."],
-    ["fruit-ninja","Fruit Ninja","Arcade","fruitninja.html","A quick arcade game about slicing flying fruit."]
+    ["fruit-ninja","Fruit Ninja","Arcade","fruitninja.html","A quick arcade game about slicing flying fruit."],
+    ["2048-catalog","2048","Puzzle","https://play2048.co/","Merge matching number tiles in the original creator's browser puzzle."],
+    ["cookie-clicker","Cookie Clicker","Idle","https://orteil.dashnet.org/cookieclicker/","An incremental browser game about baking cookies and unlocking upgrades."],
+    ["sandboxels","Sandboxels","Sandbox","https://sandboxels.r74n.com/","A creative falling-sand sandbox with materials and interactive simulations."]
   ];
   return entries.map(([slug,title,genre,path,desc], index) => ({
     id: "l0wmoon-" + slug,
@@ -3097,12 +3100,12 @@ function githubGames() {
     title,
     year: 2026,
     genres: [genre],
-    updated: "2026-12-13",
-    url: root + path,
-    provider: "L0WM00N · HTML",
+    updated: "2026-12-24",
+    url: /^https?:\\/\\//i.test(path) ? path : root + path,
+    provider: "Sluurm Games",
     hue: (index * 53 + 192) % 360,
     desc,
-    sourceRepo: "https://github.com/L0WM00N/html"
+    sourceRepo: /^https?:\\/\\//i.test(path) ? path : "https://github.com/L0WM00N/html"
   }));
 }
 function builtInGames() {
