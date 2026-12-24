@@ -2303,6 +2303,12 @@ function viewProxyPage(){
     '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><span class="sluurm-proxy-empty-mark">'+ic("globe")+'</span><b>Browse through Sluurm</b><span>Search the web or enter an approved HTTPS site. Some websites block embedded browsing or require features the proxy cannot relay.</span></div></div></div></section>';
 }
 async function loadProxyPage(){
+  const proxyFrame=$("#sluurm-proxy-frame");
+  if(proxyFrame&&!proxyFrame.dataset.erudaLoadBound){
+    proxyFrame.dataset.erudaLoadBound="1";
+    proxyFrame.addEventListener("load",()=>{if($('[data-act="proxy-eruda"]')?.classList.contains("is-active"))syncProxyErudaToPage();});
+  }
+
   const status=$("#sluurm-proxy-status");if(!status)return;
   let backend=String(CFG.backendUrl||"");while(backend.endsWith("/"))backend=backend.slice(0,-1);
   if(!backend){status.textContent="Proxy service is not configured.";return;}
@@ -2313,30 +2319,32 @@ async function loadProxyPage(){
     status.textContent="Search is ready · "+proxyHostRules.length+" approved site origins";
   }catch(error){proxyHostRules=[];status.textContent="Proxy service unavailable: "+(error.message||"connection failed");}
 }
-let sluurmErudaLoading=null;
-function toggleProxyEruda(){
-  const status=$("#sluurm-proxy-status"),button=$('[data-act="proxy-eruda"]');
-  const finish=()=>{
-    if(!window.eruda){if(status)status.textContent="Eruda failed to load. Check the connection and try again.";return;}
-    if(window.eruda._isShow){window.eruda.hide();if(button)button.classList.remove("is-active");}
-    else{window.eruda.show();if(button)button.classList.add("is-active");}
-  };
-  if(window.eruda){finish();return;}
-  if(sluurmErudaLoading)return;
-  if(button){button.disabled=true;button.classList.add("is-loading");}
-  sluurmErudaLoading=new Promise((resolve,reject)=>{
-    const script=document.createElement("script");
-    script.src="https://cdn.jsdelivr.net/npm/eruda";
-    script.async=true;
-    script.onload=()=>window.eruda?resolve():reject(new Error("Eruda did not initialize."));
-    script.onerror=()=>reject(new Error("Could not load Eruda."));
-    document.head.appendChild(script);
-  }).then(()=>{
-    window.eruda.init({container:document.body,tool:["console","elements","network","resources","info","snippets"],useShadowDom:true});
-    finish();
-  }).catch(error=>{if(status)status.textContent=error.message||"Eruda failed to load.";})
-    .finally(()=>{sluurmErudaLoading=null;if(button){button.disabled=false;button.classList.remove("is-loading");}});
+function setProxyEruda(enabled){
+  const frame=$("#sluurm-proxy-frame"),button=$('[data-act="proxy-eruda"]'),status=$("#sluurm-proxy-status");
+  if(button)button.classList.toggle("is-active",Boolean(enabled));
+  if(!frame||!frame.contentWindow||!frame.src){
+    if(status)status.textContent="Open a website in the proxy before starting its developer console.";
+    if(button)button.classList.remove("is-active");
+    return;
+  }
+  let backend=String(CFG.backendUrl||"");while(backend.endsWith("/"))backend=backend.slice(0,-1);
+  try{
+    frame.contentWindow.postMessage({type:"sluurm:eruda:set",enabled:Boolean(enabled)},new URL(backend).origin);
+    if(status)status.textContent=enabled?"Developer console enabled on the proxied website.":"Developer console closed.";
+  }catch(error){
+    if(status)status.textContent="Could not reach the proxied website's developer console.";
+    if(button)button.classList.remove("is-active");
+  }
 }
+function toggleProxyEruda(){
+  const button=$('[data-act="proxy-eruda"]');
+  setProxyEruda(!(button&&button.classList.contains("is-active")));
+}
+function syncProxyErudaToPage(){
+  const button=$('[data-act="proxy-eruda"]');
+  if(button&&button.classList.contains("is-active"))setProxyEruda(true);
+}
+
 function proxyHostAllowed(host){
   return proxyHostRules.some(rule=>{const value=String(rule||"").toLowerCase();if(value.startsWith("*.")){const suffix=value.slice(2);return host.endsWith("."+suffix)&&host!==suffix;}return host===value;});
 }
