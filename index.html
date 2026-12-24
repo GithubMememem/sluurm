@@ -2297,10 +2297,10 @@ function handleVidariumMessage(event){
 
 let proxyHostRules=[];
 function viewProxyPage(){
-  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><span class="account-kicker">SLUURM TOOLS</span><h1>Proxy</h1><p>Open a search or a site available through the Sluurm proxy.</p></div></header>'+
+  return '<section class="page sluurm-proxy-page"><header class="page-head"><div><span class="account-kicker">SLUURM TOOLS</span><h1>Proxy</h1><p>Search the web or browse any public HTTPS website through Sluurm.</p></div></header>'+
     '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><label class="sluurm-proxy-address">'+ic("search")+'<input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter a site…" aria-label="Search or website address"></label><button type="button" class="btn btn-light" data-act="proxy-search">Go</button><button type="button" class="btn btn-glass sluurm-proxy-reload" data-act="proxy-reload" aria-label="Reload" title="Reload">'+ic("refresh")+'</button><button type="button" class="btn btn-glass sluurm-proxy-eruda" data-act="proxy-eruda" aria-label="Open Eruda developer console" title="Open Eruda developer console">'+ic("code")+'<span>Console</span></button></div>'+
     '<div class="sluurm-proxy-meta"><span class="sluurm-proxy-status-dot"></span><span id="sluurm-proxy-status" role="status">Connecting to proxy…</span></div>'+
-    '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><span class="sluurm-proxy-empty-mark">'+ic("globe")+'</span><b>Browse through Sluurm</b><span>Search the web or enter an approved HTTPS site. Some websites block embedded browsing or require features the proxy cannot relay.</span></div></div></div></section>';
+    '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><span class="sluurm-proxy-empty-mark">'+ic("globe")+'</span><b>Browse through Sluurm</b><span>Search the web or enter any public HTTPS website. Some websites block embedded browsing or require features the proxy cannot relay.</span></div></div></div></section>';
 }
 async function loadProxyPage(){
   const proxyFrame=$("#sluurm-proxy-frame");
@@ -2316,7 +2316,7 @@ async function loadProxyPage(){
     const response=await fetch(backend+"/api/proxy-hosts",{cache:"no-store",headers:{accept:"application/json"}});
     if(!response.ok)throw new Error("Proxy service returned "+response.status);
     const data=await response.json();proxyHostRules=Array.isArray(data.hosts)?data.hosts.map(x=>String(x).toLowerCase()):[];
-    status.textContent="Search is ready · "+proxyHostRules.length+" approved site origins";
+    status.textContent="Proxy ready · any public HTTPS website";
   }catch(error){proxyHostRules=[];status.textContent="Proxy service unavailable: "+(error.message||"connection failed");}
 }
 function setProxyEruda(enabled){
@@ -2360,7 +2360,7 @@ function openProxySearch(){
     if(/^https?:\/\//i.test(value)||/^[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(value)){
       target=new URL(value.includes("://")?value:"https://"+value);
       if(target.protocol!=="https:"||target.username||target.password||(target.port&&target.port!=="443"))throw new Error("Only public HTTPS sites are supported.");
-      if(!proxyHostAllowed(target.hostname.toLowerCase()))throw new Error("This site is not enabled in Sluurm's proxy allowlist.");
+      // No site allowlist: the backend accepts public HTTPS destinations.
     }else{
       target=new URL("https://www.google.com/search?q="+encodeURIComponent(value));
     }
