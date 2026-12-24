@@ -100,74 +100,21 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
-// Destination permissions are configuration, never inferred from base64url input.
-// Exact hostnames and narrowly scoped "*.owned-domain.example" rules are accepted.
-function isValidProxyHostRule(value) {
-  const host = value.startsWith('*.') ? value.slice(2) : value;
-  return host.length <= 253 &&
-    /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host);
-}
-// Sluurm's catalog includes self-contained app builds hosted on GitHub's
-// public raw-content CDN. Allow that static source host by default so these
-// bundled apps work on a fresh deployment; all other origins remain explicitly
-// configured by the operator.
-const BUILTIN_APP_HOSTS = ['raw.githubusercontent.com'];
-const allowedHosts = new Set(
-  [...BUILTIN_APP_HOSTS, ...(process.env.PROXY_ALLOWED_HOSTS || '').split(',')]
-    .map(value => value.trim().toLowerCase())
-    .filter(value => value && isValidProxyHostRule(value))
-);
-
-// A bare domain is accepted only when its exact www-host is already approved.
-// This handles common canonical redirects without opening arbitrary domains or
-// adding wildcard subdomain access.
-function matchesAllowedProxyHost(host, rule) {
-  if (rule.startsWith('*.')) {
-    const suffix = rule.slice(1);
-    return host.endsWith(suffix) && host !== rule.slice(2);
-  }
-  return host === rule;
-}
+// Sluurm proxies any publicly reachable HTTPS destination on port 443.
+// DNS resolution is revalidated by assertPublicProxyHost/safeLookup before
+// connecting, so removing the site allowlist does not expose private networks.
 function canonicalProxyHost(value) {
   const host = String(value || '').trim().toLowerCase();
-  if ([...allowedHosts].some(rule => matchesAllowedProxyHost(host, rule))) return host;
-  const wwwHost = 'www.' + host;
-  if ([...allowedHosts].some(rule => matchesAllowedProxyHost(wwwHost, rule))) return wwwHost;
-  return null;
+  if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return null;
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(host) && !net.isIP(host)) return null;
+  return host;
 }
-function parseAllowedOriginRule(value) {
-  const raw = String(value || '').trim().toLowerCase();
-  const match = /^(https?):\/\/(\*\.)?([a-z0-9.-]+)(?::(\d{1,5}))?$/.exec(raw);
-  if (!match) return null;
-  const protocol = match[1] + ':';
-  const hostname = match[3];
-  if (!hostname || hostname.startsWith('.') || hostname.endsWith('.') || hostname.includes('..')) return null;
-  const port = Number(match[4] || (protocol === 'https:' ? 443 : 80));
-  // This router currently maps encoded targets to HTTPS :443 origins only.
-  if (protocol !== 'https:' || port !== 443) return null;
-  return { protocol, wildcard: Boolean(match[2]), hostname, port, source: raw };
-}
-const allowedOriginRules = (process.env.PROXY_ALLOWED_ORIGINS || '')
-  .split(',')
-  .map(parseAllowedOriginRule)
-  .filter(Boolean);
-
 function isAllowedProxyOrigin(target) {
-  if (!(target instanceof URL) || target.protocol !== 'https:') return false;
-  const targetPort = Number(target.port || 443);
-  if (targetPort !== 443) return false;
-  // Retain compatibility with explicitly listed legacy hosts.
-  if (canonicalProxyHost(target.hostname)) return true;
-  return allowedOriginRules.some(rule => {
-    if (target.protocol !== rule.protocol || targetPort !== rule.port) return false;
-    if (!rule.wildcard) return target.hostname.toLowerCase() === rule.hostname;
-    return target.hostname.toLowerCase().endsWith('.' + rule.hostname) &&
-      target.hostname.toLowerCase() !== rule.hostname;
-  });
+  return target instanceof URL && target.protocol === 'https:' &&
+    Number(target.port || 443) === 443 && Boolean(canonicalProxyHost(target.hostname));
 }
 function isAllowedProxyHostname(hostname) {
-  try { return isAllowedProxyOrigin(new URL('https://' + String(hostname || '').toLowerCase())); }
-  catch { return false; }
+  return Boolean(canonicalProxyHost(hostname));
 }
 function encodeProxyTarget(target) {
   const url = target instanceof URL ? target.href : new URL(String(target)).href;
@@ -191,16 +138,9 @@ function decodeProxyTarget(token) {
   return target;
 }
 function publicProxyHostList() {
-  const result = new Set(allowedHosts);
-  for (const host of allowedHosts) {
-    if (host.startsWith('www.')) result.add(host.slice(4));
-  }
-  // Expose configured origin rules to the launcher so permitted dynamic
-  // subdomains can be entered without adding every hostname separately.
-  for (const rule of allowedOriginRules) {
-    result.add((rule.wildcard ? '*.' : '') + rule.hostname);
-  }
-  return [...result].sort();
+  // Kept for compatibility with older clients; proxy access is no longer
+  // controlled by a configured host list.
+  return [];
 }
 
 const CATALOG_SOURCE = process.env.CATALOG_SOURCE ||
@@ -1160,9 +1100,9 @@ async function proxyHttp(req, res) {
   const legacyHost = canonicalProxyHost(requestedHost);
   const host = encodedTarget ? encodedTarget.hostname.toLowerCase() :
     (legacyHost || (isAllowedProxyHostname(requestedHost) ? requestedHost : null));
-  if (!host) return res.status(403).type('text').send('This origin is not enabled. Add its exact HTTPS origin or a narrowly scoped subdomain rule to PROXY_ALLOWED_ORIGINS.');
+  if (!host) return res.status(400).type('text').send('Enter a valid public HTTPS hostname.');
   if (encodedTarget && !isAllowedProxyOrigin(encodedTarget)) {
-    return res.status(403).type('text').send('The encoded target origin is not authorized.');
+    return res.status(400).type('text').send('Only public HTTPS destinations on port 443 are supported.');
   }
   if (!await assertPublicProxyHost(host)) return res.status(403).type('text').send('This address is not a publicly reachable HTTPS website.');
   // The launcher embeds proxied documents cross-origin; remove Helmet/upstream frame blockers only on this route.
@@ -1321,7 +1261,7 @@ proxy.on('error', (error, req, res) => {
 });
 
 // Encoded full-target route. The hostname in the path is checked against the
-// decoded URL, and the decoded origin must match PROXY_ALLOWED_ORIGINS.
+// decoded URL, which must be a public HTTPS destination on port 443.
 app.use('/proxy/:host/~/:encodedTarget', (req, res) => {
   try {
     const target = decodeProxyTarget(req.params.encodedTarget);
@@ -1330,7 +1270,7 @@ app.use('/proxy/:host/~/:encodedTarget', (req, res) => {
       return res.status(400).type('text').send('Encoded target hostname does not match its route.');
     }
     if (!isAllowedProxyOrigin(target)) {
-      return res.status(403).type('text').send('The encoded target origin is not authorized.');
+      return res.status(400).type('text').send('Only public HTTPS destinations on port 443 are supported.');
     }
     req.proxyTarget = target;
     return proxyHttp(req, res);
