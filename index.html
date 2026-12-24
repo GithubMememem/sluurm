@@ -3101,11 +3101,11 @@ function githubGames() {
     year: 2026,
     genres: [genre],
     updated: "2026-12-24",
-    url: /^https?:\\/\\//i.test(path) ? path : root + path,
+    url: path.startsWith("http://") || path.startsWith("https://") ? path : root + path,
     provider: "Sluurm Games",
     hue: (index * 53 + 192) % 360,
     desc,
-    sourceRepo: /^https?:\\/\\//i.test(path) ? path : "https://github.com/L0WM00N/html"
+    sourceRepo: path.startsWith("http://") || path.startsWith("https://") ? path : "https://github.com/L0WM00N/html"
   }));
 }
 function builtInGames() {
