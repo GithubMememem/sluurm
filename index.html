@@ -2423,7 +2423,7 @@ function setHero(i) {
   if (parse().name === "home" && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && copies.length > 1) {
     state.heroTimer = window.setTimeout(() => {
       if (parse().name === "home" && !document.hidden) setHero(state.hero + 1);
-    }, 6500);
+    }, 12000);
   }
 }
 function updateArrows(sc) {
