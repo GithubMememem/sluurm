@@ -700,3 +700,82 @@ body{background:
   #view .cc60c-module__3gaoCG__main{gap:19px!important}
   #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{gap:11px!important}
 }
+
+
+/* Vivarium PlainSearch recreation: full-screen search sheet, large top field and live results. */
+body.sluurm-search-open{overflow:hidden!important}
+#sluurm-search-panel.sluurm-search-panel{
+  position:fixed!important;inset:0!important;z-index:10000!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;background:var(--bg,#080808)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+}
+#sluurm-search-panel[hidden]{display:none!important}
+#sluurm-search-panel .sluurm-search-top{
+  position:sticky!important;top:0!important;z-index:5!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+  flex:0 0 104px!important;height:104px!important;min-height:104px!important;
+  padding:0 clamp(20px,4vw,64px)!important;background:var(--bg,#080808)!important;
+}
+#sluurm-search-panel .sluurm-search-field{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;height:64px!important;min-height:64px!important;
+  padding:0 10px 0 22px!important;border:0!important;border-radius:12px!important;
+  background:rgba(255,255,255,.065)!important;cursor:text!important;transition:background .16s ease!important;
+}
+#sluurm-search-panel .sluurm-search-field:focus-within{background:rgba(255,255,255,.105)!important}
+#sluurm-search-panel .sluurm-search-field>svg{
+  display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;color:rgba(255,255,255,.56)!important;
+}
+#sluurm-search-panel .sluurm-search-field input.s-in{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;color:var(--text,#fff)!important;
+  font:600 clamp(18px,2.1vw,25px)/1.25 Geist,Arial,sans-serif!important;letter-spacing:-.01em!important;
+}
+#sluurm-search-panel .sluurm-search-field input.s-in::placeholder{color:rgba(255,255,255,.48)!important;font-weight:500!important;opacity:1!important}
+#sluurm-search-panel .sluurm-search-field input.s-in::-webkit-search-cancel-button{display:none!important}
+#sluurm-search-panel .sluurm-search-close{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;
+  color:rgba(255,255,255,.9)!important;transition:background .16s ease!important;
+}
+#sluurm-search-panel .sluurm-search-close:hover{background:rgba(255,255,255,.09)!important}
+#sluurm-search-panel .sluurm-search-close svg{width:20px!important;height:20px!important}
+#sluurm-search-panel>.s-res{
+  position:static!important;inset:auto!important;display:block!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;
+  padding:8px clamp(20px,4vw,64px) 72px!important;overflow:auto!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#sluurm-search-panel>.s-res[hidden]{display:none!important}
+#sluurm-search-panel .s-suggest-heading{
+  padding:12px 12px 8px!important;color:rgba(255,255,255,.48)!important;
+  font:550 11px/1.3 Geist,Arial,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;
+}
+#sluurm-search-panel .s-item{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  flex:0 0 auto!important;width:100%!important;max-width:none!important;min-width:0!important;
+  min-height:76px!important;margin:0!important;padding:8px 12px!important;
+  border:0!important;border-radius:10px!important;background:transparent!important;
+  color:var(--text,#fff)!important;text-decoration:none!important;
+}
+#sluurm-search-panel .s-item:hover{background:rgba(255,255,255,.065)!important}
+#sluurm-search-panel .s-item>.s-thumb{
+  display:block!important;flex:0 0 48px!important;width:48px!important;height:64px!important;
+  overflow:hidden!important;border-radius:6px!important;background:rgba(255,255,255,.06)!important;
+}
+#sluurm-search-panel .s-item>.s-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#sluurm-search-panel .s-item>span:not(.s-thumb){display:block!important;flex:1 1 auto!important;min-width:0!important}
+#sluurm-search-panel .s-item b{display:block!important;color:rgba(255,255,255,.94)!important;font:550 14px/1.35 Geist,Arial,sans-serif!important}
+#sluurm-search-panel .s-item small{display:block!important;margin-top:4px!important;color:rgba(255,255,255,.5)!important;font:400 11px/1.3 Geist,Arial,sans-serif!important}
+#sluurm-search-panel .s-search-loading,#sluurm-search-panel .s-none{padding:14px 12px!important;color:rgba(255,255,255,.5)!important;font:400 12px/1.5 Geist,Arial,sans-serif!important}
+@media(max-width:768px){
+  #sluurm-search-panel .sluurm-search-top{flex-basis:68px!important;height:68px!important;min-height:68px!important;gap:4px!important;padding:0 16px!important}
+  #sluurm-search-panel .sluurm-search-field{height:48px!important;min-height:48px!important;gap:10px!important;padding:0 4px 0 14px!important}
+  #sluurm-search-panel .sluurm-search-field input.s-in{font-size:18px!important}
+  #sluurm-search-panel .sluurm-search-close{width:40px!important;height:40px!important;flex-basis:40px!important}
+  #sluurm-search-panel>.s-res{padding:8px 16px calc(40px + env(safe-area-inset-bottom))!important}
+}
