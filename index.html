@@ -3118,6 +3118,47 @@ function githubGames() {
     sourceRepo: path.startsWith("http://") || path.startsWith("https://") ? path : "https://github.com/L0WM00N/html"
   }));
 }
+function wasmRipGames() {
+  // Catalogue metadata and launch URLs supplied in the user's extracted wasm.rip list.
+  // Game binaries remain hosted by their respective port publishers.
+  const entries = [
+    ["baldis-birthday-bash","Baldi's Basics Birthday Bash","Puzzle","https://wasm.rip/files/birthdaybash/index.html","https://wasm.rip/img/bdaybash.png","A school-themed puzzle and escape game."],
+    ["boil-noodles-at-night","Boil Noodles at Night","Adventure","https://wasm.rip/files/boilnoodles/index.html","https://wasm.rip/img/noodle.png","A short late-night cooking adventure."],
+    ["cheese-rolling","Cheese Rolling","Arcade","https://wasm.rip/files/cheese-rolling/index.html","https://wasm.rip/img/cheeserolling.png","A downhill cheese-rolling arcade game."],
+    ["one-shot-wme","One Shot: World Machine Edition","Adventure","https://wasm.rip/files/oneshot-wme/index.html","https://wasm.rip/img/oneshot.jpg","A puzzle adventure about a world machine."],
+    ["stardew-valley-wasm","Stardew Valley","Simulation","https://wasm.rip/files/stardewvalley/index.html","https://wasm.rip/img/star.jpg","A farming and community simulation."],
+    ["fez","Fez","Puzzle","https://wasm.rip/files/FEZ/fez.html","https://wasm.rip/img/FEZ.png","A perspective-shifting platform puzzle."],
+    ["beatblock","Beatblock","Rhythm","https://wasm.rip/files/beatblock/index.html","https://wasm.rip/img/beatblock.jpg","A music-driven rhythm game."],
+    ["while-true-learn","While True: Learn()","Educational","https://wasm.rip/files/wtl/index.html","https://wasm.rip/img/wtl.png","A programming and machine-learning puzzle game."],
+    ["dude-stop","Dude, Stop","Puzzle","https://wasm.rip/files/dudestop/index.html","https://wasm.rip/img/dudestop.webp","A playful puzzle game about breaking game rules."],
+    ["kerbal-space-program","Kerbal Space Program","Simulation","https://ksp.ishotupa.school/","https://wasm.rip/img/ksp.jpg","A spaceflight and engineering simulation."],
+    ["hill-climb-racing","Hill Climb Racing","Racing","https://wasm.rip/files/hcr/index.html","https://wasm.rip/img/hcr.png","A physics-based driving game."],
+    ["toasterball","Toasterball","Sports","https://wasm.rip/files/toasterball/index.html","https://wasm.rip/img/toasterball.png","A physics-based two-player sports game."],
+    ["superflight-wasm","Superflight","Arcade","https://wasm.rip/files/superflight/index.html","https://wasm.rip/img/superflight.png","A wingsuit-style gliding game."],
+    ["how-to-fish","How To Fish","Simulation","https://wasm.rip/files/HowToFish/HowToFish.html","https://wasm.rip/img/fish.png","A casual fishing game."],
+    ["horsey-game","Horsey Game","Sports","https://woahhcrackers.github.io/HorseyGameWeb/","https://wasm.rip/img/horsey.jpg","A horse-riding browser game."],
+    ["there-is-no-game-wd","There Is No Game: Wrong Dimension","Puzzle","https://wasm.rip/files/ting-wd/index.html","https://wasm.rip/img/ting-wd.jpg","A comedic point-and-click puzzle adventure."],
+    ["papers-please","Papers, Please","Simulation","https://wasm.rip/files/papersplease/index.html","https://wasm.rip/img/papersplease.jpg","A document-inspection and decision-making simulation."],
+    ["meccha-chameleon","Meccha Chameleon","Platformer","https://wasm.rip/files/meccha-chameleon/index.html","https://wasm.rip/img/meccha-chameleon.webp","A colorful platform game."],
+    ["stanley-parable-ultra","The Stanley Parable: Ultra Deluxe","Adventure","https://wasm.rip/files/stanley/index.html","https://wasm.rip/img/stanley.jpg","A branching narrative exploration game."],
+    ["rocket-league-wasm","Rocket League","Sports","https://wasm.rip/files/rocketleague/index.html","https://wasm.rip/img/rocketleague.jpg","A car-based soccer game."]
+  ];
+  return entries.map(([slug,title,genre,url,cover,desc], index) => ({
+    id: "wasmrip-" + slug,
+    type: "game",
+    title,
+    year: 2026,
+    genres: [genre],
+    updated: "2026-12-24",
+    url,
+    cover,
+    backdrop: cover,
+    provider: "WASM Ports",
+    hue: (index * 47 + 205) % 360,
+    desc,
+    sourceRepo: "https://wasm.rip/"
+  }));
+}
 function builtInGames() {
   const base = new URL("./games/", window.location.href).href;
   const local = [
@@ -3125,7 +3166,7 @@ function builtInGames() {
     { id: "sluurm-snake", type: "game", title: "Snake", year: 2026, genres: ["Arcade"], updated: "2026-12-12", url: base + "snake.html", provider: "Sluurm Arcade", hue: 145, desc: "Guide the snake, collect dots and try to beat your high score." },
     { id: "sluurm-2048", type: "game", title: "Sluurm 2048", year: 2026, genres: ["Puzzle"], updated: "2026-12-12", url: base + "2048.html", provider: "Sluurm Arcade", hue: 42, desc: "Sluurm's own 2048 puzzle. Slide matching number tiles together and work your way up to 2048." }
   ];
-  return local.concat(githubGames());
+  return local.concat(githubGames(), wasmRipGames());
 }
 function builtInApps() {
   const base = "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/";
