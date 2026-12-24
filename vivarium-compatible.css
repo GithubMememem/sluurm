@@ -461,3 +461,6 @@ body{background:
 #header .sluurm-search-panel .s-thumb-fallback{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;color:rgba(255,255,255,.45)!important}
 #header .sluurm-search-panel .s-search-loading{padding:12px 10px!important;color:rgba(255,255,255,.45)!important;font-size:11px!important}
 @media(max-width:760px){#header .sluurm-vivarium-search{flex:0 1 180px!important;width:180px!important;min-width:140px!important}#header .sluurm-search-trigger{gap:8px!important;padding:0 11px!important}}
+
+/* The inherited search trigger reverses its flex row; restore icon-first order. */
+#header .sluurm-search-trigger{flex-direction:row!important}
