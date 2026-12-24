@@ -651,3 +651,52 @@ body{background:
 @media(max-width:760px){
   #header .sluurm-search-panel{right:-48px!important;width:min(350px,calc(100vw - 20px))!important}
 }
+
+
+/* Homepage polish: seamless hero fade, consistent card typography, and tighter shelf rhythm. */
+#view .cc60c-module__3gaoCG__feature{
+  border-bottom:0!important;
+  box-shadow:none!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.82) 88%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.82) 88%,transparent 100%)!important;
+}
+#view .cc60c-module__3gaoCG__feature:before,
+#view .cc60c-module__3gaoCG__feature:after{
+  border:0!important;box-shadow:none!important;
+}
+#view .sluurm-discovery{
+  margin-bottom:12px!important;
+}
+#view .cc60c-module__3gaoCG__main{
+  display:flex!important;flex-direction:column!important;
+  gap:22px!important;padding-top:12px!important;
+}
+#view .cc60c-module__3gaoCG__row{
+  margin:0!important;padding:0!important;
+}
+#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{
+  gap:14px!important;padding-top:3px!important;padding-bottom:8px!important;
+}
+#view .cc60c-module__3gaoCG__tile,
+#view .cc60c-module__3gaoCG__tile *,
+#view .cc60c-module__3gaoCG__row,
+#view .cc60c-module__3gaoCG__row *{
+  font-family:"Geist",Arial,sans-serif!important;
+  font-synthesis:none!important;
+}
+#view .sluurm-discovery-heading{margin-bottom:9px!important}
+#view .sluurm-discovery-heading h2{
+  font:600 19px/1.25 "Geist",Arial,sans-serif!important;
+  letter-spacing:-.035em!important;
+}
+#header .sluurm-search-trigger>.zc8e1-module__{
+  flex:0 0 60px!important;width:60px!important;
+}
+#header .sluurm-search-glyph{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+}
+@media(max-width:760px){
+  #view .cc60c-module__3gaoCG__main{gap:19px!important}
+  #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{gap:11px!important}
+}
