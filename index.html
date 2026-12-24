@@ -493,6 +493,13 @@ body.sluurm-watch-fullscreen #view{height:100dvh;min-height:100dvh;overflow:auto
 .sluurm-proxy-empty b{font-size:16px;font-weight:600}
 .sluurm-proxy-empty span{max-width:440px;color:#ffffff78;font-size:12px;line-height:1.6}
 @media(max-width:650px){.sluurm-proxy-toolbar{flex-wrap:wrap}.sluurm-proxy-toolbar input{flex-basis:100%}.sluurm-proxy-stage{height:65dvh;min-height:280px}.watch-player-fullscreen .watch-player-wrap.player-size-small{width:100%;height:65%;}}
+
+.sluurm-proxy-eruda{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.sluurm-proxy-eruda svg{width:15px;height:15px}
+.sluurm-proxy-eruda span{font-size:11px;font-weight:600}
+.sluurm-proxy-eruda.is-active{border-color:#ffffff55;background:#ffffff1b;color:#fff}
+.sluurm-proxy-eruda:disabled{opacity:.55;cursor:wait}
+@media(max-width:650px){.sluurm-proxy-eruda span{display:none}.sluurm-proxy-eruda{min-width:40px;padding:0 10px!important}}
 </style>
 
 <style id="sluurm-dec23-visual-repair">
@@ -2291,7 +2298,7 @@ function handleVidariumMessage(event){
 let proxyHostRules=[];
 function viewProxyPage(){
   return '<section class="page sluurm-proxy-page"><header class="page-head"><div><span class="account-kicker">SLUURM TOOLS</span><h1>Proxy</h1><p>Open a search or a site available through the Sluurm proxy.</p></div></header>'+
-    '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><label class="sluurm-proxy-address">'+ic("search")+'<input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter a site…" aria-label="Search or website address"></label><button type="button" class="btn btn-light" data-act="proxy-search">Go</button><button type="button" class="btn btn-glass sluurm-proxy-reload" data-act="proxy-reload" aria-label="Reload" title="Reload">'+ic("refresh")+'</button></div>'+
+    '<div class="sluurm-proxy-browser"><div class="sluurm-proxy-toolbar"><label class="sluurm-proxy-address">'+ic("search")+'<input id="sluurm-proxy-query" type="text" autocomplete="off" spellcheck="false" placeholder="Search the web or enter a site…" aria-label="Search or website address"></label><button type="button" class="btn btn-light" data-act="proxy-search">Go</button><button type="button" class="btn btn-glass sluurm-proxy-reload" data-act="proxy-reload" aria-label="Reload" title="Reload">'+ic("refresh")+'</button><button type="button" class="btn btn-glass sluurm-proxy-eruda" data-act="proxy-eruda" aria-label="Open Eruda developer console" title="Open Eruda developer console">'+ic("code")+'<span>Console</span></button></div>'+
     '<div class="sluurm-proxy-meta"><span class="sluurm-proxy-status-dot"></span><span id="sluurm-proxy-status" role="status">Connecting to proxy…</span></div>'+
     '<div class="sluurm-proxy-stage"><iframe id="sluurm-proxy-frame" title="Proxy search results" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe><div class="sluurm-proxy-empty" id="sluurm-proxy-empty"><span class="sluurm-proxy-empty-mark">'+ic("globe")+'</span><b>Browse through Sluurm</b><span>Search the web or enter an approved HTTPS site. Some websites block embedded browsing or require features the proxy cannot relay.</span></div></div></div></section>';
 }
@@ -2305,6 +2312,30 @@ async function loadProxyPage(){
     const data=await response.json();proxyHostRules=Array.isArray(data.hosts)?data.hosts.map(x=>String(x).toLowerCase()):[];
     status.textContent="Search is ready · "+proxyHostRules.length+" approved site origins";
   }catch(error){proxyHostRules=[];status.textContent="Proxy service unavailable: "+(error.message||"connection failed");}
+}
+let sluurmErudaLoading=null;
+function toggleProxyEruda(){
+  const status=$("#sluurm-proxy-status"),button=$('[data-act="proxy-eruda"]');
+  const finish=()=>{
+    if(!window.eruda){if(status)status.textContent="Eruda failed to load. Check the connection and try again.";return;}
+    if(window.eruda._isShow){window.eruda.hide();if(button)button.classList.remove("is-active");}
+    else{window.eruda.show();if(button)button.classList.add("is-active");}
+  };
+  if(window.eruda){finish();return;}
+  if(sluurmErudaLoading)return;
+  if(button){button.disabled=true;button.classList.add("is-loading");}
+  sluurmErudaLoading=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/eruda";
+    script.async=true;
+    script.onload=()=>window.eruda?resolve():reject(new Error("Eruda did not initialize."));
+    script.onerror=()=>reject(new Error("Could not load Eruda."));
+    document.head.appendChild(script);
+  }).then(()=>{
+    window.eruda.init({container:document.body,tool:["console","elements","network","resources","info","snippets"],useShadowDom:true});
+    finish();
+  }).catch(error=>{if(status)status.textContent=error.message||"Eruda failed to load.";})
+    .finally(()=>{sluurmErudaLoading=null;if(button){button.disabled=false;button.classList.remove("is-loading");}});
 }
 function proxyHostAllowed(host){
   return proxyHostRules.some(rule=>{const value=String(rule||"").toLowerCase();if(value.startsWith("*.")){const suffix=value.slice(2);return host.endsWith("."+suffix)&&host!==suffix;}return host===value;});
@@ -2585,6 +2616,7 @@ function onClick(e) {
     case "watch-player-size": { const wrap=$("#vidarium-player-mount"); if(wrap){wrap.classList.remove("player-size-small","player-size-large");if(t.dataset.size==="small")wrap.classList.add("player-size-small");else wrap.classList.add("player-size-large");} break; }
     case "watch-player-fullscreen": { const wrap=$("#vidarium-player-mount"); if(wrap){if(document.fullscreenElement)document.exitFullscreen?.();else wrap.requestFullscreen?.().catch(()=>{});} break; }
     case "proxy-search": openProxySearch(); break;
+    case "proxy-eruda": toggleProxyEruda(); break;
     case "proxy-reload": { const frame=$("#sluurm-proxy-frame");if(frame&&frame.src)frame.src=frame.src;break; }
     case "watch-retry": loadWatchInfo(t.dataset.id,t.dataset.kind); break;
     case "watch-more": loadMoreWatchCatalog(t.dataset.kind); break;
