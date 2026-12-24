@@ -1045,6 +1045,25 @@ window.addEventListener("message",function(e){
   if(type==="sluurm:history-back"){history.back();return;}
   if(type==="sluurm:history-forward"){history.forward();return;}
   if(type==="sluurm:reload"){location.reload();return;}
+  if(type==="sluurm:eruda:set"){
+    const enabled=Boolean(e.data.enabled);
+    if(!enabled){if(window.eruda&&window.eruda._isShow)window.eruda.hide();return;}
+    if(window.eruda){window.eruda.show();return;}
+    if(window.__sluurmErudaLoading)return;
+    window.__sluurmErudaLoading=true;
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/eruda";
+    script.async=true;
+    script.onload=function(){
+      window.__sluurmErudaLoading=false;
+      if(!window.eruda)return;
+      window.eruda.init({container:document.body,tool:["console","elements","network","resources","info","snippets"],useShadowDom:true});
+      window.eruda.show();
+    };
+    script.onerror=function(){window.__sluurmErudaLoading=false;};
+    (document.head||document.documentElement).appendChild(script);
+    return;
+  }
   if(type!=="sluurm:run-userscripts"||!Array.isArray(e.data.scripts))return;
   e.data.scripts.forEach(function(item){
     if(!item||typeof item.code!=="string"||item.code.length>100000)return;
