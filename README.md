@@ -12,4 +12,4 @@ Sluurm is a standalone HTML launcher deployed to GitHub Pages.
 
 GitHub Actions copies the root `index.html` to the Pages artifact and deploys it.
 
-The Node backend lives in `backend/` and runs on Railway. It needs a persistent volume for SQLite, a private `JWT_SECRET`, the `FRONTEND_ORIGIN` setting, and a `PROXY_ALLOWED_HOSTS` list containing only approved catalog hosts. The curated GitHub game host is explicitly allowlisted in `server.js`.
+The Node backend lives in `backend/` and runs on Railway. It needs a persistent volume for SQLite, a private `JWT_SECRET`, and the `FRONTEND_ORIGIN` setting. The proxy accepts public HTTPS destinations without a site allowlist; private and non-public network addresses remain blocked.
