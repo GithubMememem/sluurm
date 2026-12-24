@@ -7,7 +7,7 @@ Node.js backend for the Sluurm launcher.
 - SQLite-backed signup/login with bcrypt password hashes and signed expiring tokens.
 - Authenticated cross-device profile sync for saved games, followed titles and play history.
 - Catalog endpoint to fetch the configured catalog source server-side.
-- Optional reverse proxy with legacy host rules plus dynamic full-URL routing restricted by `PROXY_ALLOWED_ORIGINS`.
+- Reverse proxy for any publicly reachable HTTPS website on port 443, with navigation and asset rewriting.
 - Basic health endpoint at `/health`.
 
 ## Run locally
@@ -20,7 +20,7 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env` and set `JWT_SECRET` to a random secret of at least 32 characters. Use `PROXY_ALLOWED_HOSTS` for legacy `/proxy/<host>/<path>` routes. Use `PROXY_ALLOWED_ORIGINS` for encoded full-URL routes, with exact origins or narrowly scoped subdomain rules for infrastructure you control. Leave both blank to disable proxying.
+Edit `.env` and set `JWT_SECRET` to a random secret of at least 32 characters. The proxy does not use a site allowlist: any public HTTPS destination on port 443 can be entered.
 
 ```bash
 npm start
@@ -37,16 +37,12 @@ The API listens on `http://localhost:3000`.
 - `PUT /api/account/data` — replace the signed-in user's saved lists, follows and recent plays.
 - `GET /api/catalog-source` — retrieve the configured catalog source.
 - `GET /health` — health check.
-- `/proxy/:host/*` — legacy route for a hostname in `PROXY_ALLOWED_HOSTS`.
-- `/proxy/:host/~/:encodedTarget` — full-URL route; decodes the URL, verifies that its hostname matches the route, and checks the exact HTTPS origin against `PROXY_ALLOWED_ORIGINS`.
+- `/proxy/:host/*` — proxy a public HTTPS hostname and path.
+- `/proxy/:host/~/:encodedTarget` — proxy a full HTTPS URL after verifying that its hostname matches the route.
 
-## Proxy configuration
+## Proxy behavior
 
-For an app hosted at `https://apps.example.com/my-app/`, add `apps.example.com` to `PROXY_ALLOWED_HOSTS` for the legacy route, or add `https://apps.example.com` to `PROXY_ALLOWED_ORIGINS` for the encoded full-URL route.
-
-For unpredictable subdomains belonging to an infrastructure domain you control, a narrowly scoped rule such as `https://*.assets.example.com` is supported. The wildcard matches subdomains only, not the apex domain. Do not add broad shared-hosting suffixes (for example, a wildcard covering every customer's storage bucket). A base64url URL is a transport format, not authorization: the decoded origin must still match a configured rule and resolve only to public addresses. Local, private, loopback and link-local destinations remain blocked.
-
-Do not add domains you do not control or have permission to proxy. Compatibility is not guaranteed for sites that hard-code their original domain, require complex OAuth/cookies, use restrictive CSP, or depend on browser features that cannot run inside the embedded frame.
+The proxy accepts any public HTTPS website on the standard port (443), including external navigation, scripts, stylesheets, images, APIs and WebSocket connections where supported. It rewrites cross-origin links and assets back through Sluurm. Private, loopback, link-local and other non-public IP destinations remain blocked, and DNS is checked again when connecting to reduce DNS-rebinding risks. Some websites may still be incompatible with embedded browsing because of authentication flows, browser restrictions or site-specific behavior.
 
 ## Deployment
 
