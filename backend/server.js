@@ -111,7 +111,7 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
 function canonicalProxyHost(value) {
   const host = String(value || '').trim().toLowerCase();
   if (!host || host.length > 253 || host.includes('@') || host.includes(':') || host.includes('..')) return null;
-  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(host) && !net.isIP(host)) return null;
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(host) && !net.isIP(host)) return null;
   return host;
 }
 function isAllowedProxyOrigin(target) {
