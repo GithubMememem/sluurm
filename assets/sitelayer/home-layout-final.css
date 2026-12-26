@@ -440,3 +440,74 @@ body.sluurm-tv-mode #view .detail-page{
 @media(prefers-reduced-motion:reduce){
   #header .ccb9e-module__45KE7q__link{transition:none!important}
 }
+
+
+/* Profile error state and settings layout: content-led, not centered placeholder cards. */
+#view .public-profile-page .sl-profile-error{
+  width:min(100%,560px)!important;
+  margin:34px auto 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  text-align:left!important;
+}
+#view .public-profile-page .sl-profile-error h1{
+  margin:0 0 8px!important;
+  font-size:clamp(24px,3vw,32px)!important;
+  font-weight:600!important;
+  letter-spacing:-.04em!important;
+}
+#view .public-profile-page .sl-profile-error p{
+  margin:0 0 18px!important;
+  color:rgba(255,255,255,.62)!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+#view .public-profile-page .sl-profile-error .btn{border-radius:8px!important}
+#view .account-page .page-head{margin-bottom:24px!important}
+#view .account-page .profile-edit-panel{
+  width:min(100%,760px)!important;
+  margin:0 auto 0 0!important;
+}
+#view .account-page .account-panel-head{margin-bottom:20px!important}
+#view .account-page .account-panel-head span{display:none!important}
+#view .account-page .account-panel-head h2{
+  margin:0!important;font-size:18px!important;font-weight:600!important;
+  letter-spacing:-.025em!important;
+}
+#view .appearance-layout{
+  width:min(100%,1040px)!important;
+  margin:0 auto!important;
+  grid-template-columns:210px minmax(0,1fr)!important;
+  gap:40px!important;
+}
+#view .appearance-main{min-width:0!important}
+#view .appearance-section{
+  width:100%!important;
+  max-width:680px!important;
+}
+#view .appearance-section-head p{max-width:48ch!important}
+#view .appearance-option{
+  min-height:76px!important;
+  gap:24px!important;
+}
+#view .appearance-option small{
+  max-width:46ch!important;
+  line-height:1.5!important;
+}
+body.sluurm-tv-mode #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{
+  outline-offset:5px!important;
+}
+body.sluurm-tv-mode #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:focus-visible{
+  transform:scale(1.055)!important;
+}
+@media(max-width:760px){
+  #view .appearance-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:20px!important;
+  }
+  #view .appearance-section{max-width:none!important}
+  #view .account-page .profile-edit-panel{margin-inline:auto!important}
+  #view .public-profile-page .sl-profile-error{margin-top:24px!important}
+}
