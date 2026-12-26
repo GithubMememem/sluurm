@@ -1515,7 +1515,7 @@ function notes() { return Follow.get().map((id) => BY_ID[id]).filter(Boolean).so
 function headerHTML(user) {
  const accountLabel=user?(state.accountProfile?.displayName||user):"Guest";
  const profile=state.accountProfile||{username:user||"Guest",displayName:user||"Guest"};
- const accountAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':ic("user");
+ const accountAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<span class="sluurm-avatar-initial" aria-hidden="true">'+esc((profile.displayName||profile.username||"G").slice(0,1).toUpperCase())+'</span>';
  const menuAvatar=profile.avatar?'<img src="'+esc(profile.avatar)+'" alt="">':'<b>'+esc((profile.displayName||profile.username||"G").slice(0,1).toUpperCase())+'</b>';
  return '<a class="ccb9e-module__45KE7q__brand sluurm-brand brand" href="#/" aria-label="Sluurm home"><img class="sluurm-brand-image" src="'+esc(assets().logo||"")+'" alt=""><span>sluurm</span></a>'+
  '<nav class="ccb9e-module__45KE7q__links" aria-label="Main">'+NAV.map(n=>'<a class="ccb9e-module__45KE7q__link" href="'+n[2]+'" data-nav="'+n[0]+'" aria-label="'+n[1]+'" title="'+n[1]+'"><span class="ccb9e-module__45KE7q__linkIcon">'+ic(n[3])+'</span><span class="ccb9e-module__45KE7q__word">'+n[1]+'</span></a>').join("")+
@@ -3535,6 +3535,6 @@ else boot();
   #header .sluurm-tools>.sluurm-pop-wrap{flex-basis:32px!important;width:32px!important;min-width:32px!important}
 }
 </style>
-<link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-ui-constraints-3">
+<link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-profile-tv-appbar">
 </body>
 </html>
