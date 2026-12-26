@@ -511,3 +511,28 @@ body.sluurm-tv-mode #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile
   #view .account-page .profile-edit-panel{margin-inline:auto!important}
   #view .public-profile-page .sl-profile-error{margin-top:24px!important}
 }
+
+
+/* The public-profile route must stay in normal document flow beneath the fixed header. */
+#view .public-profile-page.profile-page{
+  display:block!important;
+  position:relative!important;
+  min-height:calc(100vh - 76px)!important;
+  padding-top:118px!important;
+}
+#view .public-profile-page .public-profile-back{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  margin:0 0 30px!important;
+  padding:0!important;
+}
+#view .public-profile-page .public-profile-back .back{
+  position:static!important;
+  display:inline-flex!important;
+  margin:0!important;
+}
+#view .public-profile-page #public-profile-content{
+  position:relative!important;
+  min-height:0!important;
+}
