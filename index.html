@@ -1556,8 +1556,7 @@ function avatarHTML(profile, className) {
 function viewAccount() {
   const p=state.accountProfile||{username:Auth.user(),displayName:Auth.user(),bio:"",avatar:""};
   return '<section class="page account-page"><div class="page-head"><div><span class="account-kicker">ACCOUNT</span><h1>Profile settings</h1><p class="muted">Update how you appear across Sluurm.</p></div><a class="account-text-link" href="#/profile/'+encodeURIComponent(Auth.user()||"")+'">View public profile ↗</a></div>'+
-  '<div class="sl-account-cover"><span>YOUR SLUURM PROFILE</span><b>@'+esc(Auth.user()||"")+'</b><small>Your public identity across the community.</small></div>'+
-  '<section class="account-panel profile-edit-panel"><div class="account-panel-head"><div><span>YOUR PROFILE</span><h2>Personal details</h2></div></div>'+
+  '<section class="account-panel profile-edit-panel"><div class="account-panel-head"><div><h2>Profile</h2></div></div>'+
   '<div class="profile-edit-top"><div id="profile-avatar-preview">'+avatarHTML(p,"account-avatar")+'</div><div><b>@'+esc(Auth.user()||"")+'</b><p>Choose a picture and display name people will recognize.</p><label class="account-upload" for="profile-picture">Change picture</label><input id="profile-picture" type="file" accept="image/png,image/jpeg,image/webp" hidden><small>PNG, JPEG or WebP · max 5 MB</small></div></div>'+
   '<div class="field"><label for="profile-display-name">Display name</label><input class="input" id="profile-display-name" maxlength="32" value="'+esc(p.displayName||"")+'" placeholder="Display name"></div>'+
   '<div class="field"><label for="profile-bio">Bio</label><textarea class="input account-bio-input" id="profile-bio" maxlength="160" placeholder="A little about you">'+esc(p.bio||"")+'</textarea><small class="account-char-count">Up to 160 characters</small></div>'+
@@ -1645,7 +1644,7 @@ async function loadPublicProfile(username) {
       '<div class="sl-profile-identity-copy"><h1>'+esc(p.displayName||p.username)+'</h1><span class="sl-profile-handle">@'+esc(p.username)+'</span><span class="sl-profile-joined">Joined '+esc(joined)+'</span></div>'+
       '<div class="sl-profile-actions">'+(own?'<a class="btn btn-light" href="#/account">Edit profile</a>':'<button class="btn btn-light" data-act="chat-user-follow" data-username="'+esc(p.username)+'">'+(followed?"Following":"Follow")+'</button>')+'</div>'+
       '</header><div class="sl-profile-content-grid"><section class="sl-profile-about"><h2>About</h2><p>'+esc(p.bio||"No bio yet.")+'</p></section></div>'+followingMarkup+'</section>';
-  }catch(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';}
+  }catch(error){box.classList.remove("public-profile-loading");box.innerHTML='<section class="sl-profile-error" role="status"><h1>Profile unavailable</h1><p>'+esc(error.message||"This profile could not be found.")+'</p><a class="btn btn-glass" href="#/">Back to Sluurm</a></section>';}
 }
 function finishTour() {
   try{localStorage.setItem("sluurm_tour_done_v1","1");}catch{}
