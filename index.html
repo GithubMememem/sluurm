@@ -1563,7 +1563,7 @@ function viewAccount() {
   '<div class="account-save-row"><span id="profile-save-status">Your changes appear on your public profile.</span><button class="btn btn-light" data-act="account-save">Save changes</button></div></section></section>';
 }
 function viewPublicProfile(username) {
-  return '<section class="page public-profile-page profile-page"><div class="public-profile-back"><a class="back" href="#/">← Back to Sluurm</a></div><div id="public-profile-content" class="public-profile-loading"><div class="profile-skeleton"></div><span>Loading profile…</span></div></section>';
+  return '<section class="page public-profile-page profile-page"><div id="public-profile-content" class="public-profile-loading"><div class="profile-skeleton"></div><span>Loading profile…</span></div></section>';
 }
 const TOUR_STEPS = [
   {eyebrow:"01 · START HERE",title:"Start on Home.",body:"Home is your starting point for recently played titles and featured games.",target:"Home",detail:"1. Select Home in the top navigation. 2. Browse the featured title and the rows underneath it.",cta:"Open Home",href:"#/"},
@@ -1878,7 +1878,7 @@ function applyAppearance(){const p=appearancePrefs();document.documentElement.re
 function viewSettingsDisplay(){
  const p=appearancePrefs();
  const option=(name,desc,key)=>'<div class="appearance-option"><span><b>'+name+'</b><small>'+desc+'</small></span><button type="button" class="appearance-switch" data-act="appearance-toggle" data-pref="'+key+'" aria-label="'+name+'" aria-pressed="'+(p[key]?'true':'false')+'"></button></div>';
- return '<section class="appearance-page"><div class="appearance-layout"><aside class="appearance-side"><h2>SETTINGS</h2><a href="#/account">'+ic("user","sm")+' Profile</a><a class="active" href="#/settings">'+ic("sliders","sm")+' Display</a><a href="#/">'+ic("home","sm")+' Home</a></aside><div class="appearance-main"><header class="appearance-heading"><span class="account-kicker">SLUURM / SETTINGS</span><h1>Display</h1><p>Control a few display preferences for Sluurm.</p></header><section class="appearance-section"><div class="appearance-section-head"><div><h2>Display options</h2><p>Adjust small details across Sluurm.</p></div></div>'+option("Seasonal effects","Show the subtle ambient seasonal animation across the site.","seasonal")+option("TV mode","Use larger controls and more space for couch-distance viewing.","tv")+'</section></div></div></section>';
+ return '<section class="appearance-page"><div class="appearance-layout"><aside class="appearance-side"><h2>SETTINGS</h2><a href="#/account">'+ic("user","sm")+' Profile</a><a class="active" href="#/settings">'+ic("sliders","sm")+' Display</a><a href="#/">'+ic("home","sm")+' Home</a></aside><div class="appearance-main"><header class="appearance-heading"><span class="account-kicker">SLUURM / SETTINGS</span><h1>Display</h1><p>Display preferences.</p></header><section class="appearance-section"><div class="appearance-section-head"><div><h2>Display options</h2><p>Adjust small details across Sluurm.</p></div></div>'+option("Seasonal effects","Enable seasonal effects.","seasonal")+option("TV mode","Larger controls and clearer focus for TV navigation.","tv")+'</section></div></div></section>';
 }
 
 function viewSettings(section){
