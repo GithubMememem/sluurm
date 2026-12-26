@@ -1601,7 +1601,7 @@ async function saveAccountProfile() {
       bio:$("#profile-bio")?.value||"",
       avatar:state.profileAvatar||state.accountProfile?.avatar||""
     })});
-    state.accountProfile=result.profile;state.profileLoaded=true;state.headerFor=null;paint(false);
+    state.accountProfile=result.profile;state.profileAvatar=result.profile.avatar||"";state.profileLoaded=true;state.headerFor=null;paint(false);
     toast("Profile saved.");
   } catch(error) { if(status)status.textContent=error.message; }
 }
