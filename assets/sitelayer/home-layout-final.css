@@ -193,3 +193,26 @@
     transition:none!important;
   }
 }
+
+
+/* Keep the search glyph legible against the dark header. A broad legacy SVG
+   path rule was overriding its inherited stroke and making it look like a dot. */
+#header .sluurm-tools .sluurm-search-trigger .zc8e1-module__ svg{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  overflow:visible!important;
+}
+#header .sluurm-tools .sluurm-search-trigger .zc8e1-module__ svg path,
+#header .sluurm-tools .sluurm-search-trigger .zc8e1-module__ svg circle{
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:2!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+#header .sluurm-tools .sluurm-search-trigger .zc8e1-module__{
+  color:rgba(255,255,255,.9)!important;
+}
