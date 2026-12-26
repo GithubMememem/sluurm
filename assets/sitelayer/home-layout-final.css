@@ -536,3 +536,63 @@ body.sluurm-tv-mode #view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile
   position:relative!important;
   min-height:0!important;
 }
+
+
+/* Vivarium alignment: remove the extra capsule styling added by the Sluurm
+   polish pass. Keep the original header component geometry and hover behavior. */
+#header .ccb9e-module__45KE7q__links{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#header .ccb9e-module__45KE7q__link{
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transition:color .14s ease!important;
+}
+#header .ccb9e-module__45KE7q__link:hover,
+#header .ccb9e-module__45KE7q__linkOn{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#header .ccb9e-module__45KE7q__link:hover{
+  color:#fff!important;
+}
+#header .account-trigger{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#header .account-trigger:hover{
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#header .sluurm-profile-wrap>.sluurm-account-pop{
+  border-radius:12px!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.38)!important;
+}
+#header .account-trigger img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:50%!important;
+}
+#header .account-trigger .sluurm-avatar-initial{
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  place-items:center!important;
+  border-radius:50%!important;
+  background:#282828!important;
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #header .ccb9e-module__45KE7q__link{transition:none!important}
+}
