@@ -3124,6 +3124,7 @@ window.SluurmMedia.fail = function(img) {
     }
     return;
   }
+  img.classList.remove("cc60c-module__3gaoCG__ready");
   img.classList.add("sluurm-image-failed");
   if (img.hasAttribute("data-slide-art")) {
     const slide = img.closest(".sluurm-nuuh-slide");
