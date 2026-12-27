@@ -250,3 +250,139 @@
   #view .sluurm-nuuh-details{width:calc(100% - 40px)!important;min-height:180px!important;margin-top:16px!important}
   #view .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn{max-width:100%!important}
 }
+
+
+/* Carousel action/progress correction — keep controls in the live copy layer. */
+#view .sluurm-nuuh-feature .sluurm-nuuh-details{
+  position:relative!important;
+  z-index:60!important;
+  display:block!important;
+  width:min(calc(100% - 48px),720px)!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:18px auto 0!important;
+  overflow:visible!important;
+  text-align:left!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy{
+  display:none!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:570px!important;
+  min-height:0!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:none!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  flex-direction:column!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureHead,
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy .sluurm-feature-title{
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 10px!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureLogo{
+  display:block!important;
+  position:static!important;
+  width:auto!important;
+  max-width:min(420px,100%)!important;
+  max-height:82px!important;
+  margin:0!important;
+  object-position:left center!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy .cc60c-module__3gaoCG__metaLine{
+  justify-content:flex-start!important;
+  margin:0 0 10px!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy .sluurm-hero-description{
+  max-width:58ch!important;
+  margin:0 0 12px!important;
+  text-align:left!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:61!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:44px!important;
+  margin:2px 0 0!important;
+  overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions .cc60c-module__3gaoCG__play,
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions .sluurm-hero-details{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:62!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:112px!important;
+  min-height:43px!important;
+  padding:0 19px!important;
+  border-radius:999px!important;
+  font-size:12px!important;
+  font-weight:680!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions .cc60c-module__3gaoCG__play{
+  background:#f4f4f1!important;color:#111!important;border:1px solid #f4f4f1!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions .sluurm-hero-details{
+  background:rgba(255,255,255,.09)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-actions .sluurm-hero-save{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:62!important;flex:0 0 42px!important;
+}
+#view .sluurm-nuuh-feature .sluurm-hero-progress{
+  width:min(340px,100%)!important;
+  margin:2px 0 12px!important;
+}
+#view .sluurm-nuuh-feature .sluurm-hero-progress-track{
+  display:block!important;width:100%!important;height:3px!important;
+  overflow:hidden!important;border-radius:99px!important;
+  background:rgba(255,255,255,.2)!important;
+}
+#view .sluurm-nuuh-feature .sluurm-hero-progress-track i{
+  display:block!important;height:100%!important;border-radius:inherit!important;
+  background:#f5f5f5!important;box-shadow:none!important;
+}
+#view .sluurm-nuuh-feature .sluurm-hero-art-progress{display:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-segs{
+  position:relative!important;z-index:5!important;margin:16px auto 0!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-stage{z-index:1!important}
+#view .sluurm-nuuh-feature .sluurm-hero-arrow{z-index:50!important}
+@media(max-width:760px){
+  #view .sluurm-nuuh-feature .sluurm-nuuh-details{
+    width:calc(100% - 40px)!important;margin-top:14px!important;
+  }
+  #view .sluurm-nuuh-feature .sluurm-nuuh-copy{max-width:100%!important}
+  #view .sluurm-nuuh-feature .sluurm-nuuh-actions{gap:8px!important;flex-wrap:wrap!important}
+  #view .sluurm-nuuh-feature .sluurm-nuuh-actions .cc60c-module__3gaoCG__play,
+  #view .sluurm-nuuh-feature .sluurm-nuuh-actions .sluurm-hero-details{
+    min-width:0!important;min-height:41px!important;padding-inline:15px!important;
+  }
+}
