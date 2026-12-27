@@ -103,6 +103,7 @@
 </style>
 <link rel="stylesheet" href="assets/vivarium/current-production.css?v=20261220-oPabGreI1WjPKVN1gmMyk">
 <link rel="stylesheet" href="assets/sitelayer/vivarium-home-hero.css?v=20261221-vivarium-carousel-1">
+<link rel="stylesheet" href="assets/sitelayer/nuuh-coverflow-hero.css?v=20261227-coverflow-1">
 <link rel="stylesheet" href="assets/sitelayer/vivarium-library-profile-font.css?v=20261221-geist-library-profile">
 <link rel="stylesheet" href="assets/sitelayer/projectwallace-profile-adapted.css?v=20261223-profile-clean-1">
 
@@ -1210,13 +1211,14 @@ function viewAuth(mode) {
 
 function heroHTML(feat) {
   if (!feat.length) return "";
-  const items = feat.slice(0, 7);
+  const items = feat.slice(0, 9);
   const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
-  const art = items.map((it, i) => {
+  const slides = items.map((it, i) => {
     const src = it.backdrop || it.cover || it.poster || "";
-    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
-    if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
-    return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
+    const art = src
+      ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"')
+      : '<span class="sluurm-nuuh-card-fallback">' + esc(it.title) + '</span>';
+    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" aria-label="' + (i === 0 ? "View details for " : "Select ") + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span></button>';
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
@@ -1227,19 +1229,25 @@ function heroHTML(feat) {
     const action = isPlayable
       ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
       : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic("info") + " View details" + '</a>';
-    const controls = isPlayable ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>' : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
-    return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
+    const controls = isPlayable
+      ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>'
+      : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
+    return '<div class="cc60c-module__3gaoCG__featureCopy sluurm-nuuh-copy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
       '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
       (it.type === "game" || it.type === "app" ? metaLine(it, false) : heroMediaMeta(it)) +
       (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
-      '<div class="cc60c-module__3gaoCG__acts" style="position:relative">' + action + controls + '</div></div>';
+      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions">' + action + controls + '</div></div>';
   }).join("");
   const segments = items.map((it, i) =>
-    '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
+    '<button class="cc60c-module__3gaoCG__seg sluurm-nuuh-dot" data-act="hero" data-i="' + i + '" aria-label="Go to ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
   ).join("");
   return '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide" aria-label="Featured across Sluurm">' +
-    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' + art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured titles">' + segments + '</div></section>';
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide sluurm-nuuh-feature" aria-label="Featured across Sluurm">' +
+    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' +
+    '<div class="sluurm-nuuh-vignette" aria-hidden="true"></div>' +
+    '<div class="sluurm-nuuh-content"><div class="sluurm-nuuh-stage"><div class="sluurm-nuuh-track">' + slides + '</div></div>' +
+    '<div class="sluurm-nuuh-details">' + copies + '</div>' +
+    '<div class="cc60c-module__3gaoCG__segs sluurm-nuuh-segs" role="tablist" aria-label="Featured slides">' + segments + '</div></div></section>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -2482,6 +2490,23 @@ function setHero(i) {
     }
   }
   art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
+  const slides = $(".sluurm-nuuh-slide"), total = slides.length;
+  slides.forEach((slide, k) => {
+    let delta = k - i;
+    if (delta > total / 2) delta -= total;
+    if (delta < -total / 2) delta += total;
+    const distance = Math.abs(delta);
+    const offset = delta * (window.innerWidth < 640 ? 48 : 55);
+    const scale = Math.max(.52, 1 - distance * (window.innerWidth < 640 ? .19 : .205));
+    const depth = distance * (window.innerWidth < 640 ? 105 : 145);
+    slide.style.transform = "translate3d(calc(-50% + " + offset + "%),0," + (-depth) + "px) scale(" + scale + ")";
+    slide.style.opacity = distance > 3 ? "0" : String(Math.max(.16, 1 - distance * .27));
+    slide.style.zIndex = String(20 - distance);
+    slide.style.pointerEvents = distance <= 2 ? "auto" : "none";
+    slide.setAttribute("aria-current", k === i ? "true" : "false");
+    slide.classList.toggle("is-active", k === i);
+  });
+  segments.forEach((segment, k) => segment.setAttribute("aria-current", k === i ? "true" : "false"));
   copies.forEach((copy, k) => {
     const active = k === i;
     copy.classList.toggle("cc60c-module__3gaoCG__copyOn", active);
