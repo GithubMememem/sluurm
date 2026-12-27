@@ -2419,12 +2419,32 @@ async function refreshHomeHero(){
   const [movies,shows]=await Promise.all([fetchWatch("movie"),fetchWatch("series")]);
   if(seq!==homeHeroRequest||parse().name!=="home")return;
   const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||String(x.released||"").slice(0,4)||"",backdrop:watchImage(x.background||x.images?.background?.large||x.images?.background?.medium||x.poster||x.images?.poster?.medium),titleLogo:watchImage(x.logo||x.images?.logo?.large||x.images?.logo?.medium),rating:Number(x.imdbRating)||0,runtime:x.runtime||x.runtimeStr||"",age:x.contentRating||x.certification||x.ageRating||x.maturityRating||x.mpaa||x.ratingCertificate||"Age rating unavailable",genres:Array.isArray(x.genres)?x.genres:(Array.isArray(x.genre)?x.genre:(x.genre?[x.genre]:[])),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
-  const groups=[local.slice(0,8),convert(movies,"movie","Movie"),convert(shows,"show","Series")];
+  const movieItems=movies.slice(0,18);
+  const showItems=shows.slice(0,18);
+  const groups=[convert(movieItems,"movie","Movie"),convert(showItems,"show","Series"),local.slice(0,8)];
   const all=[],seen=new Set();
   for(let i=0;i<Math.max(...groups.map(g=>g.length),0);i++)for(const group of groups){const item=group[i];if(item&&item.id&&!seen.has(item.type+":"+item.id)){seen.add(item.type+":"+item.id);all.push(item);}}
   const featured=all.slice(0,7);
   const section=$(".sluurm-discovery");if(section&&featured.length)section.innerHTML=heroHTML(featured);
   if(featured.length)setHero(0);
+
+  // Add the media discovery shelves after the hero data arrives. The existing
+  // cards, detail routes, player state and game/app shelves remain untouched.
+  const main=$(".cc60c-module__3gaoCG__main");
+  if(main&&!main.querySelector("[data-home-media-shelves]")){
+    const movieCards=movieItems.map(item=>watchCard(item,"movie")).filter(Boolean).join("");
+    const showCards=showItems.map(item=>watchCard(item,"series")).filter(Boolean).join("");
+    const shelves=[];
+    if(movieCards)shelves.push(rowSection(secHead("Popular movies","#/movies"),movieCards,"").replace('class="row ','class="row sluurm-home-media-shelf '));
+    if(showCards)shelves.push(rowSection(secHead("Popular shows","#/shows"),showCards,"").replace('class="row ','class="row sluurm-home-media-shelf '));
+    if(shelves.length){
+      const wrap=document.createElement("div");
+      wrap.className="sluurm-home-media-shelves";
+      wrap.dataset.homeMediaShelves="";
+      wrap.innerHTML=shelves.join("");
+      main.insertBefore(wrap,main.firstElementChild);
+    }
+  }
 }
 function setHero(i) {
   const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
@@ -3535,5 +3555,6 @@ else boot();
 }
 </style>
 <link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-vivarium-header-4">
+<link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-watched-cuebox-1">
 </body>
 </html>
