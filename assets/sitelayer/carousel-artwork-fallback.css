@@ -1,0 +1,35 @@
+/* Never render the hero as an empty black slab while artwork is loading.
+   A restrained title fallback remains legible if a remote image is unavailable. */
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .cc60c-module__3gaoCG__art,
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .sluurm-nuuh-card-art,
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .cc60c-module__3gaoCG__art:not(.cc60c-module__3gaoCG__ready) {
+  opacity:1!important;
+  visibility:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide:has(.sluurm-nuuh-card-art:not(.cc60c-module__3gaoCG__ready))::before {
+  content:attr(data-title);
+  position:absolute;
+  z-index:1;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:28px;
+  color:rgba(255,255,255,.94);
+  font-size:clamp(24px,3.2vw,42px);
+  font-weight:680;
+  letter-spacing:-.045em;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 72% 20%,hsla(var(--hero-hue,156),58%,42%,.28),transparent 58%),
+    linear-gradient(135deg,#202422,#090b0d 66%,#17131b);
+  pointer-events:none;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide:has(.sluurm-nuuh-card-art.cc60c-module__3gaoCG__ready)::before {
+  content:none;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .sluurm-nuuh-card-fallback {
+  z-index:2!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #view .sluurm-nuuh-feature .sluurm-nuuh-slide::before {transition:none!important}
+}
