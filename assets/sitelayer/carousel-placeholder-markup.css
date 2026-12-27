@@ -1,0 +1,27 @@
+/* The title fallback is real markup, not dependent on :has() support or an image error event. */
+#view .sluurm-nuuh-slide .sluurm-nuuh-card-fallback {
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:28px!important;
+  color:rgba(255,255,255,.95)!important;
+  font-size:clamp(24px,3.2vw,42px)!important;
+  font-weight:680!important;
+  letter-spacing:-.045em!important;
+  text-align:center!important;
+  background:
+    radial-gradient(ellipse at 72% 20%,hsla(var(--hero-hue,156),58%,42%,.3),transparent 58%),
+    linear-gradient(135deg,#202422,#090b0d 66%,#17131b)!important;
+  pointer-events:none!important;
+}
+#view .sluurm-nuuh-slide:has(.sluurm-nuuh-card-art.cc60c-module__3gaoCG__ready) .sluurm-nuuh-card-fallback {
+  display:none!important;
+}
+#view .sluurm-nuuh-slide .sluurm-nuuh-card-art {
+  z-index:3!important;
+}
+#view .sluurm-nuuh-slide .sluurm-nuuh-card-shade {
+  z-index:4!important;
+}
