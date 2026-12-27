@@ -524,6 +524,17 @@ body{background:#080a0b!important}
 @media(prefers-reduced-motion:reduce){#sluurm-global-ambient span{transition:none!important}}
 </style>
   <link rel="stylesheet" href="./vivarium-compatible.css?v=11-21st-shadcn">
+<style id="sluurm-carousel-title-placement">
+/* Keep featured wordmarks inside the artwork frame, not in the page/header flow. */
+#view .sluurm-nuuh-stage{position:relative!important;isolation:isolate}
+#view .sluurm-nuuh-slide{position:absolute!important;inset:0!important}
+#view .sluurm-nuuh-slide .sluurm-carousel-title{position:absolute!important;z-index:5!important;left:clamp(22px,4vw,58px)!important;bottom:clamp(28px,5vw,66px)!important;display:block!important;width:min(44%,460px)!important;max-width:460px!important;max-height:118px!important;text-align:left!important;pointer-events:none!important}
+#view .sluurm-nuuh-slide .sluurm-carousel-title img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:118px!important;object-fit:contain!important;object-position:left bottom!important;filter:drop-shadow(0 3px 16px rgba(0,0,0,.48))!important}
+#view .sluurm-nuuh-slide .sluurm-carousel-title-text{color:#fff!important;font:650 clamp(30px,4.5vw,58px)/1.02 "Geist",Arial,sans-serif!important;letter-spacing:-.055em!important;text-shadow:0 3px 22px #000b!important}
+#view .sluurm-nuuh-slide .sluurm-carousel-title[hidden],#view .sluurm-nuuh-slide .sluurm-carousel-title span[hidden]{display:none!important}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureHead{display:none!important}
+@media(max-width:700px){#view .sluurm-nuuh-slide .sluurm-carousel-title{left:20px!important;bottom:28px!important;width:min(72%,360px)!important;max-height:88px!important}#view .sluurm-nuuh-slide .sluurm-carousel-title img{max-height:88px!important}}
+</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1218,9 +1229,13 @@ function heroHTML(feat) {
     const src = it.backdrop || it.cover || it.poster || "";
     const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : "";
     const fallback = '<span class="sluurm-nuuh-card-fallback" aria-hidden="true">' + esc(it.title) + '</span>';
+    const logo = titleLogo(it);
+    const slideTitle = logo
+      ? '<span class="sluurm-carousel-title"><img src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="' + (i ? "lazy" : "eager") + '" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + esc(it.title) + '</span></span>'
+      : '<span class="sluurm-carousel-title sluurm-carousel-title-text">' + esc(it.title) + '</span>';
     const progress = it.watched && !it.watchComplete ? Math.max(0,Math.min(100,Number(it.watchProgress)||0)) : 0;
     const progressBar = ""; // Progress is shown once, beneath the active title copy.
-    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + fallback + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
+    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + fallback + '<span class="sluurm-nuuh-card-shade"></span>' + slideTitle + progressBar + '</button>';
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
