@@ -1,0 +1,73 @@
+/* Media discovery shelves inspired by Watched and Cuebox.
+   Preserve Sluurm's existing Vivarium typography, card geometry and navigation. */
+#view .sluurm-home-media-shelves{
+  display:grid;
+  gap:30px;
+  width:100%;
+  min-width:0;
+  margin:0 0 8px;
+}
+#view .sluurm-home-media-shelf{
+  min-width:0;
+}
+#view .sluurm-home-media-shelf .cc60c-module__3gaoCG__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:12px;
+}
+#view .sluurm-home-media-shelf .cc60c-module__3gaoCG__head h2{
+  font-size:clamp(18px,1.65vw,22px);
+  font-weight:650;
+  letter-spacing:-.035em;
+}
+#view .sluurm-home-media-shelf .cc60c-module__3gaoCG__track{
+  min-width:0;
+  padding-bottom:4px;
+  scroll-padding-inline:2px;
+}
+#view .sluurm-home-media-shelf .cc60c-module__3gaoCG__tile{
+  flex:0 0 clamp(190px,19vw,250px);
+  min-width:0;
+}
+#view .sluurm-home-media-shelf .cc60c-module__3gaoCG__tileSub{
+  color:rgba(255,255,255,.58);
+  font-size:11px;
+  letter-spacing:.01em;
+}
+#view .sluurm-home-media-shelf .sl-watch-card-rating{
+  display:flex;
+  align-items:center;
+  min-height:18px;
+  margin-top:5px;
+  color:rgba(255,255,255,.66);
+  font-size:11px;
+}
+#view .sluurm-home-media-shelf .sl-watch-card-rating b{
+  color:#e8c77c;
+  font-weight:650;
+}
+#view .sluurm-home-media-shelf .sl-card-progress{
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:3;
+  margin:0;
+  height:3px;
+  border-radius:0;
+  background:rgba(255,255,255,.2);
+}
+#view .sluurm-home-media-shelf .sl-card-progress i{
+  background:#f4f4f4;
+}
+@media(max-width:700px){
+  #view .sluurm-home-media-shelves{gap:24px}
+  #view .sluurm-home-media-shelf .cc60c-module__3gaoCG__tile{
+    flex-basis:clamp(154px,43vw,205px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view .sluurm-home-media-shelf .cc60c-module__3gaoCG__tile{transition:none!important}
+}
