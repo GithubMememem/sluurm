@@ -2455,33 +2455,38 @@ async function refreshHomeHero(){
   }
 }
 function setHero(i) {
-  const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
-  if (!copies.length) return;
-  i = (i + copies.length) % copies.length; state.hero = i;
-  const activeHue = copies[i].dataset.slideHue || 156;
+  // Keep every lookup inside the current hero. Global selectors can pick up
+  // unrelated page controls and can misalign artwork when a slide has no image.
+  const root = document.querySelector(".sluurm-nuuh-feature");
+  if (!root) return;
+  const slides = Array.from(root.querySelectorAll(".sluurm-nuuh-slide"));
+  const copies = Array.from(root.querySelectorAll("[data-slide-copy]"));
+  const segments = Array.from(root.querySelectorAll(".sluurm-nuuh-dot"));
+  if (!slides.length || !copies.length) return;
+
+  i = ((Number(i) || 0) % copies.length + copies.length) % copies.length;
+  state.hero = i;
+
+  const activeCopy = copies[i];
+  const activeHue = activeCopy.dataset.slideHue || 156;
   Atmos.setHue(activeHue);
   document.documentElement.style.setProperty("--sluurm-active-hue", String(activeHue));
-  const activeImage = art[i];
-  const slideBackground = activeImage
-    ? (activeImage.tagName === "IMG"
-      ? (activeImage.currentSrc || activeImage.src || activeImage.getAttribute("src") || "")
-      : (getComputedStyle(activeImage).backgroundImage || ""))
+
+  const activeSlide = slides[i];
+  const activeImage = activeSlide && activeSlide.querySelector("[data-slide-art]");
+  const slideBackground = activeImage && activeImage.tagName === "IMG"
+    ? (activeImage.currentSrc || activeImage.src || activeImage.getAttribute("src") || "")
     : "";
-  const ambient = $(".sluurm-home-ambient span");
-  if (ambient && slideBackground && slideBackground !== "none") ambient.style.backgroundImage =
-    activeImage.tagName === "IMG" ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
-  const globalAmbient = $("#sluurm-global-ambient");
+  const ambient = root.querySelector(".sluurm-home-ambient span");
+  if (ambient) ambient.style.backgroundImage = slideBackground ? "url(" + JSON.stringify(slideBackground) + ")" : "";
+
+  const globalAmbient = document.querySelector("#sluurm-global-ambient");
   if (globalAmbient) {
     const layers = globalAmbient.querySelectorAll("span");
     const nextLayer = 1 - (state.heroAmbientLayer || 0);
     const next = layers[nextLayer], previous = layers[1 - nextLayer];
     if (next) {
-      if (slideBackground && slideBackground !== "none") {
-        next.style.backgroundImage = activeImage.tagName === "IMG"
-          ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
-      } else {
-        next.style.backgroundImage = "";
-      }
+      next.style.backgroundImage = slideBackground ? "url(" + JSON.stringify(slideBackground) + ")" : "";
       requestAnimationFrame(() => {
         next.classList.add("active");
         if (previous) previous.classList.remove("active");
@@ -2489,12 +2494,13 @@ function setHero(i) {
       state.heroAmbientLayer = nextLayer;
     }
   }
-  art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
-  const slides = Array.from(document.querySelectorAll(".sluurm-nuuh-slide")), total = slides.length;
+
   slides.forEach((slide, k) => {
+    const image = slide.querySelector("[data-slide-art]");
+    if (image) image.classList.toggle("cc60c-module__3gaoCG__ready", k === i);
     let delta = k - i;
-    if (delta > total / 2) delta -= total;
-    if (delta < -total / 2) delta += total;
+    if (delta > slides.length / 2) delta -= slides.length;
+    if (delta < -slides.length / 2) delta += slides.length;
     const distance = Math.abs(delta);
     const offset = delta * (window.innerWidth < 640 ? 48 : 55);
     const scale = Math.max(.52, 1 - distance * (window.innerWidth < 640 ? .19 : .205));
@@ -2506,17 +2512,29 @@ function setHero(i) {
     slide.setAttribute("aria-current", k === i ? "true" : "false");
     slide.classList.toggle("is-active", k === i);
   });
-  segments.forEach((segment, k) => segment.setAttribute("aria-current", k === i ? "true" : "false"));
+
+  segments.forEach((segment, k) => {
+    segment.setAttribute("aria-current", k === i ? "true" : "false");
+    const bar = segment.querySelector("i");
+    if (!bar) return;
+    bar.classList.remove("cc60c-module__3gaoCG__segNow");
+    if (k === i) {
+      void bar.offsetWidth;
+      bar.classList.add("cc60c-module__3gaoCG__segNow");
+    }
+  });
+
   copies.forEach((copy, k) => {
     const active = k === i;
     copy.classList.toggle("cc60c-module__3gaoCG__copyOn", active);
     copy.setAttribute("aria-hidden", active ? "false" : "true");
-    copy.querySelectorAll("a,button").forEach((el) => { el.tabIndex = active ? 0 : -1; });
+    copy.querySelectorAll("a,button").forEach(el => { el.tabIndex = active ? 0 : -1; });
   });
-  segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
+
   clearTimeout(state.heroTimer);
   state.heroTimer = null;
-  if (parse().name === "home" && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && copies.length > 1) {
+  if (parse().name === "home" && !document.hidden &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches && copies.length > 1) {
     state.heroTimer = window.setTimeout(() => {
       if (parse().name === "home" && !document.hidden) setHero(state.hero + 1);
     }, 12000);
