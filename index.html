@@ -2490,7 +2490,7 @@ function setHero(i) {
     }
   }
   art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
-  const slides = $(".sluurm-nuuh-slide"), total = slides.length;
+  const slides = Array.from(document.querySelectorAll(".sluurm-nuuh-slide")), total = slides.length;
   slides.forEach((slide, k) => {
     let delta = k - i;
     if (delta > total / 2) delta -= total;
