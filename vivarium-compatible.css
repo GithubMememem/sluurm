@@ -779,3 +779,120 @@ body.sluurm-search-open{overflow:hidden!important}
   #sluurm-search-panel .sluurm-search-close{width:40px!important;height:40px!important;flex-basis:40px!important}
   #sluurm-search-panel>.s-res{padding:8px 16px calc(40px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* --------------------------------------------------------------------------
+   shadcn-inspired primitives + 21st.dev Inspiration homepage direction.
+   Vanilla HTML/CSS implementation: keeps the existing Sluurm runtime intact.
+   -------------------------------------------------------------------------- */
+:root{
+  --radius:8px;
+  --radius-sm:6px;
+  --radius-lg:10px;
+  --ui-border:rgba(255,255,255,.11);
+  --ui-border-strong:rgba(255,255,255,.18);
+  --ui-panel:#101113;
+  --ui-panel-raised:#151619;
+  --ui-muted:#92949b;
+  --ui-accent:#d8e2ff;
+  --ui-ring:rgba(151,178,255,.42);
+}
+/* Compact, consistent controls rather than oversized rounded pills. */
+#view :where(.btn,button:not(.icon-btn):not(.sluurm-bar-button)){
+  border-radius:var(--radius-sm);
+}
+#view :where(input,select,textarea),
+#header :where(input,select,textarea){
+  border-radius:var(--radius-sm);
+}
+#view :where(button,input,select,textarea,a):focus-visible,
+#header :where(button,input,select,textarea,a):focus-visible{
+  outline:2px solid var(--ui-ring)!important;
+  outline-offset:2px!important;
+}
+#view .btn{
+  min-height:38px;
+  padding-inline:14px;
+  border-radius:var(--radius-sm)!important;
+  font-weight:600;
+  letter-spacing:-.01em;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#view .btn-light{background:#e9edf7!important;color:#111318!important;border-color:#e9edf7!important}
+#view .btn-glass{background:#17191d!important;border-color:var(--ui-border)!important;color:#f5f6f8!important}
+#view .btn-glass:hover{background:#202329!important;border-color:var(--ui-border-strong)!important}
+/* 21st.dev: a dense, dark catalogue/workspace feel with precise framing. */
+#view .c7b6f-module__sR0ihW__page{
+  width:min(1540px,100%)!important;
+  padding:92px clamp(18px,3vw,44px) 54px!important;
+}
+#view .cc60c-module__3gaoCG__root{
+  gap:20px!important;
+}
+#view .cc60c-module__3gaoCG__body{
+  gap:22px!important;
+}
+#view .cc60c-module__3gaoCG__side{
+  gap:12px!important;
+}
+#view .cc60c-module__3gaoCG__box{
+  border:1px solid var(--ui-border)!important;
+  border-radius:var(--radius-lg)!important;
+  background:rgba(14,15,17,.88)!important;
+  box-shadow:none!important;
+}
+#view .cc60c-module__3gaoCG__boxHead{
+  border-bottom:1px solid rgba(255,255,255,.075)!important;
+}
+#view .cc60c-module__3gaoCG__boxHead h3{
+  font-size:12px!important;
+  font-weight:650!important;
+  letter-spacing:-.01em!important;
+}
+#view .cc60c-module__3gaoCG__ranked{
+  border-radius:var(--radius-sm)!important;
+}
+#view .cc60c-module__3gaoCG__ranked:hover{
+  background:rgba(255,255,255,.055)!important;
+}
+#view .cc60c-module__3gaoCG__main{
+  gap:24px!important;
+}
+#view .cc60c-module__3gaoCG__row{
+  border-top:1px solid rgba(255,255,255,.075)!important;
+  padding-top:17px!important;
+}
+#view .cc60c-module__3gaoCG__row:first-child{
+  border-top:0!important;padding-top:0!important;
+}
+#view .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{
+  gap:13px!important;
+}
+#view .cc60c-module__3gaoCG__tile{
+  border-radius:var(--radius-sm)!important;
+}
+#view .sluurm-discovery{
+  border-radius:var(--radius-lg)!important;
+  overflow:hidden;
+}
+#view .sluurm-discovery-heading h2{
+  font-size:18px!important;
+  letter-spacing:-.025em!important;
+}
+#view .sluurm-browse-genres a{
+  border-radius:var(--radius-sm)!important;
+}
+#view .sluurm-browse-genres a.active{
+  background:#e9edf7!important;
+  color:#111318!important;
+  border-color:#e9edf7!important;
+}
+#view .empty{
+  border-radius:var(--radius-lg)!important;
+  border-color:var(--ui-border)!important;
+  background:#101113!important;
+}
+@media(max-width:900px){
+  #view .c7b6f-module__sR0ihW__page{padding-top:82px!important}
+}
