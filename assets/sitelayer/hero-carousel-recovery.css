@@ -75,3 +75,36 @@
  width:auto!important;height:auto!important;min-height:43px!important;
  margin:0!important;padding:0 19px!important;overflow:visible!important;
 }
+
+/* Let the hero grow to fit its information and controls. Earlier Vivarium
+   feature rules fixed the section height and clipped everything after title. */
+#view .sluurm-nuuh-feature{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;padding-bottom:26px!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-content{
+ display:block!important;position:relative!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding-bottom:18px!important;overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-stage{
+ height:clamp(220px,39vw,440px)!important;min-height:0!important;
+ overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-details{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin-top:22px!important;padding-bottom:2px!important;overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn{
+ display:flex!important;min-height:0!important;height:auto!important;
+ max-height:none!important;overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn .sluurm-hero-actions{
+ display:flex!important;min-height:46px!important;height:auto!important;
+ visibility:visible!important;opacity:1!important;overflow:visible!important;
+}
+#view .sluurm-nuuh-feature .sluurm-nuuh-segs{margin-top:15px!important}
+@media(max-width:760px){
+ #view .sluurm-nuuh-feature .sluurm-nuuh-stage{height:clamp(190px,54vw,310px)!important}
+ #view .sluurm-nuuh-feature{padding-bottom:18px!important}
+}
