@@ -2571,7 +2571,17 @@ function setHero(i) {
 
   slides.forEach((slide, k) => {
     const image = slide.querySelector("[data-slide-art]");
-    if (image) image.classList.toggle("cc60c-module__3gaoCG__ready", k === i);
+    // Side cards are part of the coverflow, so their artwork must stay visible
+    // after it loads. Only the active card gets the foreground emphasis.
+    if (image) {
+      if (image.complete && image.naturalWidth > 0) {
+        image.classList.add("cc60c-module__3gaoCG__ready");
+      } else if (!image.dataset.heroReadyBound) {
+        image.dataset.heroReadyBound = "1";
+        image.addEventListener("load", () => image.classList.add("cc60c-module__3gaoCG__ready"), { once: true });
+        image.addEventListener("error", () => image.classList.add("cc60c-module__3gaoCG__ready"), { once: true });
+      }
+    }
     let delta = k - i;
     if (delta > slides.length / 2) delta -= slides.length;
     if (delta < -slides.length / 2) delta += slides.length;
