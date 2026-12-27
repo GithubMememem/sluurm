@@ -1,0 +1,276 @@
+/* Sluurm carousel quality pass — scoped to the home hero. */
+#view .sluurm-nuuh-feature {
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+#view .sluurm-nuuh-stage {
+  position:relative!important;
+  z-index:2!important;
+  overflow:visible!important;
+}
+#view .sluurm-nuuh-track {
+  pointer-events:none!important;
+}
+#view .sluurm-nuuh-slide {
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-slide[aria-current="false"] {
+  cursor:pointer!important;
+}
+#view .sluurm-hero-arrow {
+  z-index:80!important;
+  pointer-events:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  width:42px!important;
+  height:42px!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  background:rgba(12,14,16,.58)!important;
+  color:#fff!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(20px) saturate(1.25)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.25)!important;
+}
+#view .sluurm-hero-arrow:hover {
+  background:rgba(255,255,255,.16)!important;
+  border-color:rgba(255,255,255,.34)!important;
+}
+#view .sluurm-nuuh-details {
+  position:relative!important;
+  z-index:70!important;
+  width:min(calc(100% - 56px),760px)!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:20px auto 0!important;
+  overflow:visible!important;
+}
+#view .sluurm-nuuh-copy {
+  display:none!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:590px!important;
+  min-height:0!important;
+  height:auto!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:none!important;
+}
+#view .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureHead {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 9px!important;
+}
+#view .sluurm-nuuh-copy .sluurm-feature-title {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureLogo {
+  display:block!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:min(410px,100%)!important;
+  max-height:76px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureName {
+  text-align:left!important;
+  font-size:clamp(28px,4vw,46px)!important;
+  line-height:1.04!important;
+  letter-spacing:-.045em!important;
+}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__metaLine {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:7px 12px!important;
+  margin:0 0 9px!important;
+  text-align:left!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-description {
+  display:-webkit-box!important;
+  max-width:58ch!important;
+  margin:0 0 13px!important;
+  overflow:hidden!important;
+  color:rgba(255,255,255,.72)!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+  text-align:left!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress {
+  display:block!important;
+  width:min(330px,100%)!important;
+  margin:2px 0 14px!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-top {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  margin:0 0 6px!important;
+  color:rgba(255,255,255,.62)!important;
+  font-size:10px!important;
+  line-height:1.3!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-top b {
+  color:rgba(255,255,255,.86)!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-track {
+  display:block!important;
+  width:100%!important;
+  height:3px!important;
+  overflow:hidden!important;
+  border-radius:99px!important;
+  background:rgba(255,255,255,.19)!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-track i {
+  display:block!important;
+  height:100%!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.72),#fff)!important;
+  box-shadow:0 0 8px rgba(255,255,255,.2)!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions {
+  display:flex!important;
+  position:relative!important;
+  z-index:90!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  width:100%!important;
+  min-height:44px!important;
+  margin:0!important;
+  overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .cc60c-module__3gaoCG__play,
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .sluurm-hero-details {
+  display:inline-flex!important;
+  position:relative!important;
+  z-index:91!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-width:120px!important;
+  min-height:42px!important;
+  padding:0 18px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  font-family:inherit!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .cc60c-module__3gaoCG__play {
+  border-color:#f3f3ef!important;
+  background:#f3f3ef!important;
+  color:#111!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .sluurm-hero-details {
+  background:rgba(255,255,255,.085)!important;
+  color:#fff!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .cc60c-module__3gaoCG__play:hover,
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .sluurm-hero-details:hover {
+  transform:translateY(-1px)!important;
+  border-color:rgba(255,255,255,.42)!important;
+}
+#view .sluurm-nuuh-copy .sluurm-nuuh-actions .sluurm-hero-save {
+  display:grid!important;
+  position:relative!important;
+  z-index:91!important;
+  flex:0 0 42px!important;
+  place-items:center!important;
+  width:42px!important;
+  height:42px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#view .sluurm-nuuh-segs {
+  position:relative!important;
+  z-index:8!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  margin:17px auto 0!important;
+}
+#view .sluurm-nuuh-segs .sluurm-nuuh-dot {
+  pointer-events:auto!important;
+}
+@media(max-width:760px) {
+  #view .sluurm-nuuh-content {padding-top:22px!important}
+  #view .sluurm-nuuh-stage {height:clamp(190px,54vw,310px)!important}
+  #view .sluurm-hero-arrow {width:36px!important;height:36px!important}
+  #view .sluurm-nuuh-details {
+    width:calc(100% - 40px)!important;
+    margin-top:15px!important;
+  }
+  #view .sluurm-nuuh-copy {max-width:100%!important}
+  #view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureLogo {
+    max-width:min(300px,82vw)!important;
+    max-height:58px!important;
+  }
+  #view .sluurm-nuuh-copy .sluurm-hero-description {
+    max-width:100%!important;
+    font-size:12px!important;
+    -webkit-line-clamp:2!important;
+  }
+  #view .sluurm-nuuh-copy .sluurm-nuuh-actions {gap:7px!important}
+  #view .sluurm-nuuh-copy .sluurm-nuuh-actions .cc60c-module__3gaoCG__play,
+  #view .sluurm-nuuh-copy .sluurm-nuuh-actions .sluurm-hero-details {
+    min-width:0!important;
+    min-height:40px!important;
+    padding:0 14px!important;
+    font-size:11px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #view .sluurm-hero-arrow,
+  #view .sluurm-nuuh-slide,
+  #view .sluurm-nuuh-copy .sluurm-nuuh-actions a,
+  #view .sluurm-nuuh-copy .sluurm-nuuh-actions button {transition:none!important}
+}
