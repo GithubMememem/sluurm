@@ -1216,10 +1216,11 @@ function heroHTML(feat) {
   const playFor = it => it.watchRoute || (it.type === "movie" ? "#/watch/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/watch/tv/" + encodeURIComponent(it.id) : routeFor(it));
   const slides = items.map((it, i) => {
     const src = it.backdrop || it.cover || it.poster || "";
-    const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : '<span class="sluurm-nuuh-card-fallback">' + esc(it.title) + '</span>';
+    const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : "";
+    const fallback = '<span class="sluurm-nuuh-card-fallback" aria-hidden="true">' + esc(it.title) + '</span>';
     const progress = it.watched && !it.watchComplete ? Math.max(0,Math.min(100,Number(it.watchProgress)||0)) : 0;
     const progressBar = ""; // Progress is shown once, beneath the active title copy.
-    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
+    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + fallback + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
