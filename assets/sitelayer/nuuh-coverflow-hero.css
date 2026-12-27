@@ -260,4 +260,72 @@
   #view .sluurm-nuuh-slide,#view .sluurm-nuuh-copy,#view .sluurm-nuuh-dot{transition:none!important}
 }
 
-/* Coverflow deployment refresh: keep the latest selector fix in the Pages artifact. */
+
+/* Carousel interaction and typography repair. Keep the title art inside its
+   own copy block; controls sit over the stage without shifting the artwork. */
+#view .sluurm-nuuh-stage{isolation:isolate}
+#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureHead{
+  flex:0 0 auto;min-width:0;max-width:100%;align-items:center;
+}
+#view .sluurm-nuuh-copy .sluurm-feature-title{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  margin:0 auto 8px!important;flex:0 1 auto!important;
+}
+#view .sluurm-nuuh-copy .sluurm-feature-title .cc60c-module__3gaoCG__featureLogo{
+  display:block!important;position:static!important;flex:0 1 auto!important;
+  width:auto!important;height:auto!important;max-width:min(300px,72vw)!important;
+  max-height:64px!important;min-width:0!important;margin:0 auto!important;
+  padding:0!important;object-fit:contain!important;object-position:center!important;
+  transform:none!important;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress{
+  width:min(340px,100%);margin:2px auto 14px;text-align:left;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:7px;color:rgba(255,255,255,.68);font-size:10px;line-height:1.3;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-top b{
+  color:rgba(255,255,255,.9);font-size:10px;font-weight:650;
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-track{
+  display:block;width:100%;height:3px;overflow:hidden;border-radius:99px;
+  background:rgba(255,255,255,.2);
+}
+#view .sluurm-nuuh-copy .sluurm-hero-progress-track i{
+  display:block;height:100%;border-radius:inherit;background:#f5f5f5;
+  box-shadow:0 0 10px rgba(255,255,255,.22);
+}
+#view .sluurm-hero-arrow{
+  position:absolute;z-index:40;top:50%;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;transform:translateY(-50%);
+  border:1px solid rgba(255,255,255,.17);border-radius:50%;
+  background:rgba(12,14,16,.48);color:#fff;
+  font-family:Arial,sans-serif;font-size:32px;font-weight:300;line-height:1;
+  cursor:pointer;backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 8px 26px rgba(0,0,0,.24);
+  transition:background .2s ease,border-color .2s ease,opacity .2s ease,transform .2s ease;
+}
+#view .sluurm-hero-arrow:hover{
+  background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);
+  transform:translateY(-50%) scale(1.05);
+}
+#view .sluurm-hero-arrow:focus-visible{
+  outline:2px solid #fff;outline-offset:3px;
+}
+#view .sluurm-hero-prev{left:clamp(12px,3.2vw,42px)}
+#view .sluurm-hero-next{right:clamp(12px,3.2vw,42px)}
+@media(max-width:768px){
+  #view .sluurm-hero-arrow{width:36px;height:36px;font-size:27px}
+  #view .sluurm-hero-prev{left:10px}
+  #view .sluurm-hero-next{right:10px}
+  #view .sluurm-nuuh-copy .sluurm-feature-title .cc60c-module__3gaoCG__featureLogo{
+    max-width:min(240px,68vw)!important;max-height:52px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view .sluurm-hero-arrow{transition:none!important}
+}
+
