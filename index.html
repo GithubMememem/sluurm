@@ -1226,9 +1226,15 @@ function heroHTML(feat) {
       ? '<span class="sluurm-feature-title"><img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc60c-module__3gaoCG__featureName" hidden>' + esc(it.title) + '</span></span>'
       : '<span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span>';
     const isPlayable = it.type === "game" || it.type === "app";
+    const progress = Math.max(0, Math.min(100, Number(it.watchProgress) || 0));
+    const progressMarkup = it.watched
+      ? '<div class="sluurm-hero-progress" aria-label="' + (it.watchComplete ? "Watched" : progress + " percent watched") + '"><div class="sluurm-hero-progress-top"><span>' + (it.watchComplete ? "Watched" : "Continue watching") + '</span><b>' + (it.watchComplete ? "Completed" : Math.round(progress) + "%") + '</b></div><span class="sluurm-hero-progress-track"><i style="width:' + progress + '%"></i></span></div>'
+      : "";
+    const actionHref = it.watchRoute || routeFor(it);
+    const actionLabel = it.watched && !it.watchComplete ? "Continue watching" : "View details";
     const action = isPlayable
       ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
-      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic("info") + " View details" + '</a>';
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + actionHref + '">' + ic(it.watched && !it.watchComplete ? "play" : "info") + " " + actionLabel + '</a>';
     const controls = isPlayable
       ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>'
       : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
@@ -1236,6 +1242,7 @@ function heroHTML(feat) {
       '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
       (it.type === "game" || it.type === "app" ? metaLine(it, false) : heroMediaMeta(it)) +
       (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
+      progressMarkup +
       '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions">' + action + controls + '</div></div>';
   }).join("");
   const segments = items.map((it, i) =>
@@ -1245,7 +1252,8 @@ function heroHTML(feat) {
     '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide sluurm-nuuh-feature" aria-label="Featured across Sluurm">' +
     '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' +
     '<div class="sluurm-nuuh-vignette" aria-hidden="true"></div>' +
-    '<div class="sluurm-nuuh-content"><div class="sluurm-nuuh-stage"><div class="sluurm-nuuh-track">' + slides + '</div></div>' +
+    '<div class="sluurm-nuuh-content"><div class="sluurm-nuuh-stage"><div class="sluurm-nuuh-track">' + slides + '</div>' +
+    (items.length > 1 ? '<button type="button" class="sluurm-hero-arrow sluurm-hero-prev" data-act="hero-prev" aria-label="Previous featured title">‹</button><button type="button" class="sluurm-hero-arrow sluurm-hero-next" data-act="hero-next" aria-label="Next featured title">›</button>' : '') + '</div>' +
     '<div class="sluurm-nuuh-details">' + copies + '</div>' +
     '<div class="cc60c-module__3gaoCG__segs sluurm-nuuh-segs" role="tablist" aria-label="Featured slides">' + segments + '</div></div></section>';
 }
@@ -2422,22 +2430,88 @@ async function refreshHomeHero(){
   const local=ITEMS.filter(x=>x&&(x.type==="game"||x.type==="app")).map(x=>({...x,label:x.type==="game"?"Game":"App"}));
   const fetchWatch=async kind=>{
     const cached=watchReadCache(kind);if(cached.length)return cached;
-    try{const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top?skip=0",{headers:{accept:"application/json"}});if(!response.ok)return [];const data=await response.json();const list=Array.isArray(data.metas)?data.metas:[];if(list.length)watchWriteCache(kind,list);return list;}catch{return [];}
+    try{const response=await fetch(STREAMX_API+"/catalog/"+kind+"/top?skip=0",{headers:{accept:"application/json"}});
+      if(!response.ok)return [];
+      const data=await response.json(),list=Array.isArray(data.metas)?data.metas:[];
+      if(list.length)watchWriteCache(kind,list);
+      return list;
+    }catch{return [];}
   };
   const [movies,shows]=await Promise.all([fetchWatch("movie"),fetchWatch("series")]);
   if(seq!==homeHeroRequest||parse().name!=="home")return;
-  const convert=(list,type,label)=>list.slice(0,8).map(x=>({id:watchId(x),title:x.name||x.title||label,type,label,year:x.year||x.releaseInfo||String(x.released||"").slice(0,4)||"",backdrop:watchImage(x.background||x.images?.background?.large||x.images?.background?.medium||x.poster||x.images?.poster?.medium),titleLogo:watchImage(x.logo||x.images?.logo?.large||x.images?.logo?.medium),rating:Number(x.imdbRating)||0,runtime:x.runtime||x.runtimeStr||"",age:x.contentRating||x.certification||x.ageRating||x.maturityRating||x.mpaa||x.ratingCertificate||"Age rating unavailable",genres:Array.isArray(x.genres)?x.genres:(Array.isArray(x.genre)?x.genre:(x.genre?[x.genre]:[])),desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)})).filter(x=>x.id);
-  const movieItems=movies.slice(0,18);
-  const showItems=shows.slice(0,18);
-  const groups=[convert(movieItems,"movie","Movie"),convert(showItems,"show","Series"),local.slice(0,8)];
-  const all=[],seen=new Set();
-  for(let i=0;i<Math.max(...groups.map(g=>g.length),0);i++)for(const group of groups){const item=group[i];if(item&&item.id&&!seen.has(item.type+":"+item.id)){seen.add(item.type+":"+item.id);all.push(item);}}
-  const featured=all.slice(0,7);
-  const section=$(".sluurm-discovery");if(section&&featured.length)section.innerHTML=heroHTML(featured);
-  if(featured.length)setHero(0);
 
-  // Add the media discovery shelves after the hero data arrives. The existing
-  // cards, detail routes, player state and game/app shelves remain untouched.
+  const convert=(list,type,label)=>list.slice(0,24).map(x=>({
+    id:watchId(x),title:x.name||x.title||label,type,label,
+    year:x.year||x.releaseInfo||String(x.released||"").slice(0,4)||"",
+    backdrop:watchImage(x.background||x.images?.background?.large||x.images?.background?.medium||x.poster||x.images?.poster?.medium),
+    titleLogo:watchImage(x.logo||x.images?.logo?.large||x.images?.logo?.medium),
+    rating:Number(x.imdbRating)||0,runtime:x.runtime||x.runtimeStr||"",
+    age:x.contentRating||x.certification||x.ageRating||x.maturityRating||x.mpaa||x.ratingCertificate||"Age rating unavailable",
+    genres:Array.isArray(x.genres)?x.genres:(Array.isArray(x.genre)?x.genre:(x.genre?[x.genre]:[])),
+    desc:x.plot||x.description||"",hue:hashHue(x.name||x.title||label)
+  })).filter(x=>x.id);
+
+  const movieItems=movies.slice(0,18),showItems=shows.slice(0,18);
+  const catalog=[...convert(movieItems,"movie","Movie"),...convert(showItems,"show","Series")];
+  const history=vidariumHistory();
+  const latestByTitle=new Map();
+  for(const record of history){
+    if(!record||!record.id||!record.kind)continue;
+    const key=String(record.imdbId||record.id);
+    const prior=latestByTitle.get(key);
+    if(!prior||Number(record.updated||0)>Number(prior.updated||0))latestByTitle.set(key,record);
+  }
+
+  const watched=[...latestByTitle.values()].map(record=>{
+    const mediaType=record.kind==="tv"?"show":"movie";
+    const key=String(record.imdbId||record.id);
+    const normalized=String(record.title||"").trim().toLowerCase();
+    const match=catalog.find(item=>
+      (String(item.id)===key) ||
+      (normalized && String(item.title||"").trim().toLowerCase()===normalized && item.type===mediaType)
+    );
+    const id=String(match?.id||record.imdbId||record.id);
+    const rawPercent=Number(record.percent);
+    const calculated=Number(record.duration)>0?Number(record.time||0)/Number(record.duration)*100:0;
+    const percent=Math.max(0,Math.min(100,Number.isFinite(rawPercent)&&rawPercent>0?rawPercent:calculated));
+    const season=record.kind==="tv"?Math.max(1,Number(record.season)||1):0;
+    const episode=record.kind==="tv"?Math.max(1,Number(record.episode)||1):0;
+    const watchRoute="#/watch/"+(record.kind==="tv"?"tv":"movie")+"/"+encodeURIComponent(String(record.id))+
+      (record.kind==="tv"?"/"+season+"/"+episode:"");
+    return {
+      ...(match||{}),id,title:match?.title||record.title||"Recently watched",
+      type:mediaType,label:mediaType==="show"?"Series":"Movie",
+      year:match?.year||record.year||"",
+      backdrop:match?.backdrop||watchImage(record.poster)||"",
+      titleLogo:match?.titleLogo||"",
+      rating:match?.rating||0,age:match?.age||"Age rating unavailable",
+      genres:match?.genres||[],desc:match?.desc||"",
+      hue:match?.hue||hashHue(record.title||"Recently watched"),
+      watched:true,watchProgress:percent,
+      watchComplete:!!record.ended||percent>=99,
+      watchRoute
+    };
+  }).sort((a,b)=>{
+    const aa=latestByTitle.get(String(a.id))?.updated||0;
+    const bb=latestByTitle.get(String(b.id))?.updated||0;
+    return Number(bb)-Number(aa);
+  });
+
+  const groups=[watched,catalog,local.slice(0,8)];
+  const all=[],seen=new Set();
+  for(const group of groups)for(const item of group){
+    if(!item||!item.id)continue;
+    const key=item.type+":"+item.id;
+    if(seen.has(key))continue;
+    seen.add(key);all.push(item);
+  }
+  const featured=all.slice(0,7);
+  const section=$(".sluurm-discovery");
+  if(section&&featured.length){
+    section.innerHTML=heroHTML(featured);
+    setHero(Math.min(state.hero||0,featured.length-1));
+  }
+
   const main=$(".cc60c-module__3gaoCG__main");
   if(main&&!main.querySelector("[data-home-media-shelves]")){
     const movieCards=movieItems.map(item=>watchCard(item,"movie")).filter(Boolean).join("");
@@ -2647,6 +2721,8 @@ function onClick(e) {
     case "dd": { const w = t.closest(".dd"), was = w.classList.contains("open"); closeDD(); if (!was) w.classList.add("open"); break; }
     case "pick": state.dd[id] = t.dataset.v; closeDD(); if (id === "ver.channel") { const c = BY_ID[parse().arg]; $("#ver-list").innerHTML = versionsHTML(c); $(".dd.pill .dd-btn").firstChild.nodeValue = t.textContent; } else paint(false); break;
     case "row": { const sc = $(".cc60c-module__3gaoCG__track", t.closest("[data-row]")); if (sc) sc.scrollBy({ left: +t.dataset.dir * Math.max(240, sc.clientWidth * 0.85), behavior: "smooth" }); break; }
+    case "hero-prev": setHero(state.hero - 1); break;
+    case "hero-next": setHero(state.hero + 1); break;
     case "hero": setHero(+t.dataset.i); break;
     case "appearance-toggle": { const p=appearancePrefs(), key=t.dataset.pref; p[key]=!p[key]; ls.set("sluurm_appearance_v1",p); applyAppearance(); paint(false); break; }
     case "history-remove": {
