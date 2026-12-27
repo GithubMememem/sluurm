@@ -1233,14 +1233,14 @@ function heroHTML(feat) {
       : (it.watched ? '<div class="sluurm-hero-watched">Watched</div>' : '');
     const isPlayable = it.type === "game" || it.type === "app";
     const playAction = isPlayable
-      ? '<button type="button" class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
-      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + playFor(it) + '">' + ic("play") + ' ' + (it.watched && !it.watchComplete ? "Continue watching" : "Play") + '</a>';
-    const detailsAction = '<a class="sluurm-hero-details" href="' + routeFor(it) + '">' + ic("info") + ' View information</a>';
+      ? '<button type="button" class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm sluurm-hero-play" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm sluurm-hero-play" href="' + playFor(it) + '">' + ic("play") + ' ' + (it.watched && !it.watchComplete ? "Continue watching" : "Play") + '</a>';
+    const detailsAction = '<a class="sluurm-hero-details sluurm-hero-view-info" href="' + routeFor(it) + '">' + ic("info") + ' View information</a>';
     const meta = (it.type === "game" || it.type === "app") ? metaLine(it, false) : heroMediaMeta(it);
     const desc = it.desc ? '<p class="cc60c-module__3gaoCG__text sluurm-hero-description">' + esc(it.desc) + '</p>' : '';
     return '<div class="cc60c-module__3gaoCG__featureCopy sluurm-nuuh-copy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
       '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' + meta + desc + progressMarkup +
-      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions">' + playAction + detailsAction +
+      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions sluurm-hero-actions">' + playAction + detailsAction +
       '<button type="button" class="sluurm-hero-save" data-act="lib" data-id="' + esc(it.id) + '" aria-label="' + (Lib.has(it.id) ? "Remove from" : "Add to") + ' library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div></div>';
   }).join("");
   const segments = items.map((it, i) => '<button class="cc60c-module__3gaoCG__seg sluurm-nuuh-dot" data-act="hero" data-i="' + i + '" aria-label="Go to ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>').join("");
@@ -2573,10 +2573,13 @@ function setHero(i) {
     if (image) {
       if (image.complete && image.naturalWidth > 0) {
         image.classList.add("cc60c-module__3gaoCG__ready");
+        image.classList.remove("cc60c-module__3gaoCG__failed");
+      } else if (image.complete && image.naturalWidth === 0) {
+        image.classList.add("cc60c-module__3gaoCG__failed");
       } else if (!image.dataset.heroReadyBound) {
         image.dataset.heroReadyBound = "1";
-        image.addEventListener("load", () => image.classList.add("cc60c-module__3gaoCG__ready"), { once: true });
-        image.addEventListener("error", () => image.classList.add("cc60c-module__3gaoCG__ready"), { once: true });
+        image.addEventListener("load", () => { image.classList.add("cc60c-module__3gaoCG__ready"); image.classList.remove("cc60c-module__3gaoCG__failed"); }, { once: true });
+        image.addEventListener("error", () => image.classList.add("cc60c-module__3gaoCG__failed"), { once: true });
       }
     }
     let delta = k - i;
@@ -3694,6 +3697,7 @@ else boot();
 <link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-carousel-actions-3">
 <link rel="stylesheet" href="assets/sitelayer/carousel-quality-pass.css?v=20261227-quality-pass-1">
 <link rel="stylesheet" href="assets/sitelayer/carousel-artwork-fallback.css?v=20261227-artwork-fallback-1">
-<link rel="stylesheet" href="assets/sitelayer/carousel-placeholder-markup.css?v=20261227-placeholder-1">
+<link rel="stylesheet" href="assets/sitelayer/carousel-placeholder-markup.css?v=20261227-placeholder-1"
+<link rel="stylesheet" href="assets/sitelayer/hero-carousel-recovery.css?v=20261227-recovery-1">>
 </body>
 </html>
