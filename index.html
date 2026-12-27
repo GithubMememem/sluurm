@@ -1213,49 +1213,41 @@ function heroHTML(feat) {
   if (!feat.length) return "";
   const items = feat.slice(0, 9);
   const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
+  const playFor = it => it.watchRoute || (it.type === "movie" ? "#/watch/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/watch/tv/" + encodeURIComponent(it.id) : routeFor(it));
   const slides = items.map((it, i) => {
     const src = it.backdrop || it.cover || it.poster || "";
-    const art = src
-      ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"')
-      : '<span class="sluurm-nuuh-card-fallback">' + esc(it.title) + '</span>';
-    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" aria-label="' + (i === 0 ? "View details for " : "Select ") + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span></button>';
+    const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : '<span class="sluurm-nuuh-card-fallback">' + esc(it.title) + '</span>';
+    const progress = it.watched && !it.watchComplete ? Math.max(0,Math.min(100,Number(it.watchProgress)||0)) : 0;
+    const progressBar = it.watched && !it.watchComplete ? '<span class="sluurm-hero-art-progress" aria-label="' + Math.round(progress) + '% watched"><i style="width:' + progress + '%"></i></span>' : '';
+    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
     const title = logo
-      ? '<span class="sluurm-feature-title"><img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc60c-module__3gaoCG__featureName" hidden>' + esc(it.title) + '</span></span>'
+      ? '<span class="sluurm-feature-title"><img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc60c-module__3gaoCG__featureName" hidden>' + esc(it.title) + '</span></span>'
       : '<span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span>';
-    const isPlayable = it.type === "game" || it.type === "app";
     const progress = Math.max(0, Math.min(100, Number(it.watchProgress) || 0));
-    const progressMarkup = it.watched
-      ? '<div class="sluurm-hero-progress" aria-label="' + (it.watchComplete ? "Watched" : progress + " percent watched") + '"><div class="sluurm-hero-progress-top"><span>' + (it.watchComplete ? "Watched" : "Continue watching") + '</span><b>' + (it.watchComplete ? "Completed" : Math.round(progress) + "%") + '</b></div><span class="sluurm-hero-progress-track"><i style="width:' + progress + '%"></i></span></div>'
-      : "";
-    const actionHref = it.watchRoute || routeFor(it);
-    const actionLabel = it.watched && !it.watchComplete ? "Continue watching" : "View details";
-    const action = isPlayable
-      ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
-      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + actionHref + '">' + ic(it.watched && !it.watchComplete ? "play" : "info") + " " + actionLabel + '</a>';
-    const controls = isPlayable
-      ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>'
-      : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
+    const progressMarkup = it.watched && !it.watchComplete
+      ? '<div class="sluurm-hero-progress"><div class="sluurm-hero-progress-top"><span>Continue watching</span><b>' + Math.round(progress) + '%</b></div><span class="sluurm-hero-progress-track"><i style="width:' + progress + '%"></i></span></div>'
+      : (it.watched ? '<div class="sluurm-hero-watched">Watched</div>' : '');
+    const isPlayable = it.type === "game" || it.type === "app";
+    const playAction = isPlayable
+      ? '<button type="button" class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + playFor(it) + '">' + ic("play") + ' ' + (it.watched && !it.watchComplete ? "Continue watching" : "Play") + '</a>';
+    const detailsAction = '<a class="sluurm-hero-details" href="' + routeFor(it) + '">' + ic("info") + ' View details</a>';
+    const meta = (it.type === "game" || it.type === "app") ? metaLine(it, false) : heroMediaMeta(it);
+    const desc = it.desc ? '<p class="cc60c-module__3gaoCG__text sluurm-hero-description">' + esc(it.desc) + '</p>' : '';
     return '<div class="cc60c-module__3gaoCG__featureCopy sluurm-nuuh-copy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
-      '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
-      (it.type === "game" || it.type === "app" ? metaLine(it, false) : heroMediaMeta(it)) +
-      (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
-      progressMarkup +
-      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions">' + action + controls + '</div></div>';
+      '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' + meta + desc + progressMarkup +
+      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions">' + playAction + detailsAction +
+      '<button type="button" class="sluurm-hero-save" data-act="lib" data-id="' + esc(it.id) + '" aria-label="' + (Lib.has(it.id) ? "Remove from" : "Add to") + ' library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div></div>';
   }).join("");
-  const segments = items.map((it, i) =>
-    '<button class="cc60c-module__3gaoCG__seg sluurm-nuuh-dot" data-act="hero" data-i="' + i + '" aria-label="Go to ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
-  ).join("");
-  return '<h1 class="srOnly">Sluurm</h1>' +
-    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide sluurm-nuuh-feature" aria-label="Featured across Sluurm">' +
-    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' +
-    '<div class="sluurm-nuuh-vignette" aria-hidden="true"></div>' +
+  const segments = items.map((it, i) => '<button class="cc60c-module__3gaoCG__seg sluurm-nuuh-dot" data-act="hero" data-i="' + i + '" aria-label="Go to ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>').join("");
+  return '<h1 class="srOnly">Sluurm</h1><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide sluurm-nuuh-feature" aria-label="Featured across Sluurm">' +
+    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div><div class="sluurm-nuuh-vignette" aria-hidden="true"></div>' +
     '<div class="sluurm-nuuh-content"><div class="sluurm-nuuh-stage"><div class="sluurm-nuuh-track">' + slides + '</div>' +
     (items.length > 1 ? '<button type="button" class="sluurm-hero-arrow sluurm-hero-prev" data-act="hero-prev" aria-label="Previous featured title">‹</button><button type="button" class="sluurm-hero-arrow sluurm-hero-next" data-act="hero-next" aria-label="Next featured title">›</button>' : '') + '</div>' +
-    '<div class="sluurm-nuuh-details">' + copies + '</div>' +
-    '<div class="cc60c-module__3gaoCG__segs sluurm-nuuh-segs" role="tablist" aria-label="Featured slides">' + segments + '</div></div></section>';
+    '<div class="sluurm-nuuh-details">' + copies + '</div><div class="cc60c-module__3gaoCG__segs sluurm-nuuh-segs" role="tablist" aria-label="Featured slides">' + segments + '</div></div></section>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -2497,15 +2489,22 @@ async function refreshHomeHero(){
     return Number(bb)-Number(aa);
   });
 
-  const groups=[watched,catalog,local.slice(0,8)];
+  // Resume-worthy titles lead, then the queue deliberately rotates movies,
+  // shows, games and apps so no category gets pushed out of the carousel.
+  const games=local.filter(item=>item.type==="game");
+  const apps=local.filter(item=>item.type==="app");
+  const queues=[watched,catalog.filter(item=>item.type==="movie"),catalog.filter(item=>item.type==="show"),games,apps];
   const all=[],seen=new Set();
-  for(const group of groups)for(const item of group){
-    if(!item||!item.id)continue;
-    const key=item.type+":"+item.id;
-    if(seen.has(key))continue;
-    seen.add(key);all.push(item);
+  for(let round=0;all.length<9&&round<Math.max(...queues.map(q=>q.length),0);round++){
+    for(const queue of queues){
+      const item=queue[round];
+      if(!item||!item.id)continue;
+      const key=item.type+":"+item.id;
+      if(seen.has(key))continue;
+      seen.add(key);all.push(item);
+    }
   }
-  const featured=all.slice(0,7);
+  const featured=all.slice(0,9);
   const section=$(".sluurm-discovery");
   if(section&&featured.length){
     section.innerHTML=heroHTML(featured);
