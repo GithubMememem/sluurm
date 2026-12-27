@@ -1,0 +1,29 @@
+/* Hero carousel recovery: real artwork sits above the title fallback, and the active
+   slide's actions stay in normal flow instead of being clipped by the coverflow. */
+#view .sluurm-nuuh-feature .sluurm-nuuh-stage{position:relative!important;z-index:1!important;overflow:visible!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-track{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide{isolation:isolate!important;overflow:hidden!important;pointer-events:auto!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .sluurm-nuuh-card-art{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .sluurm-nuuh-card-fallback{position:absolute!important;inset:0!important;z-index:2!important;display:grid!important;pointer-events:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide:has(.sluurm-nuuh-card-art.cc60c-module__3gaoCG__ready) .sluurm-nuuh-card-fallback{display:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-slide .sluurm-nuuh-card-art.cc60c-module__3gaoCG__failed{display:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-card-shade{z-index:3!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-details{position:relative!important;z-index:100!important;display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;width:min(calc(100% - 48px),760px)!important;margin:20px auto 0!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy{display:none!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;opacity:0!important;visibility:hidden!important;overflow:visible!important;pointer-events:none!important;transform:none!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-copy.cc60c-module__3gaoCG__copyOn{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions{display:flex!important;position:relative!important;z-index:110!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap!important;width:100%!important;min-height:46px!important;margin:3px 0 0!important;overflow:visible!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-play,
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-view-info{display:inline-flex!important;position:relative!important;z-index:111!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:124px!important;min-height:43px!important;padding:0 19px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;font:650 12px/1 "Geist",Arial,sans-serif!important;white-space:nowrap!important;text-decoration:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-play{background:#f3f3ef!important;color:#111!important;border-color:#f3f3ef!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-view-info{background:rgba(255,255,255,.09)!important;color:#fff!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-play:hover,
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-view-info:hover{transform:translateY(-1px)!important;background:#fff!important;color:#111!important}
+#view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-save{display:grid!important;position:relative!important;z-index:111!important;flex:0 0 42px!important;place-items:center!important;width:42px!important;height:42px!important;pointer-events:auto!important}
+#view .sluurm-nuuh-feature .sluurm-nuuh-segs{position:relative!important;z-index:10!important;margin:16px auto 0!important}
+#view .sluurm-nuuh-feature .sluurm-hero-arrow{z-index:90!important;pointer-events:auto!important}
+@media(max-width:760px){
+ #view .sluurm-nuuh-feature .sluurm-nuuh-details{width:calc(100% - 40px)!important;margin-top:15px!important}
+ #view .sluurm-nuuh-feature .sluurm-hero-actions{gap:8px!important}
+ #view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-play,
+ #view .sluurm-nuuh-feature .sluurm-hero-actions .sluurm-hero-view-info{min-width:0!important;min-height:41px!important;padding:0 15px!important}
+}
