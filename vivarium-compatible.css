@@ -797,31 +797,13 @@ body.sluurm-search-open{overflow:hidden!important}
   --ui-accent:#d8e2ff;
   --ui-ring:rgba(151,178,255,.42);
 }
-/* Compact, consistent controls rather than oversized rounded pills. */
-#view :where(.btn,button:not(.icon-btn):not(.sluurm-bar-button)){
-  border-radius:var(--radius-sm);
-}
-#view :where(input,select,textarea),
-#header :where(input,select,textarea){
-  border-radius:var(--radius-sm);
-}
+/* Preserve Sluurm's existing Vivarium button, input, and hover treatments.
+   shadcn is used only as a reference for accessible focus behavior. */
 #view :where(button,input,select,textarea,a):focus-visible,
 #header :where(button,input,select,textarea,a):focus-visible{
   outline:2px solid var(--ui-ring)!important;
   outline-offset:2px!important;
 }
-#view .btn{
-  min-height:38px;
-  padding-inline:14px;
-  border-radius:var(--radius-sm)!important;
-  font-weight:600;
-  letter-spacing:-.01em;
-  box-shadow:none!important;
-  transform:none!important;
-}
-#view .btn-light{background:#e9edf7!important;color:#111318!important;border-color:#e9edf7!important}
-#view .btn-glass{background:#17191d!important;border-color:var(--ui-border)!important;color:#f5f6f8!important}
-#view .btn-glass:hover{background:#202329!important;border-color:var(--ui-border-strong)!important}
 /* 21st.dev: a dense, dark catalogue/workspace feel with precise framing. */
 #view .c7b6f-module__sR0ihW__page{
   width:min(1540px,100%)!important;
