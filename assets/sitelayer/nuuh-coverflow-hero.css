@@ -259,3 +259,5 @@
 @media(prefers-reduced-motion:reduce){
   #view .sluurm-nuuh-slide,#view .sluurm-nuuh-copy,#view .sluurm-nuuh-dot{transition:none!important}
 }
+
+/* Coverflow deployment refresh: keep the latest selector fix in the Pages artifact. */
