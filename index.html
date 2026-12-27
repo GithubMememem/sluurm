@@ -1219,7 +1219,7 @@ function heroHTML(feat) {
     const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : '<span class="sluurm-nuuh-card-fallback">' + esc(it.title) + '</span>';
     const progress = it.watched && !it.watchComplete ? Math.max(0,Math.min(100,Number(it.watchProgress)||0)) : 0;
     const progressBar = it.watched && !it.watchComplete ? '<span class="sluurm-hero-art-progress" aria-label="' + Math.round(progress) + '% watched"><i style="width:' + progress + '%"></i></span>' : '';
-    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
+    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + '<span class="sluurm-nuuh-card-shade"></span>' + progressBar + '</button>';
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
@@ -3124,6 +3124,15 @@ window.SluurmMedia.fail = function(img) {
     return;
   }
   img.classList.add("sluurm-image-failed");
+  if (img.hasAttribute("data-slide-art")) {
+    const slide = img.closest(".sluurm-nuuh-slide");
+    if (slide && !slide.querySelector(".sluurm-nuuh-card-fallback")) {
+      const fallback = document.createElement("span");
+      fallback.className = "sluurm-nuuh-card-fallback";
+      fallback.textContent = slide.getAttribute("data-title") || slide.getAttribute("aria-label") || "Featured";
+      slide.appendChild(fallback);
+    }
+  }
   img.style.opacity = "0";
   img.style.visibility = "hidden";
 };
@@ -3680,6 +3689,6 @@ else boot();
 }
 </style>
 <link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-vivarium-header-4">
-<link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-carousel-human-pass-1">
+<link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-carousel-visible-repair-2">
 </body>
 </html>
