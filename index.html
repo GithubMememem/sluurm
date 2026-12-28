@@ -524,17 +524,6 @@ body{background:#080a0b!important}
 @media(prefers-reduced-motion:reduce){#sluurm-global-ambient span{transition:none!important}}
 </style>
   <link rel="stylesheet" href="./vivarium-compatible.css?v=11-21st-shadcn">
-<style id="sluurm-carousel-title-placement">
-/* Keep featured wordmarks inside the artwork frame, not in the page/header flow. */
-#view .sluurm-nuuh-stage{position:relative!important;isolation:isolate}
-#view .sluurm-nuuh-slide{position:absolute!important;inset:0!important}
-#view .sluurm-nuuh-slide .sluurm-carousel-title{position:absolute!important;z-index:5!important;left:clamp(22px,4vw,58px)!important;bottom:clamp(28px,5vw,66px)!important;display:block!important;width:min(44%,460px)!important;max-width:460px!important;max-height:118px!important;text-align:left!important;pointer-events:none!important}
-#view .sluurm-nuuh-slide .sluurm-carousel-title img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:118px!important;object-fit:contain!important;object-position:left bottom!important;filter:drop-shadow(0 3px 16px rgba(0,0,0,.48))!important}
-#view .sluurm-nuuh-slide .sluurm-carousel-title-text{color:#fff!important;font:650 clamp(30px,4.5vw,58px)/1.02 "Geist",Arial,sans-serif!important;letter-spacing:-.055em!important;text-shadow:0 3px 22px #000b!important}
-#view .sluurm-nuuh-slide .sluurm-carousel-title[hidden],#view .sluurm-nuuh-slide .sluurm-carousel-title span[hidden]{display:none!important}
-#view .sluurm-nuuh-copy .cc60c-module__3gaoCG__featureHead{display:none!important}
-@media(max-width:700px){#view .sluurm-nuuh-slide .sluurm-carousel-title{left:20px!important;bottom:28px!important;width:min(72%,360px)!important;max-height:88px!important}#view .sluurm-nuuh-slide .sluurm-carousel-title img{max-height:88px!important}}
-</style>
 </head>
 <body>
 <div id="ld" hidden aria-hidden="true"></div>
@@ -1222,48 +1211,36 @@ function viewAuth(mode) {
 
 function heroHTML(feat) {
   if (!feat.length) return "";
-  const items = feat.slice(0, 9);
+  const items = feat.slice(0, 7);
   const routeFor = it => it.type === "movie" ? "#/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/show/" + encodeURIComponent(it.id) : "#/item/" + encodeURIComponent(it.id);
-  const playFor = it => it.watchRoute || (it.type === "movie" ? "#/watch/movie/" + encodeURIComponent(it.id) : it.type === "show" ? "#/watch/tv/" + encodeURIComponent(it.id) : routeFor(it));
-  const slides = items.map((it, i) => {
+  const art = items.map((it, i) => {
     const src = it.backdrop || it.cover || it.poster || "";
-    const art = src ? imageMarkup(src, "cc60c-module__3gaoCG__art sluurm-nuuh-card-art", i ? "lazy" : "eager", 'data-slide-art="' + i + '"') : "";
-    const fallback = '<span class="sluurm-nuuh-card-fallback" aria-hidden="true">' + esc(it.title) + '</span>';
-    const logo = titleLogo(it);
-    const slideTitle = logo
-      ? '<span class="sluurm-carousel-title"><img src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="' + (i ? "lazy" : "eager") + '" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + esc(it.title) + '</span></span>'
-      : '<span class="sluurm-carousel-title sluurm-carousel-title-text">' + esc(it.title) + '</span>';
-    const progress = it.watched && !it.watchComplete ? Math.max(0,Math.min(100,Number(it.watchProgress)||0)) : 0;
-    const progressBar = ""; // Progress is shown once, beneath the active title copy.
-    return '<button type="button" class="sluurm-nuuh-slide" data-act="hero" data-i="' + i + '" data-title="' + esc(it.title) + '" aria-label="View details for ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '">' + art + fallback + '<span class="sluurm-nuuh-card-shade"></span>' + slideTitle + progressBar + '</button>';
+    const cls = "cc60c-module__3gaoCG__art cc60c-module__3gaoCG__slide" + (i === 0 ? " cc60c-module__3gaoCG__ready" : "");
+    if (!src) return '<div class="' + cls + '" data-slide-art="' + i + '" style="' + artBg(it, "wide") + '"></div>';
+    return imageMarkup(src, cls, i ? "lazy" : "eager", 'data-slide-art="' + i + '"');
   }).join("");
   const copies = items.map((it, i) => {
     const logo = titleLogo(it);
     const title = logo
-      ? '<span class="sluurm-feature-title"><img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc60c-module__3gaoCG__featureName" hidden>' + esc(it.title) + '</span></span>'
+      ? '<span class="sluurm-feature-title"><img class="cc60c-module__3gaoCG__featureLogo" src="' + esc(logo) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc60c-module__3gaoCG__featureName" hidden>' + esc(it.title) + '</span></span>'
       : '<span class="cc60c-module__3gaoCG__featureName">' + esc(it.title) + '</span>';
-    const progress = Math.max(0, Math.min(100, Number(it.watchProgress) || 0));
-    const progressMarkup = it.watched && !it.watchComplete
-      ? '<div class="sluurm-hero-progress"><div class="sluurm-hero-progress-top"><span>Continue watching</span><b>' + Math.round(progress) + '%</b></div><span class="sluurm-hero-progress-track"><i style="width:' + progress + '%"></i></span></div>'
-      : (it.watched ? '<div class="sluurm-hero-watched">Watched</div>' : '');
     const isPlayable = it.type === "game" || it.type === "app";
-    const playAction = isPlayable
-      ? '<button type="button" class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm sluurm-hero-play" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
-      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm sluurm-hero-play" href="' + playFor(it) + '">' + ic("play") + ' ' + (it.watched && !it.watchComplete ? "Continue watching" : "Play") + '</a>';
-    const detailsAction = '<a class="sluurm-hero-details sluurm-hero-view-info" href="' + routeFor(it) + '">' + ic("info") + ' View information</a>';
-    const meta = (it.type === "game" || it.type === "app") ? metaLine(it, false) : heroMediaMeta(it);
-    const desc = it.desc ? '<p class="cc60c-module__3gaoCG__text sluurm-hero-description">' + esc(it.desc) + '</p>' : '';
-    return '<div class="cc60c-module__3gaoCG__featureCopy sluurm-nuuh-copy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
-      '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' + meta + desc + progressMarkup +
-      '<div class="cc60c-module__3gaoCG__acts sluurm-nuuh-actions sluurm-hero-actions">' + playAction + detailsAction +
-      '<button type="button" class="sluurm-hero-save" data-act="lib" data-id="' + esc(it.id) + '" aria-label="' + (Lib.has(it.id) ? "Remove from" : "Add to") + ' library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button></div></div>';
+    const action = isPlayable
+      ? '<button class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" data-act="play" data-id="' + esc(it.id) + '">' + ic("play") + ' ' + verb(it) + '</button>'
+      : '<a class="cc60c-module__3gaoCG__play cc60c-module__3gaoCG__playSm" href="' + routeFor(it) + '">' + ic("info") + " View details" + '</a>';
+    const controls = isPlayable ? '<span class="cc60c-module__3gaoCG__duo"><button type="button" data-act="lib" data-id="' + esc(it.id) + '" aria-label="Add to library">' + ic(Lib.has(it.id) ? "check" : "plus") + '</button><i></i><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>' : '<span class="cc60c-module__3gaoCG__duo"><a href="' + routeFor(it) + '" aria-label="Details">' + ic("info") + '</a></span>';
+    return '<div class="cc60c-module__3gaoCG__featureCopy' + (i === 0 ? ' cc60c-module__3gaoCG__copyOn' : '') + '" data-slide-copy="' + i + '" data-slide-hue="' + (it.hue || hueOf(it)) + '" aria-hidden="' + (i !== 0) + '">' +
+      '<a class="cc60c-module__3gaoCG__featureHead" href="' + routeFor(it) + '">' + title + '</a>' +
+      (it.type === "game" || it.type === "app" ? metaLine(it, false) : heroMediaMeta(it)) +
+      (it.desc ? '<p class="cc60c-module__3gaoCG__text">' + esc(it.desc) + '</p>' : '') +
+      '<div class="cc60c-module__3gaoCG__acts" style="position:relative">' + action + controls + '</div></div>';
   }).join("");
-  const segments = items.map((it, i) => '<button class="cc60c-module__3gaoCG__seg sluurm-nuuh-dot" data-act="hero" data-i="' + i + '" aria-label="Go to ' + esc(it.title) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>').join("");
-  return '<h1 class="srOnly">Sluurm</h1><section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide sluurm-nuuh-feature" aria-label="Featured across Sluurm">' +
-    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div><div class="sluurm-nuuh-vignette" aria-hidden="true"></div>' +
-    '<div class="sluurm-nuuh-content"><div class="sluurm-nuuh-stage"><div class="sluurm-nuuh-track">' + slides + '</div>' +
-    (items.length > 1 ? '<button type="button" class="sluurm-hero-arrow sluurm-hero-prev" data-act="hero-prev" aria-label="Previous featured title">‹</button><button type="button" class="sluurm-hero-arrow sluurm-hero-next" data-act="hero-next" aria-label="Next featured title">›</button>' : '') + '</div>' +
-    '<div class="sluurm-nuuh-details">' + copies + '</div><div class="cc60c-module__3gaoCG__segs sluurm-nuuh-segs" role="tablist" aria-label="Featured slides">' + segments + '</div></div></section>';
+  const segments = items.map((it, i) =>
+    '<button class="cc60c-module__3gaoCG__seg" data-act="hero" data-i="' + i + '" aria-label="' + esc(it.title) + '"><i class="' + (i === 0 ? "cc60c-module__3gaoCG__segNow" : "") + '"></i></button>'
+  ).join("");
+  return '<h1 class="srOnly">Sluurm</h1>' +
+    '<section class="cc60c-module__3gaoCG__panel cc60c-module__3gaoCG__feature cc60c-module__3gaoCG__wide" aria-label="Featured across Sluurm">' +
+    '<div class="sluurm-home-ambient" aria-hidden="true"><span></span></div>' + art + copies + '<div class="cc60c-module__3gaoCG__segs" aria-label="Featured titles">' + segments + '</div></section>';
 }
 function trendItems(p) {
   const t = state.dd[p + ".type"], y = state.dd[p + ".year"];
@@ -2541,38 +2518,33 @@ async function refreshHomeHero(){
   }
 }
 function setHero(i) {
-  // Keep every lookup inside the current hero. Global selectors can pick up
-  // unrelated page controls and can misalign artwork when a slide has no image.
-  const root = document.querySelector(".sluurm-nuuh-feature");
-  if (!root) return;
-  const slides = Array.from(root.querySelectorAll(".sluurm-nuuh-slide"));
-  const copies = Array.from(root.querySelectorAll("[data-slide-copy]"));
-  const segments = Array.from(root.querySelectorAll(".sluurm-nuuh-dot"));
-  if (!slides.length || !copies.length) return;
-
-  i = ((Number(i) || 0) % copies.length + copies.length) % copies.length;
-  state.hero = i;
-
-  const activeCopy = copies[i];
-  const activeHue = activeCopy.dataset.slideHue || 156;
+  const art = $("[data-slide-art]"), copies = $("[data-slide-copy]"), segments = $(".cc60c-module__3gaoCG__seg");
+  if (!copies.length) return;
+  i = (i + copies.length) % copies.length; state.hero = i;
+  const activeHue = copies[i].dataset.slideHue || 156;
   Atmos.setHue(activeHue);
   document.documentElement.style.setProperty("--sluurm-active-hue", String(activeHue));
-
-  const activeSlide = slides[i];
-  const activeImage = activeSlide && activeSlide.querySelector("[data-slide-art]");
-  const slideBackground = activeImage && activeImage.tagName === "IMG"
-    ? (activeImage.currentSrc || activeImage.src || activeImage.getAttribute("src") || "")
+  const activeImage = art[i];
+  const slideBackground = activeImage
+    ? (activeImage.tagName === "IMG"
+      ? (activeImage.currentSrc || activeImage.src || activeImage.getAttribute("src") || "")
+      : (getComputedStyle(activeImage).backgroundImage || ""))
     : "";
-  const ambient = root.querySelector(".sluurm-home-ambient span");
-  if (ambient) ambient.style.backgroundImage = slideBackground ? "url(" + JSON.stringify(slideBackground) + ")" : "";
-
-  const globalAmbient = document.querySelector("#sluurm-global-ambient");
+  const ambient = $(".sluurm-home-ambient span");
+  if (ambient && slideBackground && slideBackground !== "none") ambient.style.backgroundImage =
+    activeImage.tagName === "IMG" ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+  const globalAmbient = $("#sluurm-global-ambient");
   if (globalAmbient) {
     const layers = globalAmbient.querySelectorAll("span");
     const nextLayer = 1 - (state.heroAmbientLayer || 0);
     const next = layers[nextLayer], previous = layers[1 - nextLayer];
     if (next) {
-      next.style.backgroundImage = slideBackground ? "url(" + JSON.stringify(slideBackground) + ")" : "";
+      if (slideBackground && slideBackground !== "none") {
+        next.style.backgroundImage = activeImage.tagName === "IMG"
+          ? "url(" + JSON.stringify(slideBackground) + ")" : slideBackground;
+      } else {
+        next.style.backgroundImage = "";
+      }
       requestAnimationFrame(() => {
         next.classList.add("active");
         if (previous) previous.classList.remove("active");
@@ -2580,60 +2552,17 @@ function setHero(i) {
       state.heroAmbientLayer = nextLayer;
     }
   }
-
-  slides.forEach((slide, k) => {
-    const image = slide.querySelector("[data-slide-art]");
-    // Side cards are part of the coverflow, so their artwork must stay visible
-    // after it loads. Only the active card gets the foreground emphasis.
-    if (image) {
-      if (image.complete && image.naturalWidth > 0) {
-        image.classList.add("cc60c-module__3gaoCG__ready");
-        image.classList.remove("cc60c-module__3gaoCG__failed");
-      } else if (image.complete && image.naturalWidth === 0) {
-        image.classList.add("cc60c-module__3gaoCG__failed");
-      } else if (!image.dataset.heroReadyBound) {
-        image.dataset.heroReadyBound = "1";
-        image.addEventListener("load", () => { image.classList.add("cc60c-module__3gaoCG__ready"); image.classList.remove("cc60c-module__3gaoCG__failed"); }, { once: true });
-        image.addEventListener("error", () => image.classList.add("cc60c-module__3gaoCG__failed"), { once: true });
-      }
-    }
-    let delta = k - i;
-    if (delta > slides.length / 2) delta -= slides.length;
-    if (delta < -slides.length / 2) delta += slides.length;
-    const distance = Math.abs(delta);
-    const offset = delta * (window.innerWidth < 640 ? 48 : 55);
-    const scale = Math.max(.52, 1 - distance * (window.innerWidth < 640 ? .19 : .205));
-    const depth = distance * (window.innerWidth < 640 ? 105 : 145);
-    slide.style.transform = "translate3d(calc(-50% + " + offset + "%),0," + (-depth) + "px) scale(" + scale + ")";
-    slide.style.opacity = distance > 3 ? "0" : String(Math.max(.16, 1 - distance * .27));
-    slide.style.zIndex = String(20 - distance);
-    slide.style.pointerEvents = distance <= 2 ? "auto" : "none";
-    slide.setAttribute("aria-current", k === i ? "true" : "false");
-    slide.classList.toggle("is-active", k === i);
-  });
-
-  segments.forEach((segment, k) => {
-    segment.setAttribute("aria-current", k === i ? "true" : "false");
-    const bar = segment.querySelector("i");
-    if (!bar) return;
-    bar.classList.remove("cc60c-module__3gaoCG__segNow");
-    if (k === i) {
-      void bar.offsetWidth;
-      bar.classList.add("cc60c-module__3gaoCG__segNow");
-    }
-  });
-
+  art.forEach((img, k) => img.classList.toggle("cc60c-module__3gaoCG__ready", k === i));
   copies.forEach((copy, k) => {
     const active = k === i;
     copy.classList.toggle("cc60c-module__3gaoCG__copyOn", active);
     copy.setAttribute("aria-hidden", active ? "false" : "true");
-    copy.querySelectorAll("a,button").forEach(el => { el.tabIndex = active ? 0 : -1; });
+    copy.querySelectorAll("a,button").forEach((el) => { el.tabIndex = active ? 0 : -1; });
   });
-
+  segments.forEach((segment, k) => { const bar = $("i", segment); if (!bar) return; bar.classList.remove("cc60c-module__3gaoCG__segNow"); if (k === i) { void bar.offsetWidth; bar.classList.add("cc60c-module__3gaoCG__segNow"); } });
   clearTimeout(state.heroTimer);
   state.heroTimer = null;
-  if (parse().name === "home" && !document.hidden &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches && copies.length > 1) {
+  if (parse().name === "home" && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && copies.length > 1) {
     state.heroTimer = window.setTimeout(() => {
       if (parse().name === "home" && !document.hidden) setHero(state.hero + 1);
     }, 12000);
@@ -3709,10 +3638,6 @@ else boot();
 }
 </style>
 <link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-vivarium-header-4">
-<link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-carousel-actions-3">
-<link rel="stylesheet" href="assets/sitelayer/carousel-quality-pass.css?v=20261227-quality-pass-1">
-<link rel="stylesheet" href="assets/sitelayer/carousel-artwork-fallback.css?v=20261227-artwork-fallback-1">
-<link rel="stylesheet" href="assets/sitelayer/carousel-placeholder-markup.css?v=20261227-placeholder-1">
-<link rel="stylesheet" href="assets/sitelayer/hero-carousel-recovery.css?v=20261227-recovery-3">
+<link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-watched-cuebox-1">
 </body>
 </html>
