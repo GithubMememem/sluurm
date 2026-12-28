@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFile } from "node:fs/promises"; import { classify } from "../challenge.js";
+test("example observed fixtures are classification-only",async()=>{for(const [name,expected] of [["non-js.html","none"],["browser.html","pow"]]){const body=await readFile(new URL(`./fixtures/observed/${name}`,import.meta.url),"utf8");assert.equal(await classify(new Response(body,{headers:{"content-type":"text/html"}})),expected);}});
