@@ -1,0 +1,3 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFile } from "node:fs/promises"; import { classify } from "../challenge.js";
+const fixture = name => readFile(new URL(`./fixtures/${name}`, import.meta.url),"utf8");
+test("classifies challenge and ordinary fixtures",async()=>{assert.equal(await classify(new Response(await fixture("pow.html"),{headers:{"content-type":"text/html"}})),"pow");assert.equal(await classify(new Response(await fixture("meta.html"),{headers:{"content-type":"text/html"}})),"metarefresh");assert.equal(await classify(new Response(await fixture("ok.html"),{headers:{"content-type":"text/html"}})),"none");});
