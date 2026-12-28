@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { loadPolicy, defaultPolicy } from "../egress.js";
+test("default and file policies share named onClassify export",async()=>{const a=await loadPolicy("default"),b=await loadPolicy("./policies/_template.js");assert.equal(typeof a.onClassify,"function");assert.equal(typeof b.onClassify,"function");assert.equal(typeof defaultPolicy.onClassify,"function");});
