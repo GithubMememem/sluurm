@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { createStore } from "../store.js";
+test("stored host/window records are returned in full on the next read",async()=>{const store=createStore();await store.update("example.test",7,r=>({...r,uaIdx:2,state:"ok",banned:[1],ts:123}));assert.deepEqual(await store.get("example.test",7),{uaIdx:2,state:"ok",banned:[1],ts:123});});
