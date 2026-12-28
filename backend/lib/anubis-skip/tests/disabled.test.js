@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { egress } from "../egress.js";
+test("disabled mode bypasses policy and store",async()=>{let reads=0,policies=0,calls=0;const result=await egress({url:"https://example.test/"},{enabled:false,store:{get:async()=>{reads++;}},policy:{onClassify:async()=>{policies++;return {send:false};}},fetchImpl:async()=>{calls++;return new Response("pass");}});assert.equal(await result.response.text(),"pass");assert.equal(reads,0);assert.equal(policies,0);assert.equal(calls,1);});
