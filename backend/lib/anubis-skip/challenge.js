@@ -1,5 +1,6 @@
 const SCRIPT = /<script\b[^>]*id=["']anubis_challenge["'][^>]*>([\s\S]*?)<\/script>/i;
 export async function classify(resp) {
+  if (resp.status === 429 && resp.headers.has("retry-after")) return "ratelimit";
   const type = resp.headers.get("content-type") || "";
   if (!/text\/html/i.test(type)) return "none";
   const body = await resp.clone().text().catch(() => "");
