@@ -23,6 +23,10 @@ export async function egress(req, {
   if (!enabled) return { response: await fetchImpl(req.input ?? req.url ?? req, req.init), meta: { anubis: { skipped: false, reason: "disabled" } } };
   const target = new URL(req.input ?? req.url ?? req);
   const host = target.hostname.toLowerCase(), window = windowOf(now());
+  const forcedHosts = String(process.env.ANUBIS_FORCE_HOSTS || "").split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+  if (forcedHosts.length && !forcedHosts.includes(host)) {
+    return { response: await fetchImpl(req.input ?? req.url ?? req, req.init), meta: { anubis: { skipped: false, reason: "host-not-configured" } } };
+  }
   const record = await store?.get(host, window);
   const idx = Number.isInteger(record?.uaIdx) && record.state !== "blocked" ? record.uaIdx : baseIdx(host, window, profiles);
   const ua = profiles[idx] || profiles[0];
