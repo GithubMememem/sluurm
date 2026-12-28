@@ -13,6 +13,10 @@ import { Agent } from 'undici';
 import dns from 'node:dns';
 import net from 'node:net';
 import https from 'node:https';
+import { createStore } from './lib/anubis-skip/store.js';
+import { egress } from './lib/anubis-skip/egress.js';
+import { pool as egressProfiles } from './lib/anubis-skip/pool.js';
+import { createAnubisSkipRouter } from './lib/anubis-skip/routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -187,6 +191,10 @@ app.use('/api/auth', rateLimit({
 }));
 
 const db = new Database(process.env.SQLITE_PATH || path.join(__dirname, 'sluurm.sqlite'));
+const egressStore = createStore({ db });
+app.use('/internal/anubis-skip', express.json({ limit: '32kb' }), createAnubisSkipRouter({
+  store: egressStore, profiles: egressProfiles, adminToken: process.env.ANUBIS_ADMIN_TOKEN
+}));
 db.pragma('journal_mode = WAL');
 db.exec(`CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1187,11 +1195,14 @@ function serializeParsedProxyBody(req) {
         body = Buffer.concat(chunks);
       }
     }
-    const upstream = await fetch(target, {
-      method: req.method, headers, body, redirect: 'manual',
-      dispatcher: upstreamAgent,
-      signal: AbortSignal.timeout(65000)
-    });
+    const { response: upstream } = await egress({
+      url: target.href,
+      init: {
+        method: req.method, headers, body, redirect: 'manual',
+        dispatcher: upstreamAgent,
+        signal: AbortSignal.timeout(65000)
+      }
+    }, { store: egressStore, profiles: egressProfiles, fetchImpl: fetch });
     const location = upstream.headers.get('location');
     if (location) {
       res.statusCode = upstream.status;
