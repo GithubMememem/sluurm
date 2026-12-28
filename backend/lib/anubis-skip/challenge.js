@@ -13,7 +13,6 @@ export async function classify(resp) {
     const difficulty = Number(data.rules?.difficulty || 0);
     return difficulty > 0 ? "pow" : "denied";
   }
-  if (resp.status === 429 && resp.headers.has("retry-after")) return "ratelimit";
   if ([403,429,503].includes(resp.status) && /blocked|denied|user agent|bot/i.test(body)) return "denied";
   return "none";
 }
