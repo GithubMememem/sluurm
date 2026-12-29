@@ -197,3 +197,64 @@
     transition:none!important;
   }
 }
+
+
+/* The catalog shelves live in the homepage main column, not inside
+   .sluurm-discovery (that wrapper only contains the hero). */
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__track,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__track{
+  display:flex!important;align-items:flex-start!important;gap:14px!important;
+  overflow-x:auto!important;overflow-y:visible!important;min-width:0!important;
+  padding:8px 2px 16px!important;scroll-snap-type:x proximity!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tile,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tile{
+  display:flex!important;flex:0 0 clamp(190px,19vw,252px)!important;
+  width:auto!important;min-width:0!important;height:auto!important;
+  overflow:visible!important;align-self:flex-start!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__frame,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__frame{
+  position:relative!important;display:block!important;width:100%!important;
+  height:auto!important;aspect-ratio:16/9!important;overflow:visible!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__clip,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__clip{
+  position:absolute!important;inset:0!important;display:block!important;
+  overflow:hidden!important;border-radius:12px!important;background:#151719!important;
+  isolation:isolate!important;clip-path:inset(0 round 12px)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  transition:box-shadow .28s ease,border-color .28s ease!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__clip:before,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__clip:before{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 72% 88% at 100% 0%,rgba(102,190,255,.28),transparent 68%),radial-gradient(ellipse 65% 75% at 0% 100%,rgba(176,105,255,.24),transparent 70%),linear-gradient(138deg,rgba(255,255,255,.18),transparent 32%,transparent 66%,rgba(0,0,0,.28));
+  mix-blend-mode:screen;opacity:.82;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__clip:after,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__clip:after{
+  content:"";position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 25%,transparent 75%,rgba(0,0,0,.24));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 12px 24px rgba(255,255,255,.04);
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tileName,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tileName{
+  display:block!important;max-width:100%!important;margin:10px 0 0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .sluurm-card-title,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .sluurm-card-title{
+  display:flex!important;align-items:center!important;width:100%!important;
+  min-width:0!important;height:34px!important;margin-top:8px!important;overflow:hidden!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .sluurm-title-logo,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .sluurm-title-logo{
+  display:block!important;width:auto!important;max-width:min(100%,190px)!important;
+  height:auto!important;max-height:30px!important;object-fit:contain!important;object-position:left center!important;
+}
+@media(max-width:700px){
+ #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tile,
+ #view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tile{flex-basis:clamp(158px,44vw,205px)!important}
+}
