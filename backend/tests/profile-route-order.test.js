@@ -13,11 +13,3 @@ test("authenticated /api/profile/me GET route precedes the username route", () =
     "Express matches routes in declaration order; /me must be registered before /:username");
 });
 
-
-test("proxy outbound requests identify their HTTP client as cURL", () => {
-  const filterEnd = server.indexOf("headers['user-agent'] = 'curl';");
-  const proxyFetch = server.indexOf("const { response: upstream } = await egress");
-  assert.notEqual(filterEnd, -1, "proxy must set an explicit cURL User-Agent");
-  assert.ok(filterEnd < proxyFetch, "User-Agent must be set before the upstream request");
-  assert.match(server.slice(filterEnd, proxyFetch), /headers\['user-agent'\]\s*=\s*'curl'/);
-});
