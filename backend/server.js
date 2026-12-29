@@ -15,6 +15,7 @@ import net from 'node:net';
 import https from 'node:https';
 import { createStore } from './lib/anubis-skip/store.js';
 import { egress, loadPolicy } from './lib/anubis-skip/egress.js';
+import { anubisNoticePage } from './lib/proxy/anubis-notice.js';
 import { pool as egressProfiles } from './lib/anubis-skip/pool.js';
 import { createAnubisSkipRouter } from './lib/anubis-skip/routes.js';
 
@@ -247,8 +248,7 @@ app.get('/', (_req, res) => {
   res.type('html').send(`<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sluurm API</title>
-<style>body{font:16px system-ui;background:#111;color:#eee;max-width:680px;margin:12vh auto;padding:24px}h1{font-size:2rem}a{color:#a8c7ff}code{background:#222;padding:3px 6px;border-radius:5px}</style></head>
-<body><h1>Sluurm API</h1><p>The Sluurm backend is online.</p><p>Health: <a href="/health">/health</a></p><p>Authentication: <code>POST /api/auth/signup</code> and <code>POST /api/auth/login</code></p><p>Account: <code>GET /api/me</code> (Bearer token required)</p><p>Catalog: <a href="/api/catalog-source">/api/catalog-source</a></p></body></html>`);
+<style>body{font:16px system-ui;background:#111;color:#eee;max-width:680px;margin:12vh auto;padding:24px}h1{font-size:2rem}a{color:#a8c7ff}code{background:#222;padding:3px 6px;border-radius:5px}</style></head><body><h1>Sluurm API</h1><p>The Sluurm backend is online.</p><p>Health: <a href="/health">/health</a></p><p>Authentication: <code>POST /api/auth/signup</code> and <code>POST /api/auth/login</code></p><p>Account: <code>GET /api/me</code> (Bearer token required)</p><p>Catalog: <a href="/api/catalog-source">/api/catalog-source</a></p></body></html>`);
 });
 
 // Legacy Apps & Services URL: send old /mall/ links to the current launcher route.
@@ -497,8 +497,7 @@ app.put('/api/account/data', requireAccountToken, (req, res) => {
       history,
       gameSaves: mergeGameSaves(incoming.gameSaves, existing.gameSaves),
       watchHistory: [...watchByKey.values()].sort((a,b) => b.updated - a.updated).slice(0, 60)
-    };
-    saveAccountData.run(req.accountUser.id, JSON.stringify(data));
+    };    saveAccountData.run(req.accountUser.id, JSON.stringify(data));
     res.set('Cache-Control', 'no-store');
     return res.json({ data, saved: true });
   } catch (error) {
@@ -747,8 +746,7 @@ function proxyURL(value,base){
     if(u.protocol==="http:")u.protocol="https:";
     if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return raw;
     const route=u.pathname.match(/^\\/proxy\\/([^/]+)(\\/.*)?$/);
-    if(u.origin===location.origin&&route){
-      try{sessionStorage.setItem("__sluurm_proxy_host",route[1]);}catch{}
+    if(u.origin===location.origin&&route){      try{sessionStorage.setItem("__sluurm_proxy_host",route[1]);}catch{}
       return socket?u.href.replace(/^https:/i,"wss:"):u.href;
     }
     let targetHost=u.hostname.toLowerCase();
@@ -997,8 +995,7 @@ window.addEventListener("message",function(e){
   if(e.source!==parent||e.origin!==parentOrigin||!e.data)return;
   const type=e.data.type;
   if(type==="sluurm:history-back"){history.back();return;}
-  if(type==="sluurm:history-forward"){history.forward();return;}
-  if(type==="sluurm:reload"){location.reload();return;}
+  if(type==="sluurm:history-forward"){history.forward();return;}  if(type==="sluurm:reload"){location.reload();return;}
   if(type==="sluurm:eruda:set"){
     const enabled=Boolean(e.data.enabled);
     if(!enabled){if(window.eruda&&window.eruda._isShow)window.eruda.hide();return;}
@@ -1196,7 +1193,7 @@ function serializeParsedProxyBody(req) {
         body = Buffer.concat(chunks);
       }
     }
-    const { response: upstream } = await egress({
+    const { response: upstream, meta: proxyMeta } = await egress({
       url: target.href,
       init: {
         method: req.method, headers, body, redirect: 'manual',
@@ -1204,6 +1201,15 @@ function serializeParsedProxyBody(req) {
         signal: AbortSignal.timeout(65000)
       }
     }, { store: egressStore, profiles: egressProfiles, policy: egressPolicy, fetchImpl: fetch });
+    const challenge = proxyMeta?.anubis?.challenge || 'none';
+    if (challenge !== 'none') {
+      res.status(challenge === 'ratelimit' ? 429 : 403);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Sluurm-Proxy', '1');
+      res.setHeader('X-Sluurm-Proxy-Status', 'human-verification-required');
+      return res.end(anubisNoticePage({ challenge, target: target.href }));
+    }
     const location = upstream.headers.get('location');
     if (location) {
       res.statusCode = upstream.status;
@@ -1247,8 +1253,7 @@ function serializeParsedProxyBody(req) {
       const lower = key.toLowerCase();
       if (hopHeaders.has(lower) || lower === 'set-cookie' || lower === 'content-type' ||
           ((ext === 'html' || ext === 'htm') && lower === 'content-disposition') ||
-          lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||
-          lower === 'x-frame-options' || lower === 'cross-origin-resource-policy' ||
+          lower === 'content-security-policy' || lower === 'content-security-policy-report-only' ||          lower === 'x-frame-options' || lower === 'cross-origin-resource-policy' ||
           lower === 'cross-origin-embedder-policy' || lower === 'cross-origin-opener-policy') continue;
       res.setHeader(key, value);
     }
