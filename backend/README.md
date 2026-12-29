@@ -40,6 +40,12 @@ The API listens on `http://localhost:3000`.
 - `/proxy/:host/*` — proxy a public HTTPS hostname and path.
 - `/proxy/:host/~/:encodedTarget` — proxy a full HTTPS URL after verifying that its hostname matches the route.
 
+## Profile route matching
+
+The authenticated `GET /api/profile/me` route is registered before `GET /api/profile/:username`. Express matches routes in declaration order, so the static `me` path must come first or it is treated as a public username and returns a misleading 404. Keep the route-order regression test in `tests/profile-route-order.test.js` when changing profile endpoints.
+
+Run the backend tests with `npm test` from this directory.
+
 ## Proxy behavior
 
 The proxy accepts any public HTTPS website on the standard port (443), including external navigation, scripts, stylesheets, images, APIs and WebSocket connections where supported. It rewrites cross-origin links and assets back through Sluurm. Private, loopback, link-local and other non-public IP destinations remain blocked, and DNS is checked again when connecting to reduce DNS-rebinding risks. Some websites may still be incompatible with embedded browsing because of authentication flows, browser restrictions or site-specific behavior.
