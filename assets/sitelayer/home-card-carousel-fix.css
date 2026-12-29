@@ -146,3 +146,62 @@
   #view:has(.sluurm-discovery) .sluurm-hero-prev{left:10px!important}
   #view:has(.sluurm-discovery) .sluurm-hero-next{right:10px!important}
 }
+
+
+/* Subtle 3D shelf cards. Keep the existing card proportions, labels,
+   artwork crop, hero actions and logo placement unchanged. */
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__track{
+  perspective:1100px!important;
+  perspective-origin:50% 38%!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{
+  position:relative!important;
+  transform:translate3d(0,0,0) rotateX(0) rotateY(0)!important;
+  transform-style:preserve-3d!important;
+  transition:transform .34s cubic-bezier(.2,.7,.2,1),filter .34s ease!important;
+  will-change:transform;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__clip{
+  transform:translateZ(0)!important;
+  transform-style:preserve-3d!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.22),0 13px 25px rgba(0,0,0,.2)!important;
+  transition:box-shadow .34s ease,border-color .34s ease!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__clip:after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),transparent 31%,transparent 68%,rgba(0,0,0,.16));
+  opacity:.38;
+  transition:opacity .34s ease;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:hover,
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:focus-within{
+  transform:translate3d(0,-7px,22px) rotateX(2.2deg) rotateY(-1.2deg)!important;
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.24));
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip,
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:focus-within .cc60c-module__3gaoCG__clip{
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.2),0 20px 34px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.13)!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip:after,
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile:focus-within .cc60c-module__3gaoCG__clip:after{
+  opacity:.72;
+}
+@media(hover:none){
+  #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile{
+    transform:none!important;
+    filter:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__tile,
+  #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .cc60c-module__3gaoCG__clip{
+    transition:none!important;
+  }
+}
