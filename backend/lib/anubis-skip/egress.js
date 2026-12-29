@@ -18,7 +18,7 @@ export async function loadPolicy(value = process.env.ANUBIS_POLICY || "default")
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function egress(req, {
   policy = defaultPolicy, store, fetchImpl = fetch, profiles = defaultPool,
-  enabled = process.env.ANUBIS_SKIP !== "off", now = Date.now, wait = sleep
+  enabled = process.env.ANUBIS_SKIP === "on", now = Date.now, wait = sleep
 } = {}) {
   if (!enabled) return { response: await fetchImpl(req.input ?? req.url ?? req, req.init), meta: { anubis: { skipped: false, reason: "disabled" } } };
   const target = new URL(req.input ?? req.url ?? req);
