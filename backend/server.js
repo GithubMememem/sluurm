@@ -530,17 +530,17 @@ function validAvatar(value) {
   if (match[1] === 'jpeg') return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[bytes.length-2] === 0xff && bytes[bytes.length-1] === 0xd9;
   return bytes.length > 12 && bytes.toString('ascii',0,4) === 'RIFF' && bytes.toString('ascii',8,12) === 'WEBP';
 }
+app.get('/api/profile/me', requireAccountToken, (req, res) => {
+  const user = findPublicUser.get(req.accountUser.username);
+  if (!user) return res.status(404).json({ error:'Account not found.' });
+  return res.json({ profile:publicProfile(user) });
+});
 app.get('/api/profile/:username', (req, res) => {
   const username = String(req.params.username || '').trim().slice(0,32);
   if (!validUsername(username)) return res.status(400).json({ error:'Invalid username.' });
   const user = findPublicUser.get(username);
   if (!user) return res.status(404).json({ error:'That profile could not be found.' });
   res.set('Cache-Control','no-store');
-  return res.json({ profile:publicProfile(user) });
-});
-app.get('/api/profile/me', requireAccountToken, (req, res) => {
-  const user = findPublicUser.get(req.accountUser.username);
-  if (!user) return res.status(404).json({ error:'Account not found.' });
   return res.json({ profile:publicProfile(user) });
 });
 app.put('/api/profile/me', requireAccountToken, (req, res) => {
