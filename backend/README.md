@@ -48,7 +48,7 @@ Run the backend tests with `npm test` from this directory.
 
 ## Proxy behavior
 
-The proxy accepts any public HTTPS website on the standard port (443), including external navigation, scripts, stylesheets, images, APIs and WebSocket connections where supported. Outbound HTTP requests identify the proxy client with the literal `User-Agent: curl` header. This is a client-identification header only; it does not impersonate a browser or bypass site verification. It rewrites cross-origin links and assets back through Sluurm. Private, loopback, link-local and other non-public IP destinations remain blocked, and DNS is checked again when connecting to reduce DNS-rebinding risks. Some websites may still be incompatible with embedded browsing because of authentication flows, browser restrictions or site-specific behavior.
+The proxy accepts any public HTTPS website on the standard port (443), including external navigation, scripts, stylesheets, images, APIs and WebSocket connections where supported. It rewrites cross-origin links and assets back through Sluurm. Private, loopback, link-local and other non-public IP destinations remain blocked, and DNS is checked again when connecting to reduce DNS-rebinding risks. Some websites may still be incompatible with embedded browsing because of authentication flows, browser restrictions or site-specific behavior.
 
 ## Deployment
 
