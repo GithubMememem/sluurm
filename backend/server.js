@@ -1145,6 +1145,10 @@ async function proxyHttp(req, res) {
     if (['host', 'connection', 'content-length', 'accept-encoding', 'forwarded', 'x-real-ip', 'true-client-ip', 'cf-connecting-ip', 'x-client-ip'].includes(lower) || lower.startsWith('x-forwarded-')) delete headers[key];
     if (lower.startsWith('sec-fetch-')) delete headers[key];
   }
+  // Identify the proxy's outbound HTTP client explicitly as cURL.
+  // This changes only the HTTP User-Agent header; it does not alter browser
+  // fingerprints, TLS behavior, cookies, or site verification requirements.
+  headers['user-agent'] = 'curl';
   // Let fetch negotiate compressed responses; Node transparently decompresses them.
   headers['accept-encoding'] = 'gzip, deflate, br';
   if (headers.origin) headers.origin = target.origin;
