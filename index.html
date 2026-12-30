@@ -2518,7 +2518,7 @@ async function refreshHomeHero(){
   }
 }
 function setHero(i) {
-  const art = $("[data-slide-art]"), copies = $("[data-slide-copy]"), segments = $(".cc60c-module__3gaoCG__seg");
+  const art = $$("[data-slide-art]"), copies = $$("[data-slide-copy]"), segments = $$(".cc60c-module__3gaoCG__seg");
   if (!copies.length) return;
   i = (i + copies.length) % copies.length; state.hero = i;
   const activeHue = copies[i].dataset.slideHue || 156;
