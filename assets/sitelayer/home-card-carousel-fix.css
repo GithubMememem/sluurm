@@ -68,8 +68,6 @@
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
-  font-size:14px!important;
-  line-height:1.35!important;
 }
 #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__row .sluurm-card-title{
   display:flex!important;
@@ -93,8 +91,6 @@
   display:block!important;
   margin:3px 0 0!important;
   color:rgba(255,255,255,.56)!important;
-  font-size:11px!important;
-  line-height:1.4!important;
 }
 #view:has(.sluurm-discovery) .sluurm-home-media-shelf .cc60c-module__3gaoCG__tile{
   flex-basis:clamp(190px,19vw,252px)!important;
@@ -258,3 +254,50 @@
  #view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tile,
  #view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tile{flex-basis:clamp(158px,44vw,205px)!important}
 }
+
+
+/* Final homepage card restoration: preserve the module's original type scale
+   and bring back dimensional color/light without rotating the artwork. */
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__frame,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__frame{
+  perspective:900px!important;
+  transform-style:preserve-3d!important;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.18));
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__clip,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__clip{
+  background:
+    radial-gradient(ellipse 78% 92% at 100% 0%,rgba(111,195,255,.34),transparent 67%),
+    radial-gradient(ellipse 72% 82% at 0% 100%,rgba(177,111,255,.29),transparent 69%),
+    linear-gradient(145deg,rgba(255,255,255,.12),transparent 40%,rgba(0,0,0,.2)) ,
+    #151719!important;
+  box-shadow:
+    0 18px 36px rgba(0,0,0,.34),
+    0 5px 12px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(0,0,0,.38)!important;
+  transition:box-shadow .28s ease,border-color .28s ease,filter .28s ease!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tile:hover,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tile:hover{
+  transform:translateY(-3px)!important;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1)!important;
+}
+#view:has(.sluurm-discovery) .cc60c-module__3gaoCG__main .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip,
+#view:has(.sluurm-discovery) .sluurm-home-media-shelves .cc60c-module__3gaoCG__tile:hover .cc60c-module__3gaoCG__clip{
+  border-color:rgba(255,255,255,.3)!important;
+  box-shadow:
+    0 24px 46px rgba(0,0,0,.4),
+    0 8px 16px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.42)!important;
+}
+#view:has(.sluurm-discovery) .sluurm-hero-arrow{
+  z-index:150!important;
+  display:grid!important;
+  visibility:visible!important;
+  opacity:.92!important;
+  pointer-events:auto!important;
+}
+#view:has(.sluurm-discovery) .sluurm-hero-prev{left:clamp(14px,3vw,42px)!important}
+#view:has(.sluurm-discovery) .sluurm-hero-next{right:clamp(14px,3vw,42px)!important}
