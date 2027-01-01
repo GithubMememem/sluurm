@@ -38,7 +38,7 @@ function open(s:string){
 }
 function submitProxy(){
  const value=proxyInput.trim();if(!value){setProxyStatus('Enter a website or search term first.');return}
- let target:URL;try{target=/^https?:\/\//i.test(value)||/^[a-z0-9.-]+\\.[a-z]{2,}(?:\/|$)/i.test(value)?new URL(value.includes('://')?value:'https://'+value):new URL('https://www.google.com/search?q='+encodeURIComponent(value));if(target.protocol!=='https:'||target.username||target.password||(target.port&&target.port!=='443'))throw Error('Only public HTTPS websites are supported.')}catch(e:any){setProxyStatus(e.message||'Enter a valid HTTPS address.');return}
+ let target:URL;try{target=/^https?:\/\//i.test(value)||/^[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(value)?new URL(value.includes('://')?value:'https://'+value):new URL('https://www.google.com/search?q='+encodeURIComponent(value));if(target.protocol!=='https:'||target.username||target.password||(target.port&&target.port!=='443'))throw Error('Only public HTTPS websites are supported.')}catch(e:any){setProxyStatus(e.message||'Enter a valid HTTPS address.');return}
  const token=btoa(unescape(encodeURIComponent(target.href))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  setProxySrc('https://sluurm-backend-production.up.railway.app/proxy/'+target.hostname.toLowerCase()+'/~/'+token);setProxyStatus('Opening '+target.hostname+' through Sluurm…');
 }
