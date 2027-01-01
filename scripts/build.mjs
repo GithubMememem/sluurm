@@ -14,7 +14,6 @@ await Promise.all(['372683118.woff2','3922403107.woff2'].map(file=>download(orig
 const vite=spawnSync(process.execPath,['node_modules/vite/bin/vite.js','build'],{stdio:'inherit'});
 if(vite.status!==0)throw new Error('Vite build failed.');
 const dist=path.join(root,'dist');
-await copyFile(path.join(root,'legacy.html'),path.join(dist,'legacy.html'));
 await copyFile(path.join(root,'vivarium-compatible.css'),path.join(dist,'vivarium-compatible.css'));
 for(const dir of ['assets/data','assets/sitelayer','games','mall'])await cp(path.join(root,dir),path.join(dist,dir),{recursive:true,force:true});
 await mkdir(path.join(dist,'assets/vivarium/fonts'),{recursive:true});
