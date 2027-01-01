@@ -28,7 +28,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Build React homepage and preserve legacy Sluurm routes
+      - name: Build React homepage and native Sluurm sections
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
