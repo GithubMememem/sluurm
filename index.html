@@ -1252,49 +1252,35 @@ function trendingRow(p) {
 }
 
 function viewHome() {
-  const games = ITEMS.filter(item => item && item.type === "game");
-  const apps = ITEMS.filter(item => item && item.type === "app");
+  const games = ITEMS.filter((i) => i.type === "game");
+  const apps = ITEMS.filter((i) => i.type === "app");
   const recent = ITEMS.slice().sort(byUpdated).slice(0, 36);
   const recentPlays = readRecentPlayed().map(id => BY_ID[id]).filter(Boolean);
   const topGames = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,10);
-  const featured = games.filter(item => item.featured === true).concat(apps.filter(item => item.featured === true));
-  const initialFeatured = (featured.length ? featured : games.concat(apps))
-    .slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,7);
 
   let rows = "";
   if (recentPlays.length) {
     rows += rowSection(secHead("Continue Playing", "#/history"), recentPlays.map(item => continuePlayedCard(item, true)).join(""), "");
   }
-
-  const picks = recommendedGames();
-  if (picks.length) {
-    rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
-  }
-
-  const popularGames = games.slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,24);
-  if (popularGames.length) {
-    rows += rowSection(secHead("Popular games", "#/games"), popularGames.map(item => wideCard(item, true)).join(""), "");
-  }
-
-  const appShelf = apps.slice().sort(byUpdated).slice(0,24);
-  if (appShelf.length) {
-    rows += rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "");
-  }
-
   rows += trendingRow("r1");
+  const picks = recommendedGames();
+  if (picks.length) rows += rowSection(secHead(recentPlays.length ? "Because you played" : "Picked for you", "#/games"), picks.map(item => wideCard(item, true)).join(""), "");
   rows += rowSection(secHead("Recently updated", "#/games"), recent.map(item => wideCard(item, true)).join(""), "Updated games and apps will appear here.");
+  const appShelf = apps.slice().sort(byUpdated).slice(0, 30);
+  rows = rowSection(secHead("Apps & services", "#/apps"), appShelf.map(item => appCard(item, true)).join(""), "Apps and services will appear here.") + rows;
 
   const genreCounts = {};
-  games.forEach(item => (item.genres || []).forEach(genre => {
-    genreCounts[genre] = (genreCounts[genre] || 0) + 1;
-  }));
-  Object.keys(genreCounts)
-    .filter(genre => genreCounts[genre] >= 3)
-    .sort((a,b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b))
-    .forEach(genre => {
-      const list = games.filter(item => (item.genres || []).includes(genre));
+  games.forEach((item) => (item.genres || []).forEach((genre) => { genreCounts[genre] = (genreCounts[genre] || 0) + 1; }));
+  Object.keys(genreCounts).filter(genre => genreCounts[genre] >= 3)
+    .sort((a, b) => genreCounts[b] - genreCounts[a] || a.localeCompare(b))
+    .forEach((genre) => {
+      const list = games.filter((item) => (item.genres || []).includes(genre));
       rows += rowSection(secHead(esc(genre), "#/games/" + encodeURIComponent(genre)), list.map(item => wideCard(item, true)).join(""), "");
     });
+
+  const markedFeatured = games.filter(item => item.featured === true);
+  const featured = (markedFeatured.length ? markedFeatured : games)
+    .slice().sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
 
   const quickLinks = [
     { href: "#/library", title: "My Library", detail: Lib.get().length + " saved items", mark: "＋" },
@@ -1313,12 +1299,13 @@ function viewHome() {
     }).join("") +
     '</ol></section>';
 
-  return '<div class="pageFade sluurm-home-reference" data-home-reference><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
-    '<section class="sluurm-discovery" aria-label="Featured across Sluurm">' + heroHTML(initialFeatured) + '</section>' +
+  return '<div class="pageFade"><div class="c7b6f-module__sR0ihW__page"><div class="cc60c-module__3gaoCG__root">' +
+    '<section class="sluurm-discovery" aria-label="Featured games">' + heroHTML(featured) + '</section>' +
     '<div class="cc60c-module__3gaoCG__body cc60c-module__3gaoCG__flow"><aside class="cc60c-module__3gaoCG__side">' + quickBox + topBox + '</aside>' +
     '<div class="cc60c-module__3gaoCG__main">' + rows + '</div></div></div></div>' +
-    '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/movies">Movies</a><a href="#/shows">Shows</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2027 Sluurm</p></footer></div>';
+    '<footer class="c3531-module__jbLzUW__footer"><div class="c3531-module__jbLzUW__footerTop"><a href="#/">Sluurm</a><a href="#/games">Games</a><a href="#/apps">Apps</a><a href="#/library">Library</a><a href="#/account">Account</a></div><p class="c3531-module__jbLzUW__footerNote">© 2026 Sluurm</p></footer></div>';
 }
+
 const timeOpts = [{ v: "all", label: "All time" }, { v: "week", label: "This week" }, { v: "month", label: "This month" }];
 function inRange(it, k) { if (k === "all") return true; const d = new Date((it.updated || "2000-01-01") + "T00:00:00"); return (Date.now() - d.getTime()) / 864e5 <= (k === "week" ? 7 : 31); }
 function skeleton(title) {
@@ -3653,6 +3640,5 @@ else boot();
 <link rel="stylesheet" href="assets/sitelayer/home-layout-final.css?v=20261226-vivarium-header-4">
 <link rel="stylesheet" href="assets/sitelayer/home-media-discovery.css?v=20261227-watched-cuebox-1">
 <link rel="stylesheet" href="assets/sitelayer/home-card-carousel-fix.css?v=20261230-home-carousel-restored-1">
-<link rel="stylesheet" href="assets/sitelayer/home-reference-design.css?v=20270101-reference-1">
 </body>
 </html>
